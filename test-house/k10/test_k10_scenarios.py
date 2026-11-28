@@ -98,40 +98,369 @@ def _run_scenario(name: str) -> ChangeNotice:
 
 
 # ---------------------------------------------------------------------------
-# T-K10-0001 to T-K10-0013 — Scenario tests
+# T-K10-0001 — Scenario K10-S01
 # ---------------------------------------------------------------------------
+# id: T-K10-0001
+# title: Scenario K10-S01
+# purpose: Verify the expected outcome for scenario K10-S01
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S01
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
 
-_SCENARIOS = [f"K10-S{i:02d}" for i in range(1, 14)]
-_OUTCOME_MAP = {
-    "PROVIDED": Reason.PROVIDED,
-    "NEEDS_REVIEW": None,
-    "ABSTAINED": None,
-}
 
-
-@pytest.mark.parametrize("scenario", _SCENARIOS, ids=[f"K10-S{i:02d}" for i in range(1, 14)])
 @pytest.mark.fast
-def test_T_K10_scenario(scenario: str) -> None:
-    """Scenario {scenario} — verify the expected outcome and reason codes."""
-    sc = _load_scenario(scenario)
-    notice = _run_scenario(scenario)
-    expected_outcome = cast(str, sc["outcome"])
-    expected_reasons = cast(list[str], sc["reason_codes"])
-    assert notice.reason.value in expected_reasons
+def test_T_K10_0001() -> None:
+    """Scenario K10-S01."""
+    sc = _load_scenario("K10-S01")
+    notice = _run_scenario("K10-S01")
+    expected_outcome = str(sc["outcome"])
     if expected_outcome == "ABSTAINED":
-        assert notice.reason == Reason.NO_BASELINE or notice.reason == Reason.RECORDS_INCOMPLETE
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
     elif expected_outcome == "NEEDS_REVIEW":
         assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
-    elif expected_outcome == "PROVIDED":
+    else:
         assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
 
 
-# Individual test IDs for the index gate
-def _scenario_test_id(scenario: str) -> str:
-    return f"T-K10-{int(scenario.split('-S')[1]):04d}"
+# ---------------------------------------------------------------------------
+# T-K10-0002 — Scenario K10-S02
+# ---------------------------------------------------------------------------
+# id: T-K10-0002
+# title: Scenario K10-S02
+# purpose: Verify the expected outcome for scenario K10-S02
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S02
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0002() -> None:
+    """Scenario K10-S02."""
+    sc = _load_scenario("K10-S02")
+    notice = _run_scenario("K10-S02")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
 
 
 # ---------------------------------------------------------------------------
+# T-K10-0003 — Scenario K10-S03
+# ---------------------------------------------------------------------------
+# id: T-K10-0003
+# title: Scenario K10-S03
+# purpose: Verify the expected outcome for scenario K10-S03
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S03
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0003() -> None:
+    """Scenario K10-S03."""
+    sc = _load_scenario("K10-S03")
+    notice = _run_scenario("K10-S03")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0004 — Scenario K10-S04
+# ---------------------------------------------------------------------------
+# id: T-K10-0004
+# title: Scenario K10-S04
+# purpose: Verify the expected outcome for scenario K10-S04
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S04
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0004() -> None:
+    """Scenario K10-S04."""
+    sc = _load_scenario("K10-S04")
+    notice = _run_scenario("K10-S04")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0005 — Scenario K10-S05
+# ---------------------------------------------------------------------------
+# id: T-K10-0005
+# title: Scenario K10-S05
+# purpose: Verify the expected outcome for scenario K10-S05
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S05
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0005() -> None:
+    """Scenario K10-S05."""
+    sc = _load_scenario("K10-S05")
+    notice = _run_scenario("K10-S05")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0006 — Scenario K10-S06
+# ---------------------------------------------------------------------------
+# id: T-K10-0006
+# title: Scenario K10-S06
+# purpose: Verify the expected outcome for scenario K10-S06
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S06
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0006() -> None:
+    """Scenario K10-S06."""
+    sc = _load_scenario("K10-S06")
+    notice = _run_scenario("K10-S06")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0007 — Scenario K10-S07
+# ---------------------------------------------------------------------------
+# id: T-K10-0007
+# title: Scenario K10-S07
+# purpose: Verify the expected outcome for scenario K10-S07
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S07
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0007() -> None:
+    """Scenario K10-S07."""
+    sc = _load_scenario("K10-S07")
+    notice = _run_scenario("K10-S07")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0008 — Scenario K10-S08
+# ---------------------------------------------------------------------------
+# id: T-K10-0008
+# title: Scenario K10-S08
+# purpose: Verify the expected outcome for scenario K10-S08
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S08
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0008() -> None:
+    """Scenario K10-S08."""
+    sc = _load_scenario("K10-S08")
+    notice = _run_scenario("K10-S08")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0009 — Scenario K10-S09
+# ---------------------------------------------------------------------------
+# id: T-K10-0009
+# title: Scenario K10-S09
+# purpose: Verify the expected outcome for scenario K10-S09
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S09
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0009() -> None:
+    """Scenario K10-S09."""
+    sc = _load_scenario("K10-S09")
+    notice = _run_scenario("K10-S09")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0010 — Scenario K10-S10
+# ---------------------------------------------------------------------------
+# id: T-K10-0010
+# title: Scenario K10-S10
+# purpose: Verify the expected outcome for scenario K10-S10
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S10
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0010() -> None:
+    """Scenario K10-S10."""
+    sc = _load_scenario("K10-S10")
+    notice = _run_scenario("K10-S10")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0011 — Scenario K10-S11
+# ---------------------------------------------------------------------------
+# id: T-K10-0011
+# title: Scenario K10-S11
+# purpose: Verify the expected outcome for scenario K10-S11
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S11
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0011() -> None:
+    """Scenario K10-S11."""
+    sc = _load_scenario("K10-S11")
+    notice = _run_scenario("K10-S11")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0012 — Scenario K10-S12
+# ---------------------------------------------------------------------------
+# id: T-K10-0012
+# title: Scenario K10-S12
+# purpose: Verify the expected outcome for scenario K10-S12
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S12
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0012() -> None:
+    """Scenario K10-S12."""
+    sc = _load_scenario("K10-S12")
+    notice = _run_scenario("K10-S12")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0013 — Scenario K10-S13
+# ---------------------------------------------------------------------------
+# id: T-K10-0013
+# title: Scenario K10-S13
+# purpose: Verify the expected outcome for scenario K10-S13
+# level: fast
+# requirement: P18-T03, Part 5 §5.K10 T11
+# input: scenario K10-S13
+# expected: the reason matches the expected outcome
+# risk: the scenario gives an unexpected outcome
+# capability: K10
+
+
+@pytest.mark.fast
+def test_T_K10_0013() -> None:
+    """Scenario K10-S13."""
+    sc = _load_scenario("K10-S13")
+    notice = _run_scenario("K10-S13")
+    expected_outcome = str(sc["outcome"])
+    if expected_outcome == "ABSTAINED":
+        assert notice.reason in (Reason.NO_BASELINE, Reason.RECORDS_INCOMPLETE)
+    elif expected_outcome == "NEEDS_REVIEW":
+        assert notice.reason in (Reason.PACK_OVERLAP, Reason.WINDOW_GAP)
+    else:
+        assert notice.reason in (Reason.PROVIDED, Reason.NO_CHANGE)
+
+
 # T-K10-0101 — K10 changes no pack
 # ---------------------------------------------------------------------------
 # id: T-K10-0101

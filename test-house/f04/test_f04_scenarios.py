@@ -54,20 +54,26 @@ def _load_scenario(name: str) -> dict[str, object]:
 
 
 # ---------------------------------------------------------------------------
-# T-F04-0001 to T-F04-0009 — Scenario tests
+# T-F04-0001 — Scenario F04-S01
 # ---------------------------------------------------------------------------
+# id: T-F04-0001
+# title: Scenario F04-S01
+# purpose: Verify the simulation runs for scenario F04-S01
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S01
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
 
-_SCENARIOS = [f"F04-S{i:02d}" for i in range(1, 10)]
 
-
-@pytest.mark.parametrize("scenario", _SCENARIOS, ids=[f"F04-S{i:02d}" for i in range(1, 10)])
 @pytest.mark.fast
-def test_T_F04_scenario(scenario: str) -> None:
-    """Scenario {scenario} — verify the simulation runs."""
-    sc = _load_scenario(scenario)
-    inputs = cast(dict[str, object], sc["inputs"])
-    shock_data = cast(dict[str, object], inputs["shock"])
-    kind = ShockKind(cast(str, shock_data["kind"]))
+def test_T_F04_0001() -> None:
+    """Scenario F04-S01."""
+    sc = _load_scenario("F04-S01")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
     cases = _cases(1)
     facts = _facts(1)
@@ -76,6 +82,229 @@ def test_T_F04_scenario(scenario: str) -> None:
 
 
 # ---------------------------------------------------------------------------
+# T-F04-0002 — Scenario F04-S02
+# ---------------------------------------------------------------------------
+# id: T-F04-0002
+# title: Scenario F04-S02
+# purpose: Verify the simulation runs for scenario F04-S02
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S02
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0002() -> None:
+    """Scenario F04-S02."""
+    sc = _load_scenario("F04-S02")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0003 — Scenario F04-S03
+# ---------------------------------------------------------------------------
+# id: T-F04-0003
+# title: Scenario F04-S03
+# purpose: Verify the simulation runs for scenario F04-S03
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S03
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0003() -> None:
+    """Scenario F04-S03."""
+    sc = _load_scenario("F04-S03")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0004 — Scenario F04-S04
+# ---------------------------------------------------------------------------
+# id: T-F04-0004
+# title: Scenario F04-S04
+# purpose: Verify the simulation runs for scenario F04-S04
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S04
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0004() -> None:
+    """Scenario F04-S04."""
+    sc = _load_scenario("F04-S04")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0005 — Scenario F04-S05
+# ---------------------------------------------------------------------------
+# id: T-F04-0005
+# title: Scenario F04-S05
+# purpose: Verify the simulation runs for scenario F04-S05
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S05
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0005() -> None:
+    """Scenario F04-S05."""
+    sc = _load_scenario("F04-S05")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0006 — Scenario F04-S06
+# ---------------------------------------------------------------------------
+# id: T-F04-0006
+# title: Scenario F04-S06
+# purpose: Verify the simulation runs for scenario F04-S06
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S06
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0006() -> None:
+    """Scenario F04-S06."""
+    sc = _load_scenario("F04-S06")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0007 — Scenario F04-S07
+# ---------------------------------------------------------------------------
+# id: T-F04-0007
+# title: Scenario F04-S07
+# purpose: Verify the simulation runs for scenario F04-S07
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S07
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0007() -> None:
+    """Scenario F04-S07."""
+    sc = _load_scenario("F04-S07")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0008 — Scenario F04-S08
+# ---------------------------------------------------------------------------
+# id: T-F04-0008
+# title: Scenario F04-S08
+# purpose: Verify the simulation runs for scenario F04-S08
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S08
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0008() -> None:
+    """Scenario F04-S08."""
+    sc = _load_scenario("F04-S08")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0009 — Scenario F04-S09
+# ---------------------------------------------------------------------------
+# id: T-F04-0009
+# title: Scenario F04-S09
+# purpose: Verify the simulation runs for scenario F04-S09
+# level: fast
+# requirement: P18-T05, Part 5 §5.F04 T11
+# input: scenario F04-S09
+# expected: the report carries the SIMULATED label
+# risk: the scenario fails
+# capability: F04
+
+
+@pytest.mark.fast
+def test_T_F04_0009() -> None:
+    """Scenario F04-S09."""
+    sc = _load_scenario("F04-S09")
+    inputs = sc["inputs"]
+    shock_data = inputs["shock"]
+    kind = ShockKind(str(shock_data["kind"]))
+    shock = Shock(kind=kind, alternative_date=_EVAL)
+    cases = _cases(1)
+    facts = _facts(1)
+    report = evaluate(shock, cases, facts, _EVAL)
+    assert report.label == "SIMULATED"
+
+
 # T-F04-0101 — Registration produces evidence
 # ---------------------------------------------------------------------------
 # id: T-F04-0101

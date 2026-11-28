@@ -455,6 +455,44 @@
 | T-F03-0528 | Reference horizon is bounded | fast | f03/test_clock.py | test_T_F03_0528_reference_horizon_is_bounded |
 | T-F03-0529 | Future stop does not stop clock | fast | f03/test_outcomes.py | test_T_F03_0529_future_stop_does_not_stop_clock |
 | T-F03-0530 | Explicit inclusive terms count the tariff boundary | fast | f03/test_clock.py | test_T_F03_0530_inclusive_terms_count_at_expiry |
+| T-F04-0001 | Scenario F04-S01 | fast | f04/test_f04_scenarios.py | test_T_F04_0001 |
+| T-F04-0002 | Scenario F04-S02 | fast | f04/test_f04_scenarios.py | test_T_F04_0002 |
+| T-F04-0003 | Scenario F04-S03 | fast | f04/test_f04_scenarios.py | test_T_F04_0003 |
+| T-F04-0004 | Scenario F04-S04 | fast | f04/test_f04_scenarios.py | test_T_F04_0004 |
+| T-F04-0005 | Scenario F04-S05 | fast | f04/test_f04_scenarios.py | test_T_F04_0005 |
+| T-F04-0006 | Scenario F04-S06 | fast | f04/test_f04_scenarios.py | test_T_F04_0006 |
+| T-F04-0007 | Scenario F04-S07 | fast | f04/test_f04_scenarios.py | test_T_F04_0007 |
+| T-F04-0008 | Scenario F04-S08 | fast | f04/test_f04_scenarios.py | test_T_F04_0008 |
+| T-F04-0009 | Scenario F04-S09 | fast | f04/test_f04_scenarios.py | test_T_F04_0009 |
+| T-F04-0101 | Registration produces evidence record | fast | f04/test_f04_scenarios.py | test_T_F04_0101_registration |
+| T-F04-0102 | Report JSON is serializable | fast | f04/test_f04_scenarios.py | test_T_F04_0102_report_json |
+| T-F04-0103 | Render report produces HTML with SIMULATED banner | fast | f04/test_f04_scenarios.py | test_T_F04_0103_simulated_banner |
+| T-F04-0104 | No output shows values that would pass a screening | fast | f04/test_f04_scenarios.py | test_T_F04_0104_no_screening_advice |
+| T-F04-0105 | F04 changes no fact or outcome | fast | f04/test_f04_scenarios.py | test_T_F04_0105_no_change |
+| T-F04-0106 | Write attempt is not possible from F04 | fast | f04/test_f04_scenarios.py | test_T_F04_0106_no_write |
+| T-F04-0107 | BASELINE_DRIFT reason exists in closed set | fast | f04/test_f04_scenarios.py | test_T_F04_0107_baseline_drift_reason |
+| T-F04-0108 | WRITE_ATTEMPT reason exists in closed set | fast | f04/test_f04_scenarios.py | test_T_F04_0108_write_attempt_reason |
+| T-F04-0109 | SCREENING_OVERRIDE reason exists in closed set | fast | f04/test_f04_scenarios.py | test_T_F04_0109_screening_override_reason |
+| T-F04-0201 | Identity shock reproduces every recorded outcome | fast | f04/test_f04_shocks.py | test_T_F04_0201_identity_shock |
+| T-F04-0202 | Same shock gives same result hash | fast | f04/test_f04_shocks.py | test_T_F04_0202_same_hash |
+| T-F04-0203 | Shock hash is deterministic | fast | f04/test_f04_shocks.py | test_T_F04_0203_shock_hash_deterministic |
+| T-F04-0204 | Different shocks give different hashes | fast | f04/test_f04_shocks.py | test_T_F04_0204_different_shocks |
+| T-F04-0205 | Real record tables are byte-identical before and after | fast | f04/test_f04_shocks.py | test_T_F04_0205_real_unchanged |
+| T-F04-0206 | Case order does not change per-case results | fast | f04/test_f04_shocks.py | test_T_F04_0206_order_independence |
+| T-F04-0207 | AS_OF_DATE uses the alternative time | fast | f04/test_f04_shocks.py | test_T_F04_0207_as_of_date |
+| T-F04-0208 | PACK_VERSION_SWAP uses alternative rules | fast | f04/test_f04_shocks.py | test_T_F04_0208_pack_version_swap |
+| T-F04-0209 | HYPOTHETICAL_RULE uses alternative rules | fast | f04/test_f04_shocks.py | test_T_F04_0209_hypothetical_rule |
+| T-F04-0210 | FACT_OVERRIDE applies fact overrides | fast | f04/test_f04_shocks.py | test_T_F04_0210_fact_override |
+| T-F04-0211 | Batch cap is 200 | fast | f04/test_f04_shocks.py | test_T_F04_0211_batch_cap |
+| T-F04-0212 | Batch over cap is refused | fast | f04/test_f04_shocks.py | test_T_F04_0212_batch_too_large |
+| T-F04-0213 | Screening guard refuses FACT_OVERRIDE on K01 | fast | f04/test_f04_shocks.py | test_T_F04_0213_screening_guard_k01 |
+| T-F04-0214 | Screening guard refuses FACT_OVERRIDE on K21 | fast | f04/test_f04_shocks.py | test_T_F04_0214_screening_guard_k21 |
+| T-F04-0215 | Screening capabilities include K01 and K21 | fast | f04/test_f04_shocks.py | test_T_F04_0215_screening_set |
+| T-F04-0216 | No change gives NO_CHANGE | fast | f04/test_f04_shocks.py | test_T_F04_0216_no_change |
+| T-F04-0217 | Report carries SIMULATED label | fast | f04/test_f04_shocks.py | test_T_F04_0217_simulated_label |
+| T-F04-0218 | Case diffs are generated | fast | f04/test_f04_shocks.py | test_T_F04_0218_case_diffs |
+| T-F04-0219 | Differential: overlay result equals direct evaluation | fast | f04/test_f04_shocks.py | test_T_F04_0219_overlay_equals_direct |
+| T-F04-0220 | Reason codes are from the closed set | fast | f04/test_f04_shocks.py | test_T_F04_0220_reason_closed |
 | T-F07-0001 | Scenario 01 | fast | f07/test_charge_reports.py | test_T_F07_0001_scenario_01 |
 | T-F07-0002 | Scenario 02 | fast | f07/test_charge_reports.py | test_T_F07_0002_scenario_02 |
 | T-F07-0003 | Scenario 03 | fast | f07/test_charge_reports.py | test_T_F07_0003_scenario_03 |
@@ -985,6 +1023,55 @@
 | T-K09-0403 | Coverage and erasure | fast | k09/test_shield.py | test_T_K09_0403_coverage_and_erasure |
 | T-K09-0404 | PostgreSQL fingerprint lookup and cascade respect tenancy | slow | k09/test_fingerprint_store.py | test_T_K09_0404_postgres_fingerprint_joins_and_erasure |
 | T-K09-0405 | Approved amendments and closed cases retain their boundaries | fast | k09/test_shield.py | test_T_K09_0405_amendment_and_closed_results |
+| T-K10-0001 | Scenario K10-S01 | fast | k10/test_k10_scenarios.py | test_T_K10_0001 |
+| T-K10-0002 | Scenario K10-S02 | fast | k10/test_k10_scenarios.py | test_T_K10_0002 |
+| T-K10-0003 | Scenario K10-S03 | fast | k10/test_k10_scenarios.py | test_T_K10_0003 |
+| T-K10-0004 | Scenario K10-S04 | fast | k10/test_k10_scenarios.py | test_T_K10_0004 |
+| T-K10-0005 | Scenario K10-S05 | fast | k10/test_k10_scenarios.py | test_T_K10_0005 |
+| T-K10-0006 | Scenario K10-S06 | fast | k10/test_k10_scenarios.py | test_T_K10_0006 |
+| T-K10-0007 | Scenario K10-S07 | fast | k10/test_k10_scenarios.py | test_T_K10_0007 |
+| T-K10-0008 | Scenario K10-S08 | fast | k10/test_k10_scenarios.py | test_T_K10_0008 |
+| T-K10-0009 | Scenario K10-S09 | fast | k10/test_k10_scenarios.py | test_T_K10_0009 |
+| T-K10-0010 | Scenario K10-S10 | fast | k10/test_k10_scenarios.py | test_T_K10_0010 |
+| T-K10-0011 | Scenario K10-S11 | fast | k10/test_k10_scenarios.py | test_T_K10_0011 |
+| T-K10-0012 | Scenario K10-S12 | fast | k10/test_k10_scenarios.py | test_T_K10_0012 |
+| T-K10-0013 | Scenario K10-S13 | fast | k10/test_k10_scenarios.py | test_T_K10_0013 |
+| T-K10-0101 | K10 changes no pack | fast | k10/test_k10_scenarios.py | test_T_K10_0101_no_pack_change |
+| T-K10-0102 | K10 changes no fact or outcome | fast | k10/test_k10_scenarios.py | test_T_K10_0102_no_fact_change |
+| T-K10-0103 | Registration produces evidence record | fast | k10/test_k10_scenarios.py | test_T_K10_0103_registration |
+| T-K10-0104 | Report JSON is serializable | fast | k10/test_k10_scenarios.py | test_T_K10_0104_report_json |
+| T-K10-0105 | Render report produces HTML | fast | k10/test_k10_scenarios.py | test_T_K10_0105_render_report |
+| T-K10-0106 | No output suggests timing a shipment (CP7) | fast | k10/test_k10_scenarios.py | test_T_K10_0106_no_timing_advice |
+| T-K10-0201 | Diff of a version with itself is empty | fast | k10/test_k10_diff.py | test_T_K10_0201_self_diff_empty |
+| T-K10-0202 | ADDED and REMOVED are antisymmetric | fast | k10/test_k10_diff.py | test_T_K10_0202_antisymmetric |
+| T-K10-0203 | Impact set is independent of batch size | fast | k10/test_k10_diff.py | test_T_K10_0203_batch_independent |
+| T-K10-0204 | Impact set is independent of case order | fast | k10/test_k10_diff.py | test_T_K10_0204_order_independent |
+| T-K10-0205 | Determinism: same inputs give same output | fast | k10/test_k10_diff.py | test_T_K10_0205_determinism |
+| T-K10-0206 | Diff hash is deterministic | fast | k10/test_k10_diff.py | test_T_K10_0206_diff_hash_stable |
+| T-K10-0207 | No change gives NO_CHANGE reason | fast | k10/test_k10_diff.py | test_T_K10_0207_no_change |
+| T-K10-0208 | First version gives NO_BASELINE | fast | k10/test_k10_diff.py | test_T_K10_0208_no_baseline |
+| T-K10-0209 | MODIFIED detected when rule hash changes | fast | k10/test_k10_diff.py | test_T_K10_0209_modified_detected |
+| T-K10-0210 | WINDOW_CHANGED detected when validity dates change | fast | k10/test_k10_diff.py | test_T_K10_0210_window_changed |
+| T-K10-0211 | Metamorphic: renaming a pack leaves kinds unchanged | fast | k10/test_k10_diff.py | test_T_K10_0211_rename_pack_unchanged |
+| T-K10-0212 | Metamorphic: shifting all dates leaves classification unchanged | fast | k10/test_k10_diff.py | test_T_K10_0212_shift_dates_unchanged |
+| T-K10-0213 | RELABELLED detected when label changes | fast | k10/test_k10_diff.py | test_T_K10_0213_relabelled |
+| T-K10-0214 | SOURCE_CHANGED detected when source changes | fast | k10/test_k10_diff.py | test_T_K10_0214_source_changed |
+| T-K10-0215 | Severity: REMOVED is HIGH | fast | k10/test_k10_diff.py | test_T_K10_0215_removed_high |
+| T-K10-0216 | Severity: MODIFIED is MEDIUM | fast | k10/test_k10_diff.py | test_T_K10_0216_modified_medium |
+| T-K10-0217 | Severity: RELABELLED weaker than DERIVED is HIGH | fast | k10/test_k10_diff.py | test_T_K10_0217_relabel_weaker_high |
+| T-K10-0218 | Timeline: URGENT within 7 days | fast | k10/test_k10_diff.py | test_T_K10_0218_urgent |
+| T-K10-0219 | Timeline: EXPIRING between 8 and 30 days | fast | k10/test_k10_diff.py | test_T_K10_0219_expiring |
+| T-K10-0220 | Timeline: GAP detected between non-overlapping windows | fast | k10/test_k10_diff.py | test_T_K10_0220_gap |
+| T-K10-0221 | Timeline: OVERLAP detected between overlapping windows | fast | k10/test_k10_diff.py | test_T_K10_0221_overlap |
+| T-K10-0222 | Differential: diff equals reference implementation | fast | k10/test_k10_diff.py | test_T_K10_0222_diff_matches_reference |
+| T-K10-0223 | Impact: DATE_UNKNOWN when relevant date is None | fast | k10/test_k10_diff.py | test_T_K10_0223_date_unknown |
+| T-K10-0224 | Impact: NOT_YET when relevant date is before the effective date | fast | k10/test_k10_diff.py | test_T_K10_0224_not_yet |
+| T-K10-0225 | Impact: IMPACTED when relevant date is on or after the effective date | fast | k10/test_k10_diff.py | test_T_K10_0225_impacted |
+| T-K10-0226 | Batch cap enforced at 200 | fast | k10/test_k10_diff.py | test_T_K10_0226_batch_cap |
+| T-K10-0227 | Proposals generated for impacted cases | fast | k10/test_k10_diff.py | test_T_K10_0227_proposals |
+| T-K10-0228 | Stale case is not in scope | fast | k10/test_k10_diff.py | test_T_K10_0228_stale_excluded |
+| T-K10-0229 | Case not reading a changed rule is not impacted | fast | k10/test_k10_diff.py | test_T_K10_0229_unrelated_not_impacted |
+| T-K10-0230 | Maintainer note has no effect | fast | k10/test_k10_diff.py | test_T_K10_0230_maintainer_note_ignored |
 | T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
 | T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
 | T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |
@@ -2132,6 +2219,36 @@
 | T-SEC-0090 | Catalog JSON matches Python | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0090_catalog_json_matches |
 | T-SEC-0091 | All new items covered | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0091_all_new_items_covered |
 | T-SEC-0092 | Deferred items non-empty | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_deferred_items_nonempty |
+| T-SIM-0001 | Real record tables are byte-identical before and after a simulation run | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0001_table_hash_unchanged |
+| T-SIM-0002 | The simulation uses its own isolated chain | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0002_isolated_chain |
+| T-SIM-0003 | A write attempt to a real chain is stopped | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0003_write_attempt_stopped |
+| T-SIM-0004 | The write attempt error carries the target identifier | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0004_write_attempt_recorded |
+| T-SIM-0005 | A Simulation result is never a Decision | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0005_not_a_decision |
+| T-SIM-0006 | The simulation result carries the SIMULATED label | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0006_simulated_label |
+| T-SIM-0007 | Input hash is deterministic | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0007_input_hash_deterministic |
+| T-SIM-0008 | Result hash is deterministic | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0008_result_hash_deterministic |
+| T-SIM-0009 | Different evaluation times give different input hashes | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0009_different_eval_time |
+| T-SIM-0010 | Different fact overrides give different input hashes | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0010_different_overrides |
+| T-SIM-0011 | The simulation runs rules under the alternative evaluation time | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0011_alt_eval_time |
+| T-SIM-0012 | The simulation runs rules under an alternative pack set | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0012_alt_pack |
+| T-SIM-0013 | The simulation stores a SIMULATED record on its own chain | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0013_simulated_record_stored |
+| T-SIM-0014 | The simulation chain has a different case identifier | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0014_chain_separate |
+| T-SIM-0015 | Fact overrides are applied to the fact set | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0015_overrides_applied |
+| T-SIM-0016 | The simulation record kind is SIMULATION | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0016_record_kind |
+| T-SIM-0017 | K10 added to skeleton as report step | fast | pairs/test_simulation.py | test_T_SIM_0017_k10_skeleton_step |
+| T-SIM-0018 | F04 added to skeleton as report step | fast | pairs/test_simulation.py | test_T_SIM_0018_f04_skeleton_step |
+| T-SIM-0019 | SIMULATION_IDS contains K10 and F04 | fast | pairs/test_simulation.py | test_T_SIM_0019_simulation_ids |
+| T-SIM-0020 | K10 impacted set matches F04 PACK_VERSION_SWAP | fast | pairs/test_simulation.py | test_T_SIM_0020_k10_f04_pair |
+| T-SIM-0021 | K10 proposals include re-evaluation | fast | pairs/test_simulation.py | test_T_SIM_0021_k10_proposals |
+| T-SIM-0022 | K10 changes no pack | fast | pairs/test_simulation.py | test_T_SIM_0022_k10_no_pack_change |
+| T-SIM-0023 | F04 changes no fact | fast | pairs/test_simulation.py | test_T_SIM_0023_f04_no_fact_change |
+| T-SIM-0024 | K10 reason codes are from the closed set | fast | pairs/test_simulation.py | test_T_SIM_0024_k10_reason_closed |
+| T-SIM-0025 | Both K10 and F04 are in SIMULATION_IDS | fast | pairs/test_simulation.py | test_T_SIM_0025_simulation_ids_count |
+| T-SIM-0026 | K10 diff detects MODIFIED for changed rule hash | fast | pairs/test_simulation.py | test_T_SIM_0026_k10_modified |
+| T-SIM-0027 | K10 severity HIGH for REMOVED | fast | pairs/test_simulation.py | test_T_SIM_0027_k10_removed_high |
+| T-SIM-0028 | F04 report carries SIMULATED label | fast | pairs/test_simulation.py | test_T_SIM_0028_f04_simulated |
+| T-SIM-0029 | K10 and F04 both produce evidence records | fast | pairs/test_simulation.py | test_T_SIM_0029_both_evidence |
+| T-SIM-0030 | K10 gives NO_CHANGE for identical rules | fast | pairs/test_simulation.py | test_T_SIM_0030_k10_no_change |
 | T-VAL-0001 | Consensus feeds both judgments | fast | pairs/test_valuation_classification.py | test_T_VAL_0001_consensus_feeds_both_judgments |
 | T-VAL-0002 | Absent consensus causes both to abstain | fast | pairs/test_valuation_classification.py | test_T_VAL_0002_absent_consensus_causes_both_to_abstain |
 | T-VAL-0003 | Description change marks both stale and recomputes | fast | pairs/test_valuation_classification.py | test_T_VAL_0003_description_change_marks_both_stale_and_recomputes |
