@@ -82,6 +82,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P14 | Intake | ✓ November 2026 |
 | P15 | Valuation and classification | ✓ November 2026 |
 | P16 | Clock, freight cost and charge control | ✓ November 2026 |
+| P17 | Screening, credentials and transit | ☐ |
 
 ## 9 Quality gates
 

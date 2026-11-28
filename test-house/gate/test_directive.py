@@ -979,3 +979,48 @@ def test_cross_table_block_excluded() -> None:
     assert facts  # table was parsed
     violations = check_keyfacts(text, facts)
     assert not violations
+
+
+# id: T-PHASE-0074
+# title: Split directive validates the active range and budget mirrors
+# purpose: Detect missing phase blocks and conflicting budget values
+# level: fast
+# requirement: P17-MAINT, Part 6 §6.15b
+# scenario: Check the second directive split and two damaged variants
+# input: Active directive with a missing marker or altered budget
+# expected: Intact directive passes and damaged variants fail
+# risk: Phase entry uses inconsistent phase or budget data
+# capability: phase-machinery
+@pytest.mark.fast
+def test_split_directive_checks_range_and_current_budget_mirrors() -> None:
+    text = (REPO_ROOT / "directive.txt").read_text(encoding="utf-8")
+    assert not check_directive(text, 17)
+    assert not check_cross(text)
+    assert any(
+        "in order" in item for item in check_directive(text.replace("<<<PHASE-17>>>", ""), 17)
+    )
+    changed = text.replace(
+        "20 model calls, 60,000 tokens, 120 s", "19 model calls, 60,000 tokens, 120 s"
+    )
+    assert any("KF-01: expected 20, got 19" in item for item in check_cross(changed))
+
+
+# id: T-PHASE-0075
+# title: Phase 17 interface scope is limited to approved paths
+# purpose: Enforce the three interface paths only in the approved phase
+# level: fast
+# requirement: P17-MAINT, Part 6 §6.14
+# scenario: Compare authorized paths with unrelated paths and phases
+# input: Three approved paths and an unrelated API route
+# expected: Approved files pass for Phase 17 and other changes fail
+# risk: Unapproved changes escape the phase scope check
+# capability: phase-machinery
+@pytest.mark.fast
+def test_p17_interface_scope_is_limited_to_registration_paths() -> None:
+    text = (REPO_ROOT / "directive.txt").read_text(encoding="utf-8")
+    approved = ["api/app.py", "api/routes/capability.py", "cli/main.py"]
+    assert not check_scope("P17", text, approved, [])
+    assert check_scope("P17", text, ["api/routes/unrelated.py"], []) == [
+        "path outside scope: api/routes/unrelated.py"
+    ]
+    assert check_scope("P18", text, approved, [])
