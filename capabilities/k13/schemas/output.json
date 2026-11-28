@@ -1,0 +1,365 @@
+{
+  "$defs": {
+    "Check": {
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        }
+      },
+      "required": [
+        "check",
+        "reason",
+        "fact_ids"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "ComputationStep": {
+      "properties": {
+        "contribution": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Contribution"
+        },
+        "factor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Factor"
+        },
+        "operand": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Operand"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "reference": {
+          "title": "Reference",
+          "type": "string"
+        },
+        "subtotal": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Subtotal"
+        }
+      },
+      "required": [
+        "operation",
+        "reference",
+        "operand",
+        "factor",
+        "contribution",
+        "subtotal"
+      ],
+      "title": "ComputationStep",
+      "type": "object"
+    },
+    "DecisionValue": {
+      "description": "The four decision values ordered by severity.",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "DecisionValue",
+      "type": "integer"
+    },
+    "GuaranteeCheck": {
+      "properties": {
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Required"
+        },
+        "required_through": {
+          "format": "date",
+          "title": "Required Through",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/ComputationStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "supplied": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Supplied"
+        },
+        "trace_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trace Hash"
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date",
+          "title": "Valid Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supplied",
+        "required",
+        "currency",
+        "steps",
+        "trace_hash",
+        "valid_from",
+        "valid_until",
+        "required_through"
+      ],
+      "title": "GuaranteeCheck",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "instant": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant"
+        }
+      },
+      "required": [
+        "fact_id",
+        "day"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "Movement": {
+      "enum": [
+        "NONE",
+        "TRANSIT",
+        "BONDED_STORAGE",
+        "BONDED_EXIT"
+      ],
+      "title": "Movement",
+      "type": "string"
+    },
+    "Reason": {
+      "enum": [
+        "K13.OK.CONDITIONS_MET",
+        "K13.OK.NOT_APPLICABLE",
+        "K13.DOC.REQUIRED_MISSING",
+        "K13.ROUTE.PAIR_NOT_PERMITTED",
+        "K13.ROUTE.POINT_NOT_PERMITTED",
+        "K13.GOODS.NOT_PERMITTED",
+        "K13.TIME.LIMIT_EXCEEDED",
+        "K13.GUARANTEE.AMOUNT_INSUFFICIENT",
+        "K13.GUARANTEE.NOT_VALID_FOR_PERIOD",
+        "K13.GUARANTEE.SCOPE_MISSING",
+        "K13.GUARANTEE.CURRENCY_REVIEW",
+        "K13.SEAL.MISMATCH",
+        "K13.BOND.PERIOD_EXCEEDED",
+        "K13.BOND.EXIT_NOT_PERMITTED",
+        "K13.AUTH.NUMBER_MISMATCH",
+        "K13.RULE.CONFLICT",
+        "K13.ABSTAIN.RULES_UNAVAILABLE",
+        "K13.ABSTAIN.MOVEMENT_UNKNOWN",
+        "K13.ABSTAIN.TIME_PRECISION",
+        "K13.ABSTAIN.FACT_NOT_VERIFIED",
+        "K13.ABSTAIN.UPSTREAM",
+        "K13.ABSTAIN.LABEL_INSUFFICIENT"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "Text": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "arrival": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Milestone"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "decision": {
+      "$ref": "#/$defs/DecisionValue"
+    },
+    "departure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Milestone"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "guarantee": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GuaranteeCheck"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "movement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Movement"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/Reason"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "rule_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Rule Version"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "decision",
+    "movement",
+    "evaluated_at",
+    "rule_version",
+    "checks",
+    "reasons",
+    "guarantee",
+    "departure",
+    "arrival",
+    "synthetic"
+  ],
+  "title": "MovementReport",
+  "type": "object"
+}

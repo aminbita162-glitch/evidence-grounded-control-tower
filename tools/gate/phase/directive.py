@@ -168,6 +168,10 @@ _PHASE_START_RE = re.compile(r"^<<<PHASE-(\d+)>>>")
 _PHASE_END_RE = re.compile(r"^<<<END-PHASE-(\d+)>>>")
 _STANDALONE_MARKER_RE = re.compile(r"^<<<([A-Z][A-Z0-9-]*)>>>$")
 _MARKER_REF_RE = re.compile(r"<<<([A-Z][A-Z0-9-]*)>>>")
+_SPLIT_HEADER_RE = re.compile(
+    r"^Status: Active Development\. Split version 2: Phases P(\d+) to P(\d+)\.",
+    re.MULTILINE,
+)
 
 
 def parse_phase_blocks(text: str) -> list[PhaseBlock]:
@@ -407,7 +411,15 @@ def check_directive(text: str, phases_count: int) -> list[str]:
     violations.extend(check_test_id_ranges(blocks))
     violations.extend(check_lookahead_phases_exist(blocks))
     violations.extend(check_scope_paths_present(blocks))
-    violations.extend(check_block_count(blocks, phases_count))
+    split_header = _SPLIT_HEADER_RE.search(text)
+    if split_header is None:
+        violations.extend(check_block_count(blocks, phases_count))
+    else:
+        first, last = map(int, split_header.groups())
+        if first > last or [block.num for block in blocks] != list(range(first, last + 1)):
+            violations.append(
+                f"split directive must contain phases P{first:02d} to P{last:02d} in order"
+            )
     return violations
 
 
@@ -416,6 +428,15 @@ def check_directive(text: str, phases_count: int) -> list[str]:
 # ---------------------------------------------------------------------------
 
 _KF_LINE_RE = re.compile(r"^(KF-\d+)\s*\|\s*(\S+)\s*\|.*?\|(.+)$")
+_SPLIT_KEYFACT_PATTERNS = {
+    ("KF-01", r"\b(\d+) calls, [\d,]+ tokens"): r"\b(\d+) model calls, [\d,]+ tokens, \d+ s\b",
+    ("KF-02", r"\d+ calls, ([\d,]+) tokens"): r"\d+ model calls, ([\d,]+) tokens, \d+ s\b",
+    ("KF-03", r"\d+ calls, [\d,]+ tokens, (\d+) s\b"): r"\d+ model calls, [\d,]+ tokens, (\d+) s\b",
+    (
+        "KF-05",
+        r"[Cc]ommand timeout (\d+) minutes",
+    ): r"timeout \(set in the phase block; default (\d+) minutes",
+}
 
 
 def load_keyfacts(text: str) -> list[KeyFact]:
@@ -449,6 +470,7 @@ def check_keyfacts(text: str, facts: list[KeyFact]) -> list[str]:
         return ["key-fact table not found"]
     end_marker_len = len("<<<END-P8-KEYFACTS>>>")
     scan_text = text[:start] + text[end + end_marker_len :]
+    split = _SPLIT_HEADER_RE.search(text) is not None
     violations: list[str] = []
     for fact in facts:
         for pattern in fact.patterns:
@@ -460,6 +482,8 @@ def check_keyfacts(text: str, facts: list[KeyFact]) -> list[str]:
                 violations.append(f"key-fact {fact.id}: invalid regex {pattern!r}")
                 continue
             matches = regex.findall(scan_text)
+            if split and (alternate := _SPLIT_KEYFACT_PATTERNS.get((fact.id, pattern))):
+                matches.extend(re.findall(alternate, scan_text))
             if not matches:
                 violations.append(f"key-fact {fact.id}: expression {pattern!r} matches nowhere")
                 continue

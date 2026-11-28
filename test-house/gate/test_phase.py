@@ -903,27 +903,29 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 # T-PHASE-0027 — Phases table loads with 16 entries
 # ---------------------------------------------------------------------------
 # id: T-PHASE-0027
-# title: phases.toml loads with 16 phase entries
-# purpose: Verify that load_phases reads all 16 phases from phases.toml.
+# title: Phase table loads all registered phases through Phase 17
+# purpose: Verify the registered sequence and the screening phase metadata.
 # level: fast
 # requirement: P00-T05, Part 6 §6.2
 # input: the real phases.toml file
-# expected: 16 phases, P01 through P16
+# expected: 17 phases, P01 through P17
 # risk: the phase table is incomplete or wrong
 # capability: phase-machinery
 
 
 @pytest.mark.fast
 def test_phases_table_loads() -> None:
-    """phases.toml loads with 16 phase entries (P01 through P16)."""
+    """The phase registry covers P01 through P17 in order."""
     phases = load_phases(REPO_ROOT / "tools" / "gate" / "phases.toml")
-    assert len(phases) == 16
-    for i in range(1, 17):
+    assert len(phases) == 17
+    for i in range(1, 18):
         phase_id = f"P{i:02d}"
         assert phase_id in phases
     assert phases["P01"].name == "Risk management system"
     assert phases["P16"].name == "Clocks, charges and landed cost"
     assert phases["P16"].budget_class == "L"
+    assert phases["P17"].capabilities == ("K01", "K02", "K13")
+    assert phases["P17"].depends_on == ("P16",)
 
 
 # ---------------------------------------------------------------------------

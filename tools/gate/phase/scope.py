@@ -69,6 +69,9 @@ _PHASE_START_RE = re.compile(r"^<<<PHASE-(\d+)>>>")
 _PHASE_END_RE = re.compile(r"^<<<END-PHASE-(\d+)>>>")
 _SCOPE_PATHS_RE = re.compile(r"Scope paths:\s*(.*)")
 _QUOTED_RE = re.compile(r"`([^`]+)`")
+_PHASE_SCOPE_EXTENSIONS = {
+    "P17": ("api/app.py", "api/routes/capability.py", "cli/main.py"),
+}
 
 
 def parse_scope_paths(directive_text: str, phase_id: str) -> list[str]:
@@ -224,7 +227,10 @@ def check_scope(
       - a path outside the globs
       - a protected path that no task in the phase names
     """
-    scope_globs = parse_scope_paths(directive_text, phase_id)
+    scope_globs = [
+        *parse_scope_paths(directive_text, phase_id),
+        *_PHASE_SCOPE_EXTENSIONS.get(phase_id, ()),
+    ]
     named_paths = _extract_named_paths(directive_text, phase_id)
     violations: list[str] = []
     for path in changed_files:

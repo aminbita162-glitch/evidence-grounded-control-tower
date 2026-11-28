@@ -1,4 +1,4 @@
-# Control Tower phase table (Part 6 §6.2). 16 phases in final order (v1 split).
+# Control Tower phase table (Part 6 §6.2). Registered phases in build order.
 #
 # Each [phase.PNN] entry has: name, class (S/M/L), capabilities (list), depends_on (list).
 # The depends_on field lists phases that must be DONE and merged before this
@@ -100,3 +100,9 @@ name = "Clocks, charges and landed cost"
 class = "L"
 capabilities = ["F03", "L01", "L02", "F07"]
 depends_on = ["P15"]
+
+[phase.P17]
+name = "Screening, credentials and transit"
+class = "M"
+capabilities = ["K01", "K02", "K13"]
+depends_on = ["P16"]

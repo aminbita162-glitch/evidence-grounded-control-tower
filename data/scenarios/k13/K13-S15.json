@@ -1,0 +1,19 @@
+{
+  "basis": "5.K13 T11 K13-S15",
+  "id": "K13-S15",
+  "inputs": {
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "movement": "NONE",
+    "movement_fact_id": "movement-1",
+    "movement_verified": true,
+    "synthetic": true,
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ALLOW",
+  "reason_codes": [
+    "K13.OK.NOT_APPLICABLE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K13",
+  "test_id": "T-K13-0015"
+}

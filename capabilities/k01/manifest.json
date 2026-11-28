@@ -1,0 +1,12 @@
+{
+  "calibration_artifacts": [
+    "SYN-K01-PROFILE"
+  ],
+  "capability_id": "K01",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "Dual-Use & Sanctions Screening",
+  "version": "1.0.0"
+}

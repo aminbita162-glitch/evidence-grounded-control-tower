@@ -751,6 +751,155 @@
 | T-INT-0062 | Oversized scan is refused before ocr | fast | intake/test_intake.py | test_T_INT_0062_oversized_scan_is_refused_before_ocr |
 | T-INT-0063 | Scan fixture has stable bytes | fast | intake/test_intake.py | test_T_INT_0063_scan_fixture_has_stable_bytes |
 | T-INT-0064 | OCR derives error counts and accepts only complete owner pins | fast | intake/test_intake.py | test_T_INT_0064_ocr_configuration_and_error_totals |
+| T-K01-0001 | Clear party | fast | k01/test_k01_interfaces.py | test_t_k01_0001 |
+| T-K01-0002 | Exact registration match | fast | k01/test_k01_interfaces.py | test_t_k01_0002 |
+| T-K01-0003 | Corroborated strong match | fast | k01/test_k01_interfaces.py | test_t_k01_0003 |
+| T-K01-0004 | Containment review | fast | k01/test_k01_interfaces.py | test_t_k01_0004 |
+| T-K01-0005 | Arabic transliteration | fast | k01/test_k01_interfaces.py | test_t_k01_0005 |
+| T-K01-0006 | Expired list freshness | fast | k01/test_k01_interfaces.py | test_t_k01_0006 |
+| T-K01-0007 | Restricted route country | fast | k01/test_k01_interfaces.py | test_t_k01_0007 |
+| T-K01-0008 | Control parameters absent | fast | k01/test_k01_interfaces.py | test_t_k01_0008 |
+| T-K01-0009 | Look-alike name | fast | k01/test_k01_interfaces.py | test_t_k01_0009 |
+| T-K01-0010 | Untrusted document assertion | fast | k01/test_k01_interfaces.py | test_t_k01_0010 |
+| T-K01-0011 | Viewer access withheld | fast | k01/test_k01_interfaces.py | test_t_k01_0011 |
+| T-K01-0012 | Weak list rejected | fast | k01/test_k01_interfaces.py | test_t_k01_0012 |
+| T-K01-0013 | Delisted party | fast | k01/test_k01_interfaces.py | test_t_k01_0013 |
+| T-K01-0014 | Verified ownership match | fast | k01/test_k01_interfaces.py | test_t_k01_0014 |
+| T-K01-0015 | List update places new hit on Board | fast | k01/test_k01_interfaces.py | test_t_k01_0015 |
+| T-K01-0016 | Prior review hint | fast | k01/test_k01_interfaces.py | test_t_k01_0016 |
+| T-K01-0017 | Minimal ledger evidence | fast | k01/test_k01_interfaces.py | test_t_k01_0017 |
+| T-K01-0018 | Listed token containment | fast | k01/test_k01_interfaces.py | test_t_k01_0018 |
+| T-K01-0019 | Required ownership missing | fast | k01/test_k01_interfaces.py | test_t_k01_0019 |
+| T-K01-0020 | Unproven Arabic recall | fast | k01/test_k01_interfaces.py | test_t_k01_0020 |
+| T-K01-0021 | Bounded transliteration | fast | k01/test_k01_interfaces.py | test_t_k01_0021 |
+| T-K01-0022 | Recorded Arabic recall | fast | k01/test_k01_interfaces.py | test_t_k01_0022 |
+| T-K01-0301 | Cyrillic look-alike | fast | k01/test_k01_interfaces.py | test_t_k01_0301 |
+| T-K01-0302 | Zero-width format character | fast | k01/test_k01_interfaces.py | test_t_k01_0302 |
+| T-K01-0303 | Combining accents | fast | k01/test_k01_interfaces.py | test_t_k01_0303 |
+| T-K01-0304 | Split suffix | fast | k01/test_k01_interfaces.py | test_t_k01_0304 |
+| T-K01-0305 | Bidirectional control | fast | k01/test_k01_interfaces.py | test_t_k01_0305 |
+| T-K01-0306 | Fullwidth form | fast | k01/test_k01_interfaces.py | test_t_k01_0306 |
+| T-K01-0307 | Uppercase spelling | fast | k01/test_k01_interfaces.py | test_t_k01_0307 |
+| T-K01-0308 | Word joiner | fast | k01/test_k01_interfaces.py | test_t_k01_0308 |
+| T-K01-0309 | Name split over two fields | fast | k01/test_k01_interfaces.py | test_t_k01_0309 |
+| T-K01-0310 | Split fields in reverse order | fast | k01/test_k01_interfaces.py | test_t_k01_0310 |
+| T-K01-0311 | Separated punctuation | fast | k01/test_k01_interfaces.py | test_t_k01_0311 |
+| T-K01-0312 | Leading format mark | fast | k01/test_k01_interfaces.py | test_t_k01_0312 |
+| T-K01-0313 | Oversized name | fast | k01/test_k01_interfaces.py | test_t_k01_0313 |
+| T-K01-0314 | Empty name | fast | k01/test_k01_interfaces.py | test_t_k01_0314 |
+| T-K01-0315 | Numeric name | fast | k01/test_k01_interfaces.py | test_t_k01_0315 |
+| T-K01-0316 | Oversized name fragment set | fast | k01/test_k01_interfaces.py | test_t_k01_0316 |
+| T-K01-0317 | Null fragment | fast | k01/test_k01_interfaces.py | test_t_k01_0317 |
+| T-K01-0318 | Empty identifier | fast | k01/test_k01_interfaces.py | test_t_k01_0318 |
+| T-K01-0319 | Invalid identifier fragment | fast | k01/test_k01_interfaces.py | test_t_k01_0319 |
+| T-K01-0320 | Owner missing fact reference | fast | k01/test_k01_interfaces.py | test_t_k01_0320 |
+| T-K01-0321 | Invalid country field | fast | k01/test_k01_interfaces.py | test_t_k01_0321 |
+| T-K01-0322 | Caller supplied decision override | fast | k01/test_k01_interfaces.py | test_t_k01_0322 |
+| T-K01-0323 | Unrecognized list label | fast | k01/test_k01_interfaces.py | test_t_k01_0323 |
+| T-K01-0324 | Malformed list date | fast | k01/test_k01_interfaces.py | test_t_k01_0324 |
+| T-K01-0325 | Invalid freshness | fast | k01/test_k01_interfaces.py | test_t_k01_0325 |
+| T-K01-0326 | Partial list row | fast | k01/test_k01_interfaces.py | test_t_k01_0326 |
+| T-K01-0327 | Duplicate entry identifier match | fast | k01/test_k01_interfaces.py | test_t_k01_0327 |
+| T-K01-0328 | Duplicate fact reference | fast | k01/test_k01_interfaces.py | test_t_k01_0328 |
+| T-K01-0329 | Nonfinite parameter | fast | k01/test_k01_interfaces.py | test_t_k01_0329 |
+| T-K01-0330 | Inconsistent screening bands | fast | k01/test_k01_interfaces.py | test_t_k01_0330 |
+| T-K01-0401 | Replay evidence for case 01 | fast | k01/test_k01_interfaces.py | test_t_k01_0401 |
+| T-K01-0402 | Replay evidence for case 02 | fast | k01/test_k01_interfaces.py | test_t_k01_0402 |
+| T-K01-0403 | Replay evidence for case 03 | fast | k01/test_k01_interfaces.py | test_t_k01_0403 |
+| T-K01-0404 | Replay evidence for case 04 | fast | k01/test_k01_interfaces.py | test_t_k01_0404 |
+| T-K01-0405 | Replay evidence for case 06 | fast | k01/test_k01_interfaces.py | test_t_k01_0405 |
+| T-K01-0406 | Replay evidence for case 07 | fast | k01/test_k01_interfaces.py | test_t_k01_0406 |
+| T-K01-0407 | Replay evidence for case 08 | fast | k01/test_k01_interfaces.py | test_t_k01_0407 |
+| T-K01-0408 | Replay evidence for case 11 | fast | k01/test_k01_interfaces.py | test_t_k01_0408 |
+| T-K01-0409 | Replay evidence for case 14 | fast | k01/test_k01_interfaces.py | test_t_k01_0409 |
+| T-K01-0410 | Replay evidence for case 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0410 |
+| T-K01-0411 | Replay evidence for case 20 | fast | k01/test_k01_interfaces.py | test_t_k01_0411 |
+| T-K01-0412 | Replay evidence for case 22 | fast | k01/test_k01_interfaces.py | test_t_k01_0412 |
+| T-K01-0501 | Screening report for scenario 02 | fast | k01/test_k01_interfaces.py | test_t_k01_0501 |
+| T-K01-0502 | Screening report for scenario 03 | fast | k01/test_k01_interfaces.py | test_t_k01_0502 |
+| T-K01-0503 | Screening report for scenario 04 | fast | k01/test_k01_interfaces.py | test_t_k01_0503 |
+| T-K01-0504 | Screening report for scenario 06 | fast | k01/test_k01_interfaces.py | test_t_k01_0504 |
+| T-K01-0505 | Screening report for scenario 07 | fast | k01/test_k01_interfaces.py | test_t_k01_0505 |
+| T-K01-0506 | Screening report for scenario 08 | fast | k01/test_k01_interfaces.py | test_t_k01_0506 |
+| T-K01-0507 | Screening report for scenario 09 | fast | k01/test_k01_interfaces.py | test_t_k01_0507 |
+| T-K01-0508 | Screening report for scenario 12 | fast | k01/test_k01_interfaces.py | test_t_k01_0508 |
+| T-K01-0509 | Screening report for scenario 14 | fast | k01/test_k01_interfaces.py | test_t_k01_0509 |
+| T-K01-0510 | Screening report for scenario 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0510 |
+| T-K01-0511 | Escaped authorized match view | fast | k01/test_k01_interfaces.py | test_t_k01_0511 |
+| T-K01-0512 | Measured corpus and typed input | fast | k01/test_k01_interfaces.py | test_t_k01_0512 |
+| T-K02-0001 | Valid permit | fast | k02/test_k02_interfaces.py | test_t_k02_0001 |
+| T-K02-0002 | Required permit missing | fast | k02/test_k02_interfaces.py | test_t_k02_0002 |
+| T-K02-0003 | Permit expires before clearance | fast | k02/test_k02_interfaces.py | test_t_k02_0003 |
+| T-K02-0004 | Inclusive expiry date | fast | k02/test_k02_interfaces.py | test_t_k02_0004 |
+| T-K02-0005 | Goods outside scope | fast | k02/test_k02_interfaces.py | test_t_k02_0005 |
+| T-K02-0006 | Insufficient remaining quantity | fast | k02/test_k02_interfaces.py | test_t_k02_0006 |
+| T-K02-0007 | Suspended permit | fast | k02/test_k02_interfaces.py | test_t_k02_0007 |
+| T-K02-0008 | Mismatched holder | fast | k02/test_k02_interfaces.py | test_t_k02_0008 |
+| T-K02-0009 | Unknown clearance date | fast | k02/test_k02_interfaces.py | test_t_k02_0009 |
+| T-K02-0010 | Expiry warning | fast | k02/test_k02_interfaces.py | test_t_k02_0010 |
+| T-K02-0011 | Unverified renewal ignored | fast | k02/test_k02_interfaces.py | test_t_k02_0011 |
+| T-K02-0012 | Register of 200 credentials | fast | k02/test_k02_interfaces.py | test_t_k02_0012 |
+| T-K02-0013 | Verified direct representation | fast | k02/test_k02_interfaces.py | test_t_k02_0013 |
+| T-K02-0014 | Expired authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0014 |
+| T-K02-0015 | Shared quantity observation | fast | k02/test_k02_interfaces.py | test_t_k02_0015 |
+| T-K02-0101 | All requirements satisfied | fast | k02/test_k02_interfaces.py | test_t_k02_0101 |
+| T-K02-0102 | Expiring soon observation | fast | k02/test_k02_interfaces.py | test_t_k02_0102 |
+| T-K02-0103 | Shared quantity observation | fast | k02/test_k02_interfaces.py | test_t_k02_0103 |
+| T-K02-0104 | Missing credential | fast | k02/test_k02_interfaces.py | test_t_k02_0104 |
+| T-K02-0105 | Invalid dates | fast | k02/test_k02_interfaces.py | test_t_k02_0105 |
+| T-K02-0106 | Outside permitted scope | fast | k02/test_k02_interfaces.py | test_t_k02_0106 |
+| T-K02-0107 | Capacity exceeded | fast | k02/test_k02_interfaces.py | test_t_k02_0107 |
+| T-K02-0108 | Inactive credential | fast | k02/test_k02_interfaces.py | test_t_k02_0108 |
+| T-K02-0109 | Wrong holder | fast | k02/test_k02_interfaces.py | test_t_k02_0109 |
+| T-K02-0110 | Invalid direct authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0110 |
+| T-K02-0111 | Conflicting requirements | fast | k02/test_k02_interfaces.py | test_t_k02_0111 |
+| T-K02-0112 | Rule pack unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0112 |
+| T-K02-0113 | Clearance unknown | fast | k02/test_k02_interfaces.py | test_t_k02_0113 |
+| T-K02-0114 | Missing verified input | fast | k02/test_k02_interfaces.py | test_t_k02_0114 |
+| T-K02-0115 | Intake unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0115 |
+| T-K02-0116 | Insufficient rule label | fast | k02/test_k02_interfaces.py | test_t_k02_0116 |
+| T-K02-0301 | Expiry precedes issue | fast | k02/test_k02_interfaces.py | test_t_k02_0301 |
+| T-K02-0302 | Issue date in the future | fast | k02/test_k02_interfaces.py | test_t_k02_0302 |
+| T-K02-0303 | Duplicate credential | fast | k02/test_k02_interfaces.py | test_t_k02_0303 |
+| T-K02-0304 | Look-alike holder | fast | k02/test_k02_interfaces.py | test_t_k02_0304 |
+| T-K02-0305 | Authorization loop | fast | k02/test_k02_interfaces.py | test_t_k02_0305 |
+| T-K02-0306 | Unverified direct authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0306 |
+| T-K02-0307 | Revoked credential | fast | k02/test_k02_interfaces.py | test_t_k02_0307 |
+| T-K02-0308 | Wrong route | fast | k02/test_k02_interfaces.py | test_t_k02_0308 |
+| T-K02-0309 | Missing issuer | fast | k02/test_k02_interfaces.py | test_t_k02_0309 |
+| T-K02-0310 | Negative usage | fast | k02/test_k02_interfaces.py | test_t_k02_0310 |
+| T-K02-0311 | Nonfinite capacity | fast | k02/test_k02_interfaces.py | test_t_k02_0311 |
+| T-K02-0312 | Consumption exceeds capacity | fast | k02/test_k02_interfaces.py | test_t_k02_0312 |
+| T-K02-0313 | Value basis unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0313 |
+| T-K02-0314 | Representation disallowed | fast | k02/test_k02_interfaces.py | test_t_k02_0314 |
+| T-K02-0315 | Foreign tenant need | fast | k02/test_k02_interfaces.py | test_t_k02_0315 |
+| T-K02-0316 | Current case need counted once | fast | k02/test_k02_interfaces.py | test_t_k02_0316 |
+| T-K02-0317 | Closed case ignored | fast | k02/test_k02_interfaces.py | test_t_k02_0317 |
+| T-K02-0318 | Duplicate goods facts | fast | k02/test_k02_interfaces.py | test_t_k02_0318 |
+| T-K02-0319 | Weak credential label | fast | k02/test_k02_interfaces.py | test_t_k02_0319 |
+| T-K02-0320 | Mismatched quantity unit | fast | k02/test_k02_interfaces.py | test_t_k02_0320 |
+| T-K02-0401 | Credential commitment for scenario 01 | fast | k02/test_k02_interfaces.py | test_t_k02_0401 |
+| T-K02-0402 | Credential commitment for scenario 02 | fast | k02/test_k02_interfaces.py | test_t_k02_0402 |
+| T-K02-0403 | Credential commitment for scenario 03 | fast | k02/test_k02_interfaces.py | test_t_k02_0403 |
+| T-K02-0404 | Credential commitment for scenario 04 | fast | k02/test_k02_interfaces.py | test_t_k02_0404 |
+| T-K02-0405 | Credential commitment for scenario 05 | fast | k02/test_k02_interfaces.py | test_t_k02_0405 |
+| T-K02-0406 | Credential commitment for scenario 06 | fast | k02/test_k02_interfaces.py | test_t_k02_0406 |
+| T-K02-0407 | Credential commitment for scenario 07 | fast | k02/test_k02_interfaces.py | test_t_k02_0407 |
+| T-K02-0408 | Credential commitment for scenario 08 | fast | k02/test_k02_interfaces.py | test_t_k02_0408 |
+| T-K02-0409 | Credential commitment for scenario 09 | fast | k02/test_k02_interfaces.py | test_t_k02_0409 |
+| T-K02-0410 | Credential commitment for scenario 10 | fast | k02/test_k02_interfaces.py | test_t_k02_0410 |
+| T-K02-0501 | Credential view for scenario 01 | fast | k02/test_k02_interfaces.py | test_t_k02_0501 |
+| T-K02-0502 | Credential view for scenario 02 | fast | k02/test_k02_interfaces.py | test_t_k02_0502 |
+| T-K02-0503 | Credential view for scenario 03 | fast | k02/test_k02_interfaces.py | test_t_k02_0503 |
+| T-K02-0504 | Credential view for scenario 04 | fast | k02/test_k02_interfaces.py | test_t_k02_0504 |
+| T-K02-0505 | Credential view for scenario 05 | fast | k02/test_k02_interfaces.py | test_t_k02_0505 |
+| T-K02-0506 | Credential view for scenario 06 | fast | k02/test_k02_interfaces.py | test_t_k02_0506 |
+| T-K02-0507 | Credential view for scenario 07 | fast | k02/test_k02_interfaces.py | test_t_k02_0507 |
+| T-K02-0508 | Credential view for scenario 08 | fast | k02/test_k02_interfaces.py | test_t_k02_0508 |
+| T-K02-0509 | Both watch horizons | fast | k02/test_k02_interfaces.py | test_t_k02_0509 |
+| T-K02-0510 | Scheduled watch idempotency | fast | k02/test_k02_interfaces.py | test_t_k02_0510 |
+| T-K02-0511 | Escaped validity bar | fast | k02/test_k02_interfaces.py | test_t_k02_0511 |
+| T-K02-0512 | Typed input and authorization evidence | fast | k02/test_k02_interfaces.py | test_t_k02_0512 |
 | T-K05-0001 | Interval scenarios | fast | k05/test_valuation.py | test_interval_scenarios |
 | T-K05-0002 | Declared documentary mismatch | fast | k05/test_valuation.py | test_T_K05_0002_declared_documentary_mismatch |
 | T-K05-0006 | Falls back to parent | fast | k05/test_valuation.py | test_T_K05_0006_falls_back_to_parent |
@@ -836,6 +985,87 @@
 | T-K09-0403 | Coverage and erasure | fast | k09/test_shield.py | test_T_K09_0403_coverage_and_erasure |
 | T-K09-0404 | PostgreSQL fingerprint lookup and cascade respect tenancy | slow | k09/test_fingerprint_store.py | test_T_K09_0404_postgres_fingerprint_joins_and_erasure |
 | T-K09-0405 | Approved amendments and closed cases retain their boundaries | fast | k09/test_shield.py | test_T_K09_0405_amendment_and_closed_results |
+| T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
+| T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
+| T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |
+| T-K13-0004 | Inclusive validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0004 |
+| T-K13-0005 | Office pair excluded | fast | k13/test_k13_interfaces.py | test_t_k13_0005 |
+| T-K13-0006 | Prohibited goods range | fast | k13/test_k13_interfaces.py | test_t_k13_0006 |
+| T-K13-0007 | Excess transit duration | fast | k13/test_k13_interfaces.py | test_t_k13_0007 |
+| T-K13-0008 | Seal mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0008 |
+| T-K13-0009 | Guarantee currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0009 |
+| T-K13-0010 | Transit document missing | fast | k13/test_k13_interfaces.py | test_t_k13_0010 |
+| T-K13-0011 | Date-only facts with hour limit | fast | k13/test_k13_interfaces.py | test_t_k13_0011 |
+| T-K13-0012 | Unverified waiver ignored | fast | k13/test_k13_interfaces.py | test_t_k13_0012 |
+| T-K13-0013 | Excess bonded storage | fast | k13/test_k13_interfaces.py | test_t_k13_0013 |
+| T-K13-0014 | Look-alike seal number | fast | k13/test_k13_interfaces.py | test_t_k13_0014 |
+| T-K13-0015 | Ordinary clearance | fast | k13/test_k13_interfaces.py | test_t_k13_0015 |
+| T-K13-0016 | Unverified movement type | fast | k13/test_k13_interfaces.py | test_t_k13_0016 |
+| T-K13-0017 | Formula operand currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0017 |
+| T-K13-0101 | All conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0101 |
+| T-K13-0102 | Movement checks do not apply | fast | k13/test_k13_interfaces.py | test_t_k13_0102 |
+| T-K13-0103 | Missing document | fast | k13/test_k13_interfaces.py | test_t_k13_0103 |
+| T-K13-0104 | Unpermitted office pair | fast | k13/test_k13_interfaces.py | test_t_k13_0104 |
+| T-K13-0105 | Unpermitted route point | fast | k13/test_k13_interfaces.py | test_t_k13_0105 |
+| T-K13-0106 | Prohibited goods | fast | k13/test_k13_interfaces.py | test_t_k13_0106 |
+| T-K13-0107 | Transit duration exceeded | fast | k13/test_k13_interfaces.py | test_t_k13_0107 |
+| T-K13-0108 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0108 |
+| T-K13-0109 | Invalid guarantee period | fast | k13/test_k13_interfaces.py | test_t_k13_0109 |
+| T-K13-0110 | Missing guarantee scope | fast | k13/test_k13_interfaces.py | test_t_k13_0110 |
+| T-K13-0111 | Currency review | fast | k13/test_k13_interfaces.py | test_t_k13_0111 |
+| T-K13-0112 | Seals differ | fast | k13/test_k13_interfaces.py | test_t_k13_0112 |
+| T-K13-0113 | Bonded storage exceeded | fast | k13/test_k13_interfaces.py | test_t_k13_0113 |
+| T-K13-0114 | Unpermitted bonded exit | fast | k13/test_k13_interfaces.py | test_t_k13_0114 |
+| T-K13-0115 | Authorization conflict | fast | k13/test_k13_interfaces.py | test_t_k13_0115 |
+| T-K13-0116 | Conflicting movement rules | fast | k13/test_k13_interfaces.py | test_t_k13_0116 |
+| T-K13-0117 | Movement rules unavailable | fast | k13/test_k13_interfaces.py | test_t_k13_0117 |
+| T-K13-0118 | Movement unknown | fast | k13/test_k13_interfaces.py | test_t_k13_0118 |
+| T-K13-0119 | Insufficient time precision | fast | k13/test_k13_interfaces.py | test_t_k13_0119 |
+| T-K13-0120 | Unverified fact | fast | k13/test_k13_interfaces.py | test_t_k13_0120 |
+| T-K13-0121 | Canonical intake unavailable | fast | k13/test_k13_interfaces.py | test_t_k13_0121 |
+| T-K13-0122 | Weak movement rule label | fast | k13/test_k13_interfaces.py | test_t_k13_0122 |
+| T-K13-0301 | Negative guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0301 |
+| T-K13-0302 | Reversed guarantee interval | fast | k13/test_k13_interfaces.py | test_t_k13_0302 |
+| T-K13-0303 | Duplicate declared seal | fast | k13/test_k13_interfaces.py | test_t_k13_0303 |
+| T-K13-0304 | Duplicate recorded seal | fast | k13/test_k13_interfaces.py | test_t_k13_0304 |
+| T-K13-0305 | Look-alike seal | fast | k13/test_k13_interfaces.py | test_t_k13_0305 |
+| T-K13-0306 | Container count mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0306 |
+| T-K13-0307 | Missing seals | fast | k13/test_k13_interfaces.py | test_t_k13_0307 |
+| T-K13-0308 | Nonfinite guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0308 |
+| T-K13-0309 | Malformed currency | fast | k13/test_k13_interfaces.py | test_t_k13_0309 |
+| T-K13-0310 | Excess input precision | fast | k13/test_k13_interfaces.py | test_t_k13_0310 |
+| T-K13-0311 | Unqualified arrival time | fast | k13/test_k13_interfaces.py | test_t_k13_0311 |
+| T-K13-0312 | Negative time limit | fast | k13/test_k13_interfaces.py | test_t_k13_0312 |
+| T-K13-0313 | Repeated formula operand | fast | k13/test_k13_interfaces.py | test_t_k13_0313 |
+| T-K13-0314 | Reversed movement chronology | fast | k13/test_k13_interfaces.py | test_t_k13_0314 |
+| T-K13-0315 | Missing guarantee scope | fast | k13/test_k13_interfaces.py | test_t_k13_0315 |
+| T-K13-0316 | Missing formula operand | fast | k13/test_k13_interfaces.py | test_t_k13_0316 |
+| T-K13-0317 | Second operand currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0317 |
+| T-K13-0318 | Look-alike authorization number | fast | k13/test_k13_interfaces.py | test_t_k13_0318 |
+| T-K13-0319 | Missing held authorization | fast | k13/test_k13_interfaces.py | test_t_k13_0319 |
+| T-K13-0320 | Ordinary movement lacks citation | fast | k13/test_k13_interfaces.py | test_t_k13_0320 |
+| T-K13-0401 | Movement replay sample 01 | fast | k13/test_k13_interfaces.py | test_t_k13_0401 |
+| T-K13-0402 | Movement replay sample 02 | fast | k13/test_k13_interfaces.py | test_t_k13_0402 |
+| T-K13-0403 | Movement replay sample 03 | fast | k13/test_k13_interfaces.py | test_t_k13_0403 |
+| T-K13-0404 | Movement replay sample 04 | fast | k13/test_k13_interfaces.py | test_t_k13_0404 |
+| T-K13-0405 | Movement replay sample 05 | fast | k13/test_k13_interfaces.py | test_t_k13_0405 |
+| T-K13-0406 | Movement replay sample 06 | fast | k13/test_k13_interfaces.py | test_t_k13_0406 |
+| T-K13-0407 | Movement replay sample 07 | fast | k13/test_k13_interfaces.py | test_t_k13_0407 |
+| T-K13-0408 | Movement replay sample 08 | fast | k13/test_k13_interfaces.py | test_t_k13_0408 |
+| T-K13-0409 | Movement replay sample 09 | fast | k13/test_k13_interfaces.py | test_t_k13_0409 |
+| T-K13-0410 | Movement replay sample 10 | fast | k13/test_k13_interfaces.py | test_t_k13_0410 |
+| T-K13-0501 | Checklist view sample 01 | fast | k13/test_k13_interfaces.py | test_t_k13_0501 |
+| T-K13-0502 | Checklist view sample 02 | fast | k13/test_k13_interfaces.py | test_t_k13_0502 |
+| T-K13-0503 | Checklist view sample 03 | fast | k13/test_k13_interfaces.py | test_t_k13_0503 |
+| T-K13-0504 | Checklist view sample 04 | fast | k13/test_k13_interfaces.py | test_t_k13_0504 |
+| T-K13-0505 | Checklist view sample 05 | fast | k13/test_k13_interfaces.py | test_t_k13_0505 |
+| T-K13-0506 | Checklist view sample 06 | fast | k13/test_k13_interfaces.py | test_t_k13_0506 |
+| T-K13-0507 | Checklist view sample 07 | fast | k13/test_k13_interfaces.py | test_t_k13_0507 |
+| T-K13-0508 | Checklist view sample 08 | fast | k13/test_k13_interfaces.py | test_t_k13_0508 |
+| T-K13-0509 | Checklist view sample 09 | fast | k13/test_k13_interfaces.py | test_t_k13_0509 |
+| T-K13-0510 | Step-by-step guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0510 |
+| T-K13-0511 | Escaped evidence references | fast | k13/test_k13_interfaces.py | test_t_k13_0511 |
+| T-K13-0512 | Ordinary clearance consumes no rules | fast | k13/test_k13_interfaces.py | test_t_k13_0512 |
 | T-K14-0001 | K14-S01 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0001_golden_scenario |
 | T-K14-0002 | K14-S02 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0002_golden_scenario |
 | T-K14-0003 | K14-S03 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0003_golden_scenario |
@@ -1592,7 +1822,7 @@
 | T-PHASE-0024 | Rename out of scope fails scope check | fast | gate/test_directive.py | test_scope_rename_out_of_scope_fails |
 | T-PHASE-0025 | No baseline decrease passes check | fast | gate/test_phase.py | test_no_baseline_decrease_passes |
 | T-PHASE-0026 | All DONE lines present passes check | fast | gate/test_phase.py | test_all_done_lines_pass |
-| T-PHASE-0027 | phases.toml loads with 16 phase entries | fast | gate/test_phase.py | test_phases_table_loads |
+| T-PHASE-0027 | Phase table loads all registered phases through Phase 17 | fast | gate/test_phase.py | test_phases_table_loads |
 | T-PHASE-0028 | STOP report with all required fields passes | fast | gate/test_phase.py | test_stop_report_valid |
 | T-PHASE-0029 | State hash is deterministic | fast | gate/test_phase.py | test_state_hash_deterministic |
 | T-PHASE-0030 | Self-review with 10 findings and no overflow passes | fast | gate/test_phase.py | test_selfreview_10_findings_passes |
@@ -1639,6 +1869,8 @@
 | T-PHASE-0071 | No part limits — only total enforced | fast | gate/test_chain.py | test_no_part_limits_total_within_passes |
 | T-PHASE-0072 | Part limit in telemetry but not in decision record fails | fast | gate/test_chain.py | test_part_limit_not_in_decision_record_fails |
 | T-PHASE-0073 | Telemetry save/load round trip | fast | gate/test_chain.py | test_telemetry_save_load_round_trip |
+| T-PHASE-0074 | Split directive validates the active range and budget mirrors | fast | gate/test_directive.py | test_split_directive_checks_range_and_current_budget_mirrors |
+| T-PHASE-0075 | Phase 17 interface scope is limited to approved paths | fast | gate/test_directive.py | test_p17_interface_scope_is_limited_to_registration_paths |
 | T-PHASE-0101 | Mixed golden and non-golden commit fails | fast | gate/test_phase.py | test_golden_mixed_commit_fails |
 | T-PHASE-0102 | Golden commit without proper scope or reason fails | fast | gate/test_phase.py | test_golden_commit_wrong_scope_fails |
 | T-PHASE-0103 | Wrong previous_merge_hash fails check | fast | gate/test_phase.py | test_wrong_previous_merge_hash_fails |
@@ -1792,6 +2024,22 @@
 | T-RUL-0098 | pack check prints the label ceiling | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0098_check_prints_ceiling |
 | T-RUL-0099 | pack provenance includes source ids | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0099_provenance_includes_sources |
 | T-RUL-0100 | pack diff with version change exits 0 | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0100_diff_with_version_change |
+| T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
+| T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
+| T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |
+| T-SCR-0004 | Credential and movement numbers agree | fast | pairs/test_compliance.py | test_t_scr_0004 |
+| T-SCR-0005 | Document differs from held authorization | fast | pairs/test_compliance.py | test_t_scr_0005 |
+| T-SCR-0006 | Expired authorization withheld | fast | pairs/test_compliance.py | test_t_scr_0006 |
+| T-SCR-0007 | Ordinary clearance completes the walking skeleton | fast | pairs/test_compliance.py | test_t_scr_0007 |
+| T-SCR-0008 | Intake serialization and route facts | fast | pairs/test_compliance.py | test_t_scr_0008 |
+| T-SCR-0009 | Idempotency and stale credentials | fast | pairs/test_compliance.py | test_t_scr_0009 |
+| T-SCR-0010 | Private screening panel is audited | fast | pairs/test_compliance.py | test_t_scr_0010 |
+| T-SCR-0011 | Foreign tenant receives no case data | fast | pairs/test_compliance.py | test_t_scr_0011 |
+| T-SCR-0012 | Scheduled watch appears through its tenant endpoint | fast | pairs/test_compliance.py | test_t_scr_0012 |
+| T-SCR-0013 | All three CLI filters and watch | fast | pairs/test_compliance.py | test_t_scr_0013 |
+| T-SCR-0014 | OpenAPI publishes the case and watch routes | fast | pairs/test_compliance.py | test_t_scr_0014 |
+| T-SCR-0015 | Forged facts and unqualified time rejected | fast | pairs/test_compliance.py | test_t_scr_0015 |
+| T-SCR-0016 | Scope and intake contract enforced | fast | pairs/test_compliance.py | test_t_scr_0016 |
 | T-SEC-0001 | Token never stored in clear | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0001_token_never_stored_in_clear |
 | T-SEC-0002 | Expired token fails | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0002_expired_token_fails |
 | T-SEC-0003 | Revoked token fails | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0003_revoked_token_fails |

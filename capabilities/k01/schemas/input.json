@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[0-9]{2,12}$",
+      "type": "string"
+    },
+    "Goods": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Token"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Code"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Token"
+        },
+        "parameters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/VerifiedParameter"
+          },
+          "title": "Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact_id",
+        "category"
+      ],
+      "title": "Goods",
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Token"
+        },
+        "identifier_fragments": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "title": "Identifier Fragments",
+          "type": "array"
+        },
+        "identifiers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "title": "Identifiers",
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name_parts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "maxItems": 8,
+          "title": "Name Parts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact_id"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Token"
+        },
+        "identifier_fragments": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "title": "Identifier Fragments",
+          "type": "array"
+        },
+        "identifiers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "title": "Identifiers",
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Token"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name_parts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Token"
+          },
+          "maxItems": 8,
+          "title": "Name Parts",
+          "type": "array"
+        },
+        "owners": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Identity"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owners"
+        }
+      },
+      "required": [
+        "fact_id"
+      ],
+      "title": "Party",
+      "type": "object"
+    },
+    "Token": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    },
+    "VerifiedParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Token"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "VerifiedParameter",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "countries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Token"
+      },
+      "title": "Countries",
+      "type": "array"
+    },
+    "goods": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Goods"
+      },
+      "title": "Goods",
+      "type": "array"
+    },
+    "parties": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Party"
+      },
+      "title": "Parties",
+      "type": "array"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "upstream_present": {
+      "title": "Upstream Present",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "upstream_present"
+  ],
+  "title": "CaseFacts",
+  "type": "object"
+}

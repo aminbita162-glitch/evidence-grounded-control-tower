@@ -1,0 +1,29 @@
+{
+  "basis": "5.K01 T11 K01-S06",
+  "id": "K01-S06",
+  "inputs": {
+    "countries": [],
+    "evaluation_time": "2000-01-14T00:00:00+00:00",
+    "goods": [],
+    "parties": [
+      {
+        "country": null,
+        "fact_id": "party-1",
+        "identifier_fragments": [],
+        "identifiers": [],
+        "name": "Qzx",
+        "name_parts": [],
+        "owners": []
+      }
+    ],
+    "synthetic": true,
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K01.ABSTAIN.LIST_STALE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K01",
+  "test_id": "T-K01-0006"
+}

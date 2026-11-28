@@ -1,0 +1,29 @@
+{
+  "basis": "5.K01 T11 K01-S11",
+  "id": "K01-S11",
+  "inputs": {
+    "countries": [],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [],
+    "parties": [
+      {
+        "country": null,
+        "fact_id": "party-1",
+        "identifier_fragments": [],
+        "identifiers": [],
+        "name": "Velan",
+        "name_parts": [],
+        "owners": []
+      }
+    ],
+    "synthetic": true,
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "K01.REVIEW.NAME_ONLY_STRONG"
+  ],
+  "source_id": "SRC-SYNTHETIC-K01",
+  "test_id": "T-K01-0011"
+}

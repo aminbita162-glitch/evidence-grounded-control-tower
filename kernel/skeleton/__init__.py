@@ -30,6 +30,12 @@ from kernel.ledger.records import Actor, LedgerRecord
 from kernel.ledger.replay import CaseExport, compute_passport_hash, replay
 from kernel.ledger.verify import verify_structural
 from kernel.rules.interpreter import FactSet, RuleResult, interpret
+from kernel.skeleton.compliance import (
+    CaseCompliance,
+    ComplianceResult,
+    ComplianceStep,
+    run_compliance,
+)
 from kernel.skeleton.finance import (
     CaseFinance,
     FinanceResult,
@@ -149,6 +155,7 @@ class SkeletonResult:
     configuration_hash: str = ""
     financial_results: dict[str, FinanceResult] = field(default_factory=dict)
     simulations: dict[str, FinanceResult] = field(default_factory=dict)
+    compliance_results: dict[str, ComplianceResult] = field(default_factory=dict)
 
 
 class WalkingSkeleton:
@@ -181,6 +188,9 @@ class WalkingSkeleton:
         financial_case: CaseFinance | None = None,
         finance_steps: Mapping[str, FinanceStep] | None = None,
         finance_at: str | None = None,
+        compliance_case: CaseCompliance | None = None,
+        compliance_steps: Mapping[str, ComplianceStep] | None = None,
+        compliance_at: str | None = None,
     ) -> SkeletonResult:
         """Run the full skeleton pipeline and return a :class:`SkeletonResult`."""
         chain = InMemoryCaseChain(self.tenant_id, self.case_id)
@@ -273,6 +283,37 @@ class WalkingSkeleton:
             outcome, codes = combine_decisions(
                 [eligibility.value, *(DecisionValue[result.status] for result in decided)],
                 [eligibility.reason_codes, *(list(result.reasons) for result in decided)],
+            )
+            eligibility = EligibilityResult(outcome, codes, eligibility.stamped_label)
+        compliance_results: dict[str, ComplianceResult] = {}
+        if compliance_case is not None:
+            if (
+                (compliance_case.tenant_id, compliance_case.case_id)
+                != (self.tenant_id, self.case_id)
+                or compliance_steps is None
+                or compliance_at is None
+            ):
+                raise ValueError(
+                    "compliance steps require an authorized case and evaluation instant"
+                )
+            if intake_inputs is not None:
+                compliance_case = compliance_case.with_intake(fact_entries, origin)
+            compliance_results = run_compliance(
+                compliance_case, compliance_steps, evaluation_instant(compliance_at)
+            )
+            for compliance_result in compliance_results.values():
+                await chain.append(
+                    stage="Rules",
+                    actor=_ACTOR,
+                    record_type="compliance_evaluation",
+                    payload=compliance_result.evidence,
+                )
+            outcome, codes = combine_decisions(
+                [eligibility.value, *(result.outcome for result in compliance_results.values())],
+                [
+                    eligibility.reason_codes,
+                    *(list(result.reasons) for result in compliance_results.values()),
+                ],
             )
             eligibility = EligibilityResult(outcome, codes, eligibility.stamped_label)
         decision_str: str = DecisionValue(eligibility.value).name
@@ -369,6 +410,7 @@ class WalkingSkeleton:
             configuration_hash=self.configuration_hash,
             financial_results=finance_results,
             simulations=simulations,
+            compliance_results=compliance_results,
         )
 
     async def _fixture_facts(self, chain: InMemoryCaseChain) -> list[FactEntry]:

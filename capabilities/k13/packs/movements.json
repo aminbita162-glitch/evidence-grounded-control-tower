@@ -1,0 +1,51 @@
+{
+  "label": "SYNTHETIC",
+  "pack_id": "SYN-K13-MOVEMENT",
+  "rules": [
+    {
+      "authorization": "CARRIER",
+      "check_seals": true,
+      "guarantee": {
+        "buffer_days": 1,
+        "currency": "USD",
+        "fixed": "10",
+        "terms": [
+          {"factor": "0.1", "key": "declared_value"},
+          {"factor": "1", "key": "duty"}
+        ]
+      },
+      "label": "SYNTHETIC",
+      "movement": "TRANSIT",
+      "permitted_pairs": [["SYN-ORIGIN", "SYN-DESTINATION"]],
+      "permitted_points": ["SYN-POINT"],
+      "prohibited_goods": [{"end": "9999", "start": "9990"}],
+      "reconcile_seal_count": true,
+      "required_documents": ["TRANSIT_DOCUMENT", "GUARANTEE_DOCUMENT"],
+      "required_fields": ["origin", "destination", "carrier", "departure", "arrival"],
+      "rule_id": "SYN-MOVE-TRANSIT",
+      "time_limit": {"amount": 48, "unit": "HOURS"}
+    },
+    {
+      "authorization": "WAREHOUSE",
+      "label": "SYNTHETIC",
+      "movement": "BONDED_STORAGE",
+      "permitted_exits": ["BONDED_EXIT"],
+      "required_documents": ["WAREHOUSE_AUTHORIZATION"],
+      "required_fields": ["warehouse_holder", "warehouse_authorization"],
+      "rule_id": "SYN-MOVE-STORAGE",
+      "storage_limit": {"amount": 5, "unit": "DAYS"}
+    },
+    {
+      "authorization": "WAREHOUSE",
+      "label": "SYNTHETIC",
+      "movement": "BONDED_EXIT",
+      "required_documents": ["WAREHOUSE_AUTHORIZATION"],
+      "required_fields": ["warehouse_holder", "warehouse_authorization"],
+      "rule_id": "SYN-MOVE-EXIT"
+    }
+  ],
+  "source_id": "SRC-SYNTHETIC-K13",
+  "valid_from": "1999-01-01",
+  "valid_until": "2002-01-01",
+  "version": "1"
+}

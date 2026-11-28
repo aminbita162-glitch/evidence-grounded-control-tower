@@ -1,0 +1,98 @@
+{
+  "calibration_hash": "9663fd1f1023308f1c36e87412f1ee503e51730a620532e46b4588981e25442d",
+  "conditional_lists": [
+    {
+      "goods_categories": [
+        "SYN-CONTROLLED"
+      ],
+      "pack_id": "SYN-K01-CONTROLS"
+    }
+  ],
+  "containment_floor": 0.9,
+  "jaro_weight": 0.7,
+  "lower": 0.85,
+  "profile_id": "SYN-K01-PROFILE",
+  "required_lists": [
+    "SYN-K01-SCREENING"
+  ],
+  "transliterations": [
+    {
+      "letter": "ا",
+      "options": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "letter": "س",
+      "options": [
+        "s"
+      ]
+    },
+    {
+      "letter": "ل",
+      "options": [
+        "l"
+      ]
+    },
+    {
+      "letter": "م",
+      "options": [
+        "m"
+      ]
+    },
+    {
+      "letter": "ن",
+      "options": [
+        "n"
+      ]
+    },
+    {
+      "letter": "و",
+      "options": [
+        "w",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "letter": "ي",
+      "options": [
+        "y",
+        "i"
+      ]
+    },
+    {
+      "letter": "ر",
+      "options": [
+        "r"
+      ]
+    },
+    {
+      "letter": "ب",
+      "options": [
+        "b"
+      ]
+    },
+    {
+      "letter": "ك",
+      "options": [
+        "k"
+      ]
+    },
+    {
+      "letter": "ه",
+      "options": [
+        "h"
+      ]
+    },
+    {
+      "letter": "د",
+      "options": [
+        "d"
+      ]
+    }
+  ],
+  "upper": 0.95,
+  "version": "1"
+}

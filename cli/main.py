@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from kernel.skeleton import run_skeleton
+from kernel.skeleton.compliance import COMPLIANCE_IDS
 from kernel.skeleton.finance import FINANCE_IDS
 
 if TYPE_CHECKING:
@@ -35,7 +36,7 @@ __all__ = ["main", "build_parser"]
 EXIT_OK = 0
 EXIT_ERROR = 1
 EXIT_USAGE = 2
-_CAPABILITY_IDS = ("K14", "F01", "K09", "K05", "F02", *FINANCE_IDS)
+_CAPABILITY_IDS = ("K14", "F01", "K09", "K05", "F02", *FINANCE_IDS, *COMPLIANCE_IDS)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -51,8 +52,9 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--capability", dest="id", choices=_CAPABILITY_IDS)
     evaluate.add_argument("--document", action="append", nargs=2, metavar=("TYPE", "FILE"))
 
-    evaluate.add_argument("--case-input", type=Path, help="Recorded financial case input JSON")
+    evaluate.add_argument("--case-input", type=Path, help="Recorded case input JSON")
     evaluate.add_argument("--evaluation-time", help="Evaluation time in ISO 8601 with offset")
+    evaluate.add_argument("--watch", action="store_true", help="Read the K02 credential watchlist")
 
     sub.add_parser("replay", help="Replay a case from recorded evidence")
     sub.add_parser("verify-ledger", help="Verify the evidence ledger offline")
@@ -66,8 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
     capability.add_argument("id", choices=_CAPABILITY_IDS)
     capability.add_argument("--document", action="append", nargs=2, metavar=("TYPE", "FILE"))
 
-    capability.add_argument("--case-input", type=Path, help="Recorded financial case input JSON")
+    capability.add_argument("--case-input", type=Path, help="Recorded case input JSON")
     capability.add_argument("--evaluation-time", help="Evaluation time in ISO 8601 with offset")
+    capability.add_argument(
+        "--watch", action="store_true", help="Read the K02 credential watchlist"
+    )
 
     autonomy = sub.add_parser("autonomy", help="Autonomy control commands")
     autonomy.add_argument(
@@ -256,12 +261,39 @@ def _cmd_finance(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_compliance(args: argparse.Namespace) -> int:
+    from api.routes.capability import evaluate_recorded_compliance
+
+    if args.case_input is None or args.document:
+        print("Recorded compliance evaluations require --case-input JSON.", file=sys.stderr)
+        return EXIT_USAGE
+    try:
+        data = json.loads(args.case_input.read_bytes())
+        if not isinstance(data, dict):
+            raise ValueError("recorded case input must be an object")
+        if isinstance(data.get("inputs"), dict):
+            data = dict(data["inputs"])
+        original = data.pop("evaluation_time", "")
+        instant = datetime.fromisoformat(args.evaluation_time or original)
+        result = evaluate_recorded_compliance(args.id, data, instant, watch=args.watch)
+    except OSError, ValueError, TypeError, ArithmeticError:
+        print("Invalid recorded compliance input.", file=sys.stderr)
+        return EXIT_USAGE
+    print(json.dumps(result))
+    return EXIT_OK
+
+
 def _cmd_capability(args: argparse.Namespace) -> int:
     """Run a registered capability against document bytes in a local case."""
+    if args.id in COMPLIANCE_IDS:
+        return _cmd_compliance(args)
+    if args.watch:
+        print("--watch requires the K02 capability.", file=sys.stderr)
+        return EXIT_USAGE
     if args.id in FINANCE_IDS:
         return _cmd_finance(args)
     if args.case_input is not None:
-        print("--case-input applies to financial evaluations.", file=sys.stderr)
+        print("--case-input requires a capability with a recorded case contract.", file=sys.stderr)
         return EXIT_USAGE
     from adapters.readers.sandbox import MAX_INPUT
     from capabilities.k14.demo import DOCUMENTS, create_demo

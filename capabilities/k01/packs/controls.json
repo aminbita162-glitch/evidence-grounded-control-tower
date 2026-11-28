@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "code_end": "9909",
+      "code_start": "9900",
+      "descriptions": [
+        "synthetic probe"
+      ],
+      "entry_id": "SYN-LIST-4",
+      "kind": "GOODS_CONTROL",
+      "listed": "2000-01-01",
+      "parameters": [
+        {
+          "key": "synthetic_rating",
+          "minimum": "5"
+        }
+      ],
+      "programme": "SYN-SCREENING",
+      "source_id": "SYN-K01-PACKS",
+      "version_hash": "085d1cea1365e9ec36f8bd216f487c460587fd25b99a4aaa338a0df47c41eca6"
+    }
+  ],
+  "label": "SYNTHETIC",
+  "pack_id": "SYN-K01-CONTROLS",
+  "published": "2000-01-05",
+  "source_id": "SYN-K01-PACKS",
+  "version": "1"
+}

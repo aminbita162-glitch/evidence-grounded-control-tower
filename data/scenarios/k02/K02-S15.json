@@ -1,0 +1,74 @@
+{
+  "basis": "5.K02 T11 K02-S15",
+  "id": "K02-S15",
+  "inputs": {
+    "case_id": "case-1",
+    "clearance": "2000-01-15",
+    "credentials": [
+      {
+        "expires": "2000-04-01",
+        "fact_id": "permit-1",
+        "holder": "Meru",
+        "issued": "2000-01-07",
+        "issuer": "SYN-ISSUER",
+        "kind": "SYN-PERMIT",
+        "label": "DERIVED",
+        "limit": {
+          "basis": "QUANTITY",
+          "maximum": "10",
+          "unit": "each",
+          "used": "0"
+        },
+        "number": "SYN-123",
+        "representative": null,
+        "scope": {
+          "categories": [
+            "SYN-CONTROLLED"
+          ],
+          "prefixes": [],
+          "regimes": [],
+          "routes": []
+        },
+        "status": "ACTIVE",
+        "verified": true
+      }
+    ],
+    "declarant": "Meru",
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [
+      {
+        "category": "SYN-CONTROLLED",
+        "code": null,
+        "fact_id": "good-1",
+        "quantity": {
+          "amount": "4",
+          "unit": "each"
+        },
+        "value": null
+      }
+    ],
+    "importer": "Meru LLC",
+    "other_needs": [
+      {
+        "amount": "7",
+        "case_id": "case-2",
+        "credential_fact_id": "permit-1",
+        "open": true,
+        "tenant_id": "tenant-1",
+        "unit": "each"
+      }
+    ],
+    "regime": "SYN-ORDINARY",
+    "route": "SYN-QX",
+    "synthetic": true,
+    "tenant_id": "tenant-1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ALLOW",
+  "reason_codes": [
+    "K02.OBS.QUANTITY_SHARED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K02",
+  "test_id": "T-K02-0015"
+}

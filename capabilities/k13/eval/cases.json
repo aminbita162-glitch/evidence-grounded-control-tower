@@ -1,0 +1,70 @@
+[
+  {
+    "case": "data/scenarios/k13/K13-S01.json",
+    "expected": "ALLOW"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S02.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S03.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S04.json",
+    "expected": "ALLOW"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S05.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S06.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S07.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S08.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S09.json",
+    "expected": "ESCALATE"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S10.json",
+    "expected": "ABSTAIN"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S11.json",
+    "expected": "ABSTAIN"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S12.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S13.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S14.json",
+    "expected": "HOLD"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S15.json",
+    "expected": "ALLOW"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S16.json",
+    "expected": "ABSTAIN"
+  },
+  {
+    "case": "data/scenarios/k13/K13-S17.json",
+    "expected": "ESCALATE"
+  }
+]

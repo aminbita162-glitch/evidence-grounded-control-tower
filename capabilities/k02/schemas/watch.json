@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "WatchItem": {
+      "properties": {
+        "case_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Case Ids",
+          "type": "array"
+        },
+        "expires": {
+          "format": "date",
+          "title": "Expires",
+          "type": "string"
+        },
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "issued": {
+          "format": "date",
+          "title": "Issued",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/WatchStatus"
+        }
+      },
+      "required": [
+        "fact_id",
+        "number",
+        "kind",
+        "issued",
+        "expires",
+        "status",
+        "case_ids"
+      ],
+      "title": "WatchItem",
+      "type": "object"
+    },
+    "WatchStatus": {
+      "enum": [
+        "UNKNOWN",
+        "INACTIVE",
+        "UPCOMING",
+        "EXPIRED",
+        "DUE_30",
+        "DUE_90",
+        "CURRENT"
+      ],
+      "title": "WatchStatus",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/WatchItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "through_30": {
+      "format": "date",
+      "title": "Through 30",
+      "type": "string"
+    },
+    "through_90": {
+      "format": "date",
+      "title": "Through 90",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evaluated_at",
+    "through_30",
+    "through_90",
+    "items",
+    "synthetic"
+  ],
+  "title": "CredentialWatchlist",
+  "type": "object"
+}

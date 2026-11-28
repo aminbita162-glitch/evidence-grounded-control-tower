@@ -1,0 +1,529 @@
+{
+  "$defs": {
+    "Amount": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Authorization": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "holder": {
+          "$ref": "#/$defs/Text"
+        },
+        "kind": {
+          "$ref": "#/$defs/AuthorizationKind"
+        },
+        "number": {
+          "$ref": "#/$defs/Text"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "fact_id",
+        "number",
+        "holder",
+        "verified"
+      ],
+      "title": "Authorization",
+      "type": "object"
+    },
+    "AuthorizationKind": {
+      "enum": [
+        "CARRIER",
+        "WAREHOUSE"
+      ],
+      "title": "AuthorizationKind",
+      "type": "string"
+    },
+    "Code": {
+      "pattern": "^[0-9]{2,12}$",
+      "type": "string"
+    },
+    "Currency": {
+      "pattern": "^[A-Z]{3}$",
+      "type": "string"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "kind": {
+          "$ref": "#/$defs/DocumentKind"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fact_id",
+        "kind",
+        "verified"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "DocumentKind": {
+      "enum": [
+        "TRANSIT_DOCUMENT",
+        "GUARANTEE_DOCUMENT",
+        "WAREHOUSE_AUTHORIZATION",
+        "TRANSPORT_DOCUMENT"
+      ],
+      "title": "DocumentKind",
+      "type": "string"
+    },
+    "FieldKey": {
+      "enum": [
+        "origin",
+        "destination",
+        "route_points",
+        "carrier",
+        "carrier_authorization",
+        "departure",
+        "arrival",
+        "document_seals",
+        "container_seals",
+        "containers",
+        "goods_codes",
+        "guarantee",
+        "warehouse_holder",
+        "warehouse_authorization",
+        "planned_exit"
+      ],
+      "title": "FieldKey",
+      "type": "string"
+    },
+    "Guarantee": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "guarantor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "number": {
+          "$ref": "#/$defs/Text"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date",
+          "title": "Valid Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "number",
+        "amount",
+        "currency",
+        "valid_from",
+        "valid_until"
+      ],
+      "title": "Guarantee",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "instant": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instant"
+        }
+      },
+      "required": [
+        "fact_id",
+        "day"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "MoneyFact": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "key": {
+          "$ref": "#/$defs/Text"
+        },
+        "label": {
+          "$ref": "#/$defs/Text"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "fact_id",
+        "amount",
+        "currency",
+        "verified",
+        "label"
+      ],
+      "title": "MoneyFact",
+      "type": "object"
+    },
+    "Movement": {
+      "enum": [
+        "NONE",
+        "TRANSIT",
+        "BONDED_STORAGE",
+        "BONDED_EXIT"
+      ],
+      "title": "Movement",
+      "type": "string"
+    },
+    "Text": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arrival": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Milestone"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "authorizations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Authorization"
+      },
+      "title": "Authorizations",
+      "type": "array"
+    },
+    "carrier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "carrier_authorization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "citations": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/Text"
+        },
+        "type": "array"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/FieldKey"
+      },
+      "title": "Citations",
+      "type": "object"
+    },
+    "container_seals": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Container Seals"
+    },
+    "containers": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Containers"
+    },
+    "departure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Milestone"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "destination": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "document_seals": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Seals"
+    },
+    "documents": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Document"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "goods_codes": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Goods Codes"
+    },
+    "guarantee": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Guarantee"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "movement": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Movement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "movement_fact_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "movement_verified": {
+      "default": false,
+      "title": "Movement Verified",
+      "type": "boolean"
+    },
+    "operands": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MoneyFact"
+      },
+      "title": "Operands",
+      "type": "array"
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "planned_exit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Movement"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "route_points": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Route Points"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "unverified": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FieldKey"
+      },
+      "title": "Unverified",
+      "type": "array"
+    },
+    "upstream_present": {
+      "title": "Upstream Present",
+      "type": "boolean"
+    },
+    "warehouse_authorization": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "warehouse_holder": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "upstream_present"
+  ],
+  "title": "CaseFacts",
+  "type": "object"
+}

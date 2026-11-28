@@ -20,7 +20,7 @@ from kernel.auth.sessions import SessionSigner
 from kernel.auth.tokens import TokenService
 
 if TYPE_CHECKING:
-    from api.routes.capability import CapabilityInvocation
+    from api.routes.capability import CapabilityInvocation, ComplianceService
     from capabilities.f02.registration import ClassificationJudge
     from capabilities.k05.registration import ValuationJudge
     from capabilities.k14.workflow import IntakeWorkflow
@@ -51,6 +51,7 @@ class AppPorts:
         valuation: ValuationJudge | None = None,
         classification: ClassificationJudge | None = None,
         finance: FinanceSource | None = None,
+        compliance: ComplianceService | None = None,
     ) -> None:
         """Store injected ports.
 
@@ -68,6 +69,7 @@ class AppPorts:
         self.valuation = valuation
         self.classification = classification
         self.finance = finance
+        self.compliance = compliance
 
 
 def create_app(ports: AppPorts | None = None, *, production: bool = False) -> FastAPI:
@@ -132,6 +134,7 @@ def _register_routes(app: FastAPI, ports: AppPorts) -> None:
         valuation=ports.valuation,
         classification=ports.classification,
         finance=ports.finance,
+        compliance=ports.compliance,
     )
     register_command_routes(app)
 

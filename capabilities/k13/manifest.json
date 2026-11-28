@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K13",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "Bonded & Transit Checker",
+  "version": "1.0.0"
+}

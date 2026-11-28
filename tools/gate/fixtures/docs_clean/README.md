@@ -25,3 +25,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P14 | Intake | ☐ |
 | P15 | Valuation and classification | ☐ |
 | P16 | Clock, freight cost and charge control | ☐ |
+| P17 | Screening, credentials and transit | ☐ |

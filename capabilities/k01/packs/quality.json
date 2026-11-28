@@ -1,0 +1,15 @@
+{
+  "corpus_id": "SYN-K01-MATCH-CORPUS",
+  "label": "SYNTHETIC",
+  "pairs": [
+    {"equivalent": true, "left": "Vélan", "right": "Velan", "script": "LATIN"},
+    {"equivalent": true, "left": "Dax Velan", "right": "velan dax", "script": "LATIN"},
+    {"equivalent": true, "left": "Vеlan", "right": "Velan", "script": "LATIN"},
+    {"equivalent": false, "left": "Qzx", "right": "Velan", "script": "LATIN"},
+    {"equivalent": false, "left": "Qzx", "right": "Solas", "script": "LATIN"},
+    {"equivalent": true, "left": "سالم", "right": "salm", "script": "ARABIC"},
+    {"equivalent": true, "left": "سالم", "right": "selm", "script": "ARABIC"},
+    {"equivalent": false, "left": "سلام", "right": "zqx", "script": "ARABIC"}
+  ],
+  "source_id": "SRC-SYNTHETIC-K01"
+}
