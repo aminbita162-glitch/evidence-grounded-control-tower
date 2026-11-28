@@ -279,6 +279,26 @@
       "path": "capabilities/k13/schemas/output.json",
       "hash": "0e996aa6c63cf2f5820cde050e045027204e661443b439ad783803c7a0bec3c0",
       "type": "schema"
+    },
+    {
+      "path": "capabilities/k10/schemas/input.json",
+      "hash": "b56f85d39a104357baab756270775bfb953743eddd17d832c2899528d786c4c5",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k10/schemas/output.json",
+      "hash": "56dab3560b8aa90026c8108feb88e1cc04f7b0dec478ad254efe29f0b643d291",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/f04/schemas/input.json",
+      "hash": "dd9131897dc3ec1350e502aa8252c9cd5cead731045edafa4587abe4fbead85f",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/f04/schemas/output.json",
+      "hash": "34e36b65bc5e3e0e833fe1113095101c4f485b615fc5b3dde740eac4abd7d690",
+      "type": "schema"
     }
   ]
 }

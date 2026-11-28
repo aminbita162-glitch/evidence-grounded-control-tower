@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/f04/schemas/output.json",
+  "title": "F04Output",
+  "type": "object",
+  "properties": {
+    "shock_hash": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "case_diffs": {
+      "type": "array"
+    },
+    "cases_affected": {
+      "type": "integer"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "result_hash": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shock_hash",
+    "scope",
+    "case_diffs",
+    "cases_affected",
+    "reason",
+    "label",
+    "result_hash"
+  ],
+  "additionalProperties": false
+}

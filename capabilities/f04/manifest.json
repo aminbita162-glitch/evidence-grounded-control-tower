@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "F04",
+  "depends": [
+    "F01",
+    "K10"
+  ],
+  "statistical": false,
+  "title": "Regulation Shock Simulator",
+  "version": "1.0.0"
+}

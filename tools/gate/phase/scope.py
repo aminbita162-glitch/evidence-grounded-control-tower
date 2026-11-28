@@ -253,6 +253,7 @@ def check_scope(
                     "test-house/gate/",
                     "test-house/kernel/",
                     "test-house/ledger/",
+                    "test-house/simulation/",
                     ".github/",
                 )
             )
