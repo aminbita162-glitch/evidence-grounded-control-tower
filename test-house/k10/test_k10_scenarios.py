@@ -607,6 +607,20 @@ def test_T_K10_0106_no_timing_advice() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0301
+# ---------------------------------------------------------------------------
+# id: T-K10-0301
+# title: test_T_K10_0301
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0301_rule_id_reuse_different_content() -> None:
     """Rule-id reuse with different content is detected as MODIFIED."""
@@ -626,6 +640,20 @@ def test_T_K10_0301_rule_id_reuse_different_content() -> None:
     )
     changes = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert any(c.kind == DiffKind.MODIFIED for c in changes.changes)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0302
+# ---------------------------------------------------------------------------
+# id: T-K10-0302
+# title: test_T_K10_0302
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -649,6 +677,20 @@ def test_T_K10_0302_overlapping_windows_detected() -> None:
     assert any(f.finding == TimelineFinding.OVERLAP for f in notice.timeline_findings)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0303
+# ---------------------------------------------------------------------------
+# id: T-K10-0303
+# title: test_T_K10_0303
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0303_malformed_window_rejected() -> None:
     """A rule with valid_to before valid_from is still processed."""
@@ -668,6 +710,20 @@ def test_T_K10_0303_malformed_window_rejected() -> None:
     )
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert notice.reason == Reason.PROVIDED
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0304
+# ---------------------------------------------------------------------------
+# id: T-K10-0304
+# title: test_T_K10_0304
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -691,11 +747,39 @@ def test_T_K10_0304_huge_pack_100_rules() -> None:
     assert len(notice.changes) == 100
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0305
+# ---------------------------------------------------------------------------
+# id: T-K10-0305
+# title: test_T_K10_0305
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0305_empty_pack_versions() -> None:
     """Empty pack versions list gives NO_BASELINE."""
     notice = evaluate("P", [], [], datetime(2026, 6, 15))
     assert notice.reason == Reason.NO_BASELINE
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0306
+# ---------------------------------------------------------------------------
+# id: T-K10-0306
+# title: test_T_K10_0306
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -713,6 +797,20 @@ def test_T_K10_0306_single_rule_added() -> None:
     assert any(c.kind == DiffKind.ADDED for c in changes.changes)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0307
+# ---------------------------------------------------------------------------
+# id: T-K10-0307
+# title: test_T_K10_0307
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0307_single_rule_removed() -> None:
     """A single removed rule is detected."""
@@ -726,6 +824,20 @@ def test_T_K10_0307_single_rule_removed() -> None:
     new = PackVersion("P", "2", {}, date(2026, 1, 1), date(2099, 12, 31))
     changes = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert any(c.kind == DiffKind.REMOVED for c in changes.changes)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0308
+# ---------------------------------------------------------------------------
+# id: T-K10-0308
+# title: test_T_K10_0308
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -751,6 +863,20 @@ def test_T_K10_0308_label_weaker_high_severity() -> None:
     assert all(c.severity == Severity.HIGH for c in relabel)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0309
+# ---------------------------------------------------------------------------
+# id: T-K10-0309
+# title: test_T_K10_0309
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0309_label_stronger_medium_severity() -> None:
     """A label strengthened from SECONDARY to DERIVED is MEDIUM."""
@@ -774,6 +900,20 @@ def test_T_K10_0309_label_stronger_medium_severity() -> None:
     assert all(c.severity == Severity.MEDIUM for c in relabel)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0310
+# ---------------------------------------------------------------------------
+# id: T-K10-0310
+# title: test_T_K10_0310
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0310_gap_in_rule_coverage() -> None:
     """A gap in rule coverage is detected."""
@@ -793,6 +933,20 @@ def test_T_K10_0310_gap_in_rule_coverage() -> None:
     )
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert any(f.finding == TimelineFinding.GAP for f in notice.timeline_findings)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0311
+# ---------------------------------------------------------------------------
+# id: T-K10-0311
+# title: test_T_K10_0311
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -817,6 +971,20 @@ def test_T_K10_0311_urgent_expiry() -> None:
     assert any(f.finding == TimelineFinding.URGENT for f in notice.timeline_findings)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0312
+# ---------------------------------------------------------------------------
+# id: T-K10-0312
+# title: test_T_K10_0312
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0312_expiring_beyond_urgent() -> None:
     """An expiry between 8 and 30 days is EXPIRING."""
@@ -839,6 +1007,20 @@ def test_T_K10_0312_expiring_beyond_urgent() -> None:
     assert any(f.finding == TimelineFinding.EXPIRING for f in notice.timeline_findings)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0313
+# ---------------------------------------------------------------------------
+# id: T-K10-0313
+# title: test_T_K10_0313
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0313_no_change_empty_diff() -> None:
     """No change yields an empty change list."""
@@ -847,6 +1029,20 @@ def test_T_K10_0313_no_change_empty_diff() -> None:
     new = PackVersion("P", "2", {"R1": r}, date(2026, 1, 1), date(2099, 12, 31))
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert notice.changes == []
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0314
+# ---------------------------------------------------------------------------
+# id: T-K10-0314
+# title: test_T_K10_0314
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -873,6 +1069,20 @@ def test_T_K10_0314_batch_cap_enforced() -> None:
     assert len(notice.impacted_cases) <= BATCH_CAP
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0315
+# ---------------------------------------------------------------------------
+# id: T-K10-0315
+# title: test_T_K10_0315
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0315_stale_case_excluded() -> None:
     """A stale case is excluded from impact."""
@@ -893,6 +1103,20 @@ def test_T_K10_0315_stale_case_excluded() -> None:
     case = CaseEvaluation("C1", "T", ["R1"], relevant_date=date(2026, 7, 1), stale=True)
     notice = evaluate("P", [old, new], [case], datetime(2026, 6, 15))
     assert not notice.impacted_cases
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0316
+# ---------------------------------------------------------------------------
+# id: T-K10-0316
+# title: test_T_K10_0316
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -918,6 +1142,20 @@ def test_T_K10_0316_date_unknown_classification() -> None:
     assert notice.impacted_cases[0].classification == ImpactClassification.DATE_UNKNOWN
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0317
+# ---------------------------------------------------------------------------
+# id: T-K10-0317
+# title: test_T_K10_0317
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0317_not_yet_classification() -> None:
     """A case dated before the effective date gets NOT_YET."""
@@ -939,6 +1177,20 @@ def test_T_K10_0317_not_yet_classification() -> None:
     notice = evaluate("P", [old, new], [case], datetime(2026, 6, 15))
     assert notice.impacted_cases
     assert notice.impacted_cases[0].classification == ImpactClassification.NOT_YET
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0318
+# ---------------------------------------------------------------------------
+# id: T-K10-0318
+# title: test_T_K10_0318
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -964,6 +1216,20 @@ def test_T_K10_0318_impacted_classification() -> None:
     assert notice.impacted_cases[0].classification == ImpactClassification.IMPACTED
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0319
+# ---------------------------------------------------------------------------
+# id: T-K10-0319
+# title: test_T_K10_0319
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0319_maintainer_note_ignored() -> None:
     """A maintainer note has no effect on the diff."""
@@ -974,6 +1240,20 @@ def test_T_K10_0319_maintainer_note_ignored() -> None:
     new = PackVersion("P", "2", {"R1": r}, date(2026, 1, 1), date(2099, 12, 31), maintainer_note="")
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert notice.changes == []
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0320
+# ---------------------------------------------------------------------------
+# id: T-K10-0320
+# title: test_T_K10_0320
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -989,6 +1269,20 @@ def test_T_K10_0320_deterministic_notice_id() -> None:
 # ---------------------------------------------------------------------------
 # T-K10-0401 to T-K10-0410 — Tenant isolation tests
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0401
+# ---------------------------------------------------------------------------
+# id: T-K10-0401
+# title: test_T_K10_0401
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1017,6 +1311,20 @@ def test_T_K10_0401_tenant_isolation_basic() -> None:
     assert "C1" in tenant_ids and "C2" in tenant_ids
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0402
+# ---------------------------------------------------------------------------
+# id: T-K10-0402
+# title: test_T_K10_0402
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0402_tenant_isolation_no_leak() -> None:
     """A case from one tenant does not affect another tenant's results."""
@@ -1040,6 +1348,20 @@ def test_T_K10_0402_tenant_isolation_no_leak() -> None:
     notice_b = evaluate("P", [old, new], cases_b, datetime(2026, 6, 15))
     assert {c.case_id for c in notice_a.impacted_cases} == {"C1"}
     assert {c.case_id for c in notice_b.impacted_cases} == {"C2"}
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0403
+# ---------------------------------------------------------------------------
+# id: T-K10-0403
+# title: test_T_K10_0403
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1070,6 +1392,20 @@ def test_T_K10_0403_tenant_case_count_independent() -> None:
     assert len(b_ids) == 1
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0404
+# ---------------------------------------------------------------------------
+# id: T-K10-0404
+# title: test_T_K10_0404
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0404_tenant_stale_excluded() -> None:
     """A stale case from one tenant is excluded."""
@@ -1095,6 +1431,20 @@ def test_T_K10_0404_tenant_stale_excluded() -> None:
     ids = {c.case_id for c in notice.impacted_cases}
     assert "C-fresh" in ids
     assert "C-stale" not in ids
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0405
+# ---------------------------------------------------------------------------
+# id: T-K10-0405
+# title: test_T_K10_0405
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1132,6 +1482,20 @@ def test_T_K10_0405_tenant_different_rules() -> None:
     assert not r2_impacted
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0406
+# ---------------------------------------------------------------------------
+# id: T-K10-0406
+# title: test_T_K10_0406
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0406_tenant_batch_independence() -> None:
     """Splitting tenants into batches gives the same result."""
@@ -1161,6 +1525,20 @@ def test_T_K10_0406_tenant_batch_independence() -> None:
     assert full_ids == split_ids
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0407
+# ---------------------------------------------------------------------------
+# id: T-K10-0407
+# title: test_T_K10_0407
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0407_tenant_no_cross_leak() -> None:
     """Tenant A's case does not appear in tenant B's evaluation."""
@@ -1184,6 +1562,20 @@ def test_T_K10_0407_tenant_no_cross_leak() -> None:
         assert c.case_id == "A-case"
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0408
+# ---------------------------------------------------------------------------
+# id: T-K10-0408
+# title: test_T_K10_0408
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0408_tenant_empty_cases() -> None:
     """An evaluation with no cases gives an empty impacted list."""
@@ -1203,6 +1595,20 @@ def test_T_K10_0408_tenant_empty_cases() -> None:
     )
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert notice.impacted_cases == []
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0409
+# ---------------------------------------------------------------------------
+# id: T-K10-0409
+# title: test_T_K10_0409
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1235,6 +1641,20 @@ def test_T_K10_0409_tenant_diff_hash_stable() -> None:
         datetime(2026, 6, 15),
     )
     assert a.diff_hash == b.diff_hash
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0410
+# ---------------------------------------------------------------------------
+# id: T-K10-0410
+# title: test_T_K10_0410
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1274,6 +1694,20 @@ def test_T_K10_0410_tenant_impacted_hash_differs() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0501
+# ---------------------------------------------------------------------------
+# id: T-K10-0501
+# title: test_T_K10_0501
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0501_severity_removed_high() -> None:
     """REMOVED has HIGH severity."""
@@ -1291,6 +1725,20 @@ def test_T_K10_0501_severity_removed_high() -> None:
     assert all(c.severity == Severity.HIGH for c in removed)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0502
+# ---------------------------------------------------------------------------
+# id: T-K10-0502
+# title: test_T_K10_0502
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0502_severity_added_medium() -> None:
     """ADDED has MEDIUM severity."""
@@ -1306,6 +1754,20 @@ def test_T_K10_0502_severity_added_medium() -> None:
     added = [c for c in changes.changes if c.kind == DiffKind.ADDED]
     assert added
     assert all(c.severity == Severity.MEDIUM for c in added)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0503
+# ---------------------------------------------------------------------------
+# id: T-K10-0503
+# title: test_T_K10_0503
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1331,6 +1793,20 @@ def test_T_K10_0503_severity_modified_medium() -> None:
     assert all(c.severity == Severity.MEDIUM for c in modified)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0504
+# ---------------------------------------------------------------------------
+# id: T-K10-0504
+# title: test_T_K10_0504
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0504_severity_window_medium() -> None:
     """WINDOW_CHANGED has MEDIUM severity."""
@@ -1352,6 +1828,20 @@ def test_T_K10_0504_severity_window_medium() -> None:
     window = [c for c in changes.changes if c.kind == DiffKind.WINDOW_CHANGED]
     assert window
     assert all(c.severity == Severity.MEDIUM for c in window)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0505
+# ---------------------------------------------------------------------------
+# id: T-K10-0505
+# title: test_T_K10_0505
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1377,6 +1867,20 @@ def test_T_K10_0505_severity_source_medium() -> None:
     assert all(c.severity == Severity.MEDIUM for c in src)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0506
+# ---------------------------------------------------------------------------
+# id: T-K10-0506
+# title: test_T_K10_0506
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0506_proposals_generated() -> None:
     """Impacted cases carry proposals."""
@@ -1400,6 +1904,20 @@ def test_T_K10_0506_proposals_generated() -> None:
     assert all(c.proposals for c in notice.impacted_cases)
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0507
+# ---------------------------------------------------------------------------
+# id: T-K10-0507
+# title: test_T_K10_0507
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0507_effective_date_new_version() -> None:
     """The effective date is the new version's valid_from."""
@@ -1419,6 +1937,20 @@ def test_T_K10_0507_effective_date_new_version() -> None:
     )
     changes = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert all(c.effective_date == date(2026, 7, 1) for c in changes.changes)
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0508
+# ---------------------------------------------------------------------------
+# id: T-K10-0508
+# title: test_T_K10_0508
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1443,6 +1975,20 @@ def test_T_K10_0508_notice_id_deterministic() -> None:
     assert a.notice_id == b.notice_id
 
 
+# ---------------------------------------------------------------------------
+# T-K10-0509
+# ---------------------------------------------------------------------------
+# id: T-K10-0509
+# title: test_T_K10_0509
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
+
+
 @pytest.mark.fast
 def test_T_K10_0509_450_cases_batched() -> None:
     """450 cases are processed in batches of 200."""
@@ -1450,6 +1996,20 @@ def test_T_K10_0509_450_cases_batched() -> None:
     pack_id, versions, cases, eval_time = _scenario_inputs(sc)
     notice = evaluate(pack_id, versions, cases, eval_time)
     assert len(notice.impacted_cases) <= BATCH_CAP
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0510
+# ---------------------------------------------------------------------------
+# id: T-K10-0510
+# title: test_T_K10_0510
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1460,6 +2020,20 @@ def test_T_K10_0510_no_change_empty() -> None:
     new = PackVersion("P", "2", {"R1": r}, date(2026, 1, 1), date(2099, 12, 31))
     notice = evaluate("P", [old, new], [], datetime(2026, 6, 15))
     assert notice.reason == Reason.NO_CHANGE
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0511
+# ---------------------------------------------------------------------------
+# id: T-K10-0511
+# title: test_T_K10_0511
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast
@@ -1474,6 +2048,20 @@ def test_T_K10_0511_first_version_no_baseline() -> None:
     )
     notice = evaluate("P", [v], [], datetime(2026, 6, 15))
     assert notice.reason == Reason.NO_BASELINE
+
+
+# ---------------------------------------------------------------------------
+# T-K10-0512
+# ---------------------------------------------------------------------------
+# id: T-K10-0512
+# title: test_T_K10_0512
+# purpose: Verify K10 behavior
+# level: fast
+# requirement: P18-T03
+# input: a K10 evaluation
+# expected: the test passes
+# risk: the K10 behavior is incorrect
+# capability: K10
 
 
 @pytest.mark.fast

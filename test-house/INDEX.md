@@ -493,6 +493,60 @@
 | T-F04-0218 | Case diffs are generated | fast | f04/test_f04_shocks.py | test_T_F04_0218_case_diffs |
 | T-F04-0219 | Differential: overlay result equals direct evaluation | fast | f04/test_f04_shocks.py | test_T_F04_0219_overlay_equals_direct |
 | T-F04-0220 | Reason codes are from the closed set | fast | f04/test_f04_shocks.py | test_T_F04_0220_reason_closed |
+| T-F04-0221 | test_T_F04_0221 | fast | f04/test_f04_shocks.py | test_T_F04_0221_scope_string |
+| T-F04-0222 | test_T_F04_0222 | fast | f04/test_f04_shocks.py | test_T_F04_0222_cases_affected_zero |
+| T-F04-0223 | test_T_F04_0223 | fast | f04/test_f04_shocks.py | test_T_F04_0223_outcome_transitions_zero |
+| T-F04-0224 | test_T_F04_0224 | fast | f04/test_f04_shocks.py | test_T_F04_0224_result_hash_stable |
+| T-F04-0225 | test_T_F04_0225 | fast | f04/test_f04_shocks.py | test_T_F04_0225_shock_hash_in_report |
+| T-F04-0226 | test_T_F04_0226 | fast | f04/test_f04_shocks.py | test_T_F04_0226_no_model_call |
+| T-F04-0227 | test_T_F04_0227 | fast | f04/test_f04_shocks.py | test_T_F04_0227_batch_200_ok |
+| T-F04-0228 | test_T_F04_0228 | fast | f04/test_f04_shocks.py | test_T_F04_0228_batch_201_refused |
+| T-F04-0229 | Empty cases gives NO_CHANGE | fast | f04/test_f04_shocks.py | test_T_F04_0229_empty_cases |
+| T-F04-0230 | Case diffs are deterministic | fast | f04/test_f04_shocks.py | test_T_F04_0230_deterministic_diffs |
+| T-F04-0301 | test_T_F04_0301 | fast | f04/test_f04_scenarios.py | test_T_F04_0301_empty_shock_kind |
+| T-F04-0302 | test_T_F04_0302 | fast | f04/test_f04_scenarios.py | test_T_F04_0302_no_facts |
+| T-F04-0303 | test_T_F04_0303 | fast | f04/test_f04_scenarios.py | test_T_F04_0303_hostile_dsl_rejected |
+| T-F04-0304 | test_T_F04_0304 | fast | f04/test_f04_scenarios.py | test_T_F04_0304_huge_shock_100_cases |
+| T-F04-0305 | test_T_F04_0305 | fast | f04/test_f04_scenarios.py | test_T_F04_0305_fact_override_non_screening |
+| T-F04-0306 | test_T_F04_0306 | fast | f04/test_f04_scenarios.py | test_T_F04_0306_fact_override_no_target |
+| T-F04-0307 | test_T_F04_0307 | fast | f04/test_f04_scenarios.py | test_T_F04_0307_screening_guard_only_fact_override |
+| T-F04-0308 | test_T_F04_0308 | fast | f04/test_f04_scenarios.py | test_T_F04_0308_deterministic_across_repeats |
+| T-F04-0309 | test_T_F04_0309 | fast | f04/test_f04_scenarios.py | test_T_F04_0309_scope_reflects_count |
+| T-F04-0310 | test_T_F04_0310 | fast | f04/test_f04_scenarios.py | test_T_F04_0310_no_model_in_label |
+| T-F04-0311 | test_T_F04_0311 | fast | f04/test_f04_scenarios.py | test_T_F04_0311_shock_kind_closed |
+| T-F04-0312 | test_T_F04_0312 | fast | f04/test_f04_scenarios.py | test_T_F04_0312_result_hash_nonempty |
+| T-F04-0313 | test_T_F04_0313 | fast | f04/test_f04_scenarios.py | test_T_F04_0313_shock_hash_nonempty |
+| T-F04-0314 | test_T_F04_0314 | fast | f04/test_f04_scenarios.py | test_T_F04_0314_cases_affected_nonneg |
+| T-F04-0315 | test_T_F04_0315 | fast | f04/test_f04_scenarios.py | test_T_F04_0315_outcome_transitions_nonneg |
+| T-F04-0316 | test_T_F04_0316 | fast | f04/test_f04_scenarios.py | test_T_F04_0316_batch_cap_200 |
+| T-F04-0317 | test_T_F04_0317 | fast | f04/test_f04_scenarios.py | test_T_F04_0317_screening_set_has_k01 |
+| T-F04-0318 | test_T_F04_0318 | fast | f04/test_f04_scenarios.py | test_T_F04_0318_screening_set_has_k21 |
+| T-F04-0319 | test_T_F04_0319 | fast | f04/test_f04_scenarios.py | test_T_F04_0319_empty_cases_no_change |
+| T-F04-0320 | test_T_F04_0320 | fast | f04/test_f04_scenarios.py | test_T_F04_0320_refused_report_has_shock_hash |
+| T-F04-0401 | test_T_F04_0401 | fast | f04/test_f04_scenarios.py | test_T_F04_0401_tenant_isolation |
+| T-F04-0402 | test_T_F04_0402 | fast | f04/test_f04_scenarios.py | test_T_F04_0402_tenant_no_cross_leak |
+| T-F04-0403 | test_T_F04_0403 | fast | f04/test_f04_scenarios.py | test_T_F04_0403_tenant_batch_independent |
+| T-F04-0404 | test_T_F04_0404 | fast | f04/test_f04_scenarios.py | test_T_F04_0404_tenant_screening_refused |
+| T-F04-0405 | test_T_F04_0405 | fast | f04/test_f04_scenarios.py | test_T_F04_0405_tenant_batch_cap |
+| T-F04-0406 | test_T_F04_0406 | fast | f04/test_f04_scenarios.py | test_T_F04_0406_tenant_result_hash_same |
+| T-F04-0407 | test_T_F04_0407 | fast | f04/test_f04_scenarios.py | test_T_F04_0407_tenant_simulated_label |
+| T-F04-0408 | test_T_F04_0408 | fast | f04/test_f04_scenarios.py | test_T_F04_0408_tenant_empty |
+| T-F04-0409 | test_T_F04_0409 | fast | f04/test_f04_scenarios.py | test_T_F04_0409_tenant_one_case |
+| T-F04-0410 | test_T_F04_0410 | fast | f04/test_f04_scenarios.py | test_T_F04_0410_tenant_screening_set_size |
+| T-F04-0411 | test_T_F04_0411 | fast | f04/test_f04_scenarios.py | test_T_F04_0411_tenant_no_model |
+| T-F04-0412 | test_T_F04_0412 | fast | f04/test_f04_scenarios.py | test_T_F04_0412_tenant_case_diff_ids |
+| T-F04-0501 | test_T_F04_0501 | fast | f04/test_f04_scenarios.py | test_T_F04_0501_as_of_date_kind |
+| T-F04-0502 | test_T_F04_0502 | fast | f04/test_f04_scenarios.py | test_T_F04_0502_pack_version_swap_kind |
+| T-F04-0503 | test_T_F04_0503 | fast | f04/test_f04_scenarios.py | test_T_F04_0503_hypothetical_rule_kind |
+| T-F04-0504 | test_T_F04_0504 | fast | f04/test_f04_scenarios.py | test_T_F04_0504_fact_override_kind |
+| T-F04-0505 | test_T_F04_0505 | fast | f04/test_f04_scenarios.py | test_T_F04_0505_provided_reason |
+| T-F04-0506 | test_T_F04_0506 | fast | f04/test_f04_scenarios.py | test_T_F04_0506_no_change_reason |
+| T-F04-0507 | test_T_F04_0507 | fast | f04/test_f04_scenarios.py | test_T_F04_0507_pack_unavailable_reason |
+| T-F04-0508 | test_T_F04_0508 | fast | f04/test_f04_scenarios.py | test_T_F04_0508_shock_invalid_reason |
+| T-F04-0509 | test_T_F04_0509 | fast | f04/test_f04_scenarios.py | test_T_F04_0509_capability_not_simulable_reason |
+| T-F04-0510 | test_T_F04_0510 | fast | f04/test_f04_scenarios.py | test_T_F04_0510_batch_too_large_reason |
+| T-F04-0511 | test_T_F04_0511 | fast | f04/test_f04_scenarios.py | test_T_F04_0511_shock_kinds_count |
+| T-F04-0512 | test_T_F04_0512 | fast | f04/test_f04_scenarios.py | test_T_F04_0512_reason_codes_count |
 | T-F07-0001 | Scenario 01 | fast | f07/test_charge_reports.py | test_T_F07_0001_scenario_01 |
 | T-F07-0002 | Scenario 02 | fast | f07/test_charge_reports.py | test_T_F07_0002_scenario_02 |
 | T-F07-0003 | Scenario 03 | fast | f07/test_charge_reports.py | test_T_F07_0003_scenario_03 |
@@ -1072,6 +1126,48 @@
 | T-K10-0228 | Stale case is not in scope | fast | k10/test_k10_diff.py | test_T_K10_0228_stale_excluded |
 | T-K10-0229 | Case not reading a changed rule is not impacted | fast | k10/test_k10_diff.py | test_T_K10_0229_unrelated_not_impacted |
 | T-K10-0230 | Maintainer note has no effect | fast | k10/test_k10_diff.py | test_T_K10_0230_maintainer_note_ignored |
+| T-K10-0301 | test_T_K10_0301 | fast | k10/test_k10_scenarios.py | test_T_K10_0301_rule_id_reuse_different_content |
+| T-K10-0302 | test_T_K10_0302 | fast | k10/test_k10_scenarios.py | test_T_K10_0302_overlapping_windows_detected |
+| T-K10-0303 | test_T_K10_0303 | fast | k10/test_k10_scenarios.py | test_T_K10_0303_malformed_window_rejected |
+| T-K10-0304 | test_T_K10_0304 | fast | k10/test_k10_scenarios.py | test_T_K10_0304_huge_pack_100_rules |
+| T-K10-0305 | test_T_K10_0305 | fast | k10/test_k10_scenarios.py | test_T_K10_0305_empty_pack_versions |
+| T-K10-0306 | test_T_K10_0306 | fast | k10/test_k10_scenarios.py | test_T_K10_0306_single_rule_added |
+| T-K10-0307 | test_T_K10_0307 | fast | k10/test_k10_scenarios.py | test_T_K10_0307_single_rule_removed |
+| T-K10-0308 | test_T_K10_0308 | fast | k10/test_k10_scenarios.py | test_T_K10_0308_label_weaker_high_severity |
+| T-K10-0309 | test_T_K10_0309 | fast | k10/test_k10_scenarios.py | test_T_K10_0309_label_stronger_medium_severity |
+| T-K10-0310 | test_T_K10_0310 | fast | k10/test_k10_scenarios.py | test_T_K10_0310_gap_in_rule_coverage |
+| T-K10-0311 | test_T_K10_0311 | fast | k10/test_k10_scenarios.py | test_T_K10_0311_urgent_expiry |
+| T-K10-0312 | test_T_K10_0312 | fast | k10/test_k10_scenarios.py | test_T_K10_0312_expiring_beyond_urgent |
+| T-K10-0313 | test_T_K10_0313 | fast | k10/test_k10_scenarios.py | test_T_K10_0313_no_change_empty_diff |
+| T-K10-0314 | test_T_K10_0314 | fast | k10/test_k10_scenarios.py | test_T_K10_0314_batch_cap_enforced |
+| T-K10-0315 | test_T_K10_0315 | fast | k10/test_k10_scenarios.py | test_T_K10_0315_stale_case_excluded |
+| T-K10-0316 | test_T_K10_0316 | fast | k10/test_k10_scenarios.py | test_T_K10_0316_date_unknown_classification |
+| T-K10-0317 | test_T_K10_0317 | fast | k10/test_k10_scenarios.py | test_T_K10_0317_not_yet_classification |
+| T-K10-0318 | test_T_K10_0318 | fast | k10/test_k10_scenarios.py | test_T_K10_0318_impacted_classification |
+| T-K10-0319 | test_T_K10_0319 | fast | k10/test_k10_scenarios.py | test_T_K10_0319_maintainer_note_ignored |
+| T-K10-0320 | test_T_K10_0320 | fast | k10/test_k10_scenarios.py | test_T_K10_0320_deterministic_notice_id |
+| T-K10-0401 | test_T_K10_0401 | fast | k10/test_k10_scenarios.py | test_T_K10_0401_tenant_isolation_basic |
+| T-K10-0402 | test_T_K10_0402 | fast | k10/test_k10_scenarios.py | test_T_K10_0402_tenant_isolation_no_leak |
+| T-K10-0403 | test_T_K10_0403 | fast | k10/test_k10_scenarios.py | test_T_K10_0403_tenant_case_count_independent |
+| T-K10-0404 | test_T_K10_0404 | fast | k10/test_k10_scenarios.py | test_T_K10_0404_tenant_stale_excluded |
+| T-K10-0405 | test_T_K10_0405 | fast | k10/test_k10_scenarios.py | test_T_K10_0405_tenant_different_rules |
+| T-K10-0406 | test_T_K10_0406 | fast | k10/test_k10_scenarios.py | test_T_K10_0406_tenant_batch_independence |
+| T-K10-0407 | test_T_K10_0407 | fast | k10/test_k10_scenarios.py | test_T_K10_0407_tenant_no_cross_leak |
+| T-K10-0408 | test_T_K10_0408 | fast | k10/test_k10_scenarios.py | test_T_K10_0408_tenant_empty_cases |
+| T-K10-0409 | test_T_K10_0409 | fast | k10/test_k10_scenarios.py | test_T_K10_0409_tenant_diff_hash_stable |
+| T-K10-0410 | test_T_K10_0410 | fast | k10/test_k10_scenarios.py | test_T_K10_0410_tenant_impacted_hash_differs |
+| T-K10-0501 | test_T_K10_0501 | fast | k10/test_k10_scenarios.py | test_T_K10_0501_severity_removed_high |
+| T-K10-0502 | test_T_K10_0502 | fast | k10/test_k10_scenarios.py | test_T_K10_0502_severity_added_medium |
+| T-K10-0503 | test_T_K10_0503 | fast | k10/test_k10_scenarios.py | test_T_K10_0503_severity_modified_medium |
+| T-K10-0504 | test_T_K10_0504 | fast | k10/test_k10_scenarios.py | test_T_K10_0504_severity_window_medium |
+| T-K10-0505 | test_T_K10_0505 | fast | k10/test_k10_scenarios.py | test_T_K10_0505_severity_source_medium |
+| T-K10-0506 | test_T_K10_0506 | fast | k10/test_k10_scenarios.py | test_T_K10_0506_proposals_generated |
+| T-K10-0507 | test_T_K10_0507 | fast | k10/test_k10_scenarios.py | test_T_K10_0507_effective_date_new_version |
+| T-K10-0508 | test_T_K10_0508 | fast | k10/test_k10_scenarios.py | test_T_K10_0508_notice_id_deterministic |
+| T-K10-0509 | test_T_K10_0509 | fast | k10/test_k10_scenarios.py | test_T_K10_0509_450_cases_batched |
+| T-K10-0510 | test_T_K10_0510 | fast | k10/test_k10_scenarios.py | test_T_K10_0510_no_change_empty |
+| T-K10-0511 | test_T_K10_0511 | fast | k10/test_k10_scenarios.py | test_T_K10_0511_first_version_no_baseline |
+| T-K10-0512 | test_T_K10_0512 | fast | k10/test_k10_scenarios.py | test_T_K10_0512_reason_code_closed |
 | T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
 | T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
 | T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |

@@ -508,6 +508,20 @@ def test_T_F04_0109_screening_override_reason() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0301
+# ---------------------------------------------------------------------------
+# id: T-F04-0301
+# title: test_T_F04_0301
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0301_empty_shock_kind() -> None:
     """An empty shock is handled gracefully."""
@@ -516,12 +530,40 @@ def test_T_F04_0301_empty_shock_kind() -> None:
     assert report.label == "SIMULATED"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0302
+# ---------------------------------------------------------------------------
+# id: T-F04-0302
+# title: test_T_F04_0302
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0302_no_facts() -> None:
     """A case with no facts is handled."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, [{"case_id": "C1", "tenant_id": "T"}], {}, _EVAL)
     assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0303
+# ---------------------------------------------------------------------------
+# id: T-F04-0303
+# title: test_T_F04_0303
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -546,12 +588,40 @@ def test_T_F04_0303_hostile_dsl_rejected() -> None:
     assert report.label == "SIMULATED"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0304
+# ---------------------------------------------------------------------------
+# id: T-F04-0304
+# title: test_T_F04_0304
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0304_huge_shock_100_cases() -> None:
     """A shock with 100 cases is processed."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(100), _facts(100), _EVAL)
     assert len(report.case_diffs) == 100
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0305
+# ---------------------------------------------------------------------------
+# id: T-F04-0305
+# title: test_T_F04_0305
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -564,6 +634,20 @@ def test_T_F04_0305_fact_override_non_screening() -> None:
     assert report.reason != Reason.SCREENING_OVERRIDE
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0306
+# ---------------------------------------------------------------------------
+# id: T-F04-0306
+# title: test_T_F04_0306
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0306_fact_override_no_target() -> None:
     """FACT_OVERRIDE with no target capability is accepted."""
@@ -572,12 +656,40 @@ def test_T_F04_0306_fact_override_no_target() -> None:
     assert report.reason != Reason.SCREENING_OVERRIDE
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0307
+# ---------------------------------------------------------------------------
+# id: T-F04-0307
+# title: test_T_F04_0307
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0307_screening_guard_only_fact_override() -> None:
     """Only FACT_OVERRIDE is refused on screening, not AS_OF_DATE."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, target_capability="K01", alternative_date=_EVAL)
     report = evaluate(shock, _cases(1), _facts(1), _EVAL)
     assert report.reason != Reason.SCREENING_OVERRIDE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0308
+# ---------------------------------------------------------------------------
+# id: T-F04-0308
+# title: test_T_F04_0308
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -589,6 +701,20 @@ def test_T_F04_0308_deterministic_across_repeats() -> None:
     assert a.result_hash == b.result_hash
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0309
+# ---------------------------------------------------------------------------
+# id: T-F04-0309
+# title: test_T_F04_0309
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0309_scope_reflects_count() -> None:
     """Scope reflects the number of cases."""
@@ -597,12 +723,40 @@ def test_T_F04_0309_scope_reflects_count() -> None:
     assert "10" in report.scope
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0310
+# ---------------------------------------------------------------------------
+# id: T-F04-0310
+# title: test_T_F04_0310
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0310_no_model_in_label() -> None:
     """The label is SIMULATED, not a model label."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(1), _facts(1), _EVAL)
     assert report.label != "DERIVED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0311
+# ---------------------------------------------------------------------------
+# id: T-F04-0311
+# title: test_T_F04_0311
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -617,6 +771,20 @@ def test_T_F04_0311_shock_kind_closed() -> None:
     assert len(valid) == 4
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0312
+# ---------------------------------------------------------------------------
+# id: T-F04-0312
+# title: test_T_F04_0312
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0312_result_hash_nonempty() -> None:
     """The result hash is non-empty."""
@@ -625,11 +793,39 @@ def test_T_F04_0312_result_hash_nonempty() -> None:
     assert report.result_hash
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0313
+# ---------------------------------------------------------------------------
+# id: T-F04-0313
+# title: test_T_F04_0313
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0313_shock_hash_nonempty() -> None:
     """The shock hash is non-empty."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     assert shock.shock_hash()
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0314
+# ---------------------------------------------------------------------------
+# id: T-F04-0314
+# title: test_T_F04_0314
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -640,6 +836,20 @@ def test_T_F04_0314_cases_affected_nonneg() -> None:
     assert report.cases_affected >= 0
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0315
+# ---------------------------------------------------------------------------
+# id: T-F04-0315
+# title: test_T_F04_0315
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0315_outcome_transitions_nonneg() -> None:
     """Outcome transitions is non-negative."""
@@ -648,10 +858,38 @@ def test_T_F04_0315_outcome_transitions_nonneg() -> None:
     assert report.outcome_transitions >= 0
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0316
+# ---------------------------------------------------------------------------
+# id: T-F04-0316
+# title: test_T_F04_0316
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0316_batch_cap_200() -> None:
     """Batch cap is 200."""
     assert BATCH_CAP == 200
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0317
+# ---------------------------------------------------------------------------
+# id: T-F04-0317
+# title: test_T_F04_0317
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -660,10 +898,38 @@ def test_T_F04_0317_screening_set_has_k01() -> None:
     assert "K01" in SCREENING_CAPABILITIES
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0318
+# ---------------------------------------------------------------------------
+# id: T-F04-0318
+# title: test_T_F04_0318
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0318_screening_set_has_k21() -> None:
     """Screening set has K21."""
     assert "K21" in SCREENING_CAPABILITIES
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0319
+# ---------------------------------------------------------------------------
+# id: T-F04-0319
+# title: test_T_F04_0319
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -672,6 +938,20 @@ def test_T_F04_0319_empty_cases_no_change() -> None:
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, [], {}, _EVAL)
     assert report.reason == Reason.NO_CHANGE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0320
+# ---------------------------------------------------------------------------
+# id: T-F04-0320
+# title: test_T_F04_0320
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -685,6 +965,20 @@ def test_T_F04_0320_refused_report_has_shock_hash() -> None:
 # ---------------------------------------------------------------------------
 # T-F04-0401 to T-F04-0412 — Tenant isolation tests
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0401
+# ---------------------------------------------------------------------------
+# id: T-F04-0401
+# title: test_T_F04_0401
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -701,6 +995,20 @@ def test_T_F04_0401_tenant_isolation() -> None:
     assert ids == {"C-A", "C-B"}
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0402
+# ---------------------------------------------------------------------------
+# id: T-F04-0402
+# title: test_T_F04_0402
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0402_tenant_no_cross_leak() -> None:
     """Tenant A's case does not appear in tenant B's evaluation."""
@@ -709,6 +1017,20 @@ def test_T_F04_0402_tenant_no_cross_leak() -> None:
         shock, [{"case_id": "A", "tenant_id": "TA"}], {"A": _facts(1)["SYN-CASE-0000"]}, _EVAL
     )
     assert all(d.case_id == "A" for d in a.case_diffs)
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0403
+# ---------------------------------------------------------------------------
+# id: T-F04-0403
+# title: test_T_F04_0403
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -725,6 +1047,20 @@ def test_T_F04_0403_tenant_batch_independent() -> None:
     assert full_ids == split_ids
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0404
+# ---------------------------------------------------------------------------
+# id: T-F04-0404
+# title: test_T_F04_0404
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0404_tenant_screening_refused() -> None:
     """FACT_OVERRIDE on K01 is refused regardless of tenant."""
@@ -734,6 +1070,20 @@ def test_T_F04_0404_tenant_screening_refused() -> None:
         )
         report = evaluate(shock, [{"case_id": "C", "tenant_id": tenant}], _facts(1), _EVAL)
         assert report.reason == Reason.SCREENING_OVERRIDE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0405
+# ---------------------------------------------------------------------------
+# id: T-F04-0405
+# title: test_T_F04_0405
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -746,6 +1096,20 @@ def test_T_F04_0405_tenant_batch_cap() -> None:
     facts = {str(c["case_id"]): [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.reason == Reason.BATCH_TOO_LARGE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0406
+# ---------------------------------------------------------------------------
+# id: T-F04-0406
+# title: test_T_F04_0406
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -762,6 +1126,20 @@ def test_T_F04_0406_tenant_result_hash_same() -> None:
     assert a.shock_hash == b.shock_hash
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0407
+# ---------------------------------------------------------------------------
+# id: T-F04-0407
+# title: test_T_F04_0407
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0407_tenant_simulated_label() -> None:
     """All tenants get the SIMULATED label."""
@@ -775,12 +1153,40 @@ def test_T_F04_0407_tenant_simulated_label() -> None:
     assert report.label == "SIMULATED"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0408
+# ---------------------------------------------------------------------------
+# id: T-F04-0408
+# title: test_T_F04_0408
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0408_tenant_empty() -> None:
     """An empty tenant gives NO_CHANGE."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, [], {}, _EVAL)
     assert report.reason == Reason.NO_CHANGE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0409
+# ---------------------------------------------------------------------------
+# id: T-F04-0409
+# title: test_T_F04_0409
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -793,10 +1199,38 @@ def test_T_F04_0409_tenant_one_case() -> None:
     assert len(report.case_diffs) == 1
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0410
+# ---------------------------------------------------------------------------
+# id: T-F04-0410
+# title: test_T_F04_0410
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0410_tenant_screening_set_size() -> None:
     """Screening set has exactly 2 capabilities."""
     assert len(SCREENING_CAPABILITIES) == 2
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0411
+# ---------------------------------------------------------------------------
+# id: T-F04-0411
+# title: test_T_F04_0411
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -805,6 +1239,20 @@ def test_T_F04_0411_tenant_no_model() -> None:
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(1), _facts(1), _EVAL)
     assert report.label == "SIMULATED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0412
+# ---------------------------------------------------------------------------
+# id: T-F04-0412
+# title: test_T_F04_0412
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -824,10 +1272,38 @@ def test_T_F04_0412_tenant_case_diff_ids() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0501
+# ---------------------------------------------------------------------------
+# id: T-F04-0501
+# title: test_T_F04_0501
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0501_as_of_date_kind() -> None:
     """AS_OF_DATE is a valid shock kind."""
     assert ShockKind.AS_OF_DATE.value == "AS_OF_DATE"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0502
+# ---------------------------------------------------------------------------
+# id: T-F04-0502
+# title: test_T_F04_0502
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -836,10 +1312,38 @@ def test_T_F04_0502_pack_version_swap_kind() -> None:
     assert ShockKind.PACK_VERSION_SWAP.value == "PACK_VERSION_SWAP"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0503
+# ---------------------------------------------------------------------------
+# id: T-F04-0503
+# title: test_T_F04_0503
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0503_hypothetical_rule_kind() -> None:
     """HYPOTHETICAL_RULE is a valid shock kind."""
     assert ShockKind.HYPOTHETICAL_RULE.value == "HYPOTHETICAL_RULE"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0504
+# ---------------------------------------------------------------------------
+# id: T-F04-0504
+# title: test_T_F04_0504
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -848,10 +1352,38 @@ def test_T_F04_0504_fact_override_kind() -> None:
     assert ShockKind.FACT_OVERRIDE.value == "FACT_OVERRIDE"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0505
+# ---------------------------------------------------------------------------
+# id: T-F04-0505
+# title: test_T_F04_0505
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0505_provided_reason() -> None:
     """PROVIDED reason is defined."""
     assert Reason.PROVIDED.value == "F04.SIM.PROVIDED"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0506
+# ---------------------------------------------------------------------------
+# id: T-F04-0506
+# title: test_T_F04_0506
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -860,10 +1392,38 @@ def test_T_F04_0506_no_change_reason() -> None:
     assert Reason.NO_CHANGE.value == "F04.SIM.NO_CHANGE"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0507
+# ---------------------------------------------------------------------------
+# id: T-F04-0507
+# title: test_T_F04_0507
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0507_pack_unavailable_reason() -> None:
     """PACK_UNAVAILABLE reason is defined."""
     assert Reason.PACK_UNAVAILABLE.value == "F04.ABSTAIN.PACK_UNAVAILABLE"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0508
+# ---------------------------------------------------------------------------
+# id: T-F04-0508
+# title: test_T_F04_0508
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -872,10 +1432,38 @@ def test_T_F04_0508_shock_invalid_reason() -> None:
     assert Reason.SHOCK_INVALID.value == "F04.ABSTAIN.SHOCK_INVALID"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0509
+# ---------------------------------------------------------------------------
+# id: T-F04-0509
+# title: test_T_F04_0509
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0509_capability_not_simulable_reason() -> None:
     """CAPABILITY_NOT_SIMULABLE reason is defined."""
     assert Reason.CAPABILITY_NOT_SIMULABLE.value == "F04.ABSTAIN.CAPABILITY_NOT_SIMULABLE"
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0510
+# ---------------------------------------------------------------------------
+# id: T-F04-0510
+# title: test_T_F04_0510
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -884,10 +1472,38 @@ def test_T_F04_0510_batch_too_large_reason() -> None:
     assert Reason.BATCH_TOO_LARGE.value == "F04.ABSTAIN.BATCH_TOO_LARGE"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0511
+# ---------------------------------------------------------------------------
+# id: T-F04-0511
+# title: test_T_F04_0511
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0511_shock_kinds_count() -> None:
     """There are exactly 4 shock kinds."""
     assert len(ShockKind) == 4
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0512
+# ---------------------------------------------------------------------------
+# id: T-F04-0512
+# title: test_T_F04_0512
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T05
+# input: a F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast

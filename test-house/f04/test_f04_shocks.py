@@ -544,12 +544,40 @@ def test_T_F04_0220_reason_closed() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0221
+# ---------------------------------------------------------------------------
+# id: T-F04-0221
+# title: test_T_F04_0221
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0221_scope_string() -> None:
     """Scope string reflects the case count."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(5), _facts_map(5), _EVAL)
     assert "5" in report.scope
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0222
+# ---------------------------------------------------------------------------
+# id: T-F04-0222
+# title: test_T_F04_0222
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -560,12 +588,40 @@ def test_T_F04_0222_cases_affected_zero() -> None:
     assert report.cases_affected == 0
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0223
+# ---------------------------------------------------------------------------
+# id: T-F04-0223
+# title: test_T_F04_0223
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0223_outcome_transitions_zero() -> None:
     """Identity shock has zero outcome transitions."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(2), _facts_map(2), _EVAL)
     assert report.outcome_transitions == 0
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0224
+# ---------------------------------------------------------------------------
+# id: T-F04-0224
+# title: test_T_F04_0224
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -577,12 +633,40 @@ def test_T_F04_0224_result_hash_stable() -> None:
     assert a.result_hash == b.result_hash
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0225
+# ---------------------------------------------------------------------------
+# id: T-F04-0225
+# title: test_T_F04_0225
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0225_shock_hash_in_report() -> None:
     """Shock hash is in the report."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(1), _facts_map(1), _EVAL)
     assert report.shock_hash == shock.shock_hash()
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0226
+# ---------------------------------------------------------------------------
+# id: T-F04-0226
+# title: test_T_F04_0226
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -593,12 +677,40 @@ def test_T_F04_0226_no_model_call() -> None:
     assert report.label == "SIMULATED"
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0227
+# ---------------------------------------------------------------------------
+# id: T-F04-0227
+# title: test_T_F04_0227
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0227_batch_200_ok() -> None:
     """A batch of exactly 200 is accepted."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, _cases(200), _facts_map(200), _EVAL)
     assert report.reason != Reason.BATCH_TOO_LARGE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0228
+# ---------------------------------------------------------------------------
+# id: T-F04-0228
+# title: test_T_F04_0228
+# purpose: Verify F04 behavior
+# level: fast
+# requirement: P18-T04
+# input: an F04 evaluation
+# expected: the test passes
+# risk: the F04 behavior is incorrect
+# capability: F04
 
 
 @pytest.mark.fast
@@ -609,12 +721,40 @@ def test_T_F04_0228_batch_201_refused() -> None:
     assert report.reason == Reason.BATCH_TOO_LARGE
 
 
+# ---------------------------------------------------------------------------
+# T-F04-0229 — Empty cases gives NO_CHANGE
+# ---------------------------------------------------------------------------
+# id: T-F04-0229
+# title: Empty cases gives NO_CHANGE
+# purpose: Verify that an empty case list gives NO_CHANGE
+# level: fast
+# requirement: P18-T04, Part 5 §5.F04 T6
+# input: an empty case list
+# expected: reason is NO_CHANGE
+# risk: an empty list is mishandled
+# capability: F04
+
+
 @pytest.mark.fast
 def test_T_F04_0229_empty_cases() -> None:
     """Empty cases gives NO_CHANGE."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, [], {}, _EVAL)
     assert report.reason == Reason.NO_CHANGE
+
+
+# ---------------------------------------------------------------------------
+# T-F04-0230 — Deterministic case diffs
+# ---------------------------------------------------------------------------
+# id: T-F04-0230
+# title: Case diffs are deterministic
+# purpose: Verify that case diffs are stable across runs
+# level: fast
+# requirement: P18-T04, Part 5 §5.F04 T12
+# input: two runs with the same shock
+# expected: the case diffs match
+# risk: non-deterministic case diffs
+# capability: F04
 
 
 @pytest.mark.fast
