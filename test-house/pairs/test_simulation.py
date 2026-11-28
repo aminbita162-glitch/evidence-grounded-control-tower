@@ -164,7 +164,9 @@ def test_T_SIM_0020_k10_f04_pair() -> None:
         }
     ]
     shock = Shock(kind=ShockKind.PACK_VERSION_SWAP, hypothetical_rules=alt_rules)
-    f04_cases = [{"case_id": c.case_id, "tenant_id": c.tenant_id} for c in cases]
+    f04_cases: list[dict[str, object]] = [
+        {"case_id": c.case_id, "tenant_id": c.tenant_id} for c in cases
+    ]
     f04_facts = {c.case_id: [FactEntry("status", "ok", "VERIFIED", "SYNTHETIC")] for c in cases}
     report = run_f04(shock, f04_cases, f04_facts, "2026-06-15T00:00:00Z")
     f04_case_ids = {d.case_id for d in report.case_diffs}

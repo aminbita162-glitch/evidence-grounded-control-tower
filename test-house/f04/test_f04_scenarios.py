@@ -71,11 +71,11 @@ def _load_scenario(name: str) -> dict[str, object]:
 def test_T_F04_0001() -> None:
     """Scenario F04-S01."""
     sc = _load_scenario("F04-S01")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -99,11 +99,11 @@ def test_T_F04_0001() -> None:
 def test_T_F04_0002() -> None:
     """Scenario F04-S02."""
     sc = _load_scenario("F04-S02")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -127,11 +127,11 @@ def test_T_F04_0002() -> None:
 def test_T_F04_0003() -> None:
     """Scenario F04-S03."""
     sc = _load_scenario("F04-S03")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -155,11 +155,11 @@ def test_T_F04_0003() -> None:
 def test_T_F04_0004() -> None:
     """Scenario F04-S04."""
     sc = _load_scenario("F04-S04")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -183,11 +183,11 @@ def test_T_F04_0004() -> None:
 def test_T_F04_0005() -> None:
     """Scenario F04-S05."""
     sc = _load_scenario("F04-S05")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -211,11 +211,11 @@ def test_T_F04_0005() -> None:
 def test_T_F04_0006() -> None:
     """Scenario F04-S06."""
     sc = _load_scenario("F04-S06")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -239,11 +239,11 @@ def test_T_F04_0006() -> None:
 def test_T_F04_0007() -> None:
     """Scenario F04-S07."""
     sc = _load_scenario("F04-S07")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -267,11 +267,11 @@ def test_T_F04_0007() -> None:
 def test_T_F04_0008() -> None:
     """Scenario F04-S08."""
     sc = _load_scenario("F04-S08")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -295,11 +295,11 @@ def test_T_F04_0008() -> None:
 def test_T_F04_0009() -> None:
     """Scenario F04-S09."""
     sc = _load_scenario("F04-S09")
-    inputs = sc["inputs"]
-    shock_data = inputs["shock"]
+    inputs = cast(dict[str, object], sc["inputs"])
+    shock_data = cast(dict[str, object], inputs["shock"])
     kind = ShockKind(str(shock_data["kind"]))
     shock = Shock(kind=kind, alternative_date=_EVAL)
-    cases = _cases(1)
+    cases: list[dict[str, object]] = _cases(1)
     facts = _facts(1)
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
@@ -690,8 +690,11 @@ def test_T_F04_0320_refused_report_has_shock_hash() -> None:
 @pytest.mark.fast
 def test_T_F04_0401_tenant_isolation() -> None:
     """Cases from different tenants are processed independently."""
-    cases = [{"case_id": "C-A", "tenant_id": "TEN-A"}, {"case_id": "C-B", "tenant_id": "TEN-B"}]
-    facts = {c["case_id"]: [FactEntry("k", "v", "VERIFIED", "SYNTHETIC")] for c in cases}
+    cases: list[dict[str, object]] = [
+        {"case_id": "C-A", "tenant_id": "TEN-A"},
+        {"case_id": "C-B", "tenant_id": "TEN-B"},
+    ]
+    facts = {str(c["case_id"]): [FactEntry("k", "v", "VERIFIED", "SYNTHETIC")] for c in cases}
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, cases, facts, _EVAL)
     ids = {d.case_id for d in report.case_diffs}
@@ -737,8 +740,10 @@ def test_T_F04_0404_tenant_screening_refused() -> None:
 def test_T_F04_0405_tenant_batch_cap() -> None:
     """Batch cap applies regardless of tenant."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
-    cases = [{"case_id": f"C-{i}", "tenant_id": f"T-{i % 3}"} for i in range(201)]
-    facts = {c["case_id"]: [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
+    cases: list[dict[str, object]] = [
+        {"case_id": f"C-{i}", "tenant_id": f"T-{i % 3}"} for i in range(201)
+    ]
+    facts = {str(c["case_id"]): [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.reason == Reason.BATCH_TOO_LARGE
 
@@ -761,8 +766,11 @@ def test_T_F04_0406_tenant_result_hash_same() -> None:
 def test_T_F04_0407_tenant_simulated_label() -> None:
     """All tenants get the SIMULATED label."""
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
-    cases = [{"case_id": "C-A", "tenant_id": "TA"}, {"case_id": "C-B", "tenant_id": "TB"}]
-    facts = {c["case_id"]: [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
+    cases: list[dict[str, object]] = [
+        {"case_id": "C-A", "tenant_id": "TA"},
+        {"case_id": "C-B", "tenant_id": "TB"},
+    ]
+    facts = {str(c["case_id"]): [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
     report = evaluate(shock, cases, facts, _EVAL)
     assert report.label == "SIMULATED"
 
@@ -802,8 +810,8 @@ def test_T_F04_0411_tenant_no_model() -> None:
 @pytest.mark.fast
 def test_T_F04_0412_tenant_case_diff_ids() -> None:
     """Case diff IDs match the input case IDs."""
-    cases = [{"case_id": f"C-{i}", "tenant_id": "T"} for i in range(5)]
-    facts = {c["case_id"]: [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
+    cases: list[dict[str, object]] = [{"case_id": f"C-{i}", "tenant_id": "T"} for i in range(5)]
+    facts = {str(c["case_id"]): [FactEntry("k", "v", "VERIFIED", "S")] for c in cases}
     shock = Shock(kind=ShockKind.AS_OF_DATE, alternative_date=_EVAL)
     report = evaluate(shock, cases, facts, _EVAL)
     diff_ids = {d.case_id for d in report.case_diffs}
