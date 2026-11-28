@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/k10/schemas/output.json",
+  "title": "K10Output",
+  "description": "Output of the Regulation Change Radar",
+  "type": "object",
+  "properties": {
+    "notice_id": {"type": "string"},
+    "pack_id": {"type": "string"},
+    "versions": {"type": "array", "items": {"type": "string"}},
+    "changes": {
+ "type": "array",
+ "items": {"type": "object"}
+ },
+    "timeline_findings": {
+ "type": "array",
+ "items": {"type": "object"}
+ },
+    "impacted_cases": {
+ "type": "array",
+ "items": {"type": "object"}
+ },
+    "reason": {"type": "string"},
+    "diff_hash": {"type": "string"},
+    "impacted_hash": {"type": "string"}
+  },
+  "required": ["notice_id", "pack_id", "versions", "changes", "timeline_findings", "impacted_cases", "reason"],
+  "additionalProperties": false
+}

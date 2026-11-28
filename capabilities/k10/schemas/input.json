@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/k10/schemas/input.json",
+  "title": "K10Input",
+  "description": "Input for the Regulation Change Radar",
+  "type": "object",
+  "properties": {
+    "pack_id": {"type": "string"},
+    "versions": {
+ "type": "array",
+ "items": {"type": "object"}
+ },
+    "cases": {
+ "type": "array",
+ "items": {"type": "object"}
+ },
+    "evaluation_time": {"type": "string", "format": "date-time"}
+  },
+  "required": ["pack_id", "versions", "cases", "evaluation_time"],
+  "additionalProperties": false
+}
