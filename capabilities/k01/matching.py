@@ -13,6 +13,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from kernel.hashing import domain_hash
 from kernel.lib.text import comparison_form
 from kernel.types.label import LABELS, is_allow_eligible
 
@@ -114,6 +115,11 @@ class ListPack(Record):  # type: ignore[explicit-any]
 
     def fresh(self, at: date) -> bool:
         return timedelta() <= at - self.published <= timedelta(days=self.freshness_limit_days)
+
+    def commitment(self) -> str:
+        payload = self.model_dump(mode="json")
+        payload["entries"] = sorted(payload["entries"], key=lambda row: row["entry_id"])
+        return domain_hash("ctc/payload/v1", payload)
 
 
 class Transliteration(Record):  # type: ignore[explicit-any]
@@ -356,6 +362,8 @@ class BlockingIndex:
     """
 
     def __init__(self, pack: ListPack, profile: Profile) -> None:
+        self._pack = pack
+        self._profile = profile
         names: dict[str, set[int]] = defaultdict(set)
         identifiers: dict[str, set[int]] = defaultdict(set)
         entries = []
@@ -378,6 +386,12 @@ class BlockingIndex:
         self.entries = tuple(entries)
         self.names = {key: frozenset(value) for key, value in names.items()}
         self.identifiers = {key: frozenset(value) for key, value in identifiers.items()}
+
+    def matches_inputs(self, pack: ListPack, profile: Profile) -> bool:
+        return self._pack == pack and self._profile == profile
+
+    def has_incomplete_names(self, at: date) -> bool:
+        return any(entry.truncated and entry.entry.active(at) for entry in self.entries)
 
     def candidates(self, names: Iterable[str], ids: Iterable[str]) -> tuple[IndexedEntry, ...]:
         matches: set[int] = set()
