@@ -175,7 +175,7 @@
   "tools/gate/phase/directive.py": "5c10f7b64b1ba394f8bdfb32442ed4ad08671e660271f1ad4d742eda577d5860",
   "tools/gate/phase/quarantine.py": "9611d246457a9fd2a8b4f884a862362248e660e22758830af00495b84b881d6a",
   "tools/gate/phase/recovery.py": "a27c98cab10d8fe754c2535b42f9618d8c8e0b400a5495e7d4a44bdcd9b1fa30",
-  "tools/gate/phase/scope.py": "c3a3777c0076f35f322645b9fedecc343200a3cd9abb3c1c80d333e53e4f3884",
+  "tools/gate/phase/scope.py": "078ca1d0807fbd0ae5f51c40b2b1bf952bca6885753b11f13abc8fe52f04fc44",
   "tools/gate/phase/selfreview.py": "91f6838085ebc3af817f70379a34d416ac7a40f688c2489cd2a2103c6d1beaf4",
   "tools/gate/phase/state.py": "ac65635fc413f1ee480ccdb1a710cfea9573cca7c042c0a4a5a11cb97218cf69",
   "tools/gate/phase/stopreport.py": "0f7944c564a829170b172a01032c9a2ef764373acd0aafed083e3032c79ae93e",

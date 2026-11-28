@@ -2315,22 +2315,22 @@
 | T-SEC-0090 | Catalog JSON matches Python | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0090_catalog_json_matches |
 | T-SEC-0091 | All new items covered | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0091_all_new_items_covered |
 | T-SEC-0092 | Deferred items non-empty | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_deferred_items_nonempty |
-| T-SIM-0001 | Real record tables are byte-identical before and after a simulation run | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0001_table_hash_unchanged |
-| T-SIM-0002 | The simulation uses its own isolated chain | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0002_isolated_chain |
-| T-SIM-0003 | A write attempt to a real chain is stopped | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0003_write_attempt_stopped |
-| T-SIM-0004 | The write attempt error carries the target identifier | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0004_write_attempt_recorded |
-| T-SIM-0005 | A Simulation result is never a Decision | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0005_not_a_decision |
-| T-SIM-0006 | The simulation result carries the SIMULATED label | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0006_simulated_label |
-| T-SIM-0007 | Input hash is deterministic | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0007_input_hash_deterministic |
-| T-SIM-0008 | Result hash is deterministic | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0008_result_hash_deterministic |
-| T-SIM-0009 | Different evaluation times give different input hashes | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0009_different_eval_time |
-| T-SIM-0010 | Different fact overrides give different input hashes | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0010_different_overrides |
-| T-SIM-0011 | The simulation runs rules under the alternative evaluation time | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0011_alt_eval_time |
-| T-SIM-0012 | The simulation runs rules under an alternative pack set | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0012_alt_pack |
-| T-SIM-0013 | The simulation stores a SIMULATED record on its own chain | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0013_simulated_record_stored |
-| T-SIM-0014 | The simulation chain has a different case identifier | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0014_chain_separate |
-| T-SIM-0015 | Fact overrides are applied to the fact set | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0015_overrides_applied |
-| T-SIM-0016 | The simulation record kind is SIMULATION | fast | kernel/test_T_SIM_0001_to_0016.py | test_T_SIM_0016_record_kind |
+| T-SIM-0001 | Real record tables are byte-identical before and after a simulation run | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0001_table_hash_unchanged |
+| T-SIM-0002 | The simulation uses its own isolated chain | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0002_isolated_chain |
+| T-SIM-0003 | A write attempt to a real chain is stopped | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0003_write_attempt_stopped |
+| T-SIM-0004 | The write attempt error carries the target identifier | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0004_write_attempt_recorded |
+| T-SIM-0005 | A Simulation result is never a Decision | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0005_not_a_decision |
+| T-SIM-0006 | The simulation result carries the SIMULATED label | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0006_simulated_label |
+| T-SIM-0007 | Input hash is deterministic | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0007_input_hash_deterministic |
+| T-SIM-0008 | Result hash is deterministic | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0008_result_hash_deterministic |
+| T-SIM-0009 | Different evaluation times give different input hashes | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0009_different_eval_time |
+| T-SIM-0010 | Different fact overrides give different input hashes | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0010_different_overrides |
+| T-SIM-0011 | The simulation runs rules under the alternative evaluation time | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0011_alt_eval_time |
+| T-SIM-0012 | The simulation runs rules under an alternative pack set | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0012_alt_pack |
+| T-SIM-0013 | The simulation stores a SIMULATED record on its own chain | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0013_simulated_record_stored |
+| T-SIM-0014 | The simulation chain has a different case identifier | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0014_chain_separate |
+| T-SIM-0015 | Fact overrides are applied to the fact set | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0015_overrides_applied |
+| T-SIM-0016 | The simulation record kind is SIMULATION | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0016_record_kind |
 | T-SIM-0017 | K10 added to skeleton as report step | fast | pairs/test_simulation.py | test_T_SIM_0017_k10_skeleton_step |
 | T-SIM-0018 | F04 added to skeleton as report step | fast | pairs/test_simulation.py | test_T_SIM_0018_f04_skeleton_step |
 | T-SIM-0019 | SIMULATION_IDS contains K10 and F04 | fast | pairs/test_simulation.py | test_T_SIM_0019_simulation_ids |

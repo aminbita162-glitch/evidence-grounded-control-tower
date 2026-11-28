@@ -220,14 +220,10 @@ class Simulation:
             outcome = "HOLD"
             reason_codes: list[str] = list(rule_failures)
         else:
-            hold_count = sum(1 for r in rule_results if r.outcome == "HOLD")
             escalate_count = sum(1 for r in rule_results if r.outcome == "ESCALATE")
             if escalate_count:
                 outcome = "ESCALATE"
                 reason_codes = [r.reason_code for r in rule_results if r.outcome == "ESCALATE"]
-            elif hold_count:
-                outcome = "HOLD"
-                reason_codes = [r.reason_code for r in rule_results if r.outcome == "HOLD"]
             else:
                 outcome = "ALLOW"
                 reason_codes = []
