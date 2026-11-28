@@ -903,7 +903,7 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 # T-PHASE-0027 — Phases table loads with 16 entries
 # ---------------------------------------------------------------------------
 # id: T-PHASE-0027
-# title: Phase table loads all registered phases through Phase 17
+# title: Phase table loads all registered phases through Phase 18
 # purpose: Verify the registered sequence and the screening phase metadata.
 # level: fast
 # requirement: P00-T05, Part 6 §6.2
@@ -915,10 +915,10 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 
 @pytest.mark.fast
 def test_phases_table_loads() -> None:
-    """The phase registry covers P01 through P17 in order."""
+    """The phase registry covers P01 through P18 in order."""
     phases = load_phases(REPO_ROOT / "tools" / "gate" / "phases.toml")
-    assert len(phases) == 17
-    for i in range(1, 18):
+    assert len(phases) == 18
+    for i in range(1, 19):
         phase_id = f"P{i:02d}"
         assert phase_id in phases
     assert phases["P01"].name == "Risk management system"
@@ -926,6 +926,10 @@ def test_phases_table_loads() -> None:
     assert phases["P16"].budget_class == "L"
     assert phases["P17"].capabilities == ("K01", "K02", "K13")
     assert phases["P17"].depends_on == ("P16",)
+    assert phases["P18"].name == "Rule change and simulation"
+    assert phases["P18"].budget_class == "M"
+    assert phases["P18"].capabilities == ("K10", "F04")
+    assert phases["P18"].depends_on == ("P17",)
 
 
 # ---------------------------------------------------------------------------

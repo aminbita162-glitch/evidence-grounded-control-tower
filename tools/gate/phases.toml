@@ -106,3 +106,9 @@ name = "Screening, credentials and transit"
 class = "M"
 capabilities = ["K01", "K02", "K13"]
 depends_on = ["P16"]
+
+[phase.P18]
+name = "Rule change and simulation"
+class = "M"
+capabilities = ["K10", "F04"]
+depends_on = ["P17"]
