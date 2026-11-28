@@ -1,0 +1,107 @@
+{
+  "basis": "5.K01 T11 K01-S12",
+  "id": "K01-S12",
+  "inputs": {
+    "countries": [],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [],
+    "parties": [
+      {
+        "country": null,
+        "fact_id": "party-1",
+        "identifier_fragments": [],
+        "identifiers": [],
+        "name": "Qzx",
+        "name_parts": [],
+        "owners": []
+      }
+    ],
+    "synthetic": true,
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "list_overrides": {
+    "SYN-K01-SCREENING": {
+      "entries": [
+        {
+          "aliases": [
+            "Velan Dax"
+          ],
+          "code_end": null,
+          "code_start": null,
+          "countries": [
+            "XZ"
+          ],
+          "delisted": null,
+          "descriptions": [],
+          "entry_id": "SYN-LIST-1",
+          "identifiers": [
+            "SYN-712"
+          ],
+          "kind": "ENTITY",
+          "listed": "2000-01-01",
+          "names": [
+            "Velan"
+          ],
+          "parameters": [],
+          "programme": "SYN-SCREENING",
+          "source_id": "SYN-K01-PACKS",
+          "version_hash": "d6cda82d913e3e47b877ced1ebec9c1b7a09c8c661386ddf304cea8a4c0c743e"
+        },
+        {
+          "aliases": [],
+          "code_end": null,
+          "code_start": null,
+          "countries": [],
+          "delisted": null,
+          "descriptions": [],
+          "entry_id": "SYN-LIST-2",
+          "identifiers": [
+            "SYN-885"
+          ],
+          "kind": "VESSEL",
+          "listed": "2000-01-01",
+          "names": [
+            "Solas"
+          ],
+          "parameters": [],
+          "programme": "SYN-SCREENING",
+          "source_id": "SYN-K01-PACKS",
+          "version_hash": "0c23b65683e7e29e0fdbab43a015f771cc470048c081581bcfb90c7e9ded3be7"
+        },
+        {
+          "aliases": [],
+          "code_end": null,
+          "code_start": null,
+          "countries": [
+            "XQ"
+          ],
+          "delisted": null,
+          "descriptions": [],
+          "entry_id": "SYN-LIST-3",
+          "identifiers": [],
+          "kind": "COUNTRY",
+          "listed": "2000-01-01",
+          "names": [],
+          "parameters": [],
+          "programme": "SYN-SCREENING",
+          "source_id": "SYN-K01-PACKS",
+          "version_hash": "b9533d38082ad5fb0f25a027ac21daa479f0c27a3fd486c31db1d3ed2ff0a9a1"
+        }
+      ],
+      "freshness_limit_days": 7,
+      "label": "SECONDARY",
+      "max_age_months": 1,
+      "pack_id": "SYN-K01-SCREENING",
+      "published": "2000-01-05",
+      "source_id": "SYN-K01-PACKS",
+      "version": "1"
+    }
+  },
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K01.ABSTAIN.LABEL_INSUFFICIENT"
+  ],
+  "source_id": "SRC-SYNTHETIC-K01",
+  "test_id": "T-K01-0012"
+}

@@ -751,6 +751,82 @@
 | T-INT-0062 | Oversized scan is refused before ocr | fast | intake/test_intake.py | test_T_INT_0062_oversized_scan_is_refused_before_ocr |
 | T-INT-0063 | Scan fixture has stable bytes | fast | intake/test_intake.py | test_T_INT_0063_scan_fixture_has_stable_bytes |
 | T-INT-0064 | OCR derives error counts and accepts only complete owner pins | fast | intake/test_intake.py | test_T_INT_0064_ocr_configuration_and_error_totals |
+| T-K01-0001 | Clear party | fast | k01/test_k01_interfaces.py | test_t_k01_0001 |
+| T-K01-0002 | Exact registration match | fast | k01/test_k01_interfaces.py | test_t_k01_0002 |
+| T-K01-0003 | Corroborated strong match | fast | k01/test_k01_interfaces.py | test_t_k01_0003 |
+| T-K01-0004 | Containment review | fast | k01/test_k01_interfaces.py | test_t_k01_0004 |
+| T-K01-0005 | Arabic transliteration | fast | k01/test_k01_interfaces.py | test_t_k01_0005 |
+| T-K01-0006 | Expired list freshness | fast | k01/test_k01_interfaces.py | test_t_k01_0006 |
+| T-K01-0007 | Restricted route country | fast | k01/test_k01_interfaces.py | test_t_k01_0007 |
+| T-K01-0008 | Control parameters absent | fast | k01/test_k01_interfaces.py | test_t_k01_0008 |
+| T-K01-0009 | Look-alike name | fast | k01/test_k01_interfaces.py | test_t_k01_0009 |
+| T-K01-0010 | Untrusted document assertion | fast | k01/test_k01_interfaces.py | test_t_k01_0010 |
+| T-K01-0011 | Viewer access withheld | fast | k01/test_k01_interfaces.py | test_t_k01_0011 |
+| T-K01-0012 | Weak list rejected | fast | k01/test_k01_interfaces.py | test_t_k01_0012 |
+| T-K01-0013 | Delisted party | fast | k01/test_k01_interfaces.py | test_t_k01_0013 |
+| T-K01-0014 | Verified ownership match | fast | k01/test_k01_interfaces.py | test_t_k01_0014 |
+| T-K01-0015 | List update places new hit on Board | fast | k01/test_k01_interfaces.py | test_t_k01_0015 |
+| T-K01-0016 | Prior review hint | fast | k01/test_k01_interfaces.py | test_t_k01_0016 |
+| T-K01-0017 | Minimal ledger evidence | fast | k01/test_k01_interfaces.py | test_t_k01_0017 |
+| T-K01-0018 | Listed token containment | fast | k01/test_k01_interfaces.py | test_t_k01_0018 |
+| T-K01-0019 | Required ownership missing | fast | k01/test_k01_interfaces.py | test_t_k01_0019 |
+| T-K01-0020 | Unproven Arabic recall | fast | k01/test_k01_interfaces.py | test_t_k01_0020 |
+| T-K01-0021 | Bounded transliteration | fast | k01/test_k01_interfaces.py | test_t_k01_0021 |
+| T-K01-0022 | Recorded Arabic recall | fast | k01/test_k01_interfaces.py | test_t_k01_0022 |
+| T-K01-0301 | Cyrillic look-alike | fast | k01/test_k01_interfaces.py | test_t_k01_0301 |
+| T-K01-0302 | Zero-width format character | fast | k01/test_k01_interfaces.py | test_t_k01_0302 |
+| T-K01-0303 | Combining accents | fast | k01/test_k01_interfaces.py | test_t_k01_0303 |
+| T-K01-0304 | Split suffix | fast | k01/test_k01_interfaces.py | test_t_k01_0304 |
+| T-K01-0305 | Bidirectional control | fast | k01/test_k01_interfaces.py | test_t_k01_0305 |
+| T-K01-0306 | Fullwidth form | fast | k01/test_k01_interfaces.py | test_t_k01_0306 |
+| T-K01-0307 | Uppercase spelling | fast | k01/test_k01_interfaces.py | test_t_k01_0307 |
+| T-K01-0308 | Word joiner | fast | k01/test_k01_interfaces.py | test_t_k01_0308 |
+| T-K01-0309 | Name split over two fields | fast | k01/test_k01_interfaces.py | test_t_k01_0309 |
+| T-K01-0310 | Split fields in reverse order | fast | k01/test_k01_interfaces.py | test_t_k01_0310 |
+| T-K01-0311 | Separated punctuation | fast | k01/test_k01_interfaces.py | test_t_k01_0311 |
+| T-K01-0312 | Leading format mark | fast | k01/test_k01_interfaces.py | test_t_k01_0312 |
+| T-K01-0313 | Oversized name | fast | k01/test_k01_interfaces.py | test_t_k01_0313 |
+| T-K01-0314 | Empty name | fast | k01/test_k01_interfaces.py | test_t_k01_0314 |
+| T-K01-0315 | Numeric name | fast | k01/test_k01_interfaces.py | test_t_k01_0315 |
+| T-K01-0316 | Oversized name fragment set | fast | k01/test_k01_interfaces.py | test_t_k01_0316 |
+| T-K01-0317 | Null fragment | fast | k01/test_k01_interfaces.py | test_t_k01_0317 |
+| T-K01-0318 | Empty identifier | fast | k01/test_k01_interfaces.py | test_t_k01_0318 |
+| T-K01-0319 | Invalid identifier fragment | fast | k01/test_k01_interfaces.py | test_t_k01_0319 |
+| T-K01-0320 | Owner missing fact reference | fast | k01/test_k01_interfaces.py | test_t_k01_0320 |
+| T-K01-0321 | Invalid country field | fast | k01/test_k01_interfaces.py | test_t_k01_0321 |
+| T-K01-0322 | Caller supplied decision override | fast | k01/test_k01_interfaces.py | test_t_k01_0322 |
+| T-K01-0323 | Unrecognized list label | fast | k01/test_k01_interfaces.py | test_t_k01_0323 |
+| T-K01-0324 | Malformed list date | fast | k01/test_k01_interfaces.py | test_t_k01_0324 |
+| T-K01-0325 | Invalid freshness | fast | k01/test_k01_interfaces.py | test_t_k01_0325 |
+| T-K01-0326 | Partial list row | fast | k01/test_k01_interfaces.py | test_t_k01_0326 |
+| T-K01-0327 | Duplicate entry identifier match | fast | k01/test_k01_interfaces.py | test_t_k01_0327 |
+| T-K01-0328 | Duplicate fact reference | fast | k01/test_k01_interfaces.py | test_t_k01_0328 |
+| T-K01-0329 | Nonfinite parameter | fast | k01/test_k01_interfaces.py | test_t_k01_0329 |
+| T-K01-0330 | Inconsistent screening bands | fast | k01/test_k01_interfaces.py | test_t_k01_0330 |
+| T-K01-0401 | Replay evidence for case 01 | fast | k01/test_k01_interfaces.py | test_t_k01_0401 |
+| T-K01-0402 | Replay evidence for case 02 | fast | k01/test_k01_interfaces.py | test_t_k01_0402 |
+| T-K01-0403 | Replay evidence for case 03 | fast | k01/test_k01_interfaces.py | test_t_k01_0403 |
+| T-K01-0404 | Replay evidence for case 04 | fast | k01/test_k01_interfaces.py | test_t_k01_0404 |
+| T-K01-0405 | Replay evidence for case 06 | fast | k01/test_k01_interfaces.py | test_t_k01_0405 |
+| T-K01-0406 | Replay evidence for case 07 | fast | k01/test_k01_interfaces.py | test_t_k01_0406 |
+| T-K01-0407 | Replay evidence for case 08 | fast | k01/test_k01_interfaces.py | test_t_k01_0407 |
+| T-K01-0408 | Replay evidence for case 11 | fast | k01/test_k01_interfaces.py | test_t_k01_0408 |
+| T-K01-0409 | Replay evidence for case 14 | fast | k01/test_k01_interfaces.py | test_t_k01_0409 |
+| T-K01-0410 | Replay evidence for case 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0410 |
+| T-K01-0411 | Replay evidence for case 20 | fast | k01/test_k01_interfaces.py | test_t_k01_0411 |
+| T-K01-0412 | Replay evidence for case 22 | fast | k01/test_k01_interfaces.py | test_t_k01_0412 |
+| T-K01-0501 | Screening report for scenario 02 | fast | k01/test_k01_interfaces.py | test_t_k01_0501 |
+| T-K01-0502 | Screening report for scenario 03 | fast | k01/test_k01_interfaces.py | test_t_k01_0502 |
+| T-K01-0503 | Screening report for scenario 04 | fast | k01/test_k01_interfaces.py | test_t_k01_0503 |
+| T-K01-0504 | Screening report for scenario 06 | fast | k01/test_k01_interfaces.py | test_t_k01_0504 |
+| T-K01-0505 | Screening report for scenario 07 | fast | k01/test_k01_interfaces.py | test_t_k01_0505 |
+| T-K01-0506 | Screening report for scenario 08 | fast | k01/test_k01_interfaces.py | test_t_k01_0506 |
+| T-K01-0507 | Screening report for scenario 09 | fast | k01/test_k01_interfaces.py | test_t_k01_0507 |
+| T-K01-0508 | Screening report for scenario 12 | fast | k01/test_k01_interfaces.py | test_t_k01_0508 |
+| T-K01-0509 | Screening report for scenario 14 | fast | k01/test_k01_interfaces.py | test_t_k01_0509 |
+| T-K01-0510 | Screening report for scenario 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0510 |
+| T-K01-0511 | Escaped authorized match view | fast | k01/test_k01_interfaces.py | test_t_k01_0511 |
+| T-K01-0512 | Measured corpus and typed input | fast | k01/test_k01_interfaces.py | test_t_k01_0512 |
 | T-K05-0001 | Interval scenarios | fast | k05/test_valuation.py | test_interval_scenarios |
 | T-K05-0002 | Declared documentary mismatch | fast | k05/test_valuation.py | test_T_K05_0002_declared_documentary_mismatch |
 | T-K05-0006 | Falls back to parent | fast | k05/test_valuation.py | test_T_K05_0006_falls_back_to_parent |

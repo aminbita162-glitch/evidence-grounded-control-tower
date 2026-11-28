@@ -1,0 +1,31 @@
+{
+  "basis": "5.K01 T11 K01-S07",
+  "id": "K01-S07",
+  "inputs": {
+    "countries": [
+      "XQ"
+    ],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [],
+    "parties": [
+      {
+        "country": null,
+        "fact_id": "party-1",
+        "identifier_fragments": [],
+        "identifiers": [],
+        "name": "Qzx",
+        "name_parts": [],
+        "owners": []
+      }
+    ],
+    "synthetic": true,
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "HOLD",
+  "reason_codes": [
+    "K01.HIT.COUNTRY_RESTRICTED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K01",
+  "test_id": "T-K01-0007"
+}

@@ -1,0 +1,274 @@
+{
+  "$defs": {
+    "Channel": {
+      "enum": [
+        "IDENTIFIER",
+        "NAME",
+        "COUNTRY",
+        "GOODS",
+        "OWNERSHIP"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "DecisionValue": {
+      "description": "The four decision values ordered by severity.",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "DecisionValue",
+      "type": "integer"
+    },
+    "Finding": {
+      "properties": {
+        "channel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Channel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "needed_parameters": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Needed Parameters",
+          "type": "array"
+        },
+        "pack_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pack Id"
+        },
+        "pack_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pack Version"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Item": {
+      "properties": {
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "ownership_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ownership Available"
+        },
+        "status": {
+          "$ref": "#/$defs/MatchStatus"
+        },
+        "variants_truncated": {
+          "default": false,
+          "title": "Variants Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fact_id",
+        "status",
+        "findings"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "ListCoverage": {
+      "properties": {
+        "active_count": {
+          "title": "Active Count",
+          "type": "integer"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "entry_count": {
+          "title": "Entry Count",
+          "type": "integer"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "pack_id": {
+          "title": "Pack Id",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "pack_id",
+        "version",
+        "content_hash",
+        "entry_count",
+        "active_count",
+        "issues"
+      ],
+      "title": "ListCoverage",
+      "type": "object"
+    },
+    "MatchStatus": {
+      "enum": [
+        "CLEAR",
+        "REVIEW",
+        "HIT",
+        "UNSCREENED"
+      ],
+      "title": "MatchStatus",
+      "type": "string"
+    },
+    "Reason": {
+      "enum": [
+        "K01.OK.CLEAR",
+        "K01.HIT.IDENTIFIER",
+        "K01.HIT.NAME_CORROBORATED",
+        "K01.HIT.COUNTRY_RESTRICTED",
+        "K01.HIT.GOODS_CONTROLLED",
+        "K01.REVIEW.NAME_ONLY_STRONG",
+        "K01.REVIEW.NAME_UNCERTAIN",
+        "K01.REVIEW.POSSIBLE_CONTROL",
+        "K01.REVIEW.VARIANTS_TRUNCATED",
+        "K01.REVIEW.RECALL_UNPROVEN",
+        "K01.REVIEW.UNVALIDATED_CALIBRATION",
+        "K01.OBS.OWNERSHIP_NOT_SCREENED",
+        "K01.ABSTAIN.LIST_UNAVAILABLE",
+        "K01.ABSTAIN.LIST_STALE",
+        "K01.ABSTAIN.LABEL_INSUFFICIENT",
+        "K01.ABSTAIN.PARTY_MISSING",
+        "K01.ABSTAIN.OWNERSHIP_REQUIRED",
+        "K01.ABSTAIN.TRANSLITERATION_UNSUPPORTED",
+        "K01.ABSTAIN.UPSTREAM"
+      ],
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "calibration_artifact": {
+      "title": "Calibration Artifact",
+      "type": "string"
+    },
+    "calibration_class": {
+      "title": "Calibration Class",
+      "type": "string"
+    },
+    "calibration_hash": {
+      "title": "Calibration Hash",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/DecisionValue"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "lists": {
+      "items": {
+        "$ref": "#/$defs/ListCoverage"
+      },
+      "title": "Lists",
+      "type": "array"
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/Reason"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "decision",
+    "evaluated_at",
+    "items",
+    "lists",
+    "reasons",
+    "synthetic",
+    "calibration_artifact",
+    "calibration_hash",
+    "calibration_class"
+  ],
+  "title": "ScreeningReport",
+  "type": "object"
+}

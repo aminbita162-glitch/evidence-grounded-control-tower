@@ -1,0 +1,18 @@
+{
+  "countries": [],
+  "evaluation_time": "2000-01-07T00:00:00+00:00",
+  "goods": [],
+  "parties": [
+    {
+      "country": null,
+      "fact_id": "party-1",
+      "identifier_fragments": [],
+      "identifiers": [],
+      "name": "Qzx",
+      "name_parts": [],
+      "owners": []
+    }
+  ],
+  "synthetic": true,
+  "upstream_present": true
+}

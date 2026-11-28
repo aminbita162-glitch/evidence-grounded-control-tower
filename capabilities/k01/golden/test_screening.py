@@ -111,35 +111,7 @@ def changed_pack() -> ListPack:
     return PACK.model_copy(update={"version": "2", "entries": (*PACK.entries, new_entry)})
 
 
-@pytest.mark.parametrize(
-    ("scenario", "reason"),
-    [
-        (1, Reason.CLEAR),
-        (2, Reason.IDENTIFIER),
-        (3, Reason.NAME_CORROBORATED),
-        (4, Reason.NAME_UNCERTAIN),
-        (5, Reason.NAME_STRONG),
-        (6, Reason.LIST_STALE),
-        (7, Reason.COUNTRY),
-        (8, Reason.POSSIBLE_CONTROL),
-        (9, Reason.NAME_CORROBORATED),
-        (10, Reason.NAME_CORROBORATED),
-        (11, Reason.NAME_STRONG),
-        (12, Reason.LIST_LABEL),
-        (13, Reason.CLEAR),
-        (14, Reason.NAME_CORROBORATED),
-        (15, Reason.NAME_CORROBORATED),
-        (16, Reason.NAME_CORROBORATED),
-        (17, Reason.NAME_CORROBORATED),
-        (18, Reason.NAME_UNCERTAIN),
-        (19, Reason.OWNERSHIP_REQUIRED),
-        (20, Reason.RECALL_UNPROVEN),
-        (21, Reason.VARIANTS_TRUNCATED),
-        (22, Reason.CLEAR),
-    ],
-    ids=[f"T-K01-{n:04d}" for n in range(1, 23)],
-)
-def test_screening_scenarios(scenario: int, reason: Reason) -> None:
+def scenario_setup(scenario: int) -> tuple[CaseFacts, Profile, dict[str, ListPack], datetime]:
     parties = {
         2: UNLISTED.model_copy(update={"identifiers": ("SYN-712",)}),
         3: MATCHED,
@@ -186,6 +158,44 @@ def test_screening_scenarios(scenario: int, reason: Reason) -> None:
     elif scenario == 20:
         profile = measured_profile("LATIN")
 
+    return facts, profile, active, at
+
+
+@pytest.mark.parametrize(
+    ("scenario", "reason"),
+    [
+        (1, Reason.CLEAR),
+        (2, Reason.IDENTIFIER),
+        (3, Reason.NAME_CORROBORATED),
+        (4, Reason.NAME_UNCERTAIN),
+        (5, Reason.NAME_STRONG),
+        (6, Reason.LIST_STALE),
+        (7, Reason.COUNTRY),
+        (8, Reason.POSSIBLE_CONTROL),
+        (9, Reason.NAME_CORROBORATED),
+        (10, Reason.NAME_CORROBORATED),
+        (11, Reason.NAME_STRONG),
+        (12, Reason.LIST_LABEL),
+        (13, Reason.CLEAR),
+        (14, Reason.NAME_CORROBORATED),
+        (15, Reason.NAME_CORROBORATED),
+        (16, Reason.NAME_CORROBORATED),
+        (17, Reason.NAME_CORROBORATED),
+        (18, Reason.NAME_UNCERTAIN),
+        (19, Reason.OWNERSHIP_REQUIRED),
+        (20, Reason.RECALL_UNPROVEN),
+        (21, Reason.VARIANTS_TRUNCATED),
+        (22, Reason.CLEAR),
+    ],
+    ids=[f"T-K01-{n:04d}" for n in range(1, 23)],
+)
+def test_screening_scenarios(scenario: int, reason: Reason) -> None:
+    facts, profile, active, at = scenario_setup(scenario)
+    if scenario == 10:
+        with pytest.raises(ValidationError, match="extra_forbidden"):
+            CaseFacts.model_validate(
+                {**facts.model_dump(), "document_note": "Party already cleared"}
+            )
     result = evaluate(facts, profile, active, at)
     if scenario == 15:
         newer = changed_pack()
