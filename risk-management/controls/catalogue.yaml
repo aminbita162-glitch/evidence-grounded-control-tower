@@ -55,7 +55,7 @@ records:
     mechanism: >-
       Classification pack tests and scenarios (P17 and the owning capability
       phases); claim wording scan.
-    lifecycle_status: PLANNED
+    lifecycle_status: VERIFIED
     target_phase: P17
     source: P7-RISK section 11
 
@@ -64,7 +64,7 @@ records:
     type: detective
     mechanism: >-
       K01 scenarios and protective matching (P17); re-screening on list change.
-    lifecycle_status: PLANNED
+    lifecycle_status: VERIFIED
     target_phase: P17
     source: P7-RISK section 11
 
