@@ -1,0 +1,37 @@
+{
+  "basis": "5.K02 T11 K02-S02",
+  "id": "K02-S02",
+  "inputs": {
+    "case_id": "case-1",
+    "clearance": "2000-01-15",
+    "credentials": [],
+    "declarant": "Meru",
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [
+      {
+        "category": "SYN-CONTROLLED",
+        "code": null,
+        "fact_id": "good-1",
+        "quantity": {
+          "amount": "4",
+          "unit": "each"
+        },
+        "value": null
+      }
+    ],
+    "importer": "Meru LLC",
+    "other_needs": [],
+    "regime": "SYN-ORDINARY",
+    "route": "SYN-QX",
+    "synthetic": true,
+    "tenant_id": "tenant-1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "HOLD",
+  "reason_codes": [
+    "K02.MISSING.REQUIRED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K02",
+  "test_id": "T-K02-0002"
+}

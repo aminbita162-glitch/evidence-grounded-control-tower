@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "Check": {
+      "properties": {
+        "authorization_fact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Fact Id"
+        },
+        "authorization_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Number"
+        },
+        "available": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available"
+        },
+        "competing_cases": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Competing Cases",
+          "type": "array"
+        },
+        "credential_fact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Fact Id"
+        },
+        "credential_kind": {
+          "title": "Credential Kind",
+          "type": "string"
+        },
+        "credential_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Number"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        },
+        "good_fact_id": {
+          "title": "Good Fact Id",
+          "type": "string"
+        },
+        "issued": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issued"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "good_fact_id",
+        "rule_ids",
+        "credential_kind",
+        "reasons"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "DecisionValue": {
+      "description": "The four decision values ordered by severity.",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "DecisionValue",
+      "type": "integer"
+    },
+    "Reason": {
+      "enum": [
+        "K02.OK.ALL_VALID",
+        "K02.OBS.EXPIRING_SOON",
+        "K02.OBS.QUANTITY_SHARED",
+        "K02.MISSING.REQUIRED",
+        "K02.EXPIRED.BEFORE_REQUIRED_DATE",
+        "K02.SCOPE.GOODS_NOT_COVERED",
+        "K02.SCOPE.QUANTITY_EXCEEDED",
+        "K02.STATUS.NOT_ACTIVE",
+        "K02.HOLDER.MISMATCH",
+        "K02.HOLDER.AUTHORIZATION_INVALID",
+        "K02.RULE.CONFLICT",
+        "K02.ABSTAIN.REQUIREMENTS_UNAVAILABLE",
+        "K02.ABSTAIN.DATE_UNKNOWN",
+        "K02.ABSTAIN.FACT_NOT_VERIFIED",
+        "K02.ABSTAIN.UPSTREAM",
+        "K02.ABSTAIN.LABEL_INSUFFICIENT"
+      ],
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "decision": {
+      "$ref": "#/$defs/DecisionValue"
+    },
+    "evaluated_at": {
+      "format": "date-time",
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "pack_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pack Id"
+    },
+    "pack_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pack Version"
+    },
+    "planned_clearance": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Planned Clearance"
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/Reason"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "decision",
+    "evaluated_at",
+    "planned_clearance",
+    "pack_id",
+    "pack_version",
+    "checks",
+    "reasons",
+    "synthetic"
+  ],
+  "title": "CredentialReport",
+  "type": "object"
+}

@@ -1,0 +1,393 @@
+{
+  "$defs": {
+    "Amount": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Basis": {
+      "enum": [
+        "QUANTITY",
+        "VALUE"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "Code": {
+      "pattern": "^[0-9]{2,12}$",
+      "type": "string"
+    },
+    "Credential": {
+      "additionalProperties": false,
+      "properties": {
+        "expires": {
+          "format": "date",
+          "title": "Expires",
+          "type": "string"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "holder": {
+          "$ref": "#/$defs/Text"
+        },
+        "issued": {
+          "format": "date",
+          "title": "Issued",
+          "type": "string"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Text"
+        },
+        "kind": {
+          "$ref": "#/$defs/Text"
+        },
+        "label": {
+          "$ref": "#/$defs/Text",
+          "default": "DERIVED"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "number": {
+          "$ref": "#/$defs/Text"
+        },
+        "representative": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "verified": {
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fact_id",
+        "kind",
+        "number",
+        "issuer",
+        "holder",
+        "issued",
+        "expires",
+        "status",
+        "scope",
+        "verified"
+      ],
+      "title": "Credential",
+      "type": "object"
+    },
+    "Goods": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Text"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Code"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Need"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Need"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "fact_id",
+        "category"
+      ],
+      "title": "Goods",
+      "type": "object"
+    },
+    "Limit": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/Basis"
+        },
+        "maximum": {
+          "$ref": "#/$defs/Amount"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        },
+        "used": {
+          "$ref": "#/$defs/Amount",
+          "default": "0"
+        }
+      },
+      "required": [
+        "basis",
+        "maximum",
+        "unit"
+      ],
+      "title": "Limit",
+      "type": "object"
+    },
+    "Need": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "title": "Need",
+      "type": "object"
+    },
+    "PlannedUse": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "case_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "credential_fact_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "open": {
+          "title": "Open",
+          "type": "boolean"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Text"
+        },
+        "unit": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "case_id",
+        "credential_fact_id",
+        "amount",
+        "unit",
+        "open"
+      ],
+      "title": "PlannedUse",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "prefixes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "title": "Prefixes",
+          "type": "array"
+        },
+        "regimes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "title": "Regimes",
+          "type": "array"
+        },
+        "routes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Text"
+          },
+          "title": "Routes",
+          "type": "array"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Text": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "$ref": "#/$defs/Text"
+    },
+    "clearance": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clearance"
+    },
+    "credentials": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Credential"
+      },
+      "title": "Credentials",
+      "type": "array"
+    },
+    "declarant": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "goods": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Goods"
+      },
+      "title": "Goods",
+      "type": "array"
+    },
+    "importer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "other_needs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PlannedUse"
+      },
+      "title": "Other Needs",
+      "type": "array"
+    },
+    "regime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "route": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Text"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "tenant_id": {
+      "$ref": "#/$defs/Text"
+    },
+    "upstream_present": {
+      "title": "Upstream Present",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "case_id",
+    "upstream_present"
+  ],
+  "title": "CaseFacts",
+  "type": "object"
+}

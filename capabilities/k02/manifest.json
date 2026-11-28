@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K02",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "Credential Sentinel",
+  "version": "1.0.0"
+}

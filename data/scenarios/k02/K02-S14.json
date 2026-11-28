@@ -1,0 +1,87 @@
+{
+  "basis": "5.K02 T11 K02-S14",
+  "id": "K02-S14",
+  "inputs": {
+    "case_id": "case-1",
+    "clearance": "2000-01-15",
+    "credentials": [
+      {
+        "expires": "2000-04-01",
+        "fact_id": "permit-1",
+        "holder": "Meru",
+        "issued": "2000-01-07",
+        "issuer": "SYN-ISSUER",
+        "kind": "SYN-PERMIT",
+        "label": "DERIVED",
+        "limit": {
+          "basis": "QUANTITY",
+          "maximum": "10",
+          "unit": "each",
+          "used": "0"
+        },
+        "number": "SYN-123",
+        "representative": null,
+        "scope": {
+          "categories": [
+            "SYN-CONTROLLED"
+          ],
+          "prefixes": [],
+          "regimes": [],
+          "routes": []
+        },
+        "status": "ACTIVE",
+        "verified": true
+      },
+      {
+        "expires": "2000-01-14",
+        "fact_id": "authorization-1",
+        "holder": "Meru",
+        "issued": "2000-01-07",
+        "issuer": "SYN-ISSUER",
+        "kind": "AUTHORIZATION",
+        "label": "DERIVED",
+        "limit": null,
+        "number": "SYN-AUTH-1",
+        "representative": "SYN Broker",
+        "scope": {
+          "categories": [
+            "SYN-CONTROLLED"
+          ],
+          "prefixes": [],
+          "regimes": [],
+          "routes": []
+        },
+        "status": "ACTIVE",
+        "verified": true
+      }
+    ],
+    "declarant": "SYN Broker",
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods": [
+      {
+        "category": "SYN-CONTROLLED",
+        "code": null,
+        "fact_id": "good-1",
+        "quantity": {
+          "amount": "4",
+          "unit": "each"
+        },
+        "value": null
+      }
+    ],
+    "importer": "Meru LLC",
+    "other_needs": [],
+    "regime": "SYN-ORDINARY",
+    "route": "SYN-QX",
+    "synthetic": true,
+    "tenant_id": "tenant-1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "K02.HOLDER.AUTHORIZATION_INVALID"
+  ],
+  "source_id": "SRC-SYNTHETIC-K02",
+  "test_id": "T-K02-0014"
+}

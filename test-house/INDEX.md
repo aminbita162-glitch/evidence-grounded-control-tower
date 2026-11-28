@@ -827,6 +827,79 @@
 | T-K01-0510 | Screening report for scenario 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0510 |
 | T-K01-0511 | Escaped authorized match view | fast | k01/test_k01_interfaces.py | test_t_k01_0511 |
 | T-K01-0512 | Measured corpus and typed input | fast | k01/test_k01_interfaces.py | test_t_k01_0512 |
+| T-K02-0001 | Valid permit | fast | k02/test_k02_interfaces.py | test_t_k02_0001 |
+| T-K02-0002 | Required permit missing | fast | k02/test_k02_interfaces.py | test_t_k02_0002 |
+| T-K02-0003 | Permit expires before clearance | fast | k02/test_k02_interfaces.py | test_t_k02_0003 |
+| T-K02-0004 | Inclusive expiry date | fast | k02/test_k02_interfaces.py | test_t_k02_0004 |
+| T-K02-0005 | Goods outside scope | fast | k02/test_k02_interfaces.py | test_t_k02_0005 |
+| T-K02-0006 | Insufficient remaining quantity | fast | k02/test_k02_interfaces.py | test_t_k02_0006 |
+| T-K02-0007 | Suspended permit | fast | k02/test_k02_interfaces.py | test_t_k02_0007 |
+| T-K02-0008 | Mismatched holder | fast | k02/test_k02_interfaces.py | test_t_k02_0008 |
+| T-K02-0009 | Unknown clearance date | fast | k02/test_k02_interfaces.py | test_t_k02_0009 |
+| T-K02-0010 | Expiry warning | fast | k02/test_k02_interfaces.py | test_t_k02_0010 |
+| T-K02-0011 | Unverified renewal ignored | fast | k02/test_k02_interfaces.py | test_t_k02_0011 |
+| T-K02-0012 | Register of 200 credentials | fast | k02/test_k02_interfaces.py | test_t_k02_0012 |
+| T-K02-0013 | Verified direct representation | fast | k02/test_k02_interfaces.py | test_t_k02_0013 |
+| T-K02-0014 | Expired authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0014 |
+| T-K02-0015 | Shared quantity observation | fast | k02/test_k02_interfaces.py | test_t_k02_0015 |
+| T-K02-0101 | All requirements satisfied | fast | k02/test_k02_interfaces.py | test_t_k02_0101 |
+| T-K02-0102 | Expiring soon observation | fast | k02/test_k02_interfaces.py | test_t_k02_0102 |
+| T-K02-0103 | Shared quantity observation | fast | k02/test_k02_interfaces.py | test_t_k02_0103 |
+| T-K02-0104 | Missing credential | fast | k02/test_k02_interfaces.py | test_t_k02_0104 |
+| T-K02-0105 | Invalid dates | fast | k02/test_k02_interfaces.py | test_t_k02_0105 |
+| T-K02-0106 | Outside permitted scope | fast | k02/test_k02_interfaces.py | test_t_k02_0106 |
+| T-K02-0107 | Capacity exceeded | fast | k02/test_k02_interfaces.py | test_t_k02_0107 |
+| T-K02-0108 | Inactive credential | fast | k02/test_k02_interfaces.py | test_t_k02_0108 |
+| T-K02-0109 | Wrong holder | fast | k02/test_k02_interfaces.py | test_t_k02_0109 |
+| T-K02-0110 | Invalid direct authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0110 |
+| T-K02-0111 | Conflicting requirements | fast | k02/test_k02_interfaces.py | test_t_k02_0111 |
+| T-K02-0112 | Rule pack unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0112 |
+| T-K02-0113 | Clearance unknown | fast | k02/test_k02_interfaces.py | test_t_k02_0113 |
+| T-K02-0114 | Missing verified input | fast | k02/test_k02_interfaces.py | test_t_k02_0114 |
+| T-K02-0115 | Intake unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0115 |
+| T-K02-0116 | Insufficient rule label | fast | k02/test_k02_interfaces.py | test_t_k02_0116 |
+| T-K02-0301 | Expiry precedes issue | fast | k02/test_k02_interfaces.py | test_t_k02_0301 |
+| T-K02-0302 | Issue date in the future | fast | k02/test_k02_interfaces.py | test_t_k02_0302 |
+| T-K02-0303 | Duplicate credential | fast | k02/test_k02_interfaces.py | test_t_k02_0303 |
+| T-K02-0304 | Look-alike holder | fast | k02/test_k02_interfaces.py | test_t_k02_0304 |
+| T-K02-0305 | Authorization loop | fast | k02/test_k02_interfaces.py | test_t_k02_0305 |
+| T-K02-0306 | Unverified direct authorization | fast | k02/test_k02_interfaces.py | test_t_k02_0306 |
+| T-K02-0307 | Revoked credential | fast | k02/test_k02_interfaces.py | test_t_k02_0307 |
+| T-K02-0308 | Wrong route | fast | k02/test_k02_interfaces.py | test_t_k02_0308 |
+| T-K02-0309 | Missing issuer | fast | k02/test_k02_interfaces.py | test_t_k02_0309 |
+| T-K02-0310 | Negative usage | fast | k02/test_k02_interfaces.py | test_t_k02_0310 |
+| T-K02-0311 | Nonfinite capacity | fast | k02/test_k02_interfaces.py | test_t_k02_0311 |
+| T-K02-0312 | Consumption exceeds capacity | fast | k02/test_k02_interfaces.py | test_t_k02_0312 |
+| T-K02-0313 | Value basis unavailable | fast | k02/test_k02_interfaces.py | test_t_k02_0313 |
+| T-K02-0314 | Representation disallowed | fast | k02/test_k02_interfaces.py | test_t_k02_0314 |
+| T-K02-0315 | Foreign tenant need | fast | k02/test_k02_interfaces.py | test_t_k02_0315 |
+| T-K02-0316 | Current case need counted once | fast | k02/test_k02_interfaces.py | test_t_k02_0316 |
+| T-K02-0317 | Closed case ignored | fast | k02/test_k02_interfaces.py | test_t_k02_0317 |
+| T-K02-0318 | Duplicate goods facts | fast | k02/test_k02_interfaces.py | test_t_k02_0318 |
+| T-K02-0319 | Weak credential label | fast | k02/test_k02_interfaces.py | test_t_k02_0319 |
+| T-K02-0320 | Mismatched quantity unit | fast | k02/test_k02_interfaces.py | test_t_k02_0320 |
+| T-K02-0401 | Credential commitment for scenario 01 | fast | k02/test_k02_interfaces.py | test_t_k02_0401 |
+| T-K02-0402 | Credential commitment for scenario 02 | fast | k02/test_k02_interfaces.py | test_t_k02_0402 |
+| T-K02-0403 | Credential commitment for scenario 03 | fast | k02/test_k02_interfaces.py | test_t_k02_0403 |
+| T-K02-0404 | Credential commitment for scenario 04 | fast | k02/test_k02_interfaces.py | test_t_k02_0404 |
+| T-K02-0405 | Credential commitment for scenario 05 | fast | k02/test_k02_interfaces.py | test_t_k02_0405 |
+| T-K02-0406 | Credential commitment for scenario 06 | fast | k02/test_k02_interfaces.py | test_t_k02_0406 |
+| T-K02-0407 | Credential commitment for scenario 07 | fast | k02/test_k02_interfaces.py | test_t_k02_0407 |
+| T-K02-0408 | Credential commitment for scenario 08 | fast | k02/test_k02_interfaces.py | test_t_k02_0408 |
+| T-K02-0409 | Credential commitment for scenario 09 | fast | k02/test_k02_interfaces.py | test_t_k02_0409 |
+| T-K02-0410 | Credential commitment for scenario 10 | fast | k02/test_k02_interfaces.py | test_t_k02_0410 |
+| T-K02-0501 | Credential view for scenario 01 | fast | k02/test_k02_interfaces.py | test_t_k02_0501 |
+| T-K02-0502 | Credential view for scenario 02 | fast | k02/test_k02_interfaces.py | test_t_k02_0502 |
+| T-K02-0503 | Credential view for scenario 03 | fast | k02/test_k02_interfaces.py | test_t_k02_0503 |
+| T-K02-0504 | Credential view for scenario 04 | fast | k02/test_k02_interfaces.py | test_t_k02_0504 |
+| T-K02-0505 | Credential view for scenario 05 | fast | k02/test_k02_interfaces.py | test_t_k02_0505 |
+| T-K02-0506 | Credential view for scenario 06 | fast | k02/test_k02_interfaces.py | test_t_k02_0506 |
+| T-K02-0507 | Credential view for scenario 07 | fast | k02/test_k02_interfaces.py | test_t_k02_0507 |
+| T-K02-0508 | Credential view for scenario 08 | fast | k02/test_k02_interfaces.py | test_t_k02_0508 |
+| T-K02-0509 | Both watch horizons | fast | k02/test_k02_interfaces.py | test_t_k02_0509 |
+| T-K02-0510 | Scheduled watch idempotency | fast | k02/test_k02_interfaces.py | test_t_k02_0510 |
+| T-K02-0511 | Escaped validity bar | fast | k02/test_k02_interfaces.py | test_t_k02_0511 |
+| T-K02-0512 | Typed input and authorization evidence | fast | k02/test_k02_interfaces.py | test_t_k02_0512 |
 | T-K05-0001 | Interval scenarios | fast | k05/test_valuation.py | test_interval_scenarios |
 | T-K05-0002 | Declared documentary mismatch | fast | k05/test_valuation.py | test_T_K05_0002_declared_documentary_mismatch |
 | T-K05-0006 | Falls back to parent | fast | k05/test_valuation.py | test_T_K05_0006_falls_back_to_parent |
