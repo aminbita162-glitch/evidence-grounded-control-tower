@@ -985,6 +985,87 @@
 | T-K09-0403 | Coverage and erasure | fast | k09/test_shield.py | test_T_K09_0403_coverage_and_erasure |
 | T-K09-0404 | PostgreSQL fingerprint lookup and cascade respect tenancy | slow | k09/test_fingerprint_store.py | test_T_K09_0404_postgres_fingerprint_joins_and_erasure |
 | T-K09-0405 | Approved amendments and closed cases retain their boundaries | fast | k09/test_shield.py | test_T_K09_0405_amendment_and_closed_results |
+| T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
+| T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
+| T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |
+| T-K13-0004 | Inclusive validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0004 |
+| T-K13-0005 | Office pair excluded | fast | k13/test_k13_interfaces.py | test_t_k13_0005 |
+| T-K13-0006 | Prohibited goods range | fast | k13/test_k13_interfaces.py | test_t_k13_0006 |
+| T-K13-0007 | Excess transit duration | fast | k13/test_k13_interfaces.py | test_t_k13_0007 |
+| T-K13-0008 | Seal mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0008 |
+| T-K13-0009 | Guarantee currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0009 |
+| T-K13-0010 | Transit document missing | fast | k13/test_k13_interfaces.py | test_t_k13_0010 |
+| T-K13-0011 | Date-only facts with hour limit | fast | k13/test_k13_interfaces.py | test_t_k13_0011 |
+| T-K13-0012 | Unverified waiver ignored | fast | k13/test_k13_interfaces.py | test_t_k13_0012 |
+| T-K13-0013 | Excess bonded storage | fast | k13/test_k13_interfaces.py | test_t_k13_0013 |
+| T-K13-0014 | Look-alike seal number | fast | k13/test_k13_interfaces.py | test_t_k13_0014 |
+| T-K13-0015 | Ordinary clearance | fast | k13/test_k13_interfaces.py | test_t_k13_0015 |
+| T-K13-0016 | Unverified movement type | fast | k13/test_k13_interfaces.py | test_t_k13_0016 |
+| T-K13-0017 | Formula operand currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0017 |
+| T-K13-0101 | All conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0101 |
+| T-K13-0102 | Movement checks do not apply | fast | k13/test_k13_interfaces.py | test_t_k13_0102 |
+| T-K13-0103 | Missing document | fast | k13/test_k13_interfaces.py | test_t_k13_0103 |
+| T-K13-0104 | Unpermitted office pair | fast | k13/test_k13_interfaces.py | test_t_k13_0104 |
+| T-K13-0105 | Unpermitted route point | fast | k13/test_k13_interfaces.py | test_t_k13_0105 |
+| T-K13-0106 | Prohibited goods | fast | k13/test_k13_interfaces.py | test_t_k13_0106 |
+| T-K13-0107 | Transit duration exceeded | fast | k13/test_k13_interfaces.py | test_t_k13_0107 |
+| T-K13-0108 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0108 |
+| T-K13-0109 | Invalid guarantee period | fast | k13/test_k13_interfaces.py | test_t_k13_0109 |
+| T-K13-0110 | Missing guarantee scope | fast | k13/test_k13_interfaces.py | test_t_k13_0110 |
+| T-K13-0111 | Currency review | fast | k13/test_k13_interfaces.py | test_t_k13_0111 |
+| T-K13-0112 | Seals differ | fast | k13/test_k13_interfaces.py | test_t_k13_0112 |
+| T-K13-0113 | Bonded storage exceeded | fast | k13/test_k13_interfaces.py | test_t_k13_0113 |
+| T-K13-0114 | Unpermitted bonded exit | fast | k13/test_k13_interfaces.py | test_t_k13_0114 |
+| T-K13-0115 | Authorization conflict | fast | k13/test_k13_interfaces.py | test_t_k13_0115 |
+| T-K13-0116 | Conflicting movement rules | fast | k13/test_k13_interfaces.py | test_t_k13_0116 |
+| T-K13-0117 | Movement rules unavailable | fast | k13/test_k13_interfaces.py | test_t_k13_0117 |
+| T-K13-0118 | Movement unknown | fast | k13/test_k13_interfaces.py | test_t_k13_0118 |
+| T-K13-0119 | Insufficient time precision | fast | k13/test_k13_interfaces.py | test_t_k13_0119 |
+| T-K13-0120 | Unverified fact | fast | k13/test_k13_interfaces.py | test_t_k13_0120 |
+| T-K13-0121 | Canonical intake unavailable | fast | k13/test_k13_interfaces.py | test_t_k13_0121 |
+| T-K13-0122 | Weak movement rule label | fast | k13/test_k13_interfaces.py | test_t_k13_0122 |
+| T-K13-0301 | Negative guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0301 |
+| T-K13-0302 | Reversed guarantee interval | fast | k13/test_k13_interfaces.py | test_t_k13_0302 |
+| T-K13-0303 | Duplicate declared seal | fast | k13/test_k13_interfaces.py | test_t_k13_0303 |
+| T-K13-0304 | Duplicate recorded seal | fast | k13/test_k13_interfaces.py | test_t_k13_0304 |
+| T-K13-0305 | Look-alike seal | fast | k13/test_k13_interfaces.py | test_t_k13_0305 |
+| T-K13-0306 | Container count mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0306 |
+| T-K13-0307 | Missing seals | fast | k13/test_k13_interfaces.py | test_t_k13_0307 |
+| T-K13-0308 | Nonfinite guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0308 |
+| T-K13-0309 | Malformed currency | fast | k13/test_k13_interfaces.py | test_t_k13_0309 |
+| T-K13-0310 | Excess input precision | fast | k13/test_k13_interfaces.py | test_t_k13_0310 |
+| T-K13-0311 | Unqualified arrival time | fast | k13/test_k13_interfaces.py | test_t_k13_0311 |
+| T-K13-0312 | Negative time limit | fast | k13/test_k13_interfaces.py | test_t_k13_0312 |
+| T-K13-0313 | Repeated formula operand | fast | k13/test_k13_interfaces.py | test_t_k13_0313 |
+| T-K13-0314 | Reversed movement chronology | fast | k13/test_k13_interfaces.py | test_t_k13_0314 |
+| T-K13-0315 | Missing guarantee scope | fast | k13/test_k13_interfaces.py | test_t_k13_0315 |
+| T-K13-0316 | Missing formula operand | fast | k13/test_k13_interfaces.py | test_t_k13_0316 |
+| T-K13-0317 | Second operand currency mismatch | fast | k13/test_k13_interfaces.py | test_t_k13_0317 |
+| T-K13-0318 | Look-alike authorization number | fast | k13/test_k13_interfaces.py | test_t_k13_0318 |
+| T-K13-0319 | Missing held authorization | fast | k13/test_k13_interfaces.py | test_t_k13_0319 |
+| T-K13-0320 | Ordinary movement lacks citation | fast | k13/test_k13_interfaces.py | test_t_k13_0320 |
+| T-K13-0401 | Movement replay sample 01 | fast | k13/test_k13_interfaces.py | test_t_k13_0401 |
+| T-K13-0402 | Movement replay sample 02 | fast | k13/test_k13_interfaces.py | test_t_k13_0402 |
+| T-K13-0403 | Movement replay sample 03 | fast | k13/test_k13_interfaces.py | test_t_k13_0403 |
+| T-K13-0404 | Movement replay sample 04 | fast | k13/test_k13_interfaces.py | test_t_k13_0404 |
+| T-K13-0405 | Movement replay sample 05 | fast | k13/test_k13_interfaces.py | test_t_k13_0405 |
+| T-K13-0406 | Movement replay sample 06 | fast | k13/test_k13_interfaces.py | test_t_k13_0406 |
+| T-K13-0407 | Movement replay sample 07 | fast | k13/test_k13_interfaces.py | test_t_k13_0407 |
+| T-K13-0408 | Movement replay sample 08 | fast | k13/test_k13_interfaces.py | test_t_k13_0408 |
+| T-K13-0409 | Movement replay sample 09 | fast | k13/test_k13_interfaces.py | test_t_k13_0409 |
+| T-K13-0410 | Movement replay sample 10 | fast | k13/test_k13_interfaces.py | test_t_k13_0410 |
+| T-K13-0501 | Checklist view sample 01 | fast | k13/test_k13_interfaces.py | test_t_k13_0501 |
+| T-K13-0502 | Checklist view sample 02 | fast | k13/test_k13_interfaces.py | test_t_k13_0502 |
+| T-K13-0503 | Checklist view sample 03 | fast | k13/test_k13_interfaces.py | test_t_k13_0503 |
+| T-K13-0504 | Checklist view sample 04 | fast | k13/test_k13_interfaces.py | test_t_k13_0504 |
+| T-K13-0505 | Checklist view sample 05 | fast | k13/test_k13_interfaces.py | test_t_k13_0505 |
+| T-K13-0506 | Checklist view sample 06 | fast | k13/test_k13_interfaces.py | test_t_k13_0506 |
+| T-K13-0507 | Checklist view sample 07 | fast | k13/test_k13_interfaces.py | test_t_k13_0507 |
+| T-K13-0508 | Checklist view sample 08 | fast | k13/test_k13_interfaces.py | test_t_k13_0508 |
+| T-K13-0509 | Checklist view sample 09 | fast | k13/test_k13_interfaces.py | test_t_k13_0509 |
+| T-K13-0510 | Step-by-step guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0510 |
+| T-K13-0511 | Escaped evidence references | fast | k13/test_k13_interfaces.py | test_t_k13_0511 |
+| T-K13-0512 | Ordinary clearance consumes no rules | fast | k13/test_k13_interfaces.py | test_t_k13_0512 |
 | T-K14-0001 | K14-S01 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0001_golden_scenario |
 | T-K14-0002 | K14-S02 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0002_golden_scenario |
 | T-K14-0003 | K14-S03 golden scenario | fast | k14/test_bilingual.py | test_T_K14_0003_golden_scenario |

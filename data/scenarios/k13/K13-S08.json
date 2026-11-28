@@ -1,0 +1,102 @@
+{
+  "basis": "5.K13 T11 K13-S08",
+  "id": "K13-S08",
+  "inputs": {
+    "arrival": {
+      "day": "2000-01-08",
+      "fact_id": "arr-1",
+      "instant": "2000-01-08T00:00:00Z"
+    },
+    "authorizations": [
+      {
+        "fact_id": "credential-1",
+        "holder": "SYN Carrier",
+        "kind": "CARRIER",
+        "number": "SYN-T-1",
+        "verified": true
+      }
+    ],
+    "carrier": "SYN Carrier",
+    "carrier_authorization": "SYN-T-1",
+    "citations": {},
+    "container_seals": [
+      "SYN-SEAL-1"
+    ],
+    "containers": [
+      "SYN-CONTAINER-1"
+    ],
+    "departure": {
+      "day": "2000-01-07",
+      "fact_id": "dep-1",
+      "instant": "2000-01-07T00:00:00Z"
+    },
+    "destination": "SYN-DESTINATION",
+    "document_seals": [
+      "SYN-SEAL-2"
+    ],
+    "documents": [
+      {
+        "fact_id": "doc-transit-1",
+        "kind": "TRANSIT_DOCUMENT",
+        "verified": true
+      },
+      {
+        "fact_id": "doc-guarantee-1",
+        "kind": "GUARANTEE_DOCUMENT",
+        "verified": true
+      }
+    ],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "goods_codes": [
+      "101010"
+    ],
+    "guarantee": {
+      "amount": "25",
+      "currency": "USD",
+      "fact_id": "guarantee-1",
+      "guarantor": "SYN Guarantor",
+      "number": "SYN-G-1",
+      "scope": "SYN Transit",
+      "valid_from": "2000-01-07",
+      "valid_until": "2000-01-09"
+    },
+    "movement": "TRANSIT",
+    "movement_fact_id": "movement-1",
+    "movement_verified": true,
+    "operands": [
+      {
+        "amount": "100",
+        "currency": "USD",
+        "fact_id": "value-1",
+        "key": "declared_value",
+        "label": "DERIVED",
+        "verified": true
+      },
+      {
+        "amount": "5",
+        "currency": "USD",
+        "fact_id": "duty-1",
+        "key": "duty",
+        "label": "DERIVED",
+        "verified": true
+      }
+    ],
+    "origin": "SYN-ORIGIN",
+    "planned_exit": null,
+    "route_points": [
+      "SYN-POINT"
+    ],
+    "synthetic": true,
+    "unverified": [],
+    "upstream_present": true,
+    "warehouse_authorization": null,
+    "warehouse_holder": null
+  },
+  "label": "SYNTHETIC",
+  "outcome": "HOLD",
+  "reason_codes": [
+    "K13.SEAL.MISMATCH"
+  ],
+  "source_id": "SRC-SYNTHETIC-K13",
+  "test_id": "T-K13-0008"
+}
