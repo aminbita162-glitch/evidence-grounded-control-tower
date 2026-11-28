@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/f04/schemas/input.json",
+  "title": "F04Input",
+  "type": "object",
+  "properties": {
+    "shock": {
+      "type": "object"
+    },
+    "cases": {
+      "type": "array"
+    },
+    "facts": {
+      "type": "object"
+    },
+    "evaluation_time": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shock",
+    "cases",
+    "facts",
+    "evaluation_time"
+  ],
+  "additionalProperties": false
+}

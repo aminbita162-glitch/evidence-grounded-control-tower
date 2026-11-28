@@ -1,0 +1,29 @@
+{
+  "basis": "5.F04 T11 F04-S07",
+  "id": "F04-S07",
+  "inputs": {
+    "shock": {
+      "kind": "FACT_OVERRIDE"
+    },
+    "cases": [
+      {
+        "case_id": "SYN-CASE-7",
+        "tenant_id": "SYN-TEN-0001"
+      }
+    ],
+    "facts": {
+      "SYN-CASE-7": [
+        {
+          "key": "status",
+          "value": "ok",
+          "status": "VERIFIED",
+          "label": "SYNTHETIC"
+        }
+      ]
+    },
+    "evaluation_time": "2026-06-15T00:00:00+00:00"
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-F04",
+  "test_id": "T-F04-0007"
+}
