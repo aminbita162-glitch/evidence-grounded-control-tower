@@ -2024,6 +2024,22 @@
 | T-RUL-0098 | pack check prints the label ceiling | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0098_check_prints_ceiling |
 | T-RUL-0099 | pack provenance includes source ids | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0099_provenance_includes_sources |
 | T-RUL-0100 | pack diff with version change exits 0 | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0100_diff_with_version_change |
+| T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
+| T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
+| T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |
+| T-SCR-0004 | Credential and movement numbers agree | fast | pairs/test_compliance.py | test_t_scr_0004 |
+| T-SCR-0005 | Document differs from held authorization | fast | pairs/test_compliance.py | test_t_scr_0005 |
+| T-SCR-0006 | Expired authorization withheld | fast | pairs/test_compliance.py | test_t_scr_0006 |
+| T-SCR-0007 | Ordinary clearance completes the walking skeleton | fast | pairs/test_compliance.py | test_t_scr_0007 |
+| T-SCR-0008 | Intake serialization and route facts | fast | pairs/test_compliance.py | test_t_scr_0008 |
+| T-SCR-0009 | Idempotency and stale credentials | fast | pairs/test_compliance.py | test_t_scr_0009 |
+| T-SCR-0010 | Private screening panel is audited | fast | pairs/test_compliance.py | test_t_scr_0010 |
+| T-SCR-0011 | Foreign tenant receives no case data | fast | pairs/test_compliance.py | test_t_scr_0011 |
+| T-SCR-0012 | Scheduled watch appears through its tenant endpoint | fast | pairs/test_compliance.py | test_t_scr_0012 |
+| T-SCR-0013 | All three CLI filters and watch | fast | pairs/test_compliance.py | test_t_scr_0013 |
+| T-SCR-0014 | OpenAPI publishes the case and watch routes | fast | pairs/test_compliance.py | test_t_scr_0014 |
+| T-SCR-0015 | Forged facts and unqualified time rejected | fast | pairs/test_compliance.py | test_t_scr_0015 |
+| T-SCR-0016 | Scope and intake contract enforced | fast | pairs/test_compliance.py | test_t_scr_0016 |
 | T-SEC-0001 | Token never stored in clear | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0001_token_never_stored_in_clear |
 | T-SEC-0002 | Expired token fails | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0002_expired_token_fails |
 | T-SEC-0003 | Revoked token fails | fast | security/test_T_SEC_0001_to_0016.py | test_T_SEC_0003_revoked_token_fails |
