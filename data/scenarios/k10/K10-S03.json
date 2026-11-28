@@ -1,0 +1,73 @@
+{
+  "basis": "5.K10 T11 K10-S03",
+  "id": "K10-S03",
+  "inputs": {
+    "pack_id": "SYN-K10-PACK",
+    "evaluation_time": "2026-06-10T00:00:00+00:00",
+    "versions": [
+      {
+        "pack_id": "SYN-K10-PACK",
+        "version": "1",
+        "valid_from": "2020-01-01",
+        "valid_to": "2026-06-15",
+        "rules": [
+          {
+            "rule_id": "R-TEMP",
+            "rule_hash": "h-temp",
+            "valid_from": "2020-01-01",
+            "valid_to": "2026-06-15",
+            "source_id": "SYN-SRC-001",
+            "label": "DERIVED"
+          }
+        ],
+        "source_id": "SYN-SRC-001",
+        "label": "DERIVED"
+      },
+      {
+        "pack_id": "SYN-K10-PACK",
+        "version": "2",
+        "valid_from": "2026-06-16",
+        "valid_to": "2099-12-31",
+        "rules": [],
+        "source_id": "SYN-SRC-001",
+        "label": "DERIVED"
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "SYN-CASE-X",
+        "tenant_id": "SYN-TEN-0001",
+        "rule_ids_read": [
+          "R-TEMP"
+        ],
+        "relevant_date": "2026-07-01",
+        "stale": false
+      },
+      {
+        "case_id": "SYN-CASE-Y",
+        "tenant_id": "SYN-TEN-0001",
+        "rule_ids_read": [
+          "R-TEMP"
+        ],
+        "relevant_date": "2026-08-01",
+        "stale": false
+      },
+      {
+        "case_id": "SYN-CASE-Z",
+        "tenant_id": "SYN-TEN-0001",
+        "rule_ids_read": [
+          "R-TEMP"
+        ],
+        "relevant_date": "2026-09-01",
+        "stale": false
+      }
+    ]
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K10.NOTICE.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K10",
+  "test_id": "T-K10-0003"
+}

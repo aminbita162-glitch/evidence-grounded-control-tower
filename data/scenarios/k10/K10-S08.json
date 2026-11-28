@@ -1,0 +1,36 @@
+{
+  "basis": "5.K10 T11 K10-S08",
+  "id": "K10-S08",
+  "inputs": {
+    "pack_id": "SYN-K10-PACK",
+    "evaluation_time": "2026-06-15T00:00:00+00:00",
+    "versions": [
+      {
+        "pack_id": "SYN-K10-PACK",
+        "version": "1",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "rules": [
+          {
+            "rule_id": "R-FIRST",
+            "rule_hash": "h-first",
+            "valid_from": "2020-01-01",
+            "valid_to": "2099-12-31",
+            "source_id": "SYN-SRC-001",
+            "label": "DERIVED"
+          }
+        ],
+        "source_id": "SYN-SRC-001",
+        "label": "DERIVED"
+      }
+    ],
+    "cases": []
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAINED",
+  "reason_codes": [
+    "K10.ABSTAIN.NO_BASELINE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K10",
+  "test_id": "T-K10-0008"
+}
