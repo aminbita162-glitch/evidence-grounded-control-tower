@@ -1,0 +1,18 @@
+{
+  "label": "SYNTHETIC",
+  "pack_id": "SYN-K02-REQUIREMENTS",
+  "rules": [
+    {
+      "credential_kind": "SYN-PERMIT",
+      "holder": "IMPORTER",
+      "label": "SYNTHETIC",
+      "representation": true,
+      "rule_id": "SYN-REQ-001",
+      "when": {"categories": ["SYN-CONTROLLED"]}
+    }
+  ],
+  "source_id": "SRC-SYNTHETIC-K02",
+  "valid_from": "1999-01-01",
+  "valid_until": "2002-01-01",
+  "version": "1"
+}
