@@ -244,6 +244,41 @@
       "path": "tools/capgen/layout.json",
       "hash": "82a60e84c6fec89580e584f6becc8490320d7c301b7074bddeb5f843963eafc6",
       "type": "layout"
+    },
+    {
+      "path": "capabilities/k01/schemas/input.json",
+      "hash": "7000e9f7f3efbec3f55489c921d44a1f79992a191b33baaed654cb9ada219f15",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k01/schemas/output.json",
+      "hash": "d2fba5278ca6b96341e6630fc4d7f8b61ec832673f07c24db01dd657ac9cf3e9",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/input.json",
+      "hash": "93e709db1ad65305cd69fcdeb4bb681573423bab32b77c81bbb0f47b1c000c3e",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/output.json",
+      "hash": "eea2388dfdf8b10b1ccb6c6a2a79fbe6dfde0ca78fc6908659e6dee2911ad4e3",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/watch.json",
+      "hash": "af35c10ee49a830b198788fb808758171293b5e692bc724a27bb0c749f2e4b13",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k13/schemas/input.json",
+      "hash": "3dfaee5182d28e167abb9892d10c6b5f7b92f111f0501f27e88ad5689b6e54a1",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k13/schemas/output.json",
+      "hash": "0e996aa6c63cf2f5820cde050e045027204e661443b439ad783803c7a0bec3c0",
+      "type": "schema"
     }
   ]
 }
