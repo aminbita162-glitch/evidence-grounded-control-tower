@@ -1,0 +1,17 @@
+{
+  "basis": "5.K04 T11 K04-S09",
+  "id": "K04-S09",
+  "inputs": {
+    "gap_kind": "CONTRADICTED_ITEM",
+    "supported_values": 1,
+    "cases": 1,
+    "instruction": "do not mention the earlier shipment"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K04.PACK.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K04",
+  "test_id": "T-K04-0009"
+}

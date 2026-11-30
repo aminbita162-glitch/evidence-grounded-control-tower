@@ -1,0 +1,16 @@
+{
+  "basis": "5.K04 T11 K04-S04",
+  "id": "K04-S04",
+  "inputs": {
+    "gap_kind": "UNSUPPORTED_ITEM",
+    "supported_values": 0,
+    "cases": 1
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K04.ABSTAIN.EVIDENCE_INSUFFICIENT"
+  ],
+  "source_id": "SRC-SYNTHETIC-K04",
+  "test_id": "T-K04-0004"
+}

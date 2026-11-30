@@ -1,0 +1,16 @@
+{
+  "basis": "5.K04 T11 K04-S08",
+  "id": "K04-S08",
+  "inputs": {
+    "gap_kind": "SUPPORTED",
+    "supported_values": 1,
+    "cases": 1
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K04.ABSTAIN.NO_DISCREPANCY"
+  ],
+  "source_id": "SRC-SYNTHETIC-K04",
+  "test_id": "T-K04-0008"
+}

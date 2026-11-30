@@ -1,0 +1,16 @@
+{
+  "basis": "5.K04 T11 K04-S03",
+  "id": "K04-S03",
+  "inputs": {
+    "gap_kind": "CONTRADICTED_ITEM",
+    "supported_values": 2,
+    "cases": 1
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NEEDS_REVIEW",
+  "reason_codes": [
+    "K04.NEEDS_REVIEW.MULTIPLE_VALUES"
+  ],
+  "source_id": "SRC-SYNTHETIC-K04",
+  "test_id": "T-K04-0003"
+}

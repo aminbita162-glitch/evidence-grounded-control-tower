@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K04",
+  "depends": [
+    "K03"
+  ],
+  "statistical": false,
+  "title": "Voluntary Disclosure Navigator",
+  "version": "1.0.0"
+}
