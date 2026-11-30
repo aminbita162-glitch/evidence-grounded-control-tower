@@ -1,0 +1,16 @@
+{
+  "basis": "5.K22 T11 K22-S01",
+  "id": "K22-S01",
+  "inputs": {
+    "all_within": true,
+    "cases": 10,
+    "attestation": false
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K22.REPORT.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K22",
+  "test_id": "T-K22-0001"
+}

@@ -1,0 +1,15 @@
+{
+  "basis": "5.K22 T11 K22-S06",
+  "id": "K22-S06",
+  "inputs": {
+    "no_reconciliation": true,
+    "cases": 10
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K22.ABSTAIN.RECONCILIATION_MISSING"
+  ],
+  "source_id": "SRC-SYNTHETIC-K22",
+  "test_id": "T-K22-0006"
+}

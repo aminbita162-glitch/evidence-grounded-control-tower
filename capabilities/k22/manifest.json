@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K22",
+  "depends": [
+    "K03"
+  ],
+  "statistical": false,
+  "title": "AEO Coach",
+  "version": "1.0.0"
+}
