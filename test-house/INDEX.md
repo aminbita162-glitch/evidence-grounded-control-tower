@@ -277,6 +277,18 @@
 | T-DOCS-0005 | A hand-edited tick in Build Progress makes the docs gate fail | fast | gate/test_docs.py | test_hand_edited_tick_fails |
 | T-DOCS-0006 | A forbidden pattern in the README makes the docs gate fail | fast | gate/test_docs.py | test_forbidden_pattern_fails |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
+| T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
+| T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
+| T-EVI-0003 | K17 replay REPRODUCED in skeleton | fast | pairs/test_evidence.py | test_T_EVI_0003_k17_reproduced |
+| T-EVI-0004 | K19 governance report generated | fast | pairs/test_evidence.py | test_T_EVI_0004_k19_report |
+| T-EVI-0005 | K15 budget report generated | fast | pairs/test_evidence.py | test_T_EVI_0005_k15_report |
+| T-EVI-0006 | Evidence skeleton run is deterministic | fast | pairs/test_evidence.py | test_T_EVI_0006_determinism |
+| T-EVI-0007 | K18 refused for draft passport | fast | pairs/test_evidence.py | test_T_EVI_0007_k18_refused_draft |
+| T-EVI-0008 | K17 replay is read-only | fast | pairs/test_evidence.py | test_T_EVI_0008_k17_read_only |
+| T-EVI-0009 | K19 never claims compliance | fast | pairs/test_evidence.py | test_T_EVI_0009_k19_no_compliance_claim |
+| T-EVI-0010 | K15 safety check not lowered | fast | pairs/test_evidence.py | test_T_EVI_0010_k15_safety_check_not_lowered |
+| T-EVI-0011 | K19 platform-wide tenant isolation | fast | pairs/test_evidence.py | test_T_EVI_0011_k19_tenant_isolation |
+| T-EVI-0012 | K18 claims boundary no forbidden words | fast | pairs/test_evidence.py | test_T_EVI_0012_k18_claims_boundary |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
@@ -547,6 +559,40 @@
 | T-F04-0510 | test_T_F04_0510 | fast | f04/test_f04_scenarios.py | test_T_F04_0510_batch_too_large_reason |
 | T-F04-0511 | test_T_F04_0511 | fast | f04/test_f04_scenarios.py | test_T_F04_0511_shock_kinds_count |
 | T-F04-0512 | test_T_F04_0512 | fast | f04/test_f04_scenarios.py | test_T_F04_0512_reason_codes_count |
+| T-F06-0001 | F06-S01 decided case valid chain | fast | f06/test_T_F06_scenarios.py | test_T_F06_0001_decided_case_valid_chain |
+| T-F06-0002 | F06-S02 undecided case | fast | f06/test_T_F06_scenarios.py | test_T_F06_0002_undecided_case_draft |
+| T-F06-0003 | F06-S03 payload byte mutation | fast | f06/test_T_F06_scenarios.py | test_T_F06_0003_payload_byte_mutation |
+| T-F06-0004 | F06-S04 record removed | fast | f06/test_T_F06_scenarios.py | test_T_F06_0004_record_removed |
+| T-F06-0005 | F06-S05 decision replaced | fast | f06/test_T_F06_scenarios.py | test_T_F06_0005_decision_replaced |
+| T-F06-0006 | F06-S06 wrong key | fast | f06/test_T_F06_scenarios.py | test_T_F06_0006_wrong_key |
+| T-F06-0007 | F06-S07 ledger gap detected | fast | f06/test_T_F06_scenarios.py | test_T_F06_0007_ledger_gap |
+| T-F06-0008 | F06-S08 two checkpoints | fast | f06/test_T_F06_scenarios.py | test_T_F06_0008_two_checkpoints |
+| T-F06-0009 | F06-S09 reissue links previous passport | fast | f06/test_T_F06_scenarios.py | test_T_F06_0009_reissue_links |
+| T-F06-0010 | F06-S10 erased personal field committed | fast | f06/test_T_F06_scenarios.py | test_T_F06_0010_erased_personal_field |
+| T-F06-0011 | F06-S11 replay bundle hash mismatch | fast | f06/test_T_F06_scenarios.py | test_T_F06_0011_bundle_hash_mismatch |
+| T-F06-0012 | F06-S12 replay from bundle | fast | f06/test_T_F06_scenarios.py | test_T_F06_0012_replay_bundle |
+| T-F06-0101 | status code F06.ISSUED.FINAL reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0101_status_issued_final |
+| T-F06-0102 | status code F06.ISSUED.DRAFT reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0102_status_issued_draft |
+| T-F06-0103 | verify code VERIFY.OK reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0103_verify_ok |
+| T-F06-0104 | verify code VERIFY.FAIL.PAYLOAD_HASH reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0104_verify_fail_payload_hash |
+| T-F06-0105 | verify code VERIFY.FAIL.INCLUSION_PROOF reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0105_verify_fail_inclusion_proof |
+| T-F06-0106 | verify code VERIFY.FAIL.CHAIN_GAP reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0106_verify_fail_chain_gap |
+| T-F06-0107 | verify code VERIFY.FAIL.BUNDLE_HASH reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0107_verify_fail_bundle_hash |
+| T-F06-0108 | verify code VERIFY.FAIL.CONSISTENCY_PROOF reachable | fast | f06/test_T_F06_reason_codes.py | test_T_F06_0108_verify_fail_consistency_proof |
+| T-F06-0201 | Passport payload is deterministic for fixed inputs | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0201_determinism |
+| T-F06-0202 | Reissue links previous passport hash | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0202_reissue_links |
+| T-F06-0203 | Inclusion proofs valid for all leaf positions | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0203_inclusion_proofs_all_positions |
+| T-F06-0204 | Passport serialization round-trip | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0204_round_trip |
+| T-F06-0205 | Single-byte mutation of payload_hash detected | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0205_single_byte_mutation_payload_hash |
+| T-F06-0206 | Standalone verifier matches Kernel on valid Passport | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0206_verifier_parity |
+| T-F06-0207 | Standalone verifier has no Kernel import | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0207_no_kernel_import |
+| T-F06-0301 | Truncated Passport rejected by standalone verifier | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0301_truncated_passport |
+| T-F06-0302 | Oversized Passport file rejected by standalone verifier | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0302_oversized_input |
+| T-F06-0303 | Wrong-tenant Passport detected via payload hash | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0303_wrong_tenant |
+| T-F06-0401 | Old Passport replay detected | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0401_old_passport_replay |
+| T-F06-0402 | Claims boundary text present in Passport | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0402_claims_boundary_present |
+| T-F06-0403 | Passport does not state legal compliance | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0403_no_legal_compliance_claim |
+| T-F06-0501 | F06 view section present | fast | f06/test_T_F06_property_adversarial.py | test_T_F06_0501_view_section |
 | T-F07-0001 | Scenario 01 | fast | f07/test_charge_reports.py | test_T_F07_0001_scenario_01 |
 | T-F07-0002 | Scenario 02 | fast | f07/test_charge_reports.py | test_T_F07_0002_scenario_02 |
 | T-F07-0003 | Scenario 03 | fast | f07/test_charge_reports.py | test_T_F07_0003_scenario_03 |
@@ -1283,6 +1329,96 @@
 | T-K14-0501 | Abstentions | fast | k14/test_bilingual.py | test_T_K14_0501_abstentions |
 | T-K14-0502 | At most two model calls and only retry unknown | fast | k14/test_bilingual.py | test_T_K14_0502_at_most_two_model_calls_and_only_retry_unknown |
 | T-K14-0503 | The Gateway preflights case page and token ceilings | fast | k14/test_bilingual.py | test_T_K14_0503_gateway_budget_preflight |
+| T-K15-0001 | K15-S01 case at 40 percent | fast | k15/test_T_K15_all.py | test_T_K15_0001_at_40_percent |
+| T-K15-0002 | K15-S02 tokens at 85 percent | fast | k15/test_T_K15_all.py | test_T_K15_0002_tokens_warning |
+| T-K15-0003 | K15-S03 model calls breach | fast | k15/test_T_K15_all.py | test_T_K15_0003_model_calls_breach |
+| T-K15-0004 | K15-S04 policy above ceiling | fast | k15/test_T_K15_all.py | test_T_K15_0004_policy_above_ceiling |
+| T-K15-0005 | K15-S05 forecast exceeds model calls | fast | k15/test_T_K15_all.py | test_T_K15_0005_forecast_exceeds |
+| T-K15-0006 | K15-S06 no price pack | fast | k15/test_T_K15_all.py | test_T_K15_0006_no_price_pack |
+| T-K15-0007 | K15-S07 stage missing records | fast | k15/test_T_K15_all.py | test_T_K15_0007_partial_records |
+| T-K15-0008 | K15-S08 no consumption records | fast | k15/test_T_K15_all.py | test_T_K15_0008_no_records |
+| T-K15-0009 | K15-S09 loop detected | fast | k15/test_T_K15_all.py | test_T_K15_0009_loop_anomaly |
+| T-K15-0010 | K15-S10 document claim ignored | fast | k15/test_T_K15_all.py | test_T_K15_0010_document_claim_ignored |
+| T-K15-0011 | K15-S11 two tenants isolated | fast | k15/test_T_K15_all.py | test_T_K15_0011_tenant_isolation |
+| T-K15-0012 | K15-S12 solver total exceeds elapsed time | fast | k15/test_T_K15_all.py | test_T_K15_0012_solver_time_forecast |
+| T-K15-0101 | K15.REPORT.PROVIDED reachable | fast | k15/test_T_K15_all.py | test_T_K15_0101_report_provided |
+| T-K15-0102 | K15.REPORT.PARTIAL reachable | fast | k15/test_T_K15_all.py | test_T_K15_0102_report_partial |
+| T-K15-0103 | K15.OBS.PRICE_UNAVAILABLE reachable | fast | k15/test_T_K15_all.py | test_T_K15_0103_obs_price_unavailable |
+| T-K15-0104 | K15.FLAG.WARNING reachable | fast | k15/test_T_K15_all.py | test_T_K15_0104_flag_warning |
+| T-K15-0105 | K15.FLAG.BREACH reachable | fast | k15/test_T_K15_all.py | test_T_K15_0105_flag_breach |
+| T-K15-0106 | K15.NEEDS_REVIEW.POLICY_ABOVE_CEILING reachable | fast | k15/test_T_K15_all.py | test_T_K15_0106_needs_review_policy |
+| T-K15-0107 | K15.NEEDS_REVIEW.FORECAST_EXCEEDS reachable | fast | k15/test_T_K15_all.py | test_T_K15_0107_needs_review_forecast |
+| T-K15-0108 | K15.ABSTAIN.NO_CONSUMPTION_RECORDS reachable | fast | k15/test_T_K15_all.py | test_T_K15_0108_abstain_no_records |
+| T-K15-0201 | Shares sum to consumption (property test) | fast | k15/test_T_K15_all.py | test_T_K15_0201_shares_match_consumption |
+| T-K15-0202 | Cost equals tokens times price in exact arithmetic | fast | k15/test_T_K15_all.py | test_T_K15_0202_cost_exact_arithmetic |
+| T-K15-0203 | Rollup equals sum of case reports | fast | k15/test_T_K15_all.py | test_T_K15_0203_rollup_equals_sum |
+| T-K15-0301 | Negative counter handled safely | fast | k15/test_T_K15_all.py | test_T_K15_0301_negative_counter |
+| T-K15-0302 | Safety check not lowered by cost pressure | fast | k15/test_T_K15_all.py | test_T_K15_0302_safety_check_not_lowered |
+| T-K15-0303 | K15 view section present | fast | k15/test_T_K15_all.py | test_T_K15_0303_view_section |
+| T-K17-0001 | K17-S01 class D Decision replayed | fast | k17/test_T_K17_all.py | test_T_K17_0001_class_d_reproduced |
+| T-K17-0002 | K17-S02 no model call | fast | k17/test_T_K17_all.py | test_T_K17_0002_no_model_call |
+| T-K17-0003 | K17-S03 stored fact altered | fast | k17/test_T_K17_all.py | test_T_K17_0003_fact_altered |
+| T-K17-0004 | K17-S04 bundle mode offline | fast | k17/test_T_K17_all.py | test_T_K17_0004_bundle_mode |
+| T-K17-0005 | K17-S05 solver version changed | fast | k17/test_T_K17_all.py | test_T_K17_0005_solver_version_changed |
+| T-K17-0006 | K17-S06 erased personal field | fast | k17/test_T_K17_all.py | test_T_K17_0006_erased_input |
+| T-K17-0007 | K17-S07 pack version missing | fast | k17/test_T_K17_all.py | test_T_K17_0007_pack_version_missing |
+| T-K17-0008 | K17-S08 recorded model response missing | fast | k17/test_T_K17_all.py | test_T_K17_0008_response_missing |
+| T-K17-0009 | K17-S09 determinism defect | fast | k17/test_T_K17_all.py | test_T_K17_0009_determinism_defect |
+| T-K17-0010 | K17-S10 personal fields hidden without reviewer rights | fast | k17/test_T_K17_all.py | test_T_K17_0010_personal_fields_hidden |
+| T-K17-0011 | K17-S11 instruction in document ignored | fast | k17/test_T_K17_all.py | test_T_K17_0011_instruction_ignored |
+| T-K17-0012 | K17-S12 before and after REOPEN comparison | fast | k17/test_T_K17_all.py | test_T_K17_0012_before_after_reopen |
+| T-K17-0101 | K17.REPLAY.REPRODUCED reachable | fast | k17/test_T_K17_all.py | test_T_K17_0101_reproduced |
+| T-K17-0102 | K17.NEEDS_REVIEW.OUTPUT_MISMATCH reachable | fast | k17/test_T_K17_all.py | test_T_K17_0102_needs_review_output_mismatch |
+| T-K17-0103 | K17.NEEDS_REVIEW.LEDGER_INTEGRITY reachable | fast | k17/test_T_K17_all.py | test_T_K17_0103_needs_review_ledger_integrity |
+| T-K17-0104 | K17.ABSTAIN.INPUTS_ERASED reachable | fast | k17/test_T_K17_all.py | test_T_K17_0104_abstain_inputs_erased |
+| T-K17-0105 | K17.ABSTAIN.PACK_VERSION_MISSING reachable | fast | k17/test_T_K17_all.py | test_T_K17_0105_abstain_pack_version_missing |
+| T-K17-0106 | K17.ABSTAIN.RESPONSE_MISSING reachable | fast | k17/test_T_K17_all.py | test_T_K17_0106_abstain_response_missing |
+| T-K17-0107 | K17.ABSTAIN.BUNDLE_INCOMPLETE reachable | fast | k17/test_T_K17_all.py | test_T_K17_0107_abstain_bundle_incomplete |
+| T-K17-0108 | Replay is read-only | fast | k17/test_T_K17_all.py | test_T_K17_0108_read_only |
+| T-K17-0201 | Replay is deterministic for same inputs | fast | k17/test_T_K17_all.py | test_T_K17_0201_determinism |
+| T-K18-0001 | K18-S01 decided case all ALLOW | fast | k18/test_T_K18_all.py | test_T_K18_0001_all_allow |
+| T-K18-0002 | K18-S02 ESCALATE resolved | fast | k18/test_T_K18_all.py | test_T_K18_0002_escalate_resolved |
+| T-K18-0003 | K18-S03 draft passport | fast | k18/test_T_K18_all.py | test_T_K18_0003_draft_passport |
+| T-K18-0004 | K18-S04 HOLD without Approval | fast | k18/test_T_K18_all.py | test_T_K18_0004_hold_no_approval |
+| T-K18-0005 | K18-S05 missing evaluation | fast | k18/test_T_K18_all.py | test_T_K18_0005_missing_evaluation |
+| T-K18-0006 | K18-S06 payload byte mutation | fast | k18/test_T_K18_all.py | test_T_K18_0006_payload_byte_mutation |
+| T-K18-0007 | K18-S07 statement outcome altered | fast | k18/test_T_K18_all.py | test_T_K18_0007_statement_mismatch |
+| T-K18-0008 | K18-S08 statement removed | fast | k18/test_T_K18_all.py | test_T_K18_0008_statement_removed |
+| T-K18-0009 | K18-S09 synthetic case stamped | fast | k18/test_T_K18_all.py | test_T_K18_0009_synthetic_stamped |
+| T-K18-0010 | K18-S10 supersession detected with list | fast | k18/test_T_K18_all.py | test_T_K18_0010_superseded_with_list |
+| T-K18-0011 | K18-S11 no status list | fast | k18/test_T_K18_all.py | test_T_K18_0011_no_status_list |
+| T-K18-0012 | K18-S12 wrong key | fast | k18/test_T_K18_all.py | test_T_K18_0012_wrong_key |
+| T-K18-0013 | K18-S13 instruction in document ignored | fast | k18/test_T_K18_all.py | test_T_K18_0013_instruction_ignored |
+| T-K18-0101 | K18.CERT.ISSUED reachable | fast | k18/test_T_K18_all.py | test_T_K18_0101_cert_issued |
+| T-K18-0102 | K18.REFUSED.PASSPORT_DRAFT reachable | fast | k18/test_T_K18_all.py | test_T_K18_0102_refused_draft |
+| T-K18-0103 | K18.REFUSED.UNRESOLVED_BLOCKER reachable | fast | k18/test_T_K18_all.py | test_T_K18_0103_refused_unresolved |
+| T-K18-0104 | K18.ABSTAIN.INCOMPLETE_EVALUATIONS reachable | fast | k18/test_T_K18_all.py | test_T_K18_0104_abstain_incomplete |
+| T-K18-0105 | CERT.OK reachable | fast | k18/test_T_K18_all.py | test_T_K18_0105_cert_ok |
+| T-K18-0106 | CERT.FAIL.PAYLOAD_HASH reachable | fast | k18/test_T_K18_all.py | test_T_K18_0106_cert_fail_payload_hash |
+| T-K18-0107 | Certificate round-trip serialization | fast | k18/test_T_K18_all.py | test_T_K18_0107_round_trip |
+| T-K18-0108 | Claims boundary contains no forbidden words | fast | k18/test_T_K18_all.py | test_T_K18_0108_claims_boundary_no_forbidden_words |
+| T-K18-0109 | K18 view section present | fast | k18/test_T_K18_all.py | test_T_K18_0109_view_section |
+| T-K18-0110 | Standalone verifier has no Kernel import | fast | k18/test_T_K18_all.py | test_T_K18_0110_standalone_verifier_no_kernel |
+| T-K19-0001 | K19-S01 all evidence present | fast | k19/test_T_K19_all.py | test_T_K19_0001_all_evidence |
+| T-K19-0002 | K19-S02 gate report missing | fast | k19/test_T_K19_all.py | test_T_K19_0002_partial_evidence |
+| T-K19-0003 | K19-S03 overrides listed | fast | k19/test_T_K19_all.py | test_T_K19_0003_overrides_listed |
+| T-K19-0004 | K19-S04 small cell suppressed | fast | k19/test_T_K19_all.py | test_T_K19_0004_small_cell_suppressed |
+| T-K19-0005 | K19-S05 platform-wide no tenant id | fast | k19/test_T_K19_all.py | test_T_K19_0005_platform_wide |
+| T-K19-0006 | K19-S06 ledger gap | fast | k19/test_T_K19_all.py | test_T_K19_0006_ledger_gap |
+| T-K19-0007 | K19-S07 empty period | fast | k19/test_T_K19_all.py | test_T_K19_0007_empty_period |
+| T-K19-0008 | K19-S08 mapping pack missing | fast | k19/test_T_K19_all.py | test_T_K19_0008_mapping_pack_missing |
+| T-K19-0009 | K19-S09 exception cannot be hidden | fast | k19/test_T_K19_all.py | test_T_K19_0009_exception_in_export |
+| T-K19-0010 | K19-S10 instruction ignored | fast | k19/test_T_K19_all.py | test_T_K19_0010_instruction_ignored |
+| T-K19-0011 | K19-S11 unverified edition flagged | fast | k19/test_T_K19_all.py | test_T_K19_0011_unverified_edition |
+| T-K19-0101 | K19.REPORT.PROVIDED reachable | fast | k19/test_T_K19_all.py | test_T_K19_0101_provided |
+| T-K19-0102 | K19.REPORT.PARTIAL reachable | fast | k19/test_T_K19_all.py | test_T_K19_0102_partial |
+| T-K19-0103 | K19.NEEDS_REVIEW.LEDGER_INTEGRITY reachable | fast | k19/test_T_K19_all.py | test_T_K19_0103_needs_review_ledger |
+| T-K19-0104 | K19.ABSTAIN.MAPPING_PACK_MISSING reachable | fast | k19/test_T_K19_all.py | test_T_K19_0104_abstain_mapping_missing |
+| T-K19-0105 | K19.ABSTAIN.PERIOD_EMPTY reachable | fast | k19/test_T_K19_all.py | test_T_K19_0105_abstain_period_empty |
+| T-K19-0106 | Statistics recomputed from records equal the report | fast | k19/test_T_K19_all.py | test_T_K19_0106_statistics_recompute |
+| T-K19-0107 | Report never claims compliance | fast | k19/test_T_K19_all.py | test_T_K19_0107_no_compliance_claim |
+| T-K19-0108 | K19 view section present | fast | k19/test_T_K19_all.py | test_T_K19_0108_view_section |
+| T-K19-0109 | Period split gives equal totals (metamorphic) | fast | k19/test_T_K19_all.py | test_T_K19_0109_period_split_equal_totals |
 | T-KRN-0001 | Regeneration is byte-identical | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0001_regeneration_byte_identical |
 | T-KRN-0002 | A hand edit of a generated file fails the gate | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0002_hand_edit_fails_gate |
 | T-KRN-0003 | Every entity has tenant_id and schema_version | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0003_every_entity_has_tenant_id_and_schema_version |

@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K18",
+  "depends": [
+    "F06"
+  ],
+  "statistical": false,
+  "title": "Provable Compliance Certificate",
+  "version": "1.0.0"
+}
