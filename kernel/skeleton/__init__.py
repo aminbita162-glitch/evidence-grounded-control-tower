@@ -30,6 +30,7 @@ from kernel.ledger.records import Actor, LedgerRecord
 from kernel.ledger.replay import CaseExport, compute_passport_hash, replay
 from kernel.ledger.verify import verify_structural
 from kernel.rules.interpreter import FactSet, RuleResult, interpret
+from kernel.skeleton.audit import AuditReport, AuditStep, run_audit
 from kernel.skeleton.compliance import (
     CaseCompliance,
     ComplianceResult,
@@ -156,6 +157,7 @@ class SkeletonResult:
     financial_results: dict[str, FinanceResult] = field(default_factory=dict)
     simulations: dict[str, FinanceResult] = field(default_factory=dict)
     compliance_results: dict[str, ComplianceResult] = field(default_factory=dict)
+    audit_results: dict[str, AuditReport] = field(default_factory=dict)
 
 
 class WalkingSkeleton:
@@ -191,6 +193,8 @@ class WalkingSkeleton:
         compliance_case: CaseCompliance | None = None,
         compliance_steps: Mapping[str, ComplianceStep] | None = None,
         compliance_at: str | None = None,
+        audit_inputs: dict[str, object] | None = None,
+        audit_steps: Mapping[str, AuditStep] | None = None,
     ) -> SkeletonResult:
         """Run the full skeleton pipeline and return a :class:`SkeletonResult`."""
         chain = InMemoryCaseChain(self.tenant_id, self.case_id)
@@ -396,6 +400,21 @@ class WalkingSkeleton:
         structural = verify_structural(records)
         bundle_ok = verify_bundle(bundle)
 
+        # 11. Audit report steps (P20-T07).
+        audit_results: dict[str, AuditReport] = {}
+        if audit_steps is not None:
+            audit_result = run_audit(
+                audit_inputs or {},
+                audit_steps,
+            )
+            audit_results = audit_result.reports
+            await chain.append(
+                stage="AuditReport",
+                actor=_ACTOR,
+                record_type="audit_evaluation",
+                payload={"reports": list(audit_results.keys())},
+            )
+
         return SkeletonResult(
             case_id=self.case_id,
             tenant_id=self.tenant_id,
@@ -411,6 +430,7 @@ class WalkingSkeleton:
             financial_results=finance_results,
             simulations=simulations,
             compliance_results=compliance_results,
+            audit_results=audit_results,
         )
 
     async def _fixture_facts(self, chain: InMemoryCaseChain) -> list[FactEntry]:
