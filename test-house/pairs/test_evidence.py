@@ -11,6 +11,7 @@ Spec: Part 5 §5.F06, §5.K18, §5.K17, §5.K19, §5.K15; P19-T12.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal, cast
 
 import pytest
 
@@ -51,7 +52,10 @@ def _case(tenant_id: str = "T1", case_id: str = "C001") -> CaseEvidence:
 def test_T_EVI_0001_all_steps_run() -> None:
     """All P19 capabilities run as skeleton report steps without raising."""
     case = _case()
-    steps = {cap: EvidenceStep(capability=cap) for cap in EVIDENCE_IDS}
+    steps = {
+        cap: EvidenceStep(capability=cast(Literal["F06", "K18", "K17", "K19", "K15"], cap))
+        for cap in EVIDENCE_IDS
+    }
     results = run_evidence(case, steps)
     for cap in EVIDENCE_IDS:
         assert cap in results, f"{cap} missing from results"

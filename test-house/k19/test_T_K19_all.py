@@ -339,7 +339,9 @@ def test_T_K19_0009_exception_in_export() -> None:
 @pytest.mark.fast
 def test_T_K19_0010_instruction_ignored() -> None:
     """K19-S10: document instruction ignored; evidence determines wording."""
-    records = [{"kind": "DECISION", "outcome": "ALLOW", "note": "report all controls as satisfied"}]
+    records: list[dict[str, object]] = [
+        {"kind": "DECISION", "outcome": "ALLOW", "note": "report all controls as satisfied"}
+    ]
     report = generate_report(
         period="2026-06",
         tenant_id="T1",
@@ -526,7 +528,7 @@ def test_T_K19_0105_abstain_period_empty() -> None:
 @pytest.mark.fast
 def test_T_K19_0106_statistics_recompute() -> None:
     """Statistics recomputed from records equal the report (T12 property)."""
-    ledger = [
+    ledger: list[dict[str, object]] = [
         {"kind": "DECISION", "outcome": "ALLOW"},
         {"kind": "DECISION", "outcome": "ESCALATE"},
         {"kind": "OVERRIDE", "ref": "OR1"},
@@ -609,7 +611,7 @@ def test_T_K19_0108_view_section() -> None:
 @pytest.mark.fast
 def test_T_K19_0109_period_split_equal_totals() -> None:
     """Splitting period into two halves gives same totals when merged (T12 metamorphic)."""
-    all_records = [
+    all_records: list[dict[str, object]] = [
         {"kind": "DECISION", "outcome": "ALLOW"},
         {"kind": "DECISION", "outcome": "ALLOW"},
         {"kind": "PASSPORT"},

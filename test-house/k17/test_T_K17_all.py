@@ -28,7 +28,7 @@ def _make_bundle(
     decision_id: str = "DEC-001",
     capability_id: str = "F03",
     capability_version: str = "1.0.0",
-    facts: list[dict] | None = None,
+    facts: list[dict[str, object]] | None = None,
     pack_versions: dict[str, str] | None = None,
     has_responses: bool = True,
     erased: bool = False,

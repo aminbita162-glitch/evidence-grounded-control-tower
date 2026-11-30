@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from capabilities.f06 import (
+    Passport,
     SignedCheckpoint,
     VerifyCode,
     _make_dev_keypair,
@@ -45,7 +46,7 @@ def _cp(records: list[str]) -> SignedCheckpoint:
     )
 
 
-def _passport(n: int = 3, *, is_draft: bool = False) -> object:
+def _passport(n: int = 3, *, is_draft: bool = False) -> Passport:
     recs = _records(n)
     return issue_passport(
         case_id="C",
@@ -83,23 +84,36 @@ def test_T_F06_0201_determinism() -> None:
     """Passport payload is deterministic for fixed inputs."""
     recs = _records(3)
     cp = _cp(recs)
-    kwargs: dict = {
-        "case_id": "C",
-        "tenant_pseudonym": "T",
-        "data_origin": "SYNTHETIC",
-        "is_draft": False,
-        "record_hashes": recs,
-        "checkpoint": cp,
-        "decisions": [],
-        "approvals": [],
-        "capability_versions": {},
-        "pack_versions": {},
-        "configuration_hash": "h",
-        "personal_field_commitments": {},
-        "private_key_bytes": _PRIV,
-    }
-    p1 = issue_passport(**kwargs)
-    p2 = issue_passport(**kwargs)
+    p1 = issue_passport(
+        case_id="C",
+        tenant_pseudonym="T",
+        data_origin="SYNTHETIC",
+        is_draft=False,
+        record_hashes=recs,
+        checkpoint=cp,
+        decisions=[],
+        approvals=[],
+        capability_versions={},
+        pack_versions={},
+        configuration_hash="h",
+        personal_field_commitments={},
+        private_key_bytes=_PRIV,
+    )
+    p2 = issue_passport(
+        case_id="C",
+        tenant_pseudonym="T",
+        data_origin="SYNTHETIC",
+        is_draft=False,
+        record_hashes=recs,
+        checkpoint=cp,
+        decisions=[],
+        approvals=[],
+        capability_versions={},
+        pack_versions={},
+        configuration_hash="h",
+        personal_field_commitments={},
+        private_key_bytes=_PRIV,
+    )
     assert p1.payload_hash == p2.payload_hash
 
 
@@ -238,7 +252,7 @@ def test_T_F06_0205_single_byte_mutation_payload_hash() -> None:
 @pytest.mark.fast
 def test_T_F06_0206_verifier_parity() -> None:
     """Standalone verifier equals Kernel on a valid Passport."""
-    from tools.verify_passport import verify_passport as standalone_verify  # type: ignore[import]
+    from tools.verify_passport import verify_passport as standalone_verify
 
     p = _passport()
     d = passport_to_dict(p)
@@ -300,9 +314,9 @@ def test_T_F06_0207_no_kernel_import() -> None:
 @pytest.mark.fast
 def test_T_F06_0301_truncated_passport() -> None:
     """Truncated Passport missing required keys returns FAIL.SCHEMA."""
-    from tools.verify_passport import verify_passport as standalone_verify  # type: ignore[import]
+    from tools.verify_passport import verify_passport as standalone_verify
 
-    truncated: dict = {"payload": {}, "payload_hash": "x"}
+    truncated: dict[str, object] = {"payload": {}, "payload_hash": "x"}
     code, _, _ = standalone_verify(truncated)
     assert "FAIL" in code or code == "VERIFY.FAIL.SCHEMA"
 
@@ -327,7 +341,7 @@ def test_T_F06_0302_oversized_input(tmp_path: Path) -> None:
     big_file = tmp_path / "big.json"
     big_file.write_bytes(b"x" * (11 * 1024 * 1024))
 
-    from tools.verify_passport import main as vp_main  # type: ignore[import]
+    from tools.verify_passport import main as vp_main
 
     exit_code = vp_main([str(big_file)])
     assert exit_code == 2
@@ -354,11 +368,14 @@ def test_T_F06_0303_wrong_tenant() -> None:
     p = _passport()
     # Build a copy of the dict with wrong tenant, then recompute the payload_hash
     d = passport_to_dict(p)
-    d["payload"]["tenant_pseudonym"] = "WRONG-TENANT"
+    from typing import cast as _cast
+
+    payload = _cast(dict[str, object], d["payload"])
+    payload["tenant_pseudonym"] = "WRONG-TENANT"
     # Keep the old payload_hash → should fail
     d["payload_hash"]
 
-    from tools.verify_passport import verify_passport as standalone_verify  # type: ignore[import]
+    from tools.verify_passport import verify_passport as standalone_verify
 
     code, _, _ = standalone_verify(d)
     assert code == "VERIFY.FAIL.PAYLOAD_HASH"

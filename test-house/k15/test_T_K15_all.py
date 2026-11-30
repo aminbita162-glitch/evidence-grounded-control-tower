@@ -57,7 +57,7 @@ def _rec(
     )
 
 
-def _policy(**kwargs) -> BudgetPolicy:
+def _policy(**kwargs: int) -> BudgetPolicy:
     defaults = {
         "max_model_calls": 20,
         "max_tokens": 60_000,
