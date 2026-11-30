@@ -1,0 +1,16 @@
+{
+  "basis": "5.K03 T11 K03-S08",
+  "id": "K03-S08",
+  "inputs": {
+    "cases": 1,
+    "defect": "ledger_gap",
+    "scope": "normal"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NEEDS_REVIEW",
+  "reason_codes": [
+    "K03.NEEDS_REVIEW.LEDGER_INTEGRITY"
+  ],
+  "source_id": "SRC-SYNTHETIC-K03",
+  "test_id": "T-K03-0008"
+}

@@ -1,0 +1,16 @@
+{
+  "basis": "5.K03 T11 K03-S06",
+  "id": "K03-S06",
+  "inputs": {
+    "cases": 1,
+    "defect": "open_escalate",
+    "scope": "normal"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PARTIAL",
+  "reason_codes": [
+    "K03.REPORT.PARTIAL"
+  ],
+  "source_id": "SRC-SYNTHETIC-K03",
+  "test_id": "T-K03-0006"
+}

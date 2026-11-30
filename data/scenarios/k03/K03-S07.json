@@ -1,0 +1,16 @@
+{
+  "basis": "5.K03 T11 K03-S07",
+  "id": "K03-S07",
+  "inputs": {
+    "cases": 501,
+    "defect": "none",
+    "scope": "too_large"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K03.ABSTAIN.SCOPE_TOO_LARGE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K03",
+  "test_id": "T-K03-0007"
+}
