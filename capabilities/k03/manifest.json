@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K03",
+  "depends": [
+    "F01",
+    "F06"
+  ],
+  "statistical": false,
+  "title": "Pre-Audit Reconciliation",
+  "version": "1.0.0"
+}

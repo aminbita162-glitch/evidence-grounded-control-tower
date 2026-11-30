@@ -1,0 +1,15 @@
+{
+  "basis": "5.K22 T11 K22-S08",
+  "id": "K22-S08",
+  "inputs": {
+    "empty_period": true,
+    "cases": 0
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K22.ABSTAIN.PERIOD_EMPTY"
+  ],
+  "source_id": "SRC-SYNTHETIC-K22",
+  "test_id": "T-K22-0008"
+}

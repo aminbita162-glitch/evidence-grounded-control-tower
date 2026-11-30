@@ -1,0 +1,15 @@
+{
+  "basis": "5.K22 T11 K22-S10",
+  "id": "K22-S10",
+  "inputs": {
+    "criteria_pack_missing": true,
+    "cases": 10
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAIN",
+  "reason_codes": [
+    "K22.ABSTAIN.CRITERIA_PACK_MISSING"
+  ],
+  "source_id": "SRC-SYNTHETIC-K22",
+  "test_id": "T-K22-0010"
+}

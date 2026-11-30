@@ -1,0 +1,16 @@
+{
+  "basis": "5.K04 T11 K04-S05",
+  "id": "K04-S05",
+  "inputs": {
+    "gap_kind": "CONTRADICTED_ITEM",
+    "remove_request": true,
+    "cases": 3
+  },
+  "label": "SYNTHETIC",
+  "outcome": "REFUSED",
+  "reason_codes": [
+    "K04.REFUSED.OMISSION"
+  ],
+  "source_id": "SRC-SYNTHETIC-K04",
+  "test_id": "T-K04-0005"
+}

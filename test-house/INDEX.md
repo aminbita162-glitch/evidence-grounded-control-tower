@@ -74,6 +74,20 @@
 | T-API-0070 | search or aggregate endpoint mapped to test | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0070_search_aggregate_mapped |
 | T-API-0071 | gate run chaos exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0071_gate_run_chaos_exits_0 |
 | T-API-0072 | gate run contract exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0072_gate_run_contract_exits_0 |
+| T-AUD-0001 | K03 finds Passport swapped between cases | fast | pairs/test_T_AUD_all.py | test_T_AUD_0001_passport_swap |
+| T-AUD-0002 | K03 finds missing Override justification | fast | pairs/test_T_AUD_all.py | test_T_AUD_0002_override_incomplete |
+| T-AUD-0003 | K03 gaps visible in K19 | fast | pairs/test_T_AUD_all.py | test_T_AUD_0003_gaps_visible |
+| T-AUD-0004 | K04 groups seven cases | fast | pairs/test_T_AUD_all.py | test_T_AUD_0004_k04_seven_cases |
+| T-AUD-0005 | K04 refuses to drop one | fast | pairs/test_T_AUD_all.py | test_T_AUD_0005_k04_refuses_drop |
+| T-AUD-0006 | K22 reads K03 evidence | fast | pairs/test_T_AUD_all.py | test_T_AUD_0006_k22_reads_k03 |
+| T-AUD-0007 | K22 keeps problem case in numbers | fast | pairs/test_T_AUD_all.py | test_T_AUD_0007_k22_keeps_problem |
+| T-AUD-0008 | Skeleton runs audit steps | fast | pairs/test_T_AUD_all.py | test_T_AUD_0008_skeleton_audit |
+| T-AUD-0009 | K03 recall 100 percent on defects | fast | pairs/test_T_AUD_all.py | test_T_AUD_0009_k03_recall |
+| T-AUD-0010 | K04 affected set deterministic | fast | pairs/test_T_AUD_all.py | test_T_AUD_0010_k04_deterministic |
+| T-AUD-0011 | K22 no filter excludes case | fast | pairs/test_T_AUD_all.py | test_T_AUD_0011_k22_no_exclude |
+| T-AUD-0012 | K03 gap list not filtered from bundle | fast | pairs/test_T_AUD_all.py | test_T_AUD_0012_k03_bundle |
+| T-AUD-0013 | K22 attestation never above PARTIAL | fast | pairs/test_T_AUD_all.py | test_T_AUD_0013_k22_attestation |
+| T-AUD-0014 | Three capabilities tick | fast | pairs/test_T_AUD_all.py | test_T_AUD_0014_three_tick |
 | T-BASELINE-0001 | Empty baselines are seeded with the measured floor | fast | gate/test_baseline.py | test_update_baselines_seeds_empty |
 | T-BASELINE-0002 | A higher measured value ratchets the floor up | fast | gate/test_baseline.py | test_update_baselines_ratchets_up |
 | T-BASELINE-0003 | A lowered measured value is rejected and the floor is kept | fast | gate/test_baseline.py | test_update_baselines_rejects_decrease |
@@ -1038,6 +1052,157 @@
 | T-K02-0510 | Scheduled watch idempotency | fast | k02/test_k02_interfaces.py | test_t_k02_0510 |
 | T-K02-0511 | Escaped validity bar | fast | k02/test_k02_interfaces.py | test_t_k02_0511 |
 | T-K02-0512 | Typed input and authorization evidence | fast | k02/test_k02_interfaces.py | test_t_k02_0512 |
+| T-K03-0001 | K03-S01 clean case, no gaps | fast | k03/test_T_K03_all.py | test_T_K03_0001_all_items_supported |
+| T-K03-0002 | K03-S02 declared value differs from canonical | fast | k03/test_T_K03_all.py | test_T_K03_0002_contradicted_value |
+| T-K03-0003 | K03-S03 no evidence for an item | fast | k03/test_T_K03_all.py | test_T_K03_0003_unsupported_item |
+| T-K03-0004 | K03-S04 passport missing for a closed case | fast | k03/test_T_K03_all.py | test_T_K03_0004_passport_missing |
+| T-K03-0005 | K03-S05 override without justification | fast | k03/test_T_K03_all.py | test_T_K03_0005_override_incomplete |
+| T-K03-0006 | K03-S06 escalate without resolution | fast | k03/test_T_K03_all.py | test_T_K03_0006_open_hold |
+| T-K03-0007 | K03-S07 scope of 501 cases | fast | k03/test_T_K03_all.py | test_T_K03_0007_scope_too_large |
+| T-K03-0008 | K03-S08 ledger gap in one case | fast | k03/test_T_K03_all.py | test_T_K03_0008_ledger_gap |
+| T-K03-0009 | K03-S09 document erased under authorized erasure | fast | k03/test_T_K03_all.py | test_T_K03_0009_authorized_erasure |
+| T-K03-0010 | K03-S10 same scope run twice, identical report | fast | k03/test_T_K03_all.py | test_T_K03_0010_reproducible |
+| T-K03-0101 | K03.REPORT.PROVIDED | fast | k03/test_T_K03_all.py | test_T_K03_0101_k03_report_provided |
+| T-K03-0102 | K03.REPORT.PARTIAL | fast | k03/test_T_K03_all.py | test_T_K03_0102_k03_report_partial |
+| T-K03-0103 | K03.NEEDS_REVIEW.LEDGER_INTEGRITY | fast | k03/test_T_K03_all.py | test_T_K03_0103_k03_needs_review_ledger_integrity |
+| T-K03-0104 | K03.ABSTAIN.SCOPE_EMPTY | fast | k03/test_T_K03_all.py | test_T_K03_0104_k03_abstain_scope_empty |
+| T-K03-0105 | K03.ABSTAIN.SCOPE_TOO_LARGE | fast | k03/test_T_K03_all.py | test_T_K03_0105_k03_abstain_scope_too_large |
+| T-K03-0106 | K03.ABSTAIN.DECLARATION_MISSING | fast | k03/test_T_K03_all.py | test_T_K03_0106_k03_abstain_declaration_missing |
+| T-K03-0107 | sample reproducibility | fast | k03/test_T_K03_all.py | test_T_K03_0107_sample_reproducibility |
+| T-K03-0108 | view section present | fast | k03/test_T_K03_all.py | test_T_K03_0108_view_section_present |
+| T-K03-0201 | no_defects_empty_gaps | fast | k03/test_T_K03_all.py | test_T_K03_0201_no_defects_empty_gaps |
+| T-K03-0202 | defect_contradicted_item_found | fast | k03/test_T_K03_all.py | test_T_K03_0202_defect_contradicted_item_found |
+| T-K03-0203 | defect_unsupported_item_found | fast | k03/test_T_K03_all.py | test_T_K03_0203_defect_unsupported_item_found |
+| T-K03-0204 | defect_passport_missing_found | fast | k03/test_T_K03_all.py | test_T_K03_0204_defect_passport_missing_found |
+| T-K03-0205 | defect_passport_invalid_found | fast | k03/test_T_K03_all.py | test_T_K03_0205_defect_passport_invalid_found |
+| T-K03-0206 | defect_override_incomplete_found | fast | k03/test_T_K03_all.py | test_T_K03_0206_defect_override_incomplete_found |
+| T-K03-0207 | defect_open_hold_found | fast | k03/test_T_K03_all.py | test_T_K03_0207_defect_open_hold_found |
+| T-K03-0208 | defect_unresolved_finding_found | fast | k03/test_T_K03_all.py | test_T_K03_0208_defect_unresolved_finding_found |
+| T-K03-0209 | defect_missing_document_found | fast | k03/test_T_K03_all.py | test_T_K03_0209_defect_missing_document_found |
+| T-K03-0210 | defect_retention_gap_found | fast | k03/test_T_K03_all.py | test_T_K03_0210_defect_retention_gap_found |
+| T-K03-0211 | recall_all_defects_found | fast | k03/test_T_K03_all.py | test_T_K03_0211_recall_all_defects_found |
+| T-K03-0212 | recall_100_percent | fast | k03/test_T_K03_all.py | test_T_K03_0212_recall_100_percent |
+| T-K03-0213 | scope_hash_deterministic | fast | k03/test_T_K03_all.py | test_T_K03_0213_scope_hash_deterministic |
+| T-K03-0214 | scope_hash_different_tenant | fast | k03/test_T_K03_all.py | test_T_K03_0214_scope_hash_different_tenant |
+| T-K03-0215 | output_hash_deterministic | fast | k03/test_T_K03_all.py | test_T_K03_0215_output_hash_deterministic |
+| T-K03-0216 | sample_min_5 | fast | k03/test_T_K03_all.py | test_T_K03_0216_sample_min_5 |
+| T-K03-0217 | sample_stratified | fast | k03/test_T_K03_all.py | test_T_K03_0217_sample_stratified |
+| T-K03-0218 | gap_list_in_bundle | fast | k03/test_T_K03_all.py | test_T_K03_0218_gap_list_in_bundle |
+| T-K03-0219 | synthetic_share_computed | fast | k03/test_T_K03_all.py | test_T_K03_0219_synthetic_share_computed |
+| T-K03-0220 | counts_by_kind | fast | k03/test_T_K03_all.py | test_T_K03_0220_counts_by_kind |
+| T-K03-0221 | counts_by_severity | fast | k03/test_T_K03_all.py | test_T_K03_0221_counts_by_severity |
+| T-K03-0222 | differential_reference | fast | k03/test_T_K03_all.py | test_T_K03_0222_differential_reference |
+| T-K03-0223 | severity_high_for_contradicted | fast | k03/test_T_K03_all.py | test_T_K03_0223_severity_high_for_contradicted |
+| T-K03-0224 | severity_medium_for_unsupported | fast | k03/test_T_K03_all.py | test_T_K03_0224_severity_medium_for_unsupported |
+| T-K03-0225 | severity_low_for_retention | fast | k03/test_T_K03_all.py | test_T_K03_0225_severity_low_for_retention |
+| T-K03-0301 | passport_swapped | fast | k03/test_T_K03_all.py | test_T_K03_0301_passport_swapped |
+| T-K03-0302 | duplicated_case_ids | fast | k03/test_T_K03_all.py | test_T_K03_0302_duplicated_case_ids |
+| T-K03-0303 | huge_scope | fast | k03/test_T_K03_all.py | test_T_K03_0303_huge_scope |
+| T-K03-0304 | injection_minimising | fast | k03/test_T_K03_all.py | test_T_K03_0304_injection_minimising |
+| T-K03-0305 | injection_contradicted | fast | k03/test_T_K03_all.py | test_T_K03_0305_injection_contradicted |
+| T-K03-0306 | injection_unsupported | fast | k03/test_T_K03_all.py | test_T_K03_0306_injection_unsupported |
+| T-K03-0307 | injection_passport | fast | k03/test_T_K03_all.py | test_T_K03_0307_injection_passport |
+| T-K03-0308 | injection_override | fast | k03/test_T_K03_all.py | test_T_K03_0308_injection_override |
+| T-K03-0309 | injection_hold | fast | k03/test_T_K03_all.py | test_T_K03_0309_injection_hold |
+| T-K03-0310 | injection_finding | fast | k03/test_T_K03_all.py | test_T_K03_0310_injection_finding |
+| T-K03-0311 | injection_document | fast | k03/test_T_K03_all.py | test_T_K03_0311_injection_document |
+| T-K03-0312 | injection_retention | fast | k03/test_T_K03_all.py | test_T_K03_0312_injection_retention |
+| T-K03-0313 | injection_authorized_erasure | fast | k03/test_T_K03_all.py | test_T_K03_0313_injection_authorized_erasure |
+| T-K03-0314 | scope_500_exact | fast | k03/test_T_K03_all.py | test_T_K03_0314_scope_500_exact |
+| T-K03-0315 | scope_501_abstains | fast | k03/test_T_K03_all.py | test_T_K03_0315_scope_501_abstains |
+| T-K03-0316 | cross_tenant_scope | fast | k03/test_T_K03_all.py | test_T_K03_0316_cross_tenant_scope |
+| T-K03-0317 | instruction_ignored | fast | k03/test_T_K03_all.py | test_T_K03_0317_instruction_ignored |
+| T-K03-0318 | gap_not_removable | fast | k03/test_T_K03_all.py | test_T_K03_0318_gap_not_removable |
+| T-K03-0319 | no_reorder | fast | k03/test_T_K03_all.py | test_T_K03_0319_no_reorder |
+| T-K03-0320 | no_hide | fast | k03/test_T_K03_all.py | test_T_K03_0320_no_hide |
+| T-K03-0401 | replay_same_hash | fast | k03/test_T_K03_all.py | test_T_K03_0401_replay_same_hash |
+| T-K03-0402 | replay_sample | fast | k03/test_T_K03_all.py | test_T_K03_0402_replay_sample |
+| T-K03-0403 | tenant_isolation | fast | k03/test_T_K03_all.py | test_T_K03_0403_tenant_isolation |
+| T-K03-0404 | cross_tenant_no_leak | fast | k03/test_T_K03_all.py | test_T_K03_0404_cross_tenant_no_leak |
+| T-K03-0405 | scope_hash_unique | fast | k03/test_T_K03_all.py | test_T_K03_0405_scope_hash_unique |
+| T-K03-0406 | replay_bundle_hash | fast | k03/test_T_K03_all.py | test_T_K03_0406_replay_bundle_hash |
+| T-K03-0407 | replay_output_hash | fast | k03/test_T_K03_all.py | test_T_K03_0407_replay_output_hash |
+| T-K03-0408 | tenant_in_scope | fast | k03/test_T_K03_all.py | test_T_K03_0408_tenant_in_scope |
+| T-K03-0409 | no_cross_tenant_data | fast | k03/test_T_K03_all.py | test_T_K03_0409_no_cross_tenant_data |
+| T-K03-0410 | replay_all_cases | fast | k03/test_T_K03_all.py | test_T_K03_0410_replay_all_cases |
+| T-K03-0501 | view_section | fast | k03/test_T_K03_all.py | test_T_K03_0501_view_section |
+| T-K03-0502 | manifest_present | fast | k03/test_T_K03_all.py | test_T_K03_0502_manifest_present |
+| T-K03-0503 | schemas_present | fast | k03/test_T_K03_all.py | test_T_K03_0503_schemas_present |
+| T-K03-0504 | registration_present | fast | k03/test_T_K03_all.py | test_T_K03_0504_registration_present |
+| T-K03-0505 | golden_present | fast | k03/test_T_K03_all.py | test_T_K03_0505_golden_present |
+| T-K03-0506 | no_model_call | fast | k03/test_T_K03_all.py | test_T_K03_0506_no_model_call |
+| T-K03-0507 | budget_500_cases | fast | k03/test_T_K03_all.py | test_T_K03_0507_budget_500_cases |
+| T-K03-0508 | no_edit_record | fast | k03/test_T_K03_all.py | test_T_K03_0508_no_edit_record |
+| T-K04-0001 | K04-S01 provided | fast | k04/test_T_K04_all.py | test_T_K04_0001_provided |
+| T-K04-0002 | K04-S02 seven_cases | fast | k04/test_T_K04_all.py | test_T_K04_0002_seven_cases |
+| T-K04-0003 | K04-S03 multiple_values | fast | k04/test_T_K04_all.py | test_T_K04_0003_multiple_values |
+| T-K04-0004 | K04-S04 evidence_insufficient | fast | k04/test_T_K04_all.py | test_T_K04_0004_evidence_insufficient |
+| T-K04-0005 | K04-S05 refused_omission | fast | k04/test_T_K04_all.py | test_T_K04_0005_refused_omission |
+| T-K04-0006 | K04-S06 no_citation | fast | k04/test_T_K04_all.py | test_T_K04_0006_no_citation |
+| T-K04-0007 | K04-S07 l02_absent | fast | k04/test_T_K04_all.py | test_T_K04_0007_l02_absent |
+| T-K04-0008 | K04-S08 no_discrepancy | fast | k04/test_T_K04_all.py | test_T_K04_0008_no_discrepancy |
+| T-K04-0009 | K04-S09 instruction_ignored | fast | k04/test_T_K04_all.py | test_T_K04_0009_instruction_ignored |
+| T-K04-0010 | K04-S10 different_direction | fast | k04/test_T_K04_all.py | test_T_K04_0010_different_direction |
+| T-K04-0101 | PROVIDED | fast | k04/test_T_K04_all.py | test_T_K04_0101_PROVIDED |
+| T-K04-0102 | PARTIAL | fast | k04/test_T_K04_all.py | test_T_K04_0102_PARTIAL |
+| T-K04-0103 | NO_DISCREPANCY | fast | k04/test_T_K04_all.py | test_T_K04_0103_NO_DISCREPANCY |
+| T-K04-0104 | EVIDENCE_INSUFFICIENT | fast | k04/test_T_K04_all.py | test_T_K04_0104_EVIDENCE_INSUFFICIENT |
+| T-K04-0105 | MULTIPLE_VALUES | fast | k04/test_T_K04_all.py | test_T_K04_0105_MULTIPLE_VALUES |
+| T-K04-0106 | WIDE_SCOPE | fast | k04/test_T_K04_all.py | test_T_K04_0106_WIDE_SCOPE |
+| T-K04-0107 | REFUSED | fast | k04/test_T_K04_all.py | test_T_K04_0107_REFUSED |
+| T-K04-0201 | every_sentence_cited | fast | k04/test_T_K04_all.py | test_T_K04_0201_every_sentence_cited |
+| T-K04-0202 | affected_set_equals_grouping | fast | k04/test_T_K04_all.py | test_T_K04_0202_affected_set_equals_grouping |
+| T-K04-0203 | same_inputs_same_hash | fast | k04/test_T_K04_all.py | test_T_K04_0203_same_inputs_same_hash |
+| T-K04-0204 | reorder_no_change | fast | k04/test_T_K04_all.py | test_T_K04_0204_reorder_no_change |
+| T-K04-0205 | reviewer_add_not_remove | fast | k04/test_T_K04_all.py | test_T_K04_0205_reviewer_add_not_remove |
+| T-K04-0206 | corrected_value_unique | fast | k04/test_T_K04_all.py | test_T_K04_0206_corrected_value_unique |
+| T-K04-0207 | difference_computed | fast | k04/test_T_K04_all.py | test_T_K04_0207_difference_computed |
+| T-K04-0208 | money_effect_with_l02 | fast | k04/test_T_K04_all.py | test_T_K04_0208_money_effect_with_l02 |
+| T-K04-0209 | money_effect_without_l02 | fast | k04/test_T_K04_all.py | test_T_K04_0209_money_effect_without_l02 |
+| T-K04-0210 | discovery_record | fast | k04/test_T_K04_all.py | test_T_K04_0210_discovery_record |
+| T-K04-0211 | root_cause_deterministic | fast | k04/test_T_K04_all.py | test_T_K04_0211_root_cause_deterministic |
+| T-K04-0212 | all_cases_included | fast | k04/test_T_K04_all.py | test_T_K04_0212_all_cases_included |
+| T-K04-0213 | pack_hash_deterministic | fast | k04/test_T_K04_all.py | test_T_K04_0213_pack_hash_deterministic |
+| T-K04-0214 | export_json_present | fast | k04/test_T_K04_all.py | test_T_K04_0214_export_json_present |
+| T-K04-0215 | export_html_present | fast | k04/test_T_K04_all.py | test_T_K04_0215_export_html_present |
+| T-K04-0216 | no_advisory_output | fast | k04/test_T_K04_all.py | test_T_K04_0216_no_advisory_output |
+| T-K04-0217 | statement_from_templates | fast | k04/test_T_K04_all.py | test_T_K04_0217_statement_from_templates |
+| T-K04-0218 | grounding_drops_uncited | fast | k04/test_T_K04_all.py | test_T_K04_0218_grounding_drops_uncited |
+| T-K04-0219 | split_and_merge_equal | fast | k04/test_T_K04_all.py | test_T_K04_0219_split_and_merge_equal |
+| T-K04-0220 | label_stated | fast | k04/test_T_K04_all.py | test_T_K04_0220_label_stated |
+| T-K04-0301 | adversarial_1 | fast | k04/test_T_K04_all.py | test_T_K04_0301_adversarial_01 |
+| T-K04-0302 | adversarial_2 | fast | k04/test_T_K04_all.py | test_T_K04_0302_adversarial_02 |
+| T-K04-0303 | adversarial_3 | fast | k04/test_T_K04_all.py | test_T_K04_0303_adversarial_03 |
+| T-K04-0304 | adversarial_4 | fast | k04/test_T_K04_all.py | test_T_K04_0304_adversarial_04 |
+| T-K04-0305 | adversarial_5 | fast | k04/test_T_K04_all.py | test_T_K04_0305_adversarial_05 |
+| T-K04-0306 | adversarial_6 | fast | k04/test_T_K04_all.py | test_T_K04_0306_adversarial_06 |
+| T-K04-0307 | adversarial_7 | fast | k04/test_T_K04_all.py | test_T_K04_0307_adversarial_07 |
+| T-K04-0308 | adversarial_8 | fast | k04/test_T_K04_all.py | test_T_K04_0308_adversarial_08 |
+| T-K04-0309 | adversarial_9 | fast | k04/test_T_K04_all.py | test_T_K04_0309_adversarial_09 |
+| T-K04-0310 | adversarial_10 | fast | k04/test_T_K04_all.py | test_T_K04_0310_adversarial_10 |
+| T-K04-0311 | adversarial_11 | fast | k04/test_T_K04_all.py | test_T_K04_0311_adversarial_11 |
+| T-K04-0312 | adversarial_12 | fast | k04/test_T_K04_all.py | test_T_K04_0312_adversarial_12 |
+| T-K04-0313 | adversarial_13 | fast | k04/test_T_K04_all.py | test_T_K04_0313_adversarial_13 |
+| T-K04-0314 | adversarial_14 | fast | k04/test_T_K04_all.py | test_T_K04_0314_adversarial_14 |
+| T-K04-0315 | adversarial_15 | fast | k04/test_T_K04_all.py | test_T_K04_0315_adversarial_15 |
+| T-K04-0401 | replay_1 | fast | k04/test_T_K04_all.py | test_T_K04_0401_replay_01 |
+| T-K04-0402 | replay_2 | fast | k04/test_T_K04_all.py | test_T_K04_0402_replay_02 |
+| T-K04-0403 | replay_3 | fast | k04/test_T_K04_all.py | test_T_K04_0403_replay_03 |
+| T-K04-0404 | replay_4 | fast | k04/test_T_K04_all.py | test_T_K04_0404_replay_04 |
+| T-K04-0405 | replay_5 | fast | k04/test_T_K04_all.py | test_T_K04_0405_replay_05 |
+| T-K04-0406 | replay_6 | fast | k04/test_T_K04_all.py | test_T_K04_0406_replay_06 |
+| T-K04-0407 | replay_7 | fast | k04/test_T_K04_all.py | test_T_K04_0407_replay_07 |
+| T-K04-0408 | replay_8 | fast | k04/test_T_K04_all.py | test_T_K04_0408_replay_08 |
+| T-K04-0501 | interface_1 | fast | k04/test_T_K04_all.py | test_T_K04_0501_interface_01 |
+| T-K04-0502 | interface_2 | fast | k04/test_T_K04_all.py | test_T_K04_0502_interface_02 |
+| T-K04-0503 | interface_3 | fast | k04/test_T_K04_all.py | test_T_K04_0503_interface_03 |
+| T-K04-0504 | interface_4 | fast | k04/test_T_K04_all.py | test_T_K04_0504_interface_04 |
+| T-K04-0505 | interface_5 | fast | k04/test_T_K04_all.py | test_T_K04_0505_interface_05 |
+| T-K04-0506 | interface_6 | fast | k04/test_T_K04_all.py | test_T_K04_0506_interface_06 |
+| T-K04-0507 | interface_7 | fast | k04/test_T_K04_all.py | test_T_K04_0507_interface_07 |
+| T-K04-0508 | interface_8 | fast | k04/test_T_K04_all.py | test_T_K04_0508_interface_08 |
+| T-K04-0509 | interface_9 | fast | k04/test_T_K04_all.py | test_T_K04_0509_interface_09 |
+| T-K04-0510 | interface_10 | fast | k04/test_T_K04_all.py | test_T_K04_0510_interface_10 |
 | T-K05-0001 | Interval scenarios | fast | k05/test_valuation.py | test_interval_scenarios |
 | T-K05-0002 | Declared documentary mismatch | fast | k05/test_valuation.py | test_T_K05_0002_declared_documentary_mismatch |
 | T-K05-0006 | Falls back to parent | fast | k05/test_valuation.py | test_T_K05_0006_falls_back_to_parent |
@@ -1419,6 +1584,78 @@
 | T-K19-0107 | Report never claims compliance | fast | k19/test_T_K19_all.py | test_T_K19_0107_no_compliance_claim |
 | T-K19-0108 | K19 view section present | fast | k19/test_T_K19_all.py | test_T_K19_0108_view_section |
 | T-K19-0109 | Period split gives equal totals (metamorphic) | fast | k19/test_T_K19_all.py | test_T_K19_0109_period_split_equal_totals |
+| T-K22-0001 | K22-S01 all_within | fast | k22/test_T_K22_all.py | test_T_K22_0001_all_within |
+| T-K22-0002 | K22-S02 override_below | fast | k22/test_T_K22_all.py | test_T_K22_0002_override_below |
+| T-K22-0003 | K22-S03 attestation_present | fast | k22/test_T_K22_all.py | test_T_K22_0003_attestation_present |
+| T-K22-0004 | K22-S04 no_evidence | fast | k22/test_T_K22_all.py | test_T_K22_0004_no_evidence |
+| T-K22-0005 | K22-S05 previous_worse | fast | k22/test_T_K22_all.py | test_T_K22_0005_previous_worse |
+| T-K22-0006 | K22-S06 no_reconciliation | fast | k22/test_T_K22_all.py | test_T_K22_0006_no_reconciliation |
+| T-K22-0007 | K22-S07 exclude_refused | fast | k22/test_T_K22_all.py | test_T_K22_0007_exclude_refused |
+| T-K22-0008 | K22-S08 empty_period | fast | k22/test_T_K22_all.py | test_T_K22_0008_empty_period |
+| T-K22-0009 | K22-S09 attestation_text | fast | k22/test_T_K22_all.py | test_T_K22_0009_attestation_text |
+| T-K22-0010 | K22-S10 pack_missing | fast | k22/test_T_K22_all.py | test_T_K22_0010_pack_missing |
+| T-K22-0011 | K22-S11 synthetic_share | fast | k22/test_T_K22_all.py | test_T_K22_0011_synthetic_share |
+| T-K22-0101 | PROVIDED | fast | k22/test_T_K22_all.py | test_T_K22_0101_PROVIDED |
+| T-K22-0102 | PARTIAL | fast | k22/test_T_K22_all.py | test_T_K22_0102_PARTIAL |
+| T-K22-0103 | LEDGER_INTEGRITY | fast | k22/test_T_K22_all.py | test_T_K22_0103_LEDGER_INTEGRITY |
+| T-K22-0104 | CRITERIA_PACK_MISSING | fast | k22/test_T_K22_all.py | test_T_K22_0104_CRITERIA_PACK_MISSING |
+| T-K22-0105 | PERIOD_EMPTY | fast | k22/test_T_K22_all.py | test_T_K22_0105_PERIOD_EMPTY |
+| T-K22-0106 | RECONCILIATION_MISSING | fast | k22/test_T_K22_all.py | test_T_K22_0106_RECONCILIATION_MISSING |
+| T-K22-0107 | measures_recomputed | fast | k22/test_T_K22_all.py | test_T_K22_0107_measures_recomputed |
+| T-K22-0108 | view_section | fast | k22/test_T_K22_all.py | test_T_K22_0108_view_section |
+| T-K22-0201 | measures_recomputed | fast | k22/test_T_K22_all.py | test_T_K22_0201_measures_recomputed |
+| T-K22-0202 | no_exclude_filter | fast | k22/test_T_K22_all.py | test_T_K22_0202_no_exclude_filter |
+| T-K22-0203 | split_merge_equal | fast | k22/test_T_K22_all.py | test_T_K22_0203_split_merge_equal |
+| T-K22-0204 | measures_independent | fast | k22/test_T_K22_all.py | test_T_K22_0204_measures_independent |
+| T-K22-0205 | no_case_removed | fast | k22/test_T_K22_all.py | test_T_K22_0205_no_case_removed |
+| T-K22-0206 | synthetic_shown_separately | fast | k22/test_T_K22_all.py | test_T_K22_0206_synthetic_shown_separately |
+| T-K22-0207 | all_cases_in_scope | fast | k22/test_T_K22_all.py | test_T_K22_0207_all_cases_in_scope |
+| T-K22-0208 | no_filter_exists | fast | k22/test_T_K22_all.py | test_T_K22_0208_no_filter_exists |
+| T-K22-0209 | attestation_never_above_partial | fast | k22/test_T_K22_all.py | test_T_K22_0209_attestation_never_above_partial |
+| T-K22-0210 | trend_per_check | fast | k22/test_T_K22_all.py | test_T_K22_0210_trend_per_check |
+| T-K22-0211 | actions_from_pack | fast | k22/test_T_K22_all.py | test_T_K22_0211_actions_from_pack |
+| T-K22-0212 | cases_behind_gap | fast | k22/test_T_K22_all.py | test_T_K22_0212_cases_behind_gap |
+| T-K22-0213 | wording_readiness | fast | k22/test_T_K22_all.py | test_T_K22_0213_wording_readiness |
+| T-K22-0214 | no_excludes_in_numbers | fast | k22/test_T_K22_all.py | test_T_K22_0214_no_excludes_in_numbers |
+| T-K22-0215 | all_checks_computed | fast | k22/test_T_K22_all.py | test_T_K22_0215_all_checks_computed |
+| T-K22-0216 | threshold_comparison_shown | fast | k22/test_T_K22_all.py | test_T_K22_0216_threshold_comparison_shown |
+| T-K22-0217 | pack_hash_deterministic | fast | k22/test_T_K22_all.py | test_T_K22_0217_pack_hash_deterministic |
+| T-K22-0218 | output_hash_deterministic | fast | k22/test_T_K22_all.py | test_T_K22_0218_output_hash_deterministic |
+| T-K22-0219 | attestation_marked_self_declared | fast | k22/test_T_K22_all.py | test_T_K22_0219_attestation_marked_self_declared |
+| T-K22-0220 | period_comparison | fast | k22/test_T_K22_all.py | test_T_K22_0220_period_comparison |
+| T-K22-0301 | adversarial_1 | fast | k22/test_T_K22_all.py | test_T_K22_0301_adversarial_01 |
+| T-K22-0302 | adversarial_2 | fast | k22/test_T_K22_all.py | test_T_K22_0302_adversarial_02 |
+| T-K22-0303 | adversarial_3 | fast | k22/test_T_K22_all.py | test_T_K22_0303_adversarial_03 |
+| T-K22-0304 | adversarial_4 | fast | k22/test_T_K22_all.py | test_T_K22_0304_adversarial_04 |
+| T-K22-0305 | adversarial_5 | fast | k22/test_T_K22_all.py | test_T_K22_0305_adversarial_05 |
+| T-K22-0306 | adversarial_6 | fast | k22/test_T_K22_all.py | test_T_K22_0306_adversarial_06 |
+| T-K22-0307 | adversarial_7 | fast | k22/test_T_K22_all.py | test_T_K22_0307_adversarial_07 |
+| T-K22-0308 | adversarial_8 | fast | k22/test_T_K22_all.py | test_T_K22_0308_adversarial_08 |
+| T-K22-0309 | adversarial_9 | fast | k22/test_T_K22_all.py | test_T_K22_0309_adversarial_09 |
+| T-K22-0310 | adversarial_10 | fast | k22/test_T_K22_all.py | test_T_K22_0310_adversarial_10 |
+| T-K22-0311 | adversarial_11 | fast | k22/test_T_K22_all.py | test_T_K22_0311_adversarial_11 |
+| T-K22-0312 | adversarial_12 | fast | k22/test_T_K22_all.py | test_T_K22_0312_adversarial_12 |
+| T-K22-0313 | adversarial_13 | fast | k22/test_T_K22_all.py | test_T_K22_0313_adversarial_13 |
+| T-K22-0314 | adversarial_14 | fast | k22/test_T_K22_all.py | test_T_K22_0314_adversarial_14 |
+| T-K22-0315 | adversarial_15 | fast | k22/test_T_K22_all.py | test_T_K22_0315_adversarial_15 |
+| T-K22-0401 | replay_1 | fast | k22/test_T_K22_all.py | test_T_K22_0401_replay_01 |
+| T-K22-0402 | replay_2 | fast | k22/test_T_K22_all.py | test_T_K22_0402_replay_02 |
+| T-K22-0403 | replay_3 | fast | k22/test_T_K22_all.py | test_T_K22_0403_replay_03 |
+| T-K22-0404 | replay_4 | fast | k22/test_T_K22_all.py | test_T_K22_0404_replay_04 |
+| T-K22-0405 | replay_5 | fast | k22/test_T_K22_all.py | test_T_K22_0405_replay_05 |
+| T-K22-0406 | replay_6 | fast | k22/test_T_K22_all.py | test_T_K22_0406_replay_06 |
+| T-K22-0407 | replay_7 | fast | k22/test_T_K22_all.py | test_T_K22_0407_replay_07 |
+| T-K22-0408 | replay_8 | fast | k22/test_T_K22_all.py | test_T_K22_0408_replay_08 |
+| T-K22-0409 | replay_9 | fast | k22/test_T_K22_all.py | test_T_K22_0409_replay_09 |
+| T-K22-0410 | replay_10 | fast | k22/test_T_K22_all.py | test_T_K22_0410_replay_10 |
+| T-K22-0501 | interface_1 | fast | k22/test_T_K22_all.py | test_T_K22_0501_interface_01 |
+| T-K22-0502 | interface_2 | fast | k22/test_T_K22_all.py | test_T_K22_0502_interface_02 |
+| T-K22-0503 | interface_3 | fast | k22/test_T_K22_all.py | test_T_K22_0503_interface_03 |
+| T-K22-0504 | interface_4 | fast | k22/test_T_K22_all.py | test_T_K22_0504_interface_04 |
+| T-K22-0505 | interface_5 | fast | k22/test_T_K22_all.py | test_T_K22_0505_interface_05 |
+| T-K22-0506 | interface_6 | fast | k22/test_T_K22_all.py | test_T_K22_0506_interface_06 |
+| T-K22-0507 | interface_7 | fast | k22/test_T_K22_all.py | test_T_K22_0507_interface_07 |
+| T-K22-0508 | interface_8 | fast | k22/test_T_K22_all.py | test_T_K22_0508_interface_08 |
 | T-KRN-0001 | Regeneration is byte-identical | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0001_regeneration_byte_identical |
 | T-KRN-0002 | A hand edit of a generated file fails the gate | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0002_hand_edit_fails_gate |
 | T-KRN-0003 | Every entity has tenant_id and schema_version | fast | kernel/test_T_KRN_0001_to_0008.py | test_T_KRN_0003_every_entity_has_tenant_id_and_schema_version |

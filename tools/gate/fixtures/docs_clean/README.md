@@ -27,3 +27,5 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P16 | Clock, freight cost and charge control | ☐ |
 | P17 | Screening, credentials and transit | ☐ |
 | P18 | Rule change and simulation | ☐ |
+| P19 | Evidence and governance | ☐ |
+| P20 | Audit readiness | ☐ |

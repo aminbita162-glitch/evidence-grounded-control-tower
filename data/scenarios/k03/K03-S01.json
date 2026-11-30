@@ -1,0 +1,16 @@
+{
+  "basis": "5.K03 T11 K03-S01",
+  "id": "K03-S01",
+  "inputs": {
+    "cases": 1,
+    "defect": "none",
+    "scope": "normal"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K03.REPORT.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K03",
+  "test_id": "T-K03-0001"
+}

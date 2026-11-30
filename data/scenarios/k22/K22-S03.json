@@ -1,0 +1,16 @@
+{
+  "basis": "5.K22 T11 K22-S03",
+  "id": "K22-S03",
+  "inputs": {
+    "cannot_observe": true,
+    "attestation": true,
+    "cases": 5
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PARTIAL",
+  "reason_codes": [
+    "K22.REPORT.PARTIAL"
+  ],
+  "source_id": "SRC-SYNTHETIC-K22",
+  "test_id": "T-K22-0003"
+}
