@@ -214,13 +214,13 @@ def _group_cases(
     if reviewer_added:
         for cid in reviewer_added:
             if cid not in seen and records:
-                    affected.append(
-                        AffectedCase(
-                            case_id=cid,
-                            signature=_build_signature(records[0]),
-                        )
+                affected.append(
+                    AffectedCase(
+                        case_id=cid,
+                        signature=_build_signature(records[0]),
                     )
-                    seen.add(cid)
+                )
+                seen.add(cid)
 
     return affected
 

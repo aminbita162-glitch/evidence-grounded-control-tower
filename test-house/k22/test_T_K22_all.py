@@ -309,7 +309,7 @@ def test_T_K22_0010_pack_missing() -> None:
 @pytest.mark.fast
 def test_T_K22_0011_synthetic_share() -> None:
     """K22-S11: 30% SYNTHETIC → count shown separately."""
-    cases = [
+    cases: list[dict[str, object]] = [
         {
             "case_id": f"SYN-C-{i:04d}",
             "data_origin": "SYNTHETIC" if i < 3 else "REAL",
@@ -618,7 +618,7 @@ def test_T_K22_0205_no_case_removed() -> None:
 @pytest.mark.fast
 def test_T_K22_0206_synthetic_shown_separately() -> None:
     """SYNTHETIC share shown separately."""
-    cases = [
+    cases: list[dict[str, object]] = [
         {
             "case_id": f"SYN-C-{i:04d}",
             "data_origin": "SYNTHETIC" if i < 3 else "REAL",

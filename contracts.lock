@@ -36,6 +36,26 @@
       "type": "schema"
     },
     {
+      "path": "capabilities/f04/schemas/input.json",
+      "hash": "dd9131897dc3ec1350e502aa8252c9cd5cead731045edafa4587abe4fbead85f",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/f04/schemas/output.json",
+      "hash": "34e36b65bc5e3e0e833fe1113095101c4f485b615fc5b3dde740eac4abd7d690",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/f06/schemas/input.json",
+      "hash": "2ac13422c888399d7e53f9a97faf398cc63867bd135cb68e5a81fe4d3bbb9488",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/f06/schemas/output.json",
+      "hash": "9784294f58f4695b58b63467dc2d022b06b515b1192c3f5f85f1ad6c81351564",
+      "type": "schema"
+    },
+    {
       "path": "capabilities/f07/schemas/input.json",
       "hash": "679314631da92895eb4fc50d66a0bcd7998736855c97e317967697ab4a0b01c2",
       "type": "schema"
@@ -43,6 +63,51 @@
     {
       "path": "capabilities/f07/schemas/output.json",
       "hash": "ec5dc189d229503cb31ac083423118615738f54e2ea51092012139df32222b5c",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k01/schemas/input.json",
+      "hash": "7000e9f7f3efbec3f55489c921d44a1f79992a191b33baaed654cb9ada219f15",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k01/schemas/output.json",
+      "hash": "d2fba5278ca6b96341e6630fc4d7f8b61ec832673f07c24db01dd657ac9cf3e9",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/input.json",
+      "hash": "93e709db1ad65305cd69fcdeb4bb681573423bab32b77c81bbb0f47b1c000c3e",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/output.json",
+      "hash": "eea2388dfdf8b10b1ccb6c6a2a79fbe6dfde0ca78fc6908659e6dee2911ad4e3",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k02/schemas/watch.json",
+      "hash": "af35c10ee49a830b198788fb808758171293b5e692bc724a27bb0c749f2e4b13",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k03/schemas/input.json",
+      "hash": "76a979d310fa72c4828214fd4e1fe668e4aedc6f1abd30d04896a8ef5e4a16b0",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k03/schemas/output.json",
+      "hash": "f3262f194ad67e59bed7d41d2715bbbebd238b749d9079edc0cdaa0d851e3ef8",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k04/schemas/input.json",
+      "hash": "febadeb838aea0f5cecd64c7898ca03b55eeff9dddf6854dd4ccea67f08651df",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k04/schemas/output.json",
+      "hash": "5766bdd982d5262d65b1082abb4c450e6e3f0bcb2872646c513b452f0174f713",
       "type": "schema"
     },
     {
@@ -66,6 +131,26 @@
       "type": "schema"
     },
     {
+      "path": "capabilities/k10/schemas/input.json",
+      "hash": "b56f85d39a104357baab756270775bfb953743eddd17d832c2899528d786c4c5",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k10/schemas/output.json",
+      "hash": "56dab3560b8aa90026c8108feb88e1cc04f7b0dec478ad254efe29f0b643d291",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k13/schemas/input.json",
+      "hash": "3dfaee5182d28e167abb9892d10c6b5f7b92f111f0501f27e88ad5689b6e54a1",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k13/schemas/output.json",
+      "hash": "0e996aa6c63cf2f5820cde050e045027204e661443b439ad783803c7a0bec3c0",
+      "type": "schema"
+    },
+    {
       "path": "capabilities/k14/schemas/input.json",
       "hash": "22dcda594d91b7f19b17559c588b781bac2720998a0f6b4238a50486d37c2a9e",
       "type": "schema"
@@ -73,6 +158,56 @@
     {
       "path": "capabilities/k14/schemas/output.json",
       "hash": "c2493a8554d2201b549dd3b5169c49a1e238c9bb05adc9905a700f8b8c882a1b",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k15/schemas/input.json",
+      "hash": "f5e4c61a4d29ac87645b50dae0c0b2c826decf164e913b2e43370b6d0e01c3db",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k15/schemas/output.json",
+      "hash": "afca5237e9fa37c1064b39611b03e79ef2ab606ffe5dede24d1b966076ce4997",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k17/schemas/input.json",
+      "hash": "c449f014f6e168220399a780adc3769e95d31c1a212b949cc34cb9d42b48721b",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k17/schemas/output.json",
+      "hash": "a7ed70b3dbab07dac6460d4d0a28bcd32c0565a38856cd4489a9f9d4952a2e27",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k18/schemas/input.json",
+      "hash": "bea38d0d4aadd352dbb1fec3df57f3e94889be8f2ec0b4dabc5658443f968705",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k18/schemas/output.json",
+      "hash": "542aad73d48f9c107bc9342471479acd6e54dce28b1e954fb753bd9c9cbd7d9b",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k19/schemas/input.json",
+      "hash": "a6e82481b28ab94c8645842c47acf1424175e904baca822e25cc2b7889eceea3",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k19/schemas/output.json",
+      "hash": "6ef68f2cb026ccb9ea40238f5bb722f5bfd2d96ff8ddb671f2a303bff6550537",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k22/schemas/input.json",
+      "hash": "e28026326f2d59e597b4a41ece296a93c3fcbf6c23a66f672864737b5d05c0b1",
+      "type": "schema"
+    },
+    {
+      "path": "capabilities/k22/schemas/output.json",
+      "hash": "4269d444c684a8e01051a1dcf1657e1f1ac9888587e9cbeb830960b1a0001217",
       "type": "schema"
     },
     {
@@ -244,111 +379,6 @@
       "path": "tools/capgen/layout.json",
       "hash": "82a60e84c6fec89580e584f6becc8490320d7c301b7074bddeb5f843963eafc6",
       "type": "layout"
-    },
-    {
-      "path": "capabilities/k01/schemas/input.json",
-      "hash": "7000e9f7f3efbec3f55489c921d44a1f79992a191b33baaed654cb9ada219f15",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k01/schemas/output.json",
-      "hash": "d2fba5278ca6b96341e6630fc4d7f8b61ec832673f07c24db01dd657ac9cf3e9",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k02/schemas/input.json",
-      "hash": "93e709db1ad65305cd69fcdeb4bb681573423bab32b77c81bbb0f47b1c000c3e",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k02/schemas/output.json",
-      "hash": "eea2388dfdf8b10b1ccb6c6a2a79fbe6dfde0ca78fc6908659e6dee2911ad4e3",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k02/schemas/watch.json",
-      "hash": "af35c10ee49a830b198788fb808758171293b5e692bc724a27bb0c749f2e4b13",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k13/schemas/input.json",
-      "hash": "3dfaee5182d28e167abb9892d10c6b5f7b92f111f0501f27e88ad5689b6e54a1",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k13/schemas/output.json",
-      "hash": "0e996aa6c63cf2f5820cde050e045027204e661443b439ad783803c7a0bec3c0",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k10/schemas/input.json",
-      "hash": "b56f85d39a104357baab756270775bfb953743eddd17d832c2899528d786c4c5",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/k10/schemas/output.json",
-      "hash": "56dab3560b8aa90026c8108feb88e1cc04f7b0dec478ad254efe29f0b643d291",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/f04/schemas/input.json",
-      "hash": "dd9131897dc3ec1350e502aa8252c9cd5cead731045edafa4587abe4fbead85f",
-      "type": "schema"
-    },
-    {
-      "path": "capabilities/f04/schemas/output.json",
-      "hash": "34e36b65bc5e3e0e833fe1113095101c4f485b615fc5b3dde740eac4abd7d690",
-      "type": "schema"
-    },
-  {
-    "path": "capabilities/f06/schemas/input.json",
-    "hash": "2ac13422c888399d7e53f9a97faf398cc63867bd135cb68e5a81fe4d3bbb9488",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/f06/schemas/output.json",
-    "hash": "9784294f58f4695b58b63467dc2d022b06b515b1192c3f5f85f1ad6c81351564",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k15/schemas/input.json",
-    "hash": "f5e4c61a4d29ac87645b50dae0c0b2c826decf164e913b2e43370b6d0e01c3db",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k15/schemas/output.json",
-    "hash": "afca5237e9fa37c1064b39611b03e79ef2ab606ffe5dede24d1b966076ce4997",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k17/schemas/input.json",
-    "hash": "c449f014f6e168220399a780adc3769e95d31c1a212b949cc34cb9d42b48721b",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k17/schemas/output.json",
-    "hash": "a7ed70b3dbab07dac6460d4d0a28bcd32c0565a38856cd4489a9f9d4952a2e27",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k18/schemas/input.json",
-    "hash": "bea38d0d4aadd352dbb1fec3df57f3e94889be8f2ec0b4dabc5658443f968705",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k18/schemas/output.json",
-    "hash": "542aad73d48f9c107bc9342471479acd6e54dce28b1e954fb753bd9c9cbd7d9b",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k19/schemas/input.json",
-    "hash": "a6e82481b28ab94c8645842c47acf1424175e904baca822e25cc2b7889eceea3",
-    "type": "schema"
-  },
-  {
-    "path": "capabilities/k19/schemas/output.json",
-    "hash": "6ef68f2cb026ccb9ea40238f5bb722f5bfd2d96ff8ddb671f2a303bff6550537",
-    "type": "schema"
-  }
-]
+    }
+  ]
 }
