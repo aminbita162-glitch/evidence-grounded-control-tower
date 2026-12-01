@@ -1,0 +1,36 @@
+{
+  "id": "L06-S01",
+  "basis": "5.L06 T11 L06-S01",
+  "inputs": {
+    "tenant_id": "synthetic",
+    "case_id": "synthetic",
+    "synthetic": true,
+    "label": "SYNTHETIC",
+    "obligations": [
+      {
+        "case_id": "C1",
+        "currency": "USD",
+        "amount": "1000",
+        "due_date": "2026-01-10"
+      }
+    ],
+    "schemes": [],
+    "cash_forecast": [
+      {
+        "date": "2026-01-05",
+        "inflow": "2000",
+        "outflow": "0",
+        "currency": "USD"
+      }
+    ],
+    "cash_forecast_as_of": "2026-01-04T00:00:00Z",
+    "opening_balances": {
+      "USD": "5000"
+    },
+    "minimum_balance": {
+      "USD": "100"
+    },
+    "evaluation_time": "2026-01-05T00:00:00Z"
+  },
+  "status": "L06.ABSTAIN.RULES_MISSING"
+}
