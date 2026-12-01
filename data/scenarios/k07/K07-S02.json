@@ -1,0 +1,31 @@
+{
+  "basis": "5.K07 T11 K07-S02",
+  "id": "K07-S02",
+  "inputs": {
+    "blockers": [
+      {
+        "capability": "K02",
+        "description": "permit missing",
+        "kind": "credential",
+        "resolved": false
+      }
+    ],
+    "case_id": "c2",
+    "case_outcome": "ALLOW",
+    "credentials": [],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "f03_clock_available": true,
+    "f07_evaluated": true,
+    "k02_evaluated": true,
+    "synthetic": true,
+    "tenant_id": "t1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K07.PLAN.BLOCKED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K07",
+  "test_id": "T-K07-0002"
+}
