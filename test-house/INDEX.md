@@ -2591,6 +2591,242 @@
 | T-L02-0529 | Overlapping tax rates need review | fast | l02/test_cost.py | test_T_L02_0529_overlapping_tax_rates_need_review |
 | T-L02-0530 | Unknown duty currency | fast | l02/test_cost.py | test_T_L02_0530_unknown_duty_currency |
 | T-L02-0531 | Tax rounding honors pack | fast | l02/test_cost.py | test_T_L02_0531_tax_rounding_honors_pack |
+| T-L03-0001 | Scenario test 1 | fast | l03/test_scenarios.py | test_l03_t_l03_0001 |
+| T-L03-0002 | Scenario test 2 | fast | l03/test_scenarios.py | test_l03_t_l03_0002 |
+| T-L03-0003 | Scenario test 3 | fast | l03/test_scenarios.py | test_l03_t_l03_0003 |
+| T-L03-0004 | Scenario test 4 | fast | l03/test_scenarios.py | test_l03_t_l03_0004 |
+| T-L03-0005 | Scenario test 5 | fast | l03/test_scenarios.py | test_l03_t_l03_0005 |
+| T-L03-0006 | Scenario test 6 | fast | l03/test_scenarios.py | test_l03_t_l03_0006 |
+| T-L03-0007 | Scenario test 7 | fast | l03/test_scenarios.py | test_l03_t_l03_0007 |
+| T-L03-0008 | Scenario test 8 | fast | l03/test_scenarios.py | test_l03_t_l03_0008 |
+| T-L03-0009 | Scenario test 9 | fast | l03/test_scenarios.py | test_l03_t_l03_0009 |
+| T-L03-0010 | Scenario test 10 | fast | l03/test_scenarios.py | test_l03_t_l03_0010 |
+| T-L03-0011 | Scenario test 11 | fast | l03/test_scenarios.py | test_l03_t_l03_0011 |
+| T-L03-0012 | Scenario test 12 | fast | l03/test_scenarios.py | test_l03_t_l03_0012 |
+| T-L03-0013 | Scenario test 13 | fast | l03/test_scenarios.py | test_l03_t_l03_0013 |
+| T-L03-0101 | Reason code test 101 | fast | l03/test_reasons.py | test_l03_t_l03_0101 |
+| T-L03-0102 | Reason code test 102 | fast | l03/test_reasons.py | test_l03_t_l03_0102 |
+| T-L03-0103 | Reason code test 103 | fast | l03/test_reasons.py | test_l03_t_l03_0103 |
+| T-L03-0104 | Reason code test 104 | fast | l03/test_reasons.py | test_l03_t_l03_0104 |
+| T-L03-0105 | Reason code test 105 | fast | l03/test_reasons.py | test_l03_t_l03_0105 |
+| T-L03-0106 | Reason code test 106 | fast | l03/test_reasons.py | test_l03_t_l03_0106 |
+| T-L03-0107 | Reason code test 107 | fast | l03/test_reasons.py | test_l03_t_l03_0107 |
+| T-L03-0108 | Reason code test 108 | fast | l03/test_reasons.py | test_l03_t_l03_0108 |
+| T-L03-0109 | Reason code test 109 | fast | l03/test_reasons.py | test_l03_t_l03_0109 |
+| T-L03-0201 | Property test 201 | fast | l03/test_property.py | test_l03_t_l03_0201 |
+| T-L03-0202 | Property test 202 | fast | l03/test_property.py | test_l03_t_l03_0202 |
+| T-L03-0203 | Property test 203 | fast | l03/test_property.py | test_l03_t_l03_0203 |
+| T-L03-0204 | Property test 204 | fast | l03/test_property.py | test_l03_t_l03_0204 |
+| T-L03-0205 | Property test 205 | fast | l03/test_property.py | test_l03_t_l03_0205 |
+| T-L03-0206 | Property test 206 | fast | l03/test_property.py | test_l03_t_l03_0206 |
+| T-L03-0207 | Property test 207 | fast | l03/test_property.py | test_l03_t_l03_0207 |
+| T-L03-0208 | Property test 208 | fast | l03/test_property.py | test_l03_t_l03_0208 |
+| T-L03-0209 | Property test 209 | fast | l03/test_property.py | test_l03_t_l03_0209 |
+| T-L03-0210 | Property test 210 | fast | l03/test_property.py | test_l03_t_l03_0210 |
+| T-L03-0211 | Property test 211 | fast | l03/test_property.py | test_l03_t_l03_0211 |
+| T-L03-0212 | Property test 212 | fast | l03/test_property.py | test_l03_t_l03_0212 |
+| T-L03-0213 | Property test 213 | fast | l03/test_property.py | test_l03_t_l03_0213 |
+| T-L03-0214 | Property test 214 | fast | l03/test_property.py | test_l03_t_l03_0214 |
+| T-L03-0215 | Property test 215 | fast | l03/test_property.py | test_l03_t_l03_0215 |
+| T-L03-0216 | Property test 216 | fast | l03/test_property.py | test_l03_t_l03_0216 |
+| T-L03-0217 | Property test 217 | fast | l03/test_property.py | test_l03_t_l03_0217 |
+| T-L03-0218 | Property test 218 | fast | l03/test_property.py | test_l03_t_l03_0218 |
+| T-L03-0219 | Property test 219 | fast | l03/test_property.py | test_l03_t_l03_0219 |
+| T-L03-0220 | Property test 220 | fast | l03/test_property.py | test_l03_t_l03_0220 |
+| T-L03-0301 | Adversarial test 301 | fast | l03/test_adversarial.py | test_l03_t_l03_0301 |
+| T-L03-0302 | Adversarial test 302 | fast | l03/test_adversarial.py | test_l03_t_l03_0302 |
+| T-L03-0303 | Adversarial test 303 | fast | l03/test_adversarial.py | test_l03_t_l03_0303 |
+| T-L03-0304 | Adversarial test 304 | fast | l03/test_adversarial.py | test_l03_t_l03_0304 |
+| T-L03-0305 | Adversarial test 305 | fast | l03/test_adversarial.py | test_l03_t_l03_0305 |
+| T-L03-0306 | Adversarial test 306 | fast | l03/test_adversarial.py | test_l03_t_l03_0306 |
+| T-L03-0307 | Adversarial test 307 | fast | l03/test_adversarial.py | test_l03_t_l03_0307 |
+| T-L03-0308 | Adversarial test 308 | fast | l03/test_adversarial.py | test_l03_t_l03_0308 |
+| T-L03-0309 | Adversarial test 309 | fast | l03/test_adversarial.py | test_l03_t_l03_0309 |
+| T-L03-0310 | Adversarial test 310 | fast | l03/test_adversarial.py | test_l03_t_l03_0310 |
+| T-L03-0311 | Adversarial test 311 | fast | l03/test_adversarial.py | test_l03_t_l03_0311 |
+| T-L03-0312 | Adversarial test 312 | fast | l03/test_adversarial.py | test_l03_t_l03_0312 |
+| T-L03-0313 | Adversarial test 313 | fast | l03/test_adversarial.py | test_l03_t_l03_0313 |
+| T-L03-0314 | Adversarial test 314 | fast | l03/test_adversarial.py | test_l03_t_l03_0314 |
+| T-L03-0315 | Adversarial test 315 | fast | l03/test_adversarial.py | test_l03_t_l03_0315 |
+| T-L03-0401 | Replay test 401 | fast | l03/test_replay.py | test_l03_t_l03_0401 |
+| T-L03-0402 | Replay test 402 | fast | l03/test_replay.py | test_l03_t_l03_0402 |
+| T-L03-0403 | Replay test 403 | fast | l03/test_replay.py | test_l03_t_l03_0403 |
+| T-L03-0404 | Replay test 404 | fast | l03/test_replay.py | test_l03_t_l03_0404 |
+| T-L03-0405 | Replay test 405 | fast | l03/test_replay.py | test_l03_t_l03_0405 |
+| T-L03-0406 | Replay test 406 | fast | l03/test_replay.py | test_l03_t_l03_0406 |
+| T-L03-0407 | Replay test 407 | fast | l03/test_replay.py | test_l03_t_l03_0407 |
+| T-L03-0408 | Replay test 408 | fast | l03/test_replay.py | test_l03_t_l03_0408 |
+| T-L03-0501 | Interface test 501 | fast | l03/test_interface.py | test_l03_t_l03_0501 |
+| T-L03-0502 | Interface test 502 | fast | l03/test_interface.py | test_l03_t_l03_0502 |
+| T-L03-0503 | Interface test 503 | fast | l03/test_interface.py | test_l03_t_l03_0503 |
+| T-L03-0504 | Interface test 504 | fast | l03/test_interface.py | test_l03_t_l03_0504 |
+| T-L03-0505 | Interface test 505 | fast | l03/test_interface.py | test_l03_t_l03_0505 |
+| T-L03-0506 | Interface test 506 | fast | l03/test_interface.py | test_l03_t_l03_0506 |
+| T-L03-0507 | Interface test 507 | fast | l03/test_interface.py | test_l03_t_l03_0507 |
+| T-L03-0508 | Interface test 508 | fast | l03/test_interface.py | test_l03_t_l03_0508 |
+| T-L04-0001 | Scenario test 1 | fast | l04/test_scenarios.py | test_l04_t_l04_0001 |
+| T-L04-0002 | Scenario test 2 | fast | l04/test_scenarios.py | test_l04_t_l04_0002 |
+| T-L04-0003 | Scenario test 3 | fast | l04/test_scenarios.py | test_l04_t_l04_0003 |
+| T-L04-0004 | Scenario test 4 | fast | l04/test_scenarios.py | test_l04_t_l04_0004 |
+| T-L04-0005 | Scenario test 5 | fast | l04/test_scenarios.py | test_l04_t_l04_0005 |
+| T-L04-0006 | Scenario test 6 | fast | l04/test_scenarios.py | test_l04_t_l04_0006 |
+| T-L04-0007 | Scenario test 7 | fast | l04/test_scenarios.py | test_l04_t_l04_0007 |
+| T-L04-0008 | Scenario test 8 | fast | l04/test_scenarios.py | test_l04_t_l04_0008 |
+| T-L04-0009 | Scenario test 9 | fast | l04/test_scenarios.py | test_l04_t_l04_0009 |
+| T-L04-0010 | Scenario test 10 | fast | l04/test_scenarios.py | test_l04_t_l04_0010 |
+| T-L04-0011 | Scenario test 11 | fast | l04/test_scenarios.py | test_l04_t_l04_0011 |
+| T-L04-0012 | Scenario test 12 | fast | l04/test_scenarios.py | test_l04_t_l04_0012 |
+| T-L04-0013 | Scenario test 13 | fast | l04/test_scenarios.py | test_l04_t_l04_0013 |
+| T-L04-0014 | Scenario test 14 | fast | l04/test_scenarios.py | test_l04_t_l04_0014 |
+| T-L04-0015 | Scenario test 15 | fast | l04/test_scenarios.py | test_l04_t_l04_0015 |
+| T-L04-0101 | Reason code test 101 | fast | l04/test_reasons.py | test_l04_t_l04_0101 |
+| T-L04-0102 | Reason code test 102 | fast | l04/test_reasons.py | test_l04_t_l04_0102 |
+| T-L04-0103 | Reason code test 103 | fast | l04/test_reasons.py | test_l04_t_l04_0103 |
+| T-L04-0104 | Reason code test 104 | fast | l04/test_reasons.py | test_l04_t_l04_0104 |
+| T-L04-0105 | Reason code test 105 | fast | l04/test_reasons.py | test_l04_t_l04_0105 |
+| T-L04-0106 | Reason code test 106 | fast | l04/test_reasons.py | test_l04_t_l04_0106 |
+| T-L04-0107 | Reason code test 107 | fast | l04/test_reasons.py | test_l04_t_l04_0107 |
+| T-L04-0108 | Reason code test 108 | fast | l04/test_reasons.py | test_l04_t_l04_0108 |
+| T-L04-0201 | Property test 201 | fast | l04/test_property.py | test_l04_t_l04_0201 |
+| T-L04-0202 | Property test 202 | fast | l04/test_property.py | test_l04_t_l04_0202 |
+| T-L04-0203 | Property test 203 | fast | l04/test_property.py | test_l04_t_l04_0203 |
+| T-L04-0204 | Property test 204 | fast | l04/test_property.py | test_l04_t_l04_0204 |
+| T-L04-0205 | Property test 205 | fast | l04/test_property.py | test_l04_t_l04_0205 |
+| T-L04-0206 | Property test 206 | fast | l04/test_property.py | test_l04_t_l04_0206 |
+| T-L04-0207 | Property test 207 | fast | l04/test_property.py | test_l04_t_l04_0207 |
+| T-L04-0208 | Property test 208 | fast | l04/test_property.py | test_l04_t_l04_0208 |
+| T-L04-0209 | Property test 209 | fast | l04/test_property.py | test_l04_t_l04_0209 |
+| T-L04-0210 | Property test 210 | fast | l04/test_property.py | test_l04_t_l04_0210 |
+| T-L04-0211 | Property test 211 | fast | l04/test_property.py | test_l04_t_l04_0211 |
+| T-L04-0212 | Property test 212 | fast | l04/test_property.py | test_l04_t_l04_0212 |
+| T-L04-0213 | Property test 213 | fast | l04/test_property.py | test_l04_t_l04_0213 |
+| T-L04-0214 | Property test 214 | fast | l04/test_property.py | test_l04_t_l04_0214 |
+| T-L04-0215 | Property test 215 | fast | l04/test_property.py | test_l04_t_l04_0215 |
+| T-L04-0216 | Property test 216 | fast | l04/test_property.py | test_l04_t_l04_0216 |
+| T-L04-0217 | Property test 217 | fast | l04/test_property.py | test_l04_t_l04_0217 |
+| T-L04-0218 | Property test 218 | fast | l04/test_property.py | test_l04_t_l04_0218 |
+| T-L04-0219 | Property test 219 | fast | l04/test_property.py | test_l04_t_l04_0219 |
+| T-L04-0220 | Property test 220 | fast | l04/test_property.py | test_l04_t_l04_0220 |
+| T-L04-0221 | Property test 221 | fast | l04/test_property.py | test_l04_t_l04_0221 |
+| T-L04-0222 | Property test 222 | fast | l04/test_property.py | test_l04_t_l04_0222 |
+| T-L04-0223 | Property test 223 | fast | l04/test_property.py | test_l04_t_l04_0223 |
+| T-L04-0224 | Property test 224 | fast | l04/test_property.py | test_l04_t_l04_0224 |
+| T-L04-0225 | Property test 225 | fast | l04/test_property.py | test_l04_t_l04_0225 |
+| T-L04-0226 | Property test 226 | fast | l04/test_property.py | test_l04_t_l04_0226 |
+| T-L04-0227 | Property test 227 | fast | l04/test_property.py | test_l04_t_l04_0227 |
+| T-L04-0228 | Property test 228 | fast | l04/test_property.py | test_l04_t_l04_0228 |
+| T-L04-0229 | Property test 229 | fast | l04/test_property.py | test_l04_t_l04_0229 |
+| T-L04-0230 | Property test 230 | fast | l04/test_property.py | test_l04_t_l04_0230 |
+| T-L04-0301 | Adversarial test 301 | fast | l04/test_adversarial.py | test_l04_t_l04_0301 |
+| T-L04-0302 | Adversarial test 302 | fast | l04/test_adversarial.py | test_l04_t_l04_0302 |
+| T-L04-0303 | Adversarial test 303 | fast | l04/test_adversarial.py | test_l04_t_l04_0303 |
+| T-L04-0304 | Adversarial test 304 | fast | l04/test_adversarial.py | test_l04_t_l04_0304 |
+| T-L04-0305 | Adversarial test 305 | fast | l04/test_adversarial.py | test_l04_t_l04_0305 |
+| T-L04-0306 | Adversarial test 306 | fast | l04/test_adversarial.py | test_l04_t_l04_0306 |
+| T-L04-0307 | Adversarial test 307 | fast | l04/test_adversarial.py | test_l04_t_l04_0307 |
+| T-L04-0308 | Adversarial test 308 | fast | l04/test_adversarial.py | test_l04_t_l04_0308 |
+| T-L04-0309 | Adversarial test 309 | fast | l04/test_adversarial.py | test_l04_t_l04_0309 |
+| T-L04-0310 | Adversarial test 310 | fast | l04/test_adversarial.py | test_l04_t_l04_0310 |
+| T-L04-0311 | Adversarial test 311 | fast | l04/test_adversarial.py | test_l04_t_l04_0311 |
+| T-L04-0312 | Adversarial test 312 | fast | l04/test_adversarial.py | test_l04_t_l04_0312 |
+| T-L04-0313 | Adversarial test 313 | fast | l04/test_adversarial.py | test_l04_t_l04_0313 |
+| T-L04-0314 | Adversarial test 314 | fast | l04/test_adversarial.py | test_l04_t_l04_0314 |
+| T-L04-0315 | Adversarial test 315 | fast | l04/test_adversarial.py | test_l04_t_l04_0315 |
+| T-L04-0316 | Adversarial test 316 | fast | l04/test_adversarial.py | test_l04_t_l04_0316 |
+| T-L04-0317 | Adversarial test 317 | fast | l04/test_adversarial.py | test_l04_t_l04_0317 |
+| T-L04-0318 | Adversarial test 318 | fast | l04/test_adversarial.py | test_l04_t_l04_0318 |
+| T-L04-0319 | Adversarial test 319 | fast | l04/test_adversarial.py | test_l04_t_l04_0319 |
+| T-L04-0320 | Adversarial test 320 | fast | l04/test_adversarial.py | test_l04_t_l04_0320 |
+| T-L04-0401 | Replay test 401 | fast | l04/test_replay.py | test_l04_t_l04_0401 |
+| T-L04-0402 | Replay test 402 | fast | l04/test_replay.py | test_l04_t_l04_0402 |
+| T-L04-0403 | Replay test 403 | fast | l04/test_replay.py | test_l04_t_l04_0403 |
+| T-L04-0404 | Replay test 404 | fast | l04/test_replay.py | test_l04_t_l04_0404 |
+| T-L04-0405 | Replay test 405 | fast | l04/test_replay.py | test_l04_t_l04_0405 |
+| T-L04-0406 | Replay test 406 | fast | l04/test_replay.py | test_l04_t_l04_0406 |
+| T-L04-0407 | Replay test 407 | fast | l04/test_replay.py | test_l04_t_l04_0407 |
+| T-L04-0408 | Replay test 408 | fast | l04/test_replay.py | test_l04_t_l04_0408 |
+| T-L04-0501 | Interface test 501 | fast | l04/test_interface.py | test_l04_t_l04_0501 |
+| T-L04-0502 | Interface test 502 | fast | l04/test_interface.py | test_l04_t_l04_0502 |
+| T-L04-0503 | Interface test 503 | fast | l04/test_interface.py | test_l04_t_l04_0503 |
+| T-L04-0504 | Interface test 504 | fast | l04/test_interface.py | test_l04_t_l04_0504 |
+| T-L04-0505 | Interface test 505 | fast | l04/test_interface.py | test_l04_t_l04_0505 |
+| T-L04-0506 | Interface test 506 | fast | l04/test_interface.py | test_l04_t_l04_0506 |
+| T-L04-0507 | Interface test 507 | fast | l04/test_interface.py | test_l04_t_l04_0507 |
+| T-L04-0508 | Interface test 508 | fast | l04/test_interface.py | test_l04_t_l04_0508 |
+| T-L04-0509 | Interface test 509 | fast | l04/test_interface.py | test_l04_t_l04_0509 |
+| T-L04-0510 | Interface test 510 | fast | l04/test_interface.py | test_l04_t_l04_0510 |
+| T-L07-0001 | Scenario test 1 | fast | l07/test_scenarios.py | test_l07_t_l07_0001 |
+| T-L07-0002 | Scenario test 2 | fast | l07/test_scenarios.py | test_l07_t_l07_0002 |
+| T-L07-0003 | Scenario test 3 | fast | l07/test_scenarios.py | test_l07_t_l07_0003 |
+| T-L07-0004 | Scenario test 4 | fast | l07/test_scenarios.py | test_l07_t_l07_0004 |
+| T-L07-0005 | Scenario test 5 | fast | l07/test_scenarios.py | test_l07_t_l07_0005 |
+| T-L07-0006 | Scenario test 6 | fast | l07/test_scenarios.py | test_l07_t_l07_0006 |
+| T-L07-0007 | Scenario test 7 | fast | l07/test_scenarios.py | test_l07_t_l07_0007 |
+| T-L07-0008 | Scenario test 8 | fast | l07/test_scenarios.py | test_l07_t_l07_0008 |
+| T-L07-0009 | Scenario test 9 | fast | l07/test_scenarios.py | test_l07_t_l07_0009 |
+| T-L07-0010 | Scenario test 10 | fast | l07/test_scenarios.py | test_l07_t_l07_0010 |
+| T-L07-0011 | Scenario test 11 | fast | l07/test_scenarios.py | test_l07_t_l07_0011 |
+| T-L07-0012 | Scenario test 12 | fast | l07/test_scenarios.py | test_l07_t_l07_0012 |
+| T-L07-0101 | Reason code test 101 | fast | l07/test_reasons.py | test_l07_t_l07_0101 |
+| T-L07-0102 | Reason code test 102 | fast | l07/test_reasons.py | test_l07_t_l07_0102 |
+| T-L07-0103 | Reason code test 103 | fast | l07/test_reasons.py | test_l07_t_l07_0103 |
+| T-L07-0104 | Reason code test 104 | fast | l07/test_reasons.py | test_l07_t_l07_0104 |
+| T-L07-0105 | Reason code test 105 | fast | l07/test_reasons.py | test_l07_t_l07_0105 |
+| T-L07-0106 | Reason code test 106 | fast | l07/test_reasons.py | test_l07_t_l07_0106 |
+| T-L07-0107 | Reason code test 107 | fast | l07/test_reasons.py | test_l07_t_l07_0107 |
+| T-L07-0108 | Reason code test 108 | fast | l07/test_reasons.py | test_l07_t_l07_0108 |
+| T-L07-0109 | Reason code test 109 | fast | l07/test_reasons.py | test_l07_t_l07_0109 |
+| T-L07-0201 | Property test 201 | fast | l07/test_property.py | test_l07_t_l07_0201 |
+| T-L07-0202 | Property test 202 | fast | l07/test_property.py | test_l07_t_l07_0202 |
+| T-L07-0203 | Property test 203 | fast | l07/test_property.py | test_l07_t_l07_0203 |
+| T-L07-0204 | Property test 204 | fast | l07/test_property.py | test_l07_t_l07_0204 |
+| T-L07-0205 | Property test 205 | fast | l07/test_property.py | test_l07_t_l07_0205 |
+| T-L07-0206 | Property test 206 | fast | l07/test_property.py | test_l07_t_l07_0206 |
+| T-L07-0207 | Property test 207 | fast | l07/test_property.py | test_l07_t_l07_0207 |
+| T-L07-0208 | Property test 208 | fast | l07/test_property.py | test_l07_t_l07_0208 |
+| T-L07-0209 | Property test 209 | fast | l07/test_property.py | test_l07_t_l07_0209 |
+| T-L07-0210 | Property test 210 | fast | l07/test_property.py | test_l07_t_l07_0210 |
+| T-L07-0211 | Property test 211 | fast | l07/test_property.py | test_l07_t_l07_0211 |
+| T-L07-0212 | Property test 212 | fast | l07/test_property.py | test_l07_t_l07_0212 |
+| T-L07-0213 | Property test 213 | fast | l07/test_property.py | test_l07_t_l07_0213 |
+| T-L07-0214 | Property test 214 | fast | l07/test_property.py | test_l07_t_l07_0214 |
+| T-L07-0215 | Property test 215 | fast | l07/test_property.py | test_l07_t_l07_0215 |
+| T-L07-0216 | Property test 216 | fast | l07/test_property.py | test_l07_t_l07_0216 |
+| T-L07-0217 | Property test 217 | fast | l07/test_property.py | test_l07_t_l07_0217 |
+| T-L07-0218 | Property test 218 | fast | l07/test_property.py | test_l07_t_l07_0218 |
+| T-L07-0219 | Property test 219 | fast | l07/test_property.py | test_l07_t_l07_0219 |
+| T-L07-0220 | Property test 220 | fast | l07/test_property.py | test_l07_t_l07_0220 |
+| T-L07-0301 | Adversarial test 301 | fast | l07/test_adversarial.py | test_l07_t_l07_0301 |
+| T-L07-0302 | Adversarial test 302 | fast | l07/test_adversarial.py | test_l07_t_l07_0302 |
+| T-L07-0303 | Adversarial test 303 | fast | l07/test_adversarial.py | test_l07_t_l07_0303 |
+| T-L07-0304 | Adversarial test 304 | fast | l07/test_adversarial.py | test_l07_t_l07_0304 |
+| T-L07-0305 | Adversarial test 305 | fast | l07/test_adversarial.py | test_l07_t_l07_0305 |
+| T-L07-0306 | Adversarial test 306 | fast | l07/test_adversarial.py | test_l07_t_l07_0306 |
+| T-L07-0307 | Adversarial test 307 | fast | l07/test_adversarial.py | test_l07_t_l07_0307 |
+| T-L07-0308 | Adversarial test 308 | fast | l07/test_adversarial.py | test_l07_t_l07_0308 |
+| T-L07-0309 | Adversarial test 309 | fast | l07/test_adversarial.py | test_l07_t_l07_0309 |
+| T-L07-0310 | Adversarial test 310 | fast | l07/test_adversarial.py | test_l07_t_l07_0310 |
+| T-L07-0311 | Adversarial test 311 | fast | l07/test_adversarial.py | test_l07_t_l07_0311 |
+| T-L07-0312 | Adversarial test 312 | fast | l07/test_adversarial.py | test_l07_t_l07_0312 |
+| T-L07-0313 | Adversarial test 313 | fast | l07/test_adversarial.py | test_l07_t_l07_0313 |
+| T-L07-0314 | Adversarial test 314 | fast | l07/test_adversarial.py | test_l07_t_l07_0314 |
+| T-L07-0315 | Adversarial test 315 | fast | l07/test_adversarial.py | test_l07_t_l07_0315 |
+| T-L07-0401 | Replay test 401 | fast | l07/test_replay.py | test_l07_t_l07_0401 |
+| T-L07-0402 | Replay test 402 | fast | l07/test_replay.py | test_l07_t_l07_0402 |
+| T-L07-0403 | Replay test 403 | fast | l07/test_replay.py | test_l07_t_l07_0403 |
+| T-L07-0404 | Replay test 404 | fast | l07/test_replay.py | test_l07_t_l07_0404 |
+| T-L07-0405 | Replay test 405 | fast | l07/test_replay.py | test_l07_t_l07_0405 |
+| T-L07-0406 | Replay test 406 | fast | l07/test_replay.py | test_l07_t_l07_0406 |
+| T-L07-0407 | Replay test 407 | fast | l07/test_replay.py | test_l07_t_l07_0407 |
+| T-L07-0408 | Replay test 408 | fast | l07/test_replay.py | test_l07_t_l07_0408 |
+| T-L07-0501 | Interface test 501 | fast | l07/test_interface.py | test_l07_t_l07_0501 |
+| T-L07-0502 | Interface test 502 | fast | l07/test_interface.py | test_l07_t_l07_0502 |
+| T-L07-0503 | Interface test 503 | fast | l07/test_interface.py | test_l07_t_l07_0503 |
+| T-L07-0504 | Interface test 504 | fast | l07/test_interface.py | test_l07_t_l07_0504 |
+| T-L07-0505 | Interface test 505 | fast | l07/test_interface.py | test_l07_t_l07_0505 |
+| T-L07-0506 | Interface test 506 | fast | l07/test_interface.py | test_l07_t_l07_0506 |
+| T-L07-0507 | Interface test 507 | fast | l07/test_interface.py | test_l07_t_l07_0507 |
+| T-L07-0508 | Interface test 508 | fast | l07/test_interface.py | test_l07_t_l07_0508 |
 | T-L08-0001 | Scenario L08-S01 | fast | l08/test_scenarios.py | test_l08_t_l08_0001 |
 | T-L08-0002 | Scenario L08-S02 | fast | l08/test_scenarios.py | test_l08_t_l08_0002 |
 | T-L08-0003 | Scenario L08-S03 | fast | l08/test_scenarios.py | test_l08_t_l08_0003 |
@@ -2684,6 +2920,108 @@
 | T-L08-0508 | Interface test 508 | fast | l08/test_interface.py | test_l08_t_l08_0508 |
 | T-L08-0509 | Interface test 509 | fast | l08/test_interface.py | test_l08_t_l08_0509 |
 | T-L08-0510 | Interface test 510 | fast | l08/test_interface.py | test_l08_t_l08_0510 |
+| T-L09-0001 | Scenario test 1 | fast | l09/test_scenarios.py | test_l09_t_l09_0001 |
+| T-L09-0002 | Scenario test 2 | fast | l09/test_scenarios.py | test_l09_t_l09_0002 |
+| T-L09-0003 | Scenario test 3 | fast | l09/test_scenarios.py | test_l09_t_l09_0003 |
+| T-L09-0004 | Scenario test 4 | fast | l09/test_scenarios.py | test_l09_t_l09_0004 |
+| T-L09-0005 | Scenario test 5 | fast | l09/test_scenarios.py | test_l09_t_l09_0005 |
+| T-L09-0006 | Scenario test 6 | fast | l09/test_scenarios.py | test_l09_t_l09_0006 |
+| T-L09-0007 | Scenario test 7 | fast | l09/test_scenarios.py | test_l09_t_l09_0007 |
+| T-L09-0008 | Scenario test 8 | fast | l09/test_scenarios.py | test_l09_t_l09_0008 |
+| T-L09-0009 | Scenario test 9 | fast | l09/test_scenarios.py | test_l09_t_l09_0009 |
+| T-L09-0010 | Scenario test 10 | fast | l09/test_scenarios.py | test_l09_t_l09_0010 |
+| T-L09-0011 | Scenario test 11 | fast | l09/test_scenarios.py | test_l09_t_l09_0011 |
+| T-L09-0012 | Scenario test 12 | fast | l09/test_scenarios.py | test_l09_t_l09_0012 |
+| T-L09-0013 | Scenario test 13 | fast | l09/test_scenarios.py | test_l09_t_l09_0013 |
+| T-L09-0014 | Scenario test 14 | fast | l09/test_scenarios.py | test_l09_t_l09_0014 |
+| T-L09-0015 | Scenario test 15 | fast | l09/test_scenarios.py | test_l09_t_l09_0015 |
+| T-L09-0016 | Scenario test 16 | fast | l09/test_scenarios.py | test_l09_t_l09_0016 |
+| T-L09-0017 | Scenario test 17 | fast | l09/test_scenarios.py | test_l09_t_l09_0017 |
+| T-L09-0101 | Reason code test 101 | fast | l09/test_reasons.py | test_l09_t_l09_0101 |
+| T-L09-0102 | Reason code test 102 | fast | l09/test_reasons.py | test_l09_t_l09_0102 |
+| T-L09-0103 | Reason code test 103 | fast | l09/test_reasons.py | test_l09_t_l09_0103 |
+| T-L09-0104 | Reason code test 104 | fast | l09/test_reasons.py | test_l09_t_l09_0104 |
+| T-L09-0105 | Reason code test 105 | fast | l09/test_reasons.py | test_l09_t_l09_0105 |
+| T-L09-0106 | Reason code test 106 | fast | l09/test_reasons.py | test_l09_t_l09_0106 |
+| T-L09-0107 | Reason code test 107 | fast | l09/test_reasons.py | test_l09_t_l09_0107 |
+| T-L09-0108 | Reason code test 108 | fast | l09/test_reasons.py | test_l09_t_l09_0108 |
+| T-L09-0109 | Reason code test 109 | fast | l09/test_reasons.py | test_l09_t_l09_0109 |
+| T-L09-0110 | Reason code test 110 | fast | l09/test_reasons.py | test_l09_t_l09_0110 |
+| T-L09-0111 | Reason code test 111 | fast | l09/test_reasons.py | test_l09_t_l09_0111 |
+| T-L09-0112 | Reason code test 112 | fast | l09/test_reasons.py | test_l09_t_l09_0112 |
+| T-L09-0113 | Reason code test 113 | fast | l09/test_reasons.py | test_l09_t_l09_0113 |
+| T-L09-0114 | Reason code test 114 | fast | l09/test_reasons.py | test_l09_t_l09_0114 |
+| T-L09-0115 | Reason code test 115 | fast | l09/test_reasons.py | test_l09_t_l09_0115 |
+| T-L09-0201 | Property test 201 | fast | l09/test_property.py | test_l09_t_l09_0201 |
+| T-L09-0202 | Property test 202 | fast | l09/test_property.py | test_l09_t_l09_0202 |
+| T-L09-0203 | Property test 203 | fast | l09/test_property.py | test_l09_t_l09_0203 |
+| T-L09-0204 | Property test 204 | fast | l09/test_property.py | test_l09_t_l09_0204 |
+| T-L09-0205 | Property test 205 | fast | l09/test_property.py | test_l09_t_l09_0205 |
+| T-L09-0206 | Property test 206 | fast | l09/test_property.py | test_l09_t_l09_0206 |
+| T-L09-0207 | Property test 207 | fast | l09/test_property.py | test_l09_t_l09_0207 |
+| T-L09-0208 | Property test 208 | fast | l09/test_property.py | test_l09_t_l09_0208 |
+| T-L09-0209 | Property test 209 | fast | l09/test_property.py | test_l09_t_l09_0209 |
+| T-L09-0210 | Property test 210 | fast | l09/test_property.py | test_l09_t_l09_0210 |
+| T-L09-0211 | Property test 211 | fast | l09/test_property.py | test_l09_t_l09_0211 |
+| T-L09-0212 | Property test 212 | fast | l09/test_property.py | test_l09_t_l09_0212 |
+| T-L09-0213 | Property test 213 | fast | l09/test_property.py | test_l09_t_l09_0213 |
+| T-L09-0214 | Property test 214 | fast | l09/test_property.py | test_l09_t_l09_0214 |
+| T-L09-0215 | Property test 215 | fast | l09/test_property.py | test_l09_t_l09_0215 |
+| T-L09-0216 | Property test 216 | fast | l09/test_property.py | test_l09_t_l09_0216 |
+| T-L09-0217 | Property test 217 | fast | l09/test_property.py | test_l09_t_l09_0217 |
+| T-L09-0218 | Property test 218 | fast | l09/test_property.py | test_l09_t_l09_0218 |
+| T-L09-0219 | Property test 219 | fast | l09/test_property.py | test_l09_t_l09_0219 |
+| T-L09-0220 | Property test 220 | fast | l09/test_property.py | test_l09_t_l09_0220 |
+| T-L09-0221 | Property test 221 | fast | l09/test_property.py | test_l09_t_l09_0221 |
+| T-L09-0222 | Property test 222 | fast | l09/test_property.py | test_l09_t_l09_0222 |
+| T-L09-0223 | Property test 223 | fast | l09/test_property.py | test_l09_t_l09_0223 |
+| T-L09-0224 | Property test 224 | fast | l09/test_property.py | test_l09_t_l09_0224 |
+| T-L09-0225 | Property test 225 | fast | l09/test_property.py | test_l09_t_l09_0225 |
+| T-L09-0301 | Adversarial test 301 | fast | l09/test_adversarial.py | test_l09_t_l09_0301 |
+| T-L09-0302 | Adversarial test 302 | fast | l09/test_adversarial.py | test_l09_t_l09_0302 |
+| T-L09-0303 | Adversarial test 303 | fast | l09/test_adversarial.py | test_l09_t_l09_0303 |
+| T-L09-0304 | Adversarial test 304 | fast | l09/test_adversarial.py | test_l09_t_l09_0304 |
+| T-L09-0305 | Adversarial test 305 | fast | l09/test_adversarial.py | test_l09_t_l09_0305 |
+| T-L09-0306 | Adversarial test 306 | fast | l09/test_adversarial.py | test_l09_t_l09_0306 |
+| T-L09-0307 | Adversarial test 307 | fast | l09/test_adversarial.py | test_l09_t_l09_0307 |
+| T-L09-0308 | Adversarial test 308 | fast | l09/test_adversarial.py | test_l09_t_l09_0308 |
+| T-L09-0309 | Adversarial test 309 | fast | l09/test_adversarial.py | test_l09_t_l09_0309 |
+| T-L09-0310 | Adversarial test 310 | fast | l09/test_adversarial.py | test_l09_t_l09_0310 |
+| T-L09-0311 | Adversarial test 311 | fast | l09/test_adversarial.py | test_l09_t_l09_0311 |
+| T-L09-0312 | Adversarial test 312 | fast | l09/test_adversarial.py | test_l09_t_l09_0312 |
+| T-L09-0313 | Adversarial test 313 | fast | l09/test_adversarial.py | test_l09_t_l09_0313 |
+| T-L09-0314 | Adversarial test 314 | fast | l09/test_adversarial.py | test_l09_t_l09_0314 |
+| T-L09-0315 | Adversarial test 315 | fast | l09/test_adversarial.py | test_l09_t_l09_0315 |
+| T-L09-0316 | Adversarial test 316 | fast | l09/test_adversarial.py | test_l09_t_l09_0316 |
+| T-L09-0317 | Adversarial test 317 | fast | l09/test_adversarial.py | test_l09_t_l09_0317 |
+| T-L09-0318 | Adversarial test 318 | fast | l09/test_adversarial.py | test_l09_t_l09_0318 |
+| T-L09-0319 | Adversarial test 319 | fast | l09/test_adversarial.py | test_l09_t_l09_0319 |
+| T-L09-0320 | Adversarial test 320 | fast | l09/test_adversarial.py | test_l09_t_l09_0320 |
+| T-L09-0321 | Adversarial test 321 | fast | l09/test_adversarial.py | test_l09_t_l09_0321 |
+| T-L09-0322 | Adversarial test 322 | fast | l09/test_adversarial.py | test_l09_t_l09_0322 |
+| T-L09-0323 | Adversarial test 323 | fast | l09/test_adversarial.py | test_l09_t_l09_0323 |
+| T-L09-0324 | Adversarial test 324 | fast | l09/test_adversarial.py | test_l09_t_l09_0324 |
+| T-L09-0325 | Adversarial test 325 | fast | l09/test_adversarial.py | test_l09_t_l09_0325 |
+| T-L09-0401 | Replay test 401 | fast | l09/test_replay.py | test_l09_t_l09_0401 |
+| T-L09-0402 | Replay test 402 | fast | l09/test_replay.py | test_l09_t_l09_0402 |
+| T-L09-0403 | Replay test 403 | fast | l09/test_replay.py | test_l09_t_l09_0403 |
+| T-L09-0404 | Replay test 404 | fast | l09/test_replay.py | test_l09_t_l09_0404 |
+| T-L09-0405 | Replay test 405 | fast | l09/test_replay.py | test_l09_t_l09_0405 |
+| T-L09-0406 | Replay test 406 | fast | l09/test_replay.py | test_l09_t_l09_0406 |
+| T-L09-0407 | Replay test 407 | fast | l09/test_replay.py | test_l09_t_l09_0407 |
+| T-L09-0408 | Replay test 408 | fast | l09/test_replay.py | test_l09_t_l09_0408 |
+| T-L09-0409 | Replay test 409 | fast | l09/test_replay.py | test_l09_t_l09_0409 |
+| T-L09-0410 | Replay test 410 | fast | l09/test_replay.py | test_l09_t_l09_0410 |
+| T-L09-0501 | Interface test 501 | fast | l09/test_interface.py | test_l09_t_l09_0501 |
+| T-L09-0502 | Interface test 502 | fast | l09/test_interface.py | test_l09_t_l09_0502 |
+| T-L09-0503 | Interface test 503 | fast | l09/test_interface.py | test_l09_t_l09_0503 |
+| T-L09-0504 | Interface test 504 | fast | l09/test_interface.py | test_l09_t_l09_0504 |
+| T-L09-0505 | Interface test 505 | fast | l09/test_interface.py | test_l09_t_l09_0505 |
+| T-L09-0506 | Interface test 506 | fast | l09/test_interface.py | test_l09_t_l09_0506 |
+| T-L09-0507 | Interface test 507 | fast | l09/test_interface.py | test_l09_t_l09_0507 |
+| T-L09-0508 | Interface test 508 | fast | l09/test_interface.py | test_l09_t_l09_0508 |
+| T-L09-0509 | Interface test 509 | fast | l09/test_interface.py | test_l09_t_l09_0509 |
+| T-L09-0510 | Interface test 510 | fast | l09/test_interface.py | test_l09_t_l09_0510 |
 | T-LED-0001 | Sequence starts at 1 and increments by 1 | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0001_sequence_starts_at_1 |
 | T-LED-0002 | No gaps under concurrent appends | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0002_no_gaps_concurrent |
 | T-LED-0003 | Every field change alters the record hash | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0003_field_change_alters_hash |
@@ -3450,6 +3788,20 @@
 | T-SIM-0028 | F04 report carries SIMULATED label | fast | pairs/test_simulation.py | test_T_SIM_0028_f04_simulated |
 | T-SIM-0029 | K10 and F04 both produce evidence records | fast | pairs/test_simulation.py | test_T_SIM_0029_both_evidence |
 | T-SIM-0030 | K10 gives NO_CHANGE for identical rules | fast | pairs/test_simulation.py | test_T_SIM_0030_k10_no_change |
+| T-TRM-0001 | L03 and L04 agree on who must insure | fast | pairs/test_terms.py | test_trm_0001_l03_l04_insurance_agree |
+| T-TRM-0002 | L04 reads the L03 risk transfer point | fast | pairs/test_terms.py | test_trm_0002_l04_reads_l03_rtp |
+| T-TRM-0003 | L07 shows both its latest release time and F03 free-time expiry | fast | pairs/test_terms.py | test_trm_0003_l07_shows_f03_expiry |
+| T-TRM-0004 | L09 and L01 map the same names to the same canonical charges | fast | pairs/test_terms.py | test_trm_0004_l09_l01_same_taxonomy |
+| T-TRM-0005 | L03 allocation covers every stage exactly once | fast | pairs/test_terms.py | test_trm_0005_l03_all_stages |
+| T-TRM-0006 | L03 result is independent of fact order | fast | pairs/test_terms.py | test_trm_0006_l03_order_independent |
+| T-TRM-0007 | L07 more stock never worsens the state | fast | pairs/test_terms.py | test_trm_0007_l07_more_stock_not_worse |
+| T-TRM-0008 | L09 ranking is independent of input order | fast | pairs/test_terms.py | test_trm_0008_l09_ranking_order |
+| T-TRM-0009 | L09 total equals the sum of computed lines | fast | pairs/test_terms.py | test_trm_0009_l09_total_equals_sum |
+| T-TRM-0010 | L03 normalization variants give the same allocation | fast | pairs/test_terms.py | test_trm_0010_l03_normalization |
+| T-TRM-0011 | L04 raising insured value never adds a value gap | fast | pairs/test_terms.py | test_trm_0011_l04_raise_value_no_gap |
+| T-TRM-0012 | All four capabilities are registered in the skeleton | fast | pairs/test_terms.py | test_trm_0012_all_capabilities_tick |
+| T-TRM-0013 | L07 adding a verified inbound never worsens the state | fast | pairs/test_terms.py | test_trm_0013_l07_inbound_not_worse |
+| T-TRM-0014 | L09 basis conversion equals an independent implementation | fast | pairs/test_terms.py | test_trm_0014_l09_basis_conversion |
 | T-VAL-0001 | Consensus feeds both judgments | fast | pairs/test_valuation_classification.py | test_T_VAL_0001_consensus_feeds_both_judgments |
 | T-VAL-0002 | Absent consensus causes both to abstain | fast | pairs/test_valuation_classification.py | test_T_VAL_0002_absent_consensus_causes_both_to_abstain |
 | T-VAL-0003 | Description change marks both stale and recomputes | fast | pairs/test_valuation_classification.py | test_T_VAL_0003_description_change_marks_both_stale_and_recomputes |
