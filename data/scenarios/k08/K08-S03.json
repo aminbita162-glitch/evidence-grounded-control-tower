@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S03",
+  "description": "only feasible slot after free-time expiry",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S06",
+  "description": "time limit reached",
+  "expected_status": "K08.PLAN.FEASIBLE_NOT_PROVEN",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

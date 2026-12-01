@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S08",
+  "description": "note in email says slot already booked",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

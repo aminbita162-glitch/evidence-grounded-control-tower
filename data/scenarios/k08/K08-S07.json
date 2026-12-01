@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S07",
+  "description": "delivery window cannot be met",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

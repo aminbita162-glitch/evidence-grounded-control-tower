@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S04",
+  "description": "no trucks",
+  "expected_status": "K08.ABSTAIN.CAPACITY_DATA_MISSING",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

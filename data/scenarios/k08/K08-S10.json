@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S10",
+  "description": "two plans equal cost, larger minimum slack first",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}
