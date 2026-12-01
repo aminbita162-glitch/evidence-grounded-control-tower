@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L04",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "Insurance Coverage Gap",
+  "version": "1.0.0"
+}
