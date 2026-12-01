@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L07",
+  "depends": [
+    "F03"
+  ],
+  "statistical": false,
+  "title": "Stock-Cover vs ETA",
+  "version": "1.0.0"
+}
