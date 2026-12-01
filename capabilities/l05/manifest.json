@@ -1,5 +1,7 @@
 {
-  "calibration_artifacts": [],
+  "calibration_artifacts": [
+    "conformal"
+  ],
   "capability_id": "L05",
   "depends": [
     "F01"
