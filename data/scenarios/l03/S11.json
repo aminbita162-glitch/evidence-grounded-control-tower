@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L03-S11",
+  "capability_id": "L03",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L03-S11",
+  "expected": "INCOTERM_CONFLICT"
+}
