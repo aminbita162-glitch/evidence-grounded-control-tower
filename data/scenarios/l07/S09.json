@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L07-S09",
+  "capability_id": "L07",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L07-S09",
+  "expected": "ETA_MISSING"
+}

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L09-S17",
+  "capability_id": "L09",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L09-S17",
+  "expected": "MODEL_UNAVAILABLE"
+}

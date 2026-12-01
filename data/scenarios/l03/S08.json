@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L03-S08",
+  "capability_id": "L03",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L03-S08",
+  "expected": "TERM_NOT_IN_PACK"
+}

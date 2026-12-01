@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L04-S15",
+  "capability_id": "L04",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L04-S15",
+  "expected": "GAPS_FOUND"
+}

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L09-S12",
+  "capability_id": "L09",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L09-S12",
+  "expected": "TOO_MANY"
+}

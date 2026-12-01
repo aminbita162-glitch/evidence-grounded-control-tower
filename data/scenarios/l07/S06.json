@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L07-S06",
+  "capability_id": "L07",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L07-S06",
+  "expected": "TIGHT"
+}

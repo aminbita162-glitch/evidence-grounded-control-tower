@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L03",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "Incoterms Impact Checker",
+  "version": "1.0.0"
+}
