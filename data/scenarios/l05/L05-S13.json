@@ -1,0 +1,39 @@
+{
+  "id": "L05-S13",
+  "basis": "5.L05 T11 L05-S13",
+  "inputs": {
+    "tenant_id": "synthetic",
+    "case_id": "synthetic",
+    "readings": [
+      {
+        "container_id": "C1",
+        "timestamp": "2026-01-01T00:00:00Z",
+        "value": 5.0,
+        "unit": "celsius",
+        "sensor_id": "S1",
+        "sensor_calibration_valid": true
+      }
+    ],
+    "required_min": 2.0,
+    "required_max": 8.0,
+    "required_unit": "celsius",
+    "tolerance_minutes": 30,
+    "tolerance_max_deviation": 3.0,
+    "synthetic": true,
+    "evaluation_time": "2026-01-01T03:00:00Z",
+    "label": "SYNTHETIC",
+    "legs_remaining": true,
+    "timeline": {
+      "stuffing_time": "",
+      "legs": [
+        {
+          "leg_class": "COLD"
+        },
+        {
+          "leg_class": "COLD"
+        }
+      ]
+    }
+  },
+  "status": "L05.REPORT.QUALIFIED"
+}
