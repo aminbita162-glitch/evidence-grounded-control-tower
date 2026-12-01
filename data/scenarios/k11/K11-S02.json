@@ -1,0 +1,31 @@
+{
+  "basis": "5.K11 T11 K11-S02",
+  "id": "K11-S02",
+  "inputs": {
+    "applicant_capacity": 3,
+    "case_id": "c2",
+    "deadline": "2000-03-01",
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "k02_evaluated": true,
+    "open_permits": [
+      {
+        "permit_type": "PERMIT-A",
+        "rule_id": "SYN-PRC-A"
+      },
+      {
+        "permit_type": "PERMIT-B",
+        "rule_id": "SYN-PRC-B"
+      }
+    ],
+    "other_open_schedules": 0,
+    "synthetic": true,
+    "tenant_id": "t1"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K11.PLAN.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K11",
+  "test_id": "T-K11-0002"
+}
