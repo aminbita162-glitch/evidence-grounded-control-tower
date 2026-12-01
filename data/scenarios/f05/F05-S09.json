@@ -1,0 +1,34 @@
+{
+  "id": "F05-S09",
+  "basis": "5.F05 T11 F05-S09",
+  "inputs": {
+    "event": {
+      "kind": "ROUTE_CLOSED",
+      "affected_node": "PORT-B",
+      "verified": true
+    },
+    "origin": "PORT-A",
+    "destination": "TERM-1",
+    "constraints": {
+      "deadline_day": 50,
+      "budget_cap": "999999"
+    },
+    "evaluation_time": "2026-06-15T00:00:00Z",
+    "start_day": 0,
+    "f03_free_expiry_day": 9999,
+    "f03_clock_available": true,
+    "available_documents": [
+      "BL",
+      "AWB"
+    ],
+    "required_capabilities": []
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NEEDS_REVIEW",
+  "reason_codes": [
+    "F05.NEEDS_REVIEW.REGIME_CHANGE"
+  ],
+  "source_id": "SRC-SYNTHETIC-F05",
+  "test_id": "T-F05-0009",
+  "pack_file": "network_pack_regime.json"
+}
