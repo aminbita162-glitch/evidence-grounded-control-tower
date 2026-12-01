@@ -31,6 +31,7 @@ from kernel.ledger.replay import CaseExport, compute_passport_hash, replay
 from kernel.ledger.verify import verify_structural
 from kernel.rules.interpreter import FactSet, RuleResult, interpret
 from kernel.skeleton.audit import AuditReport, AuditStep, run_audit
+from kernel.skeleton.planning import PlanningResult
 from kernel.skeleton.compliance import (
     CaseCompliance,
     ComplianceResult,
@@ -158,6 +159,7 @@ class SkeletonResult:
     simulations: dict[str, FinanceResult] = field(default_factory=dict)
     compliance_results: dict[str, ComplianceResult] = field(default_factory=dict)
     audit_results: dict[str, AuditReport] = field(default_factory=dict)
+    planning_results: dict[str, PlanningResult] = field(default_factory=dict)
 
 
 class WalkingSkeleton:
