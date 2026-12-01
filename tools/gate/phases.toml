@@ -148,3 +148,9 @@ name = "Trade terms, insurance, stock and quotations"
 class = "M"
 capabilities = ["L03", "L04", "L07", "L09"]
 depends_on = ["P23"]
+
+[phase.P25]
+name = "Cold chain, cash and cost ledger"
+class = "M"
+capabilities = ["L05", "L06", "L10"]
+depends_on = ["P24"]

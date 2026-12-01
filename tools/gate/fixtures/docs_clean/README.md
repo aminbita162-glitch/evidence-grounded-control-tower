@@ -33,3 +33,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P22 | Disruption response | ☐ |
 | P23 | Yard and priority operations | ☐ |
 | P24 | Trade terms, insurance, stock and quotations | ☐ |
+| P25 | Cold chain, cash and cost ledger | ☐ |

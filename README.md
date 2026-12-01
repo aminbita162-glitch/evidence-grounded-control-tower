@@ -90,6 +90,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P22 | Disruption response | ✓ December 2026 |
 | P23 | Yard and priority operations | ✓ December 2026 |
 | P24 | Trade terms, insurance, stock and quotations | ✓ December 2026 |
+| P25 | Cold chain, cash and cost ledger | ☐ |
 
 ## 9 Quality gates
 
