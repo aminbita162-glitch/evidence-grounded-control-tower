@@ -1,4 +1,9 @@
 {
   "capability_id": "L09",
-  "cases": []
+  "cases": [
+    {
+      "id": "L09-EVAL-01",
+      "description": "basis conversion"
+    }
+  ]
 }
