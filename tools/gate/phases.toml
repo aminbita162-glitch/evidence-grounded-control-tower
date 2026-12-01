@@ -142,3 +142,9 @@ name = "Yard and priority operations"
 class = "M"
 capabilities = ["K08", "L08", "K12"]
 depends_on = ["P22"]
+
+[phase.P24]
+name = "Trade terms, insurance, stock and quotations"
+class = "M"
+capabilities = ["L03", "L04", "L07", "L09"]
+depends_on = ["P23"]
