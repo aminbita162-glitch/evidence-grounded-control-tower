@@ -9,7 +9,7 @@ from typing import cast
 
 import pytest
 
-from capabilities.k07 import ReleaseSchedule
+from capabilities.k07 import ReleaseSchedule, ReleaseTemplate
 from capabilities.k07.registration import INPUT, register, synthetic_pack
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -32,7 +32,7 @@ def scenario(number: int) -> tuple[dict[str, object], ReleaseSchedule, dict[str,
     inputs = dict(record["inputs"])
     inputs.pop("evaluation_time", None)
     facts = INPUT.validate_python(inputs)
-    pack: object = PACK
+    pack: ReleaseTemplate | None = PACK
     if number == 5:
         pack = TIGHT_PACK
     elif number == 8:

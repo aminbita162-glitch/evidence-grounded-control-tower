@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -295,8 +296,8 @@ def test_T_PLN_0007() -> None:
     if r.status not in (K06Status.PROVIDED, K06Status.INDICATIVE):
         pytest.fail(f"unexpected status {r.status}")
     for plan in r.plans:
-        for step in plan.get("steps", []):
-            for cl in step.get("checklists", []):
+        for step in cast(list[dict[str, object]], plan.get("steps", [])):
+            for cl in cast(list[dict[str, object]], step.get("checklists", [])):
                 if cl.get("credential_status") == "INVALID":
                     return
     pytest.fail("INVALID credential status not shown")
@@ -330,8 +331,8 @@ def test_T_PLN_0008() -> None:
     )
     r, _ = k06_register(f, AT, K06_PACK)
     for plan in r.plans:
-        for step in plan.get("steps", []):
-            for cl in step.get("checklists", []):
+        for step in cast(list[dict[str, object]], plan.get("steps", [])):
+            for cl in cast(list[dict[str, object]], step.get("checklists", [])):
                 if cl.get("credential_status") == "VALID":
                     return
     pytest.fail("VALID credential status not shown")

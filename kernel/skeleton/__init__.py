@@ -31,7 +31,6 @@ from kernel.ledger.replay import CaseExport, compute_passport_hash, replay
 from kernel.ledger.verify import verify_structural
 from kernel.rules.interpreter import FactSet, RuleResult, interpret
 from kernel.skeleton.audit import AuditReport, AuditStep, run_audit
-from kernel.skeleton.planning import PlanningResult
 from kernel.skeleton.compliance import (
     CaseCompliance,
     ComplianceResult,
@@ -46,6 +45,7 @@ from kernel.skeleton.finance import (
     run_finance,
 )
 from kernel.skeleton.intake import IntakePipelinePort, SourceDocument
+from kernel.skeleton.planning import PlanningResult
 from kernel.types.decision import DecisionValue, combine_decisions
 
 __all__ = [

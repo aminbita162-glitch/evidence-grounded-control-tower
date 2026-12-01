@@ -21,6 +21,7 @@ import pytest
 from capabilities.k06 import (
     CaseFacts,
     CredentialHeld,
+    CredentialStatus,
     Fact,
     RegimePack,
     Status,
@@ -57,7 +58,7 @@ def _facts(
         start_regime=start,
         target_regime=target,
         documents_held=docs,
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true" if cleared else "false", verified=True),),
         upstream_present=upstream,
         synthetic=True,
@@ -2404,7 +2405,7 @@ def test_T_K06_0406() -> None:
         start_regime="SYN-FZ",
         target_regime="SYN-MAINLAND",
         documents_held=("COMMERCIAL_INVOICE", "PACKING_LIST"),
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true", verified=True),),
         upstream_present=True,
         synthetic=True,
@@ -2437,7 +2438,7 @@ def test_T_K06_0407() -> None:
         start_regime="SYN-FZ",
         target_regime="SYN-MAINLAND",
         documents_held=("COMMERCIAL_INVOICE", "PACKING_LIST"),
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true", verified=True),),
         upstream_present=True,
         synthetic=True,
@@ -2470,7 +2471,7 @@ def test_T_K06_0408() -> None:
         start_regime="SYN-FZ",
         target_regime="SYN-MAINLAND",
         documents_held=("COMMERCIAL_INVOICE", "PACKING_LIST"),
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true", verified=True),),
         upstream_present=True,
         synthetic=True,
@@ -2503,7 +2504,7 @@ def test_T_K06_0409() -> None:
         start_regime="SYN-FZ",
         target_regime="SYN-MAINLAND",
         documents_held=("COMMERCIAL_INVOICE", "PACKING_LIST"),
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true", verified=True),),
         upstream_present=True,
         synthetic=True,
@@ -2536,7 +2537,7 @@ def test_T_K06_0410() -> None:
         start_regime="SYN-FZ",
         target_regime="SYN-MAINLAND",
         documents_held=("COMMERCIAL_INVOICE", "PACKING_LIST"),
-        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status="VALID"),),
+        credentials_held=(CredentialHeld(kind="SYN-PERMIT", k02_status=CredentialStatus.VALID),),
         facts=(Fact(fact_id="goods-cleared", value="true", verified=True),),
         upstream_present=True,
         synthetic=True,
@@ -2626,9 +2627,9 @@ def test_T_K06_0504() -> None:
     """Checklist entries present."""
     report, _ = register(_facts(), AT, PACK)
     if report.plans:
-        steps = report.plans[0].get("steps", [])
+        steps = cast(list[dict[str, object]], report.plans[0].get("steps", []))
         if steps:
-            cl = steps[0].get("checklists", [])
+            cl = cast(list[dict[str, object]], steps[0].get("checklists", []))
             if not cl:
                 pytest.fail("no checklist entries")
 
@@ -2650,9 +2651,9 @@ def test_T_K06_0505() -> None:
     """Credential status shown."""
     report, _ = register(_facts(), AT, PACK)
     if report.plans:
-        steps = report.plans[0].get("steps", [])
+        steps = cast(list[dict[str, object]], report.plans[0].get("steps", []))
         for s in steps:
-            for c in s.get("checklists", []):
+            for c in cast(list[dict[str, object]], s.get("checklists", [])):
                 if c.get("credential_status") is not None:
                     return
         pytest.fail("credential status not shown")

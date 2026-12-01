@@ -67,7 +67,7 @@ def _run_scenario(num: int) -> None:
     inputs = dict(record["inputs"])
     inputs.pop("evaluation_time", None)
     facts = INPUT.validate_python(inputs)
-    template: object = PACK
+    template: ReleaseTemplate | None = PACK
     if num == 5:
         template = TIGHT_PACK
     elif num == 8:
