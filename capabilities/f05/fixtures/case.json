@@ -1,0 +1,7 @@
+{
+  "event": {"kind": "ROUTE_CLOSED"},
+  "pack": {"pack_id": "SYN-NET-PACK", "version": "1.0.0"},
+  "origin": "PORT-A",
+  "destination": "PORT-B",
+  "constraints": {}
+}

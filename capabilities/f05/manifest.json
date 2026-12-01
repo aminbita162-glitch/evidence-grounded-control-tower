@@ -1,0 +1,8 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "F05",
+  "depends": ["F03", "F04", "L02"],
+  "statistical": false,
+  "title": "Disruption Replan",
+  "version": "1.0.0"
+}
