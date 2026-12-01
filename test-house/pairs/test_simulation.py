@@ -277,23 +277,27 @@ def test_T_SIM_0024_k10_reason_closed() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SIM-0025 — Both capabilities in SIMULATION_IDS
+# T-SIM-0025 — All capabilities in SIMULATION_IDS
 # ---------------------------------------------------------------------------
 # id: T-SIM-0025
-# title: Both K10 and F04 are in SIMULATION_IDS
+# title: All capabilities are in SIMULATION_IDS
 # purpose: Verify the capability count
 # level: fast
 # requirement: P18-T06
 # input: the SIMULATION_IDS tuple
-# expected: it has 2 entries
+# expected: it has 4 entries (K10, F04, F05, K20)
 # risk: the count is wrong
 # capability: simulation-overlay
 
 
 @pytest.mark.fast
 def test_T_SIM_0025_simulation_ids_count() -> None:
-    """Both K10 and F04 are in SIMULATION_IDS."""
-    assert len(SIMULATION_IDS) == 2
+    """All capabilities are in SIMULATION_IDS."""
+    assert len(SIMULATION_IDS) == 4
+    assert "K10" in SIMULATION_IDS
+    assert "F04" in SIMULATION_IDS
+    assert "F05" in SIMULATION_IDS
+    assert "K20" in SIMULATION_IDS
 
 
 # ---------------------------------------------------------------------------

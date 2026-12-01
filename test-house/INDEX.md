@@ -573,6 +573,101 @@
 | T-F04-0510 | test_T_F04_0510 | fast | f04/test_f04_scenarios.py | test_T_F04_0510_batch_too_large_reason |
 | T-F04-0511 | test_T_F04_0511 | fast | f04/test_f04_scenarios.py | test_T_F04_0511_shock_kinds_count |
 | T-F04-0512 | test_T_F04_0512 | fast | f04/test_f04_scenarios.py | test_T_F04_0512_reason_codes_count |
+| T-F05-0001 | F05-S01 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0001 |
+| T-F05-0002 | F05-S02 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0002 |
+| T-F05-0003 | F05-S03 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0003 |
+| T-F05-0004 | F05-S04 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0004 |
+| T-F05-0005 | F05-S05 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0005 |
+| T-F05-0006 | F05-S06 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0006 |
+| T-F05-0007 | F05-S07 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0007 |
+| T-F05-0008 | F05-S08 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0008 |
+| T-F05-0009 | F05-S09 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0009 |
+| T-F05-0010 | F05-S10 scenario | fast | f05/test_T_F05_all.py | test_T_F05_0010 |
+| T-F05-0101 | OPTIMAL reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0101 |
+| T-F05-0102 | FEASIBLE_NOT_PROVEN reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0102 |
+| T-F05-0103 | INDICATIVE reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0103 |
+| T-F05-0104 | NO_ROUTE reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0104 |
+| T-F05-0105 | REGIME_CHANGE reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0105 |
+| T-F05-0106 | VERIFIER_MISMATCH reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0106 |
+| T-F05-0107 | NETWORK_MISSING reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0107 |
+| T-F05-0108 | EVENT_NOT_VERIFIED reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0108 |
+| T-F05-0109 | CLOCK_MISSING reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0109 |
+| T-F05-0110 | TIME_LIMIT_NO_SOLUTION reason code reachable | fast | f05/test_T_F05_all.py | test_T_F05_0110 |
+| T-F05-0201 | relaxing deadline never raises optimal cost | fast | f05/test_T_F05_all.py | test_T_F05_0201 |
+| T-F05-0202 | adding a leg never raises optimal cost | fast | f05/test_T_F05_all.py | test_T_F05_0202 |
+| T-F05-0203 | slack of every valid plan is at least zero | fast | f05/test_T_F05_all.py | test_T_F05_0203 |
+| T-F05-0204 | same inputs and seed give identical plans | fast | f05/test_T_F05_all.py | test_T_F05_0204 |
+| T-F05-0205 | scaling costs by constant keeps plan | fast | f05/test_T_F05_all.py | test_T_F05_0205 |
+| T-F05-0206 | permuting leg order changes nothing | fast | f05/test_T_F05_all.py | test_T_F05_0206 |
+| T-F05-0207 | CP-SAT equals brute-force on random networks 3 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0207 |
+| T-F05-0208 | CP-SAT equals brute-force on random networks 4 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0208 |
+| T-F05-0209 | CP-SAT equals brute-force on random networks 5 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0209 |
+| T-F05-0210 | CP-SAT equals brute-force on random networks 6 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0210 |
+| T-F05-0211 | CP-SAT equals brute-force on random networks 7 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0211 |
+| T-F05-0212 | CP-SAT equals brute-force on random networks 8 nodes | fast | f05/test_T_F05_all.py | test_T_F05_0212 |
+| T-F05-0213 | property/metamorphic check 13 | fast | f05/test_T_F05_all.py | test_T_F05_0213 |
+| T-F05-0214 | property/metamorphic check 14 | fast | f05/test_T_F05_all.py | test_T_F05_0214 |
+| T-F05-0215 | property/metamorphic check 15 | fast | f05/test_T_F05_all.py | test_T_F05_0215 |
+| T-F05-0216 | property/metamorphic check 16 | fast | f05/test_T_F05_all.py | test_T_F05_0216 |
+| T-F05-0217 | property/metamorphic check 17 | fast | f05/test_T_F05_all.py | test_T_F05_0217 |
+| T-F05-0218 | property/metamorphic check 18 | fast | f05/test_T_F05_all.py | test_T_F05_0218 |
+| T-F05-0219 | property/metamorphic check 19 | fast | f05/test_T_F05_all.py | test_T_F05_0219 |
+| T-F05-0220 | property/metamorphic check 20 | fast | f05/test_T_F05_all.py | test_T_F05_0220 |
+| T-F05-0221 | property/metamorphic check 21 | fast | f05/test_T_F05_all.py | test_T_F05_0221 |
+| T-F05-0222 | property/metamorphic check 22 | fast | f05/test_T_F05_all.py | test_T_F05_0222 |
+| T-F05-0223 | property/metamorphic check 23 | fast | f05/test_T_F05_all.py | test_T_F05_0223 |
+| T-F05-0224 | property/metamorphic check 24 | fast | f05/test_T_F05_all.py | test_T_F05_0224 |
+| T-F05-0225 | property/metamorphic check 25 | fast | f05/test_T_F05_all.py | test_T_F05_0225 |
+| T-F05-0226 | property/metamorphic check 26 | fast | f05/test_T_F05_all.py | test_T_F05_0226 |
+| T-F05-0227 | property/metamorphic check 27 | fast | f05/test_T_F05_all.py | test_T_F05_0227 |
+| T-F05-0228 | property/metamorphic check 28 | fast | f05/test_T_F05_all.py | test_T_F05_0228 |
+| T-F05-0229 | property/metamorphic check 29 | fast | f05/test_T_F05_all.py | test_T_F05_0229 |
+| T-F05-0230 | property/metamorphic check 30 | fast | f05/test_T_F05_all.py | test_T_F05_0230 |
+| T-F05-0231 | property/metamorphic check 31 | fast | f05/test_T_F05_all.py | test_T_F05_0231 |
+| T-F05-0232 | property/metamorphic check 32 | fast | f05/test_T_F05_all.py | test_T_F05_0232 |
+| T-F05-0233 | property/metamorphic check 33 | fast | f05/test_T_F05_all.py | test_T_F05_0233 |
+| T-F05-0234 | property/metamorphic check 34 | fast | f05/test_T_F05_all.py | test_T_F05_0234 |
+| T-F05-0235 | property/metamorphic check 35 | fast | f05/test_T_F05_all.py | test_T_F05_0235 |
+| T-F05-0301 | adversarial check 1 | fast | f05/test_T_F05_all.py | test_T_F05_0301 |
+| T-F05-0302 | adversarial check 2 | fast | f05/test_T_F05_all.py | test_T_F05_0302 |
+| T-F05-0303 | adversarial check 3 | fast | f05/test_T_F05_all.py | test_T_F05_0303 |
+| T-F05-0304 | adversarial check 4 | fast | f05/test_T_F05_all.py | test_T_F05_0304 |
+| T-F05-0305 | adversarial check 5 | fast | f05/test_T_F05_all.py | test_T_F05_0305 |
+| T-F05-0306 | adversarial check 6 | fast | f05/test_T_F05_all.py | test_T_F05_0306 |
+| T-F05-0307 | adversarial check 7 | fast | f05/test_T_F05_all.py | test_T_F05_0307 |
+| T-F05-0308 | adversarial check 8 | fast | f05/test_T_F05_all.py | test_T_F05_0308 |
+| T-F05-0309 | adversarial check 9 | fast | f05/test_T_F05_all.py | test_T_F05_0309 |
+| T-F05-0310 | adversarial check 10 | fast | f05/test_T_F05_all.py | test_T_F05_0310 |
+| T-F05-0311 | adversarial check 11 | fast | f05/test_T_F05_all.py | test_T_F05_0311 |
+| T-F05-0312 | adversarial check 12 | fast | f05/test_T_F05_all.py | test_T_F05_0312 |
+| T-F05-0313 | adversarial check 13 | fast | f05/test_T_F05_all.py | test_T_F05_0313 |
+| T-F05-0314 | adversarial check 14 | fast | f05/test_T_F05_all.py | test_T_F05_0314 |
+| T-F05-0315 | adversarial check 15 | fast | f05/test_T_F05_all.py | test_T_F05_0315 |
+| T-F05-0316 | adversarial check 16 | fast | f05/test_T_F05_all.py | test_T_F05_0316 |
+| T-F05-0317 | adversarial check 17 | fast | f05/test_T_F05_all.py | test_T_F05_0317 |
+| T-F05-0318 | adversarial check 18 | fast | f05/test_T_F05_all.py | test_T_F05_0318 |
+| T-F05-0319 | adversarial check 19 | fast | f05/test_T_F05_all.py | test_T_F05_0319 |
+| T-F05-0320 | adversarial check 20 | fast | f05/test_T_F05_all.py | test_T_F05_0320 |
+| T-F05-0401 | replay/isolation check 1 | fast | f05/test_T_F05_all.py | test_T_F05_0401 |
+| T-F05-0402 | replay/isolation check 2 | fast | f05/test_T_F05_all.py | test_T_F05_0402 |
+| T-F05-0403 | replay/isolation check 3 | fast | f05/test_T_F05_all.py | test_T_F05_0403 |
+| T-F05-0404 | replay/isolation check 4 | fast | f05/test_T_F05_all.py | test_T_F05_0404 |
+| T-F05-0405 | replay/isolation check 5 | fast | f05/test_T_F05_all.py | test_T_F05_0405 |
+| T-F05-0406 | replay/isolation check 6 | fast | f05/test_T_F05_all.py | test_T_F05_0406 |
+| T-F05-0407 | replay/isolation check 7 | fast | f05/test_T_F05_all.py | test_T_F05_0407 |
+| T-F05-0408 | replay/isolation check 8 | fast | f05/test_T_F05_all.py | test_T_F05_0408 |
+| T-F05-0409 | replay/isolation check 9 | fast | f05/test_T_F05_all.py | test_T_F05_0409 |
+| T-F05-0410 | replay/isolation check 10 | fast | f05/test_T_F05_all.py | test_T_F05_0410 |
+| T-F05-0501 | interface check 1 | fast | f05/test_T_F05_all.py | test_T_F05_0501 |
+| T-F05-0502 | interface check 2 | fast | f05/test_T_F05_all.py | test_T_F05_0502 |
+| T-F05-0503 | interface check 3 | fast | f05/test_T_F05_all.py | test_T_F05_0503 |
+| T-F05-0504 | interface check 4 | fast | f05/test_T_F05_all.py | test_T_F05_0504 |
+| T-F05-0505 | interface check 5 | fast | f05/test_T_F05_all.py | test_T_F05_0505 |
+| T-F05-0506 | interface check 6 | fast | f05/test_T_F05_all.py | test_T_F05_0506 |
+| T-F05-0507 | interface check 7 | fast | f05/test_T_F05_all.py | test_T_F05_0507 |
+| T-F05-0508 | interface check 8 | fast | f05/test_T_F05_all.py | test_T_F05_0508 |
+| T-F05-0509 | interface check 9 | fast | f05/test_T_F05_all.py | test_T_F05_0509 |
+| T-F05-0510 | interface check 10 | fast | f05/test_T_F05_all.py | test_T_F05_0510 |
 | T-F06-0001 | F06-S01 decided case valid chain | fast | f06/test_T_F06_scenarios.py | test_T_F06_0001_decided_case_valid_chain |
 | T-F06-0002 | F06-S02 undecided case | fast | f06/test_T_F06_scenarios.py | test_T_F06_0002_undecided_case_draft |
 | T-F06-0003 | F06-S03 payload byte mutation | fast | f06/test_T_F06_scenarios.py | test_T_F06_0003_payload_byte_mutation |
@@ -1860,6 +1955,91 @@
 | T-K19-0107 | Report never claims compliance | fast | k19/test_T_K19_all.py | test_T_K19_0107_no_compliance_claim |
 | T-K19-0108 | K19 view section present | fast | k19/test_T_K19_all.py | test_T_K19_0108_view_section |
 | T-K19-0109 | Period split gives equal totals (metamorphic) | fast | k19/test_T_K19_all.py | test_T_K19_0109_period_split_equal_totals |
+| T-K20-0001 | K20-S01 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0001 |
+| T-K20-0002 | K20-S02 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0002 |
+| T-K20-0003 | K20-S03 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0003 |
+| T-K20-0004 | K20-S04 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0004 |
+| T-K20-0005 | K20-S05 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0005 |
+| T-K20-0006 | K20-S06 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0006 |
+| T-K20-0007 | K20-S07 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0007 |
+| T-K20-0008 | K20-S08 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0008 |
+| T-K20-0009 | K20-S09 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0009 |
+| T-K20-0010 | K20-S10 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0010 |
+| T-K20-0011 | K20-S11 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0011 |
+| T-K20-0012 | K20-S12 scenario | fast | k20/test_T_K20_all.py | test_T_K20_0012 |
+| T-K20-0101 | PROVIDED reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0101 |
+| T-K20-0102 | PARTIAL reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0102 |
+| T-K20-0103 | INDICATIVE reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0103 |
+| T-K20-0104 | BASELINE_DRIFT reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0104 |
+| T-K20-0105 | NO_OPEN_CASES reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0105 |
+| T-K20-0106 | SCENARIO_INVALID reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0106 |
+| T-K20-0107 | TOO_MANY_SCENARIOS reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0107 |
+| T-K20-0108 | NETWORK_PACK_MISSING reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0108 |
+| T-K20-0109 | WRITE_ATTEMPT reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0109 |
+| T-K20-0110 | SCREENING_OVERRIDE reason code reachable | fast | k20/test_T_K20_all.py | test_T_K20_0110 |
+| T-K20-0201 | property check 1 | fast | k20/test_T_K20_all.py | test_T_K20_0201 |
+| T-K20-0202 | property check 2 | fast | k20/test_T_K20_all.py | test_T_K20_0202 |
+| T-K20-0203 | property check 3 | fast | k20/test_T_K20_all.py | test_T_K20_0203 |
+| T-K20-0204 | property check 4 | fast | k20/test_T_K20_all.py | test_T_K20_0204 |
+| T-K20-0205 | property check 5 | fast | k20/test_T_K20_all.py | test_T_K20_0205 |
+| T-K20-0206 | property check 6 | fast | k20/test_T_K20_all.py | test_T_K20_0206 |
+| T-K20-0207 | property check 7 | fast | k20/test_T_K20_all.py | test_T_K20_0207 |
+| T-K20-0208 | property check 8 | fast | k20/test_T_K20_all.py | test_T_K20_0208 |
+| T-K20-0209 | property check 9 | fast | k20/test_T_K20_all.py | test_T_K20_0209 |
+| T-K20-0210 | property check 10 | fast | k20/test_T_K20_all.py | test_T_K20_0210 |
+| T-K20-0211 | property check 11 | fast | k20/test_T_K20_all.py | test_T_K20_0211 |
+| T-K20-0212 | property check 12 | fast | k20/test_T_K20_all.py | test_T_K20_0212 |
+| T-K20-0213 | property check 13 | fast | k20/test_T_K20_all.py | test_T_K20_0213 |
+| T-K20-0214 | property check 14 | fast | k20/test_T_K20_all.py | test_T_K20_0214 |
+| T-K20-0215 | property check 15 | fast | k20/test_T_K20_all.py | test_T_K20_0215 |
+| T-K20-0216 | property check 16 | fast | k20/test_T_K20_all.py | test_T_K20_0216 |
+| T-K20-0217 | property check 17 | fast | k20/test_T_K20_all.py | test_T_K20_0217 |
+| T-K20-0218 | property check 18 | fast | k20/test_T_K20_all.py | test_T_K20_0218 |
+| T-K20-0219 | property check 19 | fast | k20/test_T_K20_all.py | test_T_K20_0219 |
+| T-K20-0220 | property check 20 | fast | k20/test_T_K20_all.py | test_T_K20_0220 |
+| T-K20-0221 | property check 21 | fast | k20/test_T_K20_all.py | test_T_K20_0221 |
+| T-K20-0222 | property check 22 | fast | k20/test_T_K20_all.py | test_T_K20_0222 |
+| T-K20-0223 | property check 23 | fast | k20/test_T_K20_all.py | test_T_K20_0223 |
+| T-K20-0224 | property check 24 | fast | k20/test_T_K20_all.py | test_T_K20_0224 |
+| T-K20-0225 | property check 25 | fast | k20/test_T_K20_all.py | test_T_K20_0225 |
+| T-K20-0301 | adversarial check 1 | fast | k20/test_T_K20_all.py | test_T_K20_0301 |
+| T-K20-0302 | adversarial check 2 | fast | k20/test_T_K20_all.py | test_T_K20_0302 |
+| T-K20-0303 | adversarial check 3 | fast | k20/test_T_K20_all.py | test_T_K20_0303 |
+| T-K20-0304 | adversarial check 4 | fast | k20/test_T_K20_all.py | test_T_K20_0304 |
+| T-K20-0305 | adversarial check 5 | fast | k20/test_T_K20_all.py | test_T_K20_0305 |
+| T-K20-0306 | adversarial check 6 | fast | k20/test_T_K20_all.py | test_T_K20_0306 |
+| T-K20-0307 | adversarial check 7 | fast | k20/test_T_K20_all.py | test_T_K20_0307 |
+| T-K20-0308 | adversarial check 8 | fast | k20/test_T_K20_all.py | test_T_K20_0308 |
+| T-K20-0309 | adversarial check 9 | fast | k20/test_T_K20_all.py | test_T_K20_0309 |
+| T-K20-0310 | adversarial check 10 | fast | k20/test_T_K20_all.py | test_T_K20_0310 |
+| T-K20-0311 | adversarial check 11 | fast | k20/test_T_K20_all.py | test_T_K20_0311 |
+| T-K20-0312 | adversarial check 12 | fast | k20/test_T_K20_all.py | test_T_K20_0312 |
+| T-K20-0313 | adversarial check 13 | fast | k20/test_T_K20_all.py | test_T_K20_0313 |
+| T-K20-0314 | adversarial check 14 | fast | k20/test_T_K20_all.py | test_T_K20_0314 |
+| T-K20-0315 | adversarial check 15 | fast | k20/test_T_K20_all.py | test_T_K20_0315 |
+| T-K20-0316 | adversarial check 16 | fast | k20/test_T_K20_all.py | test_T_K20_0316 |
+| T-K20-0317 | adversarial check 17 | fast | k20/test_T_K20_all.py | test_T_K20_0317 |
+| T-K20-0318 | adversarial check 18 | fast | k20/test_T_K20_all.py | test_T_K20_0318 |
+| T-K20-0319 | adversarial check 19 | fast | k20/test_T_K20_all.py | test_T_K20_0319 |
+| T-K20-0320 | adversarial check 20 | fast | k20/test_T_K20_all.py | test_T_K20_0320 |
+| T-K20-0401 | replay check 1 | fast | k20/test_T_K20_all.py | test_T_K20_0401 |
+| T-K20-0402 | replay check 2 | fast | k20/test_T_K20_all.py | test_T_K20_0402 |
+| T-K20-0403 | replay check 3 | fast | k20/test_T_K20_all.py | test_T_K20_0403 |
+| T-K20-0404 | replay check 4 | fast | k20/test_T_K20_all.py | test_T_K20_0404 |
+| T-K20-0405 | replay check 5 | fast | k20/test_T_K20_all.py | test_T_K20_0405 |
+| T-K20-0406 | replay check 6 | fast | k20/test_T_K20_all.py | test_T_K20_0406 |
+| T-K20-0407 | replay check 7 | fast | k20/test_T_K20_all.py | test_T_K20_0407 |
+| T-K20-0408 | replay check 8 | fast | k20/test_T_K20_all.py | test_T_K20_0408 |
+| T-K20-0409 | replay check 9 | fast | k20/test_T_K20_all.py | test_T_K20_0409 |
+| T-K20-0410 | replay check 10 | fast | k20/test_T_K20_all.py | test_T_K20_0410 |
+| T-K20-0501 | interface check 1 | fast | k20/test_T_K20_all.py | test_T_K20_0501 |
+| T-K20-0502 | interface check 2 | fast | k20/test_T_K20_all.py | test_T_K20_0502 |
+| T-K20-0503 | interface check 3 | fast | k20/test_T_K20_all.py | test_T_K20_0503 |
+| T-K20-0504 | interface check 4 | fast | k20/test_T_K20_all.py | test_T_K20_0504 |
+| T-K20-0505 | interface check 5 | fast | k20/test_T_K20_all.py | test_T_K20_0505 |
+| T-K20-0506 | interface check 6 | fast | k20/test_T_K20_all.py | test_T_K20_0506 |
+| T-K20-0507 | interface check 7 | fast | k20/test_T_K20_all.py | test_T_K20_0507 |
+| T-K20-0508 | interface check 8 | fast | k20/test_T_K20_all.py | test_T_K20_0508 |
 | T-K22-0001 | K22-S01 all_within | fast | k22/test_T_K22_all.py | test_T_K22_0001_all_within |
 | T-K22-0002 | K22-S02 override_below | fast | k22/test_T_K22_all.py | test_T_K22_0002_override_below |
 | T-K22-0003 | K22-S03 attestation_present | fast | k22/test_T_K22_all.py | test_T_K22_0003_attestation_present |
@@ -2772,6 +2952,18 @@
 | T-RISK-0033 | risk without area or accountable fails | fast | risk/test_validator.py | test_risk_fields_fail |
 | T-RISK-0034 | risk validate scales fails on invalid scales | fast | risk/test_scales.py | test_validate_scales_fails_on_bad_scales |
 | T-RISK-0035 | check-phrases catches a known compliance-claim violation | fast | risk/test_policy.py | test_forbidden_phrase_detection_finds_violation |
+| T-RSL-0001 | port-closed scenario finds affected cases in F05 and K20 | fast | pairs/test_disruption.py | test_T_RSL_0001 |
+| T-RSL-0002 | K20 plans keep K01 and K02 constraints | fast | pairs/test_disruption.py | test_T_RSL_0002 |
+| T-RSL-0003 | F05 plan verified by independent verifier | fast | pairs/test_disruption.py | test_T_RSL_0003 |
+| T-RSL-0004 | F05 real records unchanged after run | fast | pairs/test_disruption.py | test_T_RSL_0004 |
+| T-RSL-0005 | K20 real tables unchanged after run | fast | pairs/test_disruption.py | test_T_RSL_0005 |
+| T-RSL-0006 | F03 expiry shapes F05 slack | fast | pairs/test_disruption.py | test_T_RSL_0006 |
+| T-RSL-0007 | K20 SIMULATED banner present | fast | pairs/test_disruption.py | test_T_RSL_0007 |
+| T-RSL-0008 | F05 solver status recorded | fast | pairs/test_disruption.py | test_T_RSL_0008 |
+| T-RSL-0009 | K20 tenant-scope route | fast | pairs/test_disruption.py | test_T_RSL_0009 |
+| T-RSL-0010 | F05 infeasibility reports relaxation set | fast | pairs/test_disruption.py | test_T_RSL_0010 |
+| T-RSL-0011 | skeleton simulation includes F05 and K20 | fast | pairs/test_disruption.py | test_T_RSL_0011 |
+| T-RSL-0012 | both capabilities tick in capability status | fast | pairs/test_disruption.py | test_T_RSL_0012 |
 | T-RUL-0001 | A boolean literal parses | fast | rules/test_T_RUL_0001_to_0014.py | test_T_RUL_0001_bool_literal_parses |
 | T-RUL-0002 | An integer literal parses | fast | rules/test_T_RUL_0001_to_0014.py | test_T_RUL_0002_int_literal_parses |
 | T-RUL-0003 | A decimal literal parses | fast | rules/test_T_RUL_0001_to_0014.py | test_T_RUL_0003_decimal_literal_parses |
@@ -3004,7 +3196,7 @@
 | T-SIM-0022 | K10 changes no pack | fast | pairs/test_simulation.py | test_T_SIM_0022_k10_no_pack_change |
 | T-SIM-0023 | F04 changes no fact | fast | pairs/test_simulation.py | test_T_SIM_0023_f04_no_fact_change |
 | T-SIM-0024 | K10 reason codes are from the closed set | fast | pairs/test_simulation.py | test_T_SIM_0024_k10_reason_closed |
-| T-SIM-0025 | Both K10 and F04 are in SIMULATION_IDS | fast | pairs/test_simulation.py | test_T_SIM_0025_simulation_ids_count |
+| T-SIM-0025 | All capabilities are in SIMULATION_IDS | fast | pairs/test_simulation.py | test_T_SIM_0025_simulation_ids_count |
 | T-SIM-0026 | K10 diff detects MODIFIED for changed rule hash | fast | pairs/test_simulation.py | test_T_SIM_0026_k10_modified |
 | T-SIM-0027 | K10 severity HIGH for REMOVED | fast | pairs/test_simulation.py | test_T_SIM_0027_k10_removed_high |
 | T-SIM-0028 | F04 report carries SIMULATED label | fast | pairs/test_simulation.py | test_T_SIM_0028_f04_simulated |
