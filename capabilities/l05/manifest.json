@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L05",
+  "depends": [
+    "F01"
+  ],
+  "statistical": true,
+  "title": "Cold-Chain Excursion Risk",
+  "version": "1.0.0"
+}
