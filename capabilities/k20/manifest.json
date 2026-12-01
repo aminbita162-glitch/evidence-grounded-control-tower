@@ -1,0 +1,8 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K20",
+  "depends": ["F04", "F05"],
+  "statistical": false,
+  "title": "Resilience Report",
+  "version": "1.0.0"
+}

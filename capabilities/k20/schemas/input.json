@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/k20/schemas/input.json",
+  "title": "K20Input",
+  "type": "object",
+  "properties": {
+    "library": {"type": "object"},
+    "cases": {"type": "array"},
+    "evaluation_time": {"type": "string"}
+  },
+  "required": ["library", "cases"],
+  "additionalProperties": false
+}

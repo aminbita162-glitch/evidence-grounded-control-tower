@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/k20/schemas/output.json",
+  "title": "K20Output",
+  "type": "object",
+  "properties": {
+    "scenarios": {"type": "array"},
+    "exposures": {"type": "array"},
+    "status": {"type": "string"},
+    "label": {"type": "string"},
+    "result_hash": {"type": "string"}
+  },
+  "required": ["status", "label", "result_hash"],
+  "additionalProperties": false
+}
