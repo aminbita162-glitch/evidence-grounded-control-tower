@@ -1,384 +1,414 @@
 {
   "contracts": [
     {
-      "path": "adapters/model/gateway.py",
       "hash": "3f243bce65136865556467cd9b3187bc23de1bd0f7ab241012eedb3f56bc116f",
+      "path": "adapters/model/gateway.py",
       "type": "interface"
     },
     {
-      "path": "capabilities/f01/schemas/input.json",
       "hash": "4807d5c3cf1d11b68d7a1c5a5d4da76e55b44af2dc1856b14ed0bf9264b9c8ac",
+      "path": "capabilities/f01/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f01/schemas/output.json",
       "hash": "b1602676c5409d7e0dd61bc3a8e9dafd1fa10920cc59fcc91afc0aade75c2e7a",
+      "path": "capabilities/f01/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f02/schemas/input.json",
       "hash": "99858abc88540fc0ce2d83b7dfe250082dca7e0f1ab049069e8b26b2443a6670",
+      "path": "capabilities/f02/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f02/schemas/output.json",
       "hash": "20712c2a7b7a9280e40f2c4aaf3aafc11bc7d06fdf42b954517052d33d8c7f85",
+      "path": "capabilities/f02/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f03/schemas/input.json",
       "hash": "b48a953ac0e3e2db488e9892b170fd67d669f9af6054a6a3634108a85bea290b",
+      "path": "capabilities/f03/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f03/schemas/output.json",
       "hash": "be5615d348ca1a1f2b619cba99d8b1647653801b70f1cedadd85d30cce5f041b",
+      "path": "capabilities/f03/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f04/schemas/input.json",
       "hash": "dd9131897dc3ec1350e502aa8252c9cd5cead731045edafa4587abe4fbead85f",
+      "path": "capabilities/f04/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f04/schemas/output.json",
       "hash": "34e36b65bc5e3e0e833fe1113095101c4f485b615fc5b3dde740eac4abd7d690",
+      "path": "capabilities/f04/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f06/schemas/input.json",
       "hash": "2ac13422c888399d7e53f9a97faf398cc63867bd135cb68e5a81fe4d3bbb9488",
+      "path": "capabilities/f06/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f06/schemas/output.json",
       "hash": "9784294f58f4695b58b63467dc2d022b06b515b1192c3f5f85f1ad6c81351564",
+      "path": "capabilities/f06/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f07/schemas/input.json",
       "hash": "679314631da92895eb4fc50d66a0bcd7998736855c97e317967697ab4a0b01c2",
+      "path": "capabilities/f07/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/f07/schemas/output.json",
       "hash": "ec5dc189d229503cb31ac083423118615738f54e2ea51092012139df32222b5c",
+      "path": "capabilities/f07/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k01/schemas/input.json",
       "hash": "7000e9f7f3efbec3f55489c921d44a1f79992a191b33baaed654cb9ada219f15",
+      "path": "capabilities/k01/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k01/schemas/output.json",
       "hash": "d2fba5278ca6b96341e6630fc4d7f8b61ec832673f07c24db01dd657ac9cf3e9",
+      "path": "capabilities/k01/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k02/schemas/input.json",
       "hash": "93e709db1ad65305cd69fcdeb4bb681573423bab32b77c81bbb0f47b1c000c3e",
+      "path": "capabilities/k02/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k02/schemas/output.json",
       "hash": "eea2388dfdf8b10b1ccb6c6a2a79fbe6dfde0ca78fc6908659e6dee2911ad4e3",
+      "path": "capabilities/k02/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k02/schemas/watch.json",
       "hash": "af35c10ee49a830b198788fb808758171293b5e692bc724a27bb0c749f2e4b13",
+      "path": "capabilities/k02/schemas/watch.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k03/schemas/input.json",
       "hash": "76a979d310fa72c4828214fd4e1fe668e4aedc6f1abd30d04896a8ef5e4a16b0",
+      "path": "capabilities/k03/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k03/schemas/output.json",
       "hash": "f3262f194ad67e59bed7d41d2715bbbebd238b749d9079edc0cdaa0d851e3ef8",
+      "path": "capabilities/k03/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k04/schemas/input.json",
       "hash": "febadeb838aea0f5cecd64c7898ca03b55eeff9dddf6854dd4ccea67f08651df",
+      "path": "capabilities/k04/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k04/schemas/output.json",
       "hash": "5766bdd982d5262d65b1082abb4c450e6e3f0bcb2872646c513b452f0174f713",
+      "path": "capabilities/k04/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k05/schemas/input.json",
       "hash": "577b9f193a101f3d5c04ae4a5b4849d4877723b7641ba453ac345245bf05083b",
+      "path": "capabilities/k05/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k05/schemas/output.json",
       "hash": "126741d226d8d81a23a29e2a822d54d354693394416bdb12cec0694898052d0c",
+      "path": "capabilities/k05/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k09/schemas/input.json",
       "hash": "bb50d5e1cb25602c2adea53f7207bab025ffcaf9f8570da93a7a1f09461c0a8f",
+      "path": "capabilities/k09/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k09/schemas/output.json",
       "hash": "f4d05b7f11508127968a38c97bcf440751b4fd80ca61aa81fcf1ae6f301338c5",
+      "path": "capabilities/k09/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k10/schemas/input.json",
       "hash": "b56f85d39a104357baab756270775bfb953743eddd17d832c2899528d786c4c5",
+      "path": "capabilities/k10/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k10/schemas/output.json",
       "hash": "56dab3560b8aa90026c8108feb88e1cc04f7b0dec478ad254efe29f0b643d291",
+      "path": "capabilities/k10/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k13/schemas/input.json",
       "hash": "3dfaee5182d28e167abb9892d10c6b5f7b92f111f0501f27e88ad5689b6e54a1",
+      "path": "capabilities/k13/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k13/schemas/output.json",
       "hash": "0e996aa6c63cf2f5820cde050e045027204e661443b439ad783803c7a0bec3c0",
+      "path": "capabilities/k13/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k14/schemas/input.json",
       "hash": "22dcda594d91b7f19b17559c588b781bac2720998a0f6b4238a50486d37c2a9e",
+      "path": "capabilities/k14/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k14/schemas/output.json",
       "hash": "c2493a8554d2201b549dd3b5169c49a1e238c9bb05adc9905a700f8b8c882a1b",
+      "path": "capabilities/k14/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k15/schemas/input.json",
       "hash": "f5e4c61a4d29ac87645b50dae0c0b2c826decf164e913b2e43370b6d0e01c3db",
+      "path": "capabilities/k15/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k15/schemas/output.json",
       "hash": "afca5237e9fa37c1064b39611b03e79ef2ab606ffe5dede24d1b966076ce4997",
+      "path": "capabilities/k15/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k17/schemas/input.json",
       "hash": "c449f014f6e168220399a780adc3769e95d31c1a212b949cc34cb9d42b48721b",
+      "path": "capabilities/k17/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k17/schemas/output.json",
       "hash": "a7ed70b3dbab07dac6460d4d0a28bcd32c0565a38856cd4489a9f9d4952a2e27",
+      "path": "capabilities/k17/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k18/schemas/input.json",
       "hash": "bea38d0d4aadd352dbb1fec3df57f3e94889be8f2ec0b4dabc5658443f968705",
+      "path": "capabilities/k18/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k18/schemas/output.json",
       "hash": "542aad73d48f9c107bc9342471479acd6e54dce28b1e954fb753bd9c9cbd7d9b",
+      "path": "capabilities/k18/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k19/schemas/input.json",
       "hash": "a6e82481b28ab94c8645842c47acf1424175e904baca822e25cc2b7889eceea3",
+      "path": "capabilities/k19/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k19/schemas/output.json",
       "hash": "6ef68f2cb026ccb9ea40238f5bb722f5bfd2d96ff8ddb671f2a303bff6550537",
+      "path": "capabilities/k19/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k22/schemas/input.json",
       "hash": "e28026326f2d59e597b4a41ece296a93c3fcbf6c23a66f672864737b5d05c0b1",
+      "path": "capabilities/k22/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/k22/schemas/output.json",
       "hash": "4269d444c684a8e01051a1dcf1657e1f1ac9888587e9cbeb830960b1a0001217",
+      "path": "capabilities/k22/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l01/schemas/input.json",
       "hash": "75dd3ce7b12168ee7f5e5f17caf481e6f0889bdfedcb34d5d1ca20bb503d3d56",
+      "path": "capabilities/l01/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l01/schemas/output.json",
       "hash": "94b236c481aff48c31cb0ed57d9359cfa3cd241211af6e1cd82a62efad44b2a0",
+      "path": "capabilities/l01/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l02/schemas/input.json",
       "hash": "933534c9a913ff1fc0259fc1970e8ee55be9ac9ab50e7125d4962d8f2a90624d",
+      "path": "capabilities/l02/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l02/schemas/output.json",
       "hash": "878fc5890768231b8c59cf286a3f060e44b44989fad220bd85407ea29c133ec5",
+      "path": "capabilities/l02/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "schemas/api/phase15-openapi.json",
       "hash": "cf9f4060a5c4ed3e5cc50a3d054f16125210952a47a9ebe4fbd884ae4a0ef4bc",
+      "path": "schemas/api/phase15-openapi.json",
       "type": "schema"
     },
     {
-      "path": "schemas/api/phase16-openapi.json",
       "hash": "2470c398887a99173e66dfd66fed7d18ee02c7798f8e1e0d672a001ddf22ba24",
+      "path": "schemas/api/phase16-openapi.json",
       "type": "schema"
     },
     {
-      "path": "schemas/approval.json",
       "hash": "89903a1e3cb077fd944943213d518128527ee7335948dc8e85615d1537b9a478",
+      "path": "schemas/approval.json",
       "type": "schema"
     },
     {
-      "path": "schemas/autonomy_policy.json",
       "hash": "8adfd5f5ce46413db131c3feeec1f5e6876c57cf3b3f8a56e0321b640b2c1517",
+      "path": "schemas/autonomy_policy.json",
       "type": "schema"
     },
     {
-      "path": "schemas/case-states.json",
       "hash": "f80785595f8e2908b72ab618c654a91b52c37ccf53a8b7f08df719a9f1cda5fe",
+      "path": "schemas/case-states.json",
       "type": "schema"
     },
     {
-      "path": "schemas/case.json",
       "hash": "d93686419c6715a310e829652218cd545e6dffa96c6a9a55937021238f2b8fe6",
+      "path": "schemas/case.json",
       "type": "schema"
     },
     {
-      "path": "schemas/config.json",
       "hash": "da4a762ea24c10c9570a0786371a79ed845624a6acbb2b405e38e7dc7c054fd8",
+      "path": "schemas/config.json",
       "type": "schema"
     },
     {
-      "path": "schemas/decision.json",
       "hash": "aef359a5ad5ab519fc7725b3a7c25f58f41c7975ec4b9440d3e6cecfb148a494",
+      "path": "schemas/decision.json",
       "type": "schema"
     },
     {
-      "path": "schemas/document.json",
       "hash": "1733abe1a0559d19d4af4f48fcfbfa2134f978daba99109141712052b666605e",
+      "path": "schemas/document.json",
       "type": "schema"
     },
     {
-      "path": "schemas/errors.json",
       "hash": "72b2f9608f32a933f176e7f7f361afa19223f2edae7960f727876c7c64fd6d8d",
+      "path": "schemas/errors.json",
       "type": "schema"
     },
     {
-      "path": "schemas/evidence_record.json",
       "hash": "ddea1faf8bdbb8efd97bc74b44b478ddeb72711fce4bad4b0c8f0ba151a6cef5",
+      "path": "schemas/evidence_record.json",
       "type": "schema"
     },
     {
-      "path": "schemas/fact.json",
       "hash": "14597ae441d880329e23713589223472df8d00ce2deb5bc4059a21db3f14f3e6",
+      "path": "schemas/fact.json",
       "type": "schema"
     },
     {
-      "path": "schemas/gap.json",
       "hash": "9a544f38c24f14babad0fc250fc21dd644a2a1740c42b07b188c277dd89b891e",
+      "path": "schemas/gap.json",
       "type": "schema"
     },
     {
-      "path": "schemas/hash-tags.json",
       "hash": "a953bb275d6b97504425215a79616173aad8c29fd55dfc40a775982e912727c2",
+      "path": "schemas/hash-tags.json",
       "type": "schema"
     },
     {
-      "path": "schemas/lib/feed_envelope.json",
       "hash": "46ea000267c4f403c619bf6002a64df8dad1e896d34d65a9b7ef10e1ade1fbc0",
+      "path": "schemas/lib/feed_envelope.json",
       "type": "schema"
     },
     {
-      "path": "schemas/license-manifest.json",
       "hash": "a2cd6a4a6d0c5669cc4cbbde946f4936e583b6169d0a77c9b1a5b880e4bc4cde",
+      "path": "schemas/license-manifest.json",
       "type": "schema"
     },
     {
-      "path": "schemas/memory_entry.json",
       "hash": "c40b65884d21a65e0b0f3be17eced682fc2e57ee72d79949dc8022ac3de53e3f",
+      "path": "schemas/memory_entry.json",
       "type": "schema"
     },
     {
-      "path": "schemas/model_call.json",
       "hash": "2172cd2b7e86b8292fe94b92e990e36db630a3be820cd52f35ee715165301098",
+      "path": "schemas/model_call.json",
       "type": "schema"
     },
     {
-      "path": "schemas/pack.json",
       "hash": "e17561cc62f774a2705c4bc153d1c3387df23d39e899ae08150b95570e1917cf",
+      "path": "schemas/pack.json",
       "type": "schema"
     },
     {
-      "path": "schemas/passport.json",
       "hash": "1979796b21c57cf28112ba0529dac58cefef5085bca1e8e37fb4f1ea048dc736",
+      "path": "schemas/passport.json",
       "type": "schema"
     },
     {
-      "path": "schemas/proposal.json",
       "hash": "ef4ae783aafc8d58c191402ae77f6668b5785e31a06489cd6a2eef77500ee182",
+      "path": "schemas/proposal.json",
       "type": "schema"
     },
     {
-      "path": "schemas/region_profile.json",
       "hash": "065e8ccbd94d1bf1a1065441e5e89b95786df8857ea85301d4e1242d0708e44c",
+      "path": "schemas/region_profile.json",
       "type": "schema"
     },
     {
-      "path": "schemas/rule_result.json",
       "hash": "9d14232a03cea7505008bea559772b6fc6e8f7d10f124e7cb375a03762e38d92",
+      "path": "schemas/rule_result.json",
       "type": "schema"
     },
     {
-      "path": "schemas/security/key_record.json",
       "hash": "b334dc14d317bf1c07147559eb4f1e423fd4beee06c3d88465c185f6b5bad1c9",
+      "path": "schemas/security/key_record.json",
       "type": "schema"
     },
     {
-      "path": "schemas/security/session_payload.json",
       "hash": "24bb5df6296dbdcee0bdcac7c0452c0578ab1840cb932ae93d3a1602ba7b15e1",
+      "path": "schemas/security/session_payload.json",
       "type": "schema"
     },
     {
-      "path": "schemas/security/token_record.json",
       "hash": "70fa2d35c38ee7f53e433f45b3c98710880395985a29874d0db672b55c842e48",
+      "path": "schemas/security/token_record.json",
       "type": "schema"
     },
     {
-      "path": "schemas/simulation.json",
       "hash": "73e4ac9451b10a5a8b7cde9622eeeb3b591b3c058558ec53d05498017e2f44d2",
+      "path": "schemas/simulation.json",
       "type": "schema"
     },
     {
-      "path": "schemas/source.json",
       "hash": "0e0cd4edc65ba89c18c2a002bcc8dc896f99460fb3dccc19f8051f661b0f4b01",
+      "path": "schemas/source.json",
       "type": "schema"
     },
     {
-      "path": "schemas/tenant.json",
       "hash": "6820fdf19b0063f94fa7d4f46658a398ff33d9dfacea85af57f9972f6a33d6a8",
+      "path": "schemas/tenant.json",
       "type": "schema"
     },
     {
-      "path": "tools/capgen/layout.json",
       "hash": "82a60e84c6fec89580e584f6becc8490320d7c301b7074bddeb5f843963eafc6",
+      "path": "tools/capgen/layout.json",
       "type": "layout"
+    },
+    {
+      "hash": "655b33307fdac664e8457355fc33571fa2656fcb52b05793d7763fe6c89ce7c9",
+      "path": "capabilities/k06/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "bdb807e6850fa31603d1482ff01d27776596785c403ad7f9d476161d794525ec",
+      "path": "capabilities/k06/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "25e4b464523c345c5e765806dd86e9308c3fd0ef587f55e8eddb931babe50627",
+      "path": "capabilities/k11/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "b5a57f410fdc8ee3c5cdb331084e935fc18917d205502b20f438c7559b2f1863",
+      "path": "capabilities/k11/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "95673ab8f0dcc202c424b453493bc69a60323b92e10c58f1e7b3ae2fa529cd35",
+      "path": "capabilities/k07/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "964650c15b2f337eaba81518270f9f30352e7f097e44bf5013f1bdc41430bc93",
+      "path": "capabilities/k07/schemas/output.json",
+      "type": "schema"
     }
   ]
 }
