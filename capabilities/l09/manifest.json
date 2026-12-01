@@ -1,0 +1,8 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L09",
+  "depends": [],
+  "statistical": false,
+  "title": "Quote Normalizer",
+  "version": "1.0.0"
+}
