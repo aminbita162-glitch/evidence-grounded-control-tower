@@ -1,0 +1,255 @@
+{
+  "pack_id": "SYN-NET-PACK",
+  "version": "1.0.0",
+  "label": "SYNTHETIC",
+  "nodes": [
+    {
+      "node_id": "PORT-A",
+      "name": "Port Alpha",
+      "kind": "PORT",
+      "regime": "MAINLAND"
+    },
+    {
+      "node_id": "PORT-B",
+      "name": "Port Beta",
+      "kind": "PORT",
+      "regime": ""
+    },
+    {
+      "node_id": "PORT-C",
+      "name": "Port Gamma",
+      "kind": "PORT",
+      "regime": "FZ"
+    },
+    {
+      "node_id": "TERM-1",
+      "name": "Terminal Delta",
+      "kind": "TERMINAL",
+      "regime": ""
+    },
+    {
+      "node_id": "BORDER-1",
+      "name": "Border Post Epsilon",
+      "kind": "BORDER",
+      "regime": ""
+    },
+    {
+      "node_id": "DEPOT-1",
+      "name": "Depot Zeta",
+      "kind": "DEPOT",
+      "regime": ""
+    }
+  ],
+  "legs": [
+    {
+      "leg_id": "L1",
+      "from_node": "PORT-A",
+      "to_node": "PORT-B",
+      "mode": "SEA",
+      "min_duration_days": 5,
+      "cost": "200",
+      "departure_days": [
+        0,
+        7,
+        14
+      ],
+      "cut_off_day": 50,
+      "capacity": 100,
+      "capability_tags": [],
+      "required_documents": [
+        "BL"
+      ],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L2",
+      "from_node": "PORT-A",
+      "to_node": "PORT-C",
+      "mode": "SEA",
+      "min_duration_days": 3,
+      "cost": "150",
+      "departure_days": [
+        0,
+        7,
+        14
+      ],
+      "cut_off_day": 50,
+      "capacity": 50,
+      "capability_tags": [],
+      "required_documents": [
+        "BL"
+      ],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L3",
+      "from_node": "PORT-B",
+      "to_node": "TERM-1",
+      "mode": "TRUCK",
+      "min_duration_days": 1,
+      "cost": "50",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 20,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L4",
+      "from_node": "PORT-C",
+      "to_node": "TERM-1",
+      "mode": "TRUCK",
+      "min_duration_days": 2,
+      "cost": "80",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 20,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L5",
+      "from_node": "TERM-1",
+      "to_node": "BORDER-1",
+      "mode": "TRUCK",
+      "min_duration_days": 1,
+      "cost": "30",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 20,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L6",
+      "from_node": "TERM-1",
+      "to_node": "DEPOT-1",
+      "mode": "TRUCK",
+      "min_duration_days": 1,
+      "cost": "25",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 20,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L7",
+      "from_node": "BORDER-1",
+      "to_node": "DEPOT-1",
+      "mode": "TRUCK",
+      "min_duration_days": 1,
+      "cost": "20",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 20,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L9",
+      "from_node": "PORT-B",
+      "to_node": "DEPOT-1",
+      "mode": "RAIL",
+      "min_duration_days": 3,
+      "cost": "100",
+      "departure_days": [
+        0,
+        3,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 10,
+      "capability_tags": [],
+      "required_documents": [],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    },
+    {
+      "leg_id": "L10",
+      "from_node": "PORT-A",
+      "to_node": "DEPOT-1",
+      "mode": "AIR",
+      "min_duration_days": 1,
+      "cost": "500",
+      "departure_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cut_off_day": 50,
+      "capacity": 5,
+      "capability_tags": [],
+      "required_documents": [
+        "AWB"
+      ],
+      "valid_from": 0,
+      "valid_to": 9999,
+      "label": "SYNTHETIC"
+    }
+  ]
+}
