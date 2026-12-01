@@ -89,7 +89,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P21 | Release planning | ✓ December 2026 |
 | P22 | Disruption response | ✓ December 2026 |
 | P23 | Yard and priority operations | ✓ December 2026 |
-| P24 | Trade terms, insurance, stock and quotations | ☐ |
+| P24 | Trade terms, insurance, stock and quotations | ✓ December 2026 |
 
 ## 9 Quality gates
 
