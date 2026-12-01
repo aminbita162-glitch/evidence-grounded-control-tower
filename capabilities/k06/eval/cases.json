@@ -1,0 +1,6 @@
+[
+  {
+    "case": "fixtures/case.json",
+    "expected": "golden/expected.json"
+  }
+]

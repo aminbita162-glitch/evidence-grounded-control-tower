@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K06",
+  "depends": [
+    "F01"
+  ],
+  "statistical": false,
+  "title": "FZ-Mainland Planner",
+  "version": "1.0.0"
+}
