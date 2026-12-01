@@ -124,3 +124,9 @@ name = "Audit readiness"
 class = "M"
 capabilities = ["K03", "K04", "K22"]
 depends_on = ["P19"]
+
+[phase.P21]
+name = "Release planning"
+class = "L"
+capabilities = ["K06", "K11", "K07"]
+depends_on = ["P20"]

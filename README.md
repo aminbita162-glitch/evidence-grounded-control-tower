@@ -86,6 +86,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P18 | Rule change and simulation | ✓ November 2026 |
 | P19 | Evidence and governance | ☐ |
 | P20 | Audit readiness | ☐ |
+| P21 | Release planning | ☐ |
 
 ## 9 Quality gates
 

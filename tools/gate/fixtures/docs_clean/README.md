@@ -29,3 +29,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P18 | Rule change and simulation | ☐ |
 | P19 | Evidence and governance | ☐ |
 | P20 | Audit readiness | ☐ |
+| P21 | Release planning | ☐ |
