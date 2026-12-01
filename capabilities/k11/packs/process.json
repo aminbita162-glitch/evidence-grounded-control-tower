@@ -1,0 +1,65 @@
+{
+  "label": "DERIVED",
+  "pack_id": "SYN-K11-PROCESS",
+  "rules": [
+    {
+      "issuer": "AUTHORITY-A",
+      "label": "DERIVED",
+      "not_parallel_with": [],
+      "permit_type": "PERMIT-A",
+      "pessimistic_time": 8,
+      "prerequisites": [],
+      "processing_time": 5,
+      "rule_id": "SYN-PRC-A"
+    },
+    {
+      "issuer": "AUTHORITY-B",
+      "label": "DERIVED",
+      "not_parallel_with": [],
+      "permit_type": "PERMIT-B",
+      "pessimistic_time": 5,
+      "prerequisites": [
+        "PERMIT-A"
+      ],
+      "processing_time": 3,
+      "rule_id": "SYN-PRC-B"
+    },
+    {
+      "issuer": "AUTHORITY-C",
+      "label": "DERIVED",
+      "not_parallel_with": [],
+      "permit_type": "PERMIT-C",
+      "pessimistic_time": 7,
+      "prerequisites": [],
+      "processing_time": 4,
+      "rule_id": "SYN-PRC-C"
+    },
+    {
+      "issuer": "AUTHORITY-D",
+      "label": "DERIVED",
+      "not_parallel_with": [
+        "PERMIT-E"
+      ],
+      "permit_type": "PERMIT-D",
+      "pessimistic_time": 4,
+      "prerequisites": [],
+      "processing_time": 2,
+      "rule_id": "SYN-PRC-D"
+    },
+    {
+      "issuer": "AUTHORITY-E",
+      "label": "DERIVED",
+      "not_parallel_with": [
+        "PERMIT-D"
+      ],
+      "permit_type": "PERMIT-E",
+      "pessimistic_time": 4,
+      "prerequisites": [],
+      "processing_time": 2,
+      "rule_id": "SYN-PRC-E"
+    }
+  ],
+  "valid_from": "1999-01-01",
+  "valid_until": "2099-01-01",
+  "version": "1"
+}
