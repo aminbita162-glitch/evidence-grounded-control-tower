@@ -130,3 +130,9 @@ name = "Release planning"
 class = "L"
 capabilities = ["K06", "K11", "K07"]
 depends_on = ["P20"]
+
+[phase.P22]
+name = "Disruption response"
+class = "M"
+capabilities = ["F05", "K20"]
+depends_on = ["P21"]

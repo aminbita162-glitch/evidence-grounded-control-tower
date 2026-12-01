@@ -908,17 +908,17 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 # level: fast
 # requirement: P00-T05, Part 6 §6.2
 # input: the real phases.toml file
-# expected: 21 phases, P01 through P21
+# expected: 22 phases, P01 through P22
 # risk: the phase table is incomplete or wrong
 # capability: phase-machinery
 
 
 @pytest.mark.fast
 def test_phases_table_loads() -> None:
-    """The phase registry covers P01 through P21 in order."""
+    """The phase registry covers P01 through P22 in order."""
     phases = load_phases(REPO_ROOT / "tools" / "gate" / "phases.toml")
-    assert len(phases) == 21
-    for i in range(1, 22):
+    assert len(phases) == 22
+    for i in range(1, 23):
         phase_id = f"P{i:02d}"
         assert phase_id in phases
     assert phases["P01"].name == "Risk management system"
@@ -942,6 +942,10 @@ def test_phases_table_loads() -> None:
     assert phases["P21"].budget_class == "L"
     assert phases["P21"].capabilities == ("K06", "K11", "K07")
     assert phases["P21"].depends_on == ("P20",)
+    assert phases["P22"].name == "Disruption response"
+    assert phases["P22"].budget_class == "M"
+    assert phases["P22"].capabilities == ("F05", "K20")
+    assert phases["P22"].depends_on == ("P21",)
 
 
 # ---------------------------------------------------------------------------

@@ -87,6 +87,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P19 | Evidence and governance | ☐ |
 | P20 | Audit readiness | ☐ |
 | P21 | Release planning | ✓ December 2026 |
+| P22 | Disruption response | ☐ |
 
 ## 9 Quality gates
 
