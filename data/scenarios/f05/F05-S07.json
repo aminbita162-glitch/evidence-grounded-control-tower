@@ -1,0 +1,30 @@
+{
+  "id": "F05-S07",
+  "basis": "5.F05 T11 F05-S07",
+  "inputs": {
+    "event": {
+      "kind": "ROUTE_CLOSED",
+      "affected_node": "PORT-B",
+      "verified": true
+    },
+    "origin": "PORT-A",
+    "destination": "DEPOT-1",
+    "constraints": {
+      "deadline_day": 50,
+      "budget_cap": "999999"
+    },
+    "evaluation_time": "2026-06-15T00:00:00Z",
+    "start_day": 0,
+    "f03_free_expiry_day": 9999,
+    "f03_clock_available": true,
+    "available_documents": [],
+    "required_capabilities": []
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NEEDS_REVIEW",
+  "reason_codes": [
+    "F05.INFEASIBLE.NO_ROUTE"
+  ],
+  "source_id": "SRC-SYNTHETIC-F05",
+  "test_id": "T-F05-0007"
+}

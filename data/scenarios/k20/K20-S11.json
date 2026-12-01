@@ -1,0 +1,51 @@
+{
+  "id": "K20-S11",
+  "basis": "5.K20 T11 K20-S11",
+  "inputs": {
+    "scenario": {
+      "kind": "ROUTE_CLOSED",
+      "affected_node": "PORT-B",
+      "affected_leg": "",
+      "delay_days": 0,
+      "duration_days": 7,
+      "description": "Real case tables compared before and after"
+    },
+    "cases": [
+      {
+        "case_id": "CASE-1",
+        "route_nodes": [
+          "PORT-A",
+          "PORT-B",
+          "DEPOT-1"
+        ],
+        "route_legs": [
+          "L1",
+          "L3"
+        ],
+        "projected_value": "1000",
+        "f03_charge_per_day": "50",
+        "currency": "USD",
+        "unmitigated_exposure": "500",
+        "mitigated_exposure": "100",
+        "feasible_plan": true
+      }
+    ],
+    "pack_node_ids": [
+      "PORT-A",
+      "PORT-B",
+      "DEPOT-1"
+    ],
+    "pack_leg_ids": [
+      "L1",
+      "L3"
+    ],
+    "evaluation_time": "2026-06-15T00:00:00Z"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "INDICATIVE",
+  "reason_codes": [
+    "K20.REPORT.INDICATIVE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K20",
+  "test_id": "T-K20-0011"
+}

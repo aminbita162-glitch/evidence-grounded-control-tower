@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/f05/schemas/output.json",
+  "title": "F05Output",
+  "type": "object",
+  "properties": {
+    "event": {"type": "object"},
+    "constraints": {"type": "object"},
+    "plans": {"type": "array"},
+    "status": {"type": "string"},
+    "label": {"type": "string"},
+    "result_hash": {"type": "string"}
+  },
+  "required": ["status", "label", "result_hash"],
+  "additionalProperties": false
+}

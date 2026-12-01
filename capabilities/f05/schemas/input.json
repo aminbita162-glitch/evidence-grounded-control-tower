@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capabilities/f05/schemas/input.json",
+  "title": "F05Input",
+  "type": "object",
+  "properties": {
+    "event": {"type": "object"},
+    "pack": {"type": "object"},
+    "origin": {"type": "string"},
+    "destination": {"type": "string"},
+    "constraints": {"type": "object"},
+    "evaluation_time": {"type": "string"}
+  },
+  "required": ["event", "pack", "origin", "destination", "constraints", "evaluation_time"],
+  "additionalProperties": false
+}

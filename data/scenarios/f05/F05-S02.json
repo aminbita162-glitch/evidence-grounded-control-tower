@@ -1,0 +1,34 @@
+{
+  "id": "F05-S02",
+  "basis": "5.F05 T11 F05-S02",
+  "inputs": {
+    "event": {
+      "kind": "PORT_CONGESTION",
+      "affected_node": "PORT-B",
+      "delay_days": 2,
+      "verified": true
+    },
+    "origin": "PORT-A",
+    "destination": "DEPOT-1",
+    "constraints": {
+      "deadline_day": 50,
+      "budget_cap": "999999"
+    },
+    "evaluation_time": "2026-06-15T00:00:00Z",
+    "start_day": 0,
+    "f03_free_expiry_day": 9999,
+    "f03_clock_available": true,
+    "available_documents": [
+      "BL",
+      "AWB"
+    ],
+    "required_capabilities": []
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "F05.PLAN.INDICATIVE"
+  ],
+  "source_id": "SRC-SYNTHETIC-F05",
+  "test_id": "T-F05-0002"
+}

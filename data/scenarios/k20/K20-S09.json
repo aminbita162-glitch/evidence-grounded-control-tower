@@ -1,0 +1,32 @@
+{
+  "id": "K20-S09",
+  "basis": "5.K20 T11 K20-S09",
+  "inputs": {
+    "scenario": {
+      "kind": "ROUTE_CLOSED",
+      "affected_node": "PORT-B",
+      "affected_leg": "",
+      "delay_days": 0,
+      "duration_days": 7,
+      "description": "No open cases"
+    },
+    "cases": [],
+    "pack_node_ids": [
+      "PORT-A",
+      "PORT-B",
+      "DEPOT-1"
+    ],
+    "pack_leg_ids": [
+      "L1",
+      "L3"
+    ],
+    "evaluation_time": "2026-06-15T00:00:00Z"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NO_OPEN_CASES",
+  "reason_codes": [
+    "K20.ABSTAIN.NO_OPEN_CASES"
+  ],
+  "source_id": "SRC-SYNTHETIC-K20",
+  "test_id": "T-K20-0009"
+}
