@@ -1,0 +1,128 @@
+{
+  "label": "DERIVED",
+  "pack_id": "SYN-K06-REGIME",
+  "regimes": [
+    "SYN-FZ",
+    "SYN-MAINLAND",
+    "SYN-ZONE-A",
+    "SYN-ZONE-B"
+  ],
+  "transitions": [
+    {
+      "conditions": [
+        {
+          "fact_id": "goods-cleared",
+          "value": "true"
+        }
+      ],
+      "cost": "100.00",
+      "duration": 5,
+      "from_regime": "SYN-FZ",
+      "label": "DERIVED",
+      "required_credentials": [
+        "SYN-PERMIT"
+      ],
+      "required_documents": [
+        "COMMERCIAL_INVOICE",
+        "PACKING_LIST"
+      ],
+      "rule_id": "SYN-REG-001",
+      "to_regime": "SYN-MAINLAND",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [],
+      "cost": "50.00",
+      "duration": 3,
+      "from_regime": "SYN-MAINLAND",
+      "label": "DERIVED",
+      "required_credentials": [],
+      "required_documents": [
+        "DELIVERY_ORDER"
+      ],
+      "rule_id": "SYN-REG-002",
+      "to_regime": "SYN-FZ",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [],
+      "cost": "30.00",
+      "duration": 2,
+      "from_regime": "SYN-FZ",
+      "label": "DERIVED",
+      "required_credentials": [],
+      "required_documents": [
+        "DECLARATION_DRAFT"
+      ],
+      "rule_id": "SYN-REG-003",
+      "to_regime": "SYN-ZONE-A",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [
+        {
+          "fact_id": "goods-cleared",
+          "value": "true"
+        }
+      ],
+      "cost": "60.00",
+      "duration": 4,
+      "from_regime": "SYN-ZONE-A",
+      "label": "DERIVED",
+      "required_credentials": [
+        "SYN-PERMIT"
+      ],
+      "required_documents": [
+        "COMMERCIAL_INVOICE"
+      ],
+      "rule_id": "SYN-REG-004",
+      "to_regime": "SYN-MAINLAND",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [],
+      "cost": "20.00",
+      "duration": 1,
+      "from_regime": "SYN-FZ",
+      "label": "DERIVED",
+      "required_credentials": [],
+      "required_documents": [
+        "DECLARATION_DRAFT"
+      ],
+      "rule_id": "SYN-REG-005",
+      "to_regime": "SYN-ZONE-B",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [
+        {
+          "fact_id": "goods-cleared",
+          "value": "true"
+        }
+      ],
+      "cost": "40.00",
+      "duration": 3,
+      "from_regime": "SYN-ZONE-B",
+      "label": "DERIVED",
+      "required_credentials": [
+        "SYN-PERMIT"
+      ],
+      "required_documents": [
+        "COMMERCIAL_INVOICE",
+        "PACKING_LIST"
+      ],
+      "rule_id": "SYN-REG-006",
+      "to_regime": "SYN-MAINLAND",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    }
+  ],
+  "valid_from": "1999-01-01",
+  "valid_until": "2099-01-01",
+  "version": "1"
+}

@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K07",
+  "depends": [
+    "K02",
+    "F03"
+  ],
+  "statistical": false,
+  "title": "Release and DO Orchestrator",
+  "version": "1.0.0"
+}

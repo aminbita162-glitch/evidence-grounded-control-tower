@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K11",
+  "depends": [
+    "K02"
+  ],
+  "statistical": false,
+  "title": "Parallel Permit Scheduler",
+  "version": "1.0.0"
+}

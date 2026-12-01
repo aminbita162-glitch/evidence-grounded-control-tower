@@ -45,6 +45,7 @@ from kernel.skeleton.finance import (
     run_finance,
 )
 from kernel.skeleton.intake import IntakePipelinePort, SourceDocument
+from kernel.skeleton.planning import PlanningResult
 from kernel.types.decision import DecisionValue, combine_decisions
 
 __all__ = [
@@ -158,6 +159,7 @@ class SkeletonResult:
     simulations: dict[str, FinanceResult] = field(default_factory=dict)
     compliance_results: dict[str, ComplianceResult] = field(default_factory=dict)
     audit_results: dict[str, AuditReport] = field(default_factory=dict)
+    planning_results: dict[str, PlanningResult] = field(default_factory=dict)
 
 
 class WalkingSkeleton:

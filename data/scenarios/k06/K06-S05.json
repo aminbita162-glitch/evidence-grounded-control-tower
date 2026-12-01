@@ -1,0 +1,38 @@
+{
+  "basis": "5.K06 T11 K06-S05",
+  "id": "K06-S05",
+  "inputs": {
+    "case_id": "case-5",
+    "credentials_held": [
+      {
+        "k02_status": "VALID",
+        "kind": "SYN-PERMIT"
+      }
+    ],
+    "documents_held": [
+      "COMMERCIAL_INVOICE",
+      "PACKING_LIST",
+      "DECLARATION_DRAFT"
+    ],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "facts": [
+      {
+        "fact_id": "goods-cleared",
+        "value": "false",
+        "verified": true
+      }
+    ],
+    "start_regime": "SYN-ZONE-A",
+    "synthetic": true,
+    "target_regime": "SYN-ZONE-B",
+    "tenant_id": "tenant-1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "NEEDS_REVIEW",
+  "reason_codes": [
+    "K06.NEEDS_REVIEW.NO_VALID_SEQUENCE"
+  ],
+  "source_id": "SRC-SYNTHETIC-K06",
+  "test_id": "T-K06-0005"
+}

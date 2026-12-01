@@ -1,0 +1,51 @@
+{
+  "label": "DERIVED",
+  "steps": [
+    {
+      "actor": "ROLE-CLERK",
+      "cut_off": null,
+      "duration": 1,
+      "is_delivery": false,
+      "is_release": false,
+      "prerequisites": [],
+      "step_id": "check-docs"
+    },
+    {
+      "actor": "ROLE-CLERK",
+      "cut_off": null,
+      "duration": 1,
+      "is_delivery": false,
+      "is_release": false,
+      "prerequisites": [
+        "check-docs"
+      ],
+      "step_id": "verify-credentials"
+    },
+    {
+      "actor": "ROLE-AGENT",
+      "cut_off": 1,
+      "duration": 1,
+      "is_delivery": false,
+      "is_release": true,
+      "prerequisites": [
+        "verify-credentials"
+      ],
+      "step_id": "release"
+    },
+    {
+      "actor": "ROLE-DRIVER",
+      "cut_off": null,
+      "duration": 2,
+      "is_delivery": true,
+      "is_release": false,
+      "prerequisites": [
+        "release"
+      ],
+      "step_id": "delivery"
+    }
+  ],
+  "template_id": "SYN-K07-TIGHT",
+  "valid_from": "1999-01-01",
+  "valid_until": "2099-01-01",
+  "version": "1"
+}

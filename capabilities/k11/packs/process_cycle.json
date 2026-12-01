@@ -1,0 +1,33 @@
+{
+  "label": "DERIVED",
+  "pack_id": "SYN-K11-CYCLE",
+  "rules": [
+    {
+      "issuer": "I1",
+      "label": "DERIVED",
+      "not_parallel_with": [],
+      "permit_type": "X",
+      "pessimistic_time": 5,
+      "prerequisites": [
+        "Y"
+      ],
+      "processing_time": 3,
+      "rule_id": "R-X"
+    },
+    {
+      "issuer": "I2",
+      "label": "DERIVED",
+      "not_parallel_with": [],
+      "permit_type": "Y",
+      "pessimistic_time": 5,
+      "prerequisites": [
+        "X"
+      ],
+      "processing_time": 3,
+      "rule_id": "R-Y"
+    }
+  ],
+  "valid_from": "1999-01-01",
+  "valid_until": "2099-01-01",
+  "version": "1"
+}

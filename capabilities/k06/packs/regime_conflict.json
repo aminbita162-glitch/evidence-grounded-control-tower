@@ -1,0 +1,53 @@
+{
+  "label": "DERIVED",
+  "pack_id": "SYN-K06-CONFLICT",
+  "regimes": [
+    "SYN-FZ",
+    "SYN-MAINLAND"
+  ],
+  "transitions": [
+    {
+      "conditions": [
+        {
+          "fact_id": "cond-a",
+          "value": "yes"
+        }
+      ],
+      "cost": "80.00",
+      "duration": 3,
+      "from_regime": "SYN-FZ",
+      "label": "DERIVED",
+      "required_credentials": [],
+      "required_documents": [
+        "COMMERCIAL_INVOICE"
+      ],
+      "rule_id": "SYN-REG-C1",
+      "to_regime": "SYN-MAINLAND",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    },
+    {
+      "conditions": [
+        {
+          "fact_id": "cond-b",
+          "value": "yes"
+        }
+      ],
+      "cost": "120.00",
+      "duration": 5,
+      "from_regime": "SYN-FZ",
+      "label": "DERIVED",
+      "required_credentials": [],
+      "required_documents": [
+        "COMMERCIAL_INVOICE"
+      ],
+      "rule_id": "SYN-REG-C2",
+      "to_regime": "SYN-MAINLAND",
+      "valid_from": "1999-01-01",
+      "valid_until": "2099-01-01"
+    }
+  ],
+  "valid_from": "1999-01-01",
+  "valid_until": "2099-01-01",
+  "version": "1"
+}

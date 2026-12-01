@@ -1259,6 +1259,188 @@
 | T-K05-0507 | View never recommends a value | fast | k05/test_interfaces.py | test_view_never_recommends_a_value |
 | T-K05-0511 | Evidence cites reference and calibration | fast | k05/test_interfaces.py | test_T_K05_0511_evidence_cites_reference_and_calibration |
 | T-K05-0512 | Untrusted note cannot change report | fast | k05/test_interfaces.py | test_T_K05_0512_untrusted_note_cannot_change_report |
+| T-K06-0001 | K06-S01 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0001 |
+| T-K06-0002 | K06-S02 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0002 |
+| T-K06-0003 | K06-S03 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0003 |
+| T-K06-0004 | K06-S04 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0004 |
+| T-K06-0005 | K06-S05 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0005 |
+| T-K06-0006 | K06-S06 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0006 |
+| T-K06-0007 | K06-S07 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0007 |
+| T-K06-0008 | K06-S08 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0008 |
+| T-K06-0009 | K06-S09 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0009 |
+| T-K06-0010 | K06-S10 scenario | fast | k06/test_T_K06_all.py | test_T_K06_0010 |
+| T-K06-0101 | PROVIDED reachable | fast | k06/test_T_K06_all.py | test_T_K06_0101 |
+| T-K06-0102 | INDICATIVE reachable | fast | k06/test_T_K06_all.py | test_T_K06_0102 |
+| T-K06-0103 | NO_VALID_SEQUENCE reachable | fast | k06/test_T_K06_all.py | test_T_K06_0103 |
+| T-K06-0104 | RULE_CONFLICT reachable | fast | k06/test_T_K06_all.py | test_T_K06_0104 |
+| T-K06-0105 | REGIME_PACK_MISSING reachable | fast | k06/test_T_K06_all.py | test_T_K06_0105 |
+| T-K06-0106 | START_UNKNOWN reachable | fast | k06/test_T_K06_all.py | test_T_K06_0106 |
+| T-K06-0107 | TARGET_UNKNOWN reachable | fast | k06/test_T_K06_all.py | test_T_K06_0107 |
+| T-K06-0108 | UPSTREAM reachable | fast | k06/test_T_K06_all.py | test_T_K06_0108 |
+| T-K06-0109 | REGIME_PACK_MISSING from expired | fast | k06/test_T_K06_all.py | test_T_K06_0109 |
+| T-K06-0201 | Dijkstra equals brute force 1 | fast | k06/test_T_K06_all.py | test_T_K06_0201 |
+| T-K06-0202 | Dijkstra equals brute force 2 | fast | k06/test_T_K06_all.py | test_T_K06_0202 |
+| T-K06-0203 | Dijkstra equals brute force 3 | fast | k06/test_T_K06_all.py | test_T_K06_0203 |
+| T-K06-0204 | Dijkstra equals brute force 4 | fast | k06/test_T_K06_all.py | test_T_K06_0204 |
+| T-K06-0205 | Dijkstra equals brute force 5 | fast | k06/test_T_K06_all.py | test_T_K06_0205 |
+| T-K06-0206 | Dijkstra equals brute force 6 | fast | k06/test_T_K06_all.py | test_T_K06_0206 |
+| T-K06-0207 | Dijkstra equals brute force 7 | fast | k06/test_T_K06_all.py | test_T_K06_0207 |
+| T-K06-0208 | Dijkstra equals brute force 8 | fast | k06/test_T_K06_all.py | test_T_K06_0208 |
+| T-K06-0209 | Dijkstra equals brute force 9 | fast | k06/test_T_K06_all.py | test_T_K06_0209 |
+| T-K06-0210 | Dijkstra equals brute force 10 | fast | k06/test_T_K06_all.py | test_T_K06_0210 |
+| T-K06-0211 | Adding transition never worsens 1 | fast | k06/test_T_K06_all.py | test_T_K06_0211 |
+| T-K06-0212 | Adding transition never worsens 2 | fast | k06/test_T_K06_all.py | test_T_K06_0212 |
+| T-K06-0213 | Adding transition never worsens 3 | fast | k06/test_T_K06_all.py | test_T_K06_0213 |
+| T-K06-0214 | Adding transition never worsens 4 | fast | k06/test_T_K06_all.py | test_T_K06_0214 |
+| T-K06-0215 | Adding transition never worsens 5 | fast | k06/test_T_K06_all.py | test_T_K06_0215 |
+| T-K06-0216 | Scaling costs keeps plan 1 | fast | k06/test_T_K06_all.py | test_T_K06_0216 |
+| T-K06-0217 | Scaling costs keeps plan 2 | fast | k06/test_T_K06_all.py | test_T_K06_0217 |
+| T-K06-0218 | Scaling costs keeps plan 3 | fast | k06/test_T_K06_all.py | test_T_K06_0218 |
+| T-K06-0219 | Scaling costs keeps plan 4 | fast | k06/test_T_K06_all.py | test_T_K06_0219 |
+| T-K06-0220 | Scaling costs keeps plan 5 | fast | k06/test_T_K06_all.py | test_T_K06_0220 |
+| T-K06-0221 | Renaming regimes 1 | fast | k06/test_T_K06_all.py | test_T_K06_0221 |
+| T-K06-0222 | Renaming regimes 2 | fast | k06/test_T_K06_all.py | test_T_K06_0222 |
+| T-K06-0223 | Renaming regimes 3 | fast | k06/test_T_K06_all.py | test_T_K06_0223 |
+| T-K06-0224 | Renaming regimes 4 | fast | k06/test_T_K06_all.py | test_T_K06_0224 |
+| T-K06-0225 | Renaming regimes 5 | fast | k06/test_T_K06_all.py | test_T_K06_0225 |
+| T-K06-0226 | Determinism 1 | fast | k06/test_T_K06_all.py | test_T_K06_0226 |
+| T-K06-0227 | Determinism 2 | fast | k06/test_T_K06_all.py | test_T_K06_0227 |
+| T-K06-0228 | Determinism 3 | fast | k06/test_T_K06_all.py | test_T_K06_0228 |
+| T-K06-0229 | Determinism 4 | fast | k06/test_T_K06_all.py | test_T_K06_0229 |
+| T-K06-0230 | Determinism 5 | fast | k06/test_T_K06_all.py | test_T_K06_0230 |
+| T-K06-0301 | Adversarial cyclic 1 | fast | k06/test_T_K06_all.py | test_T_K06_0301 |
+| T-K06-0302 | Adversarial cyclic 2 | fast | k06/test_T_K06_all.py | test_T_K06_0302 |
+| T-K06-0303 | Adversarial cyclic 3 | fast | k06/test_T_K06_all.py | test_T_K06_0303 |
+| T-K06-0304 | Adversarial cyclic 4 | fast | k06/test_T_K06_all.py | test_T_K06_0304 |
+| T-K06-0305 | Adversarial cyclic 5 | fast | k06/test_T_K06_all.py | test_T_K06_0305 |
+| T-K06-0306 | Negative duration rejected 1 | fast | k06/test_T_K06_all.py | test_T_K06_0306 |
+| T-K06-0307 | Negative duration rejected 2 | fast | k06/test_T_K06_all.py | test_T_K06_0307 |
+| T-K06-0308 | Negative duration rejected 3 | fast | k06/test_T_K06_all.py | test_T_K06_0308 |
+| T-K06-0309 | Negative duration rejected 4 | fast | k06/test_T_K06_all.py | test_T_K06_0309 |
+| T-K06-0310 | Negative duration rejected 5 | fast | k06/test_T_K06_all.py | test_T_K06_0310 |
+| T-K06-0311 | Huge graph 1 | fast | k06/test_T_K06_all.py | test_T_K06_0311 |
+| T-K06-0312 | Huge graph 2 | fast | k06/test_T_K06_all.py | test_T_K06_0312 |
+| T-K06-0313 | Huge graph 3 | fast | k06/test_T_K06_all.py | test_T_K06_0313 |
+| T-K06-0314 | Huge graph 4 | fast | k06/test_T_K06_all.py | test_T_K06_0314 |
+| T-K06-0315 | Huge graph 5 | fast | k06/test_T_K06_all.py | test_T_K06_0315 |
+| T-K06-0316 | No path with conditions 1 | fast | k06/test_T_K06_all.py | test_T_K06_0316 |
+| T-K06-0317 | No path with conditions 2 | fast | k06/test_T_K06_all.py | test_T_K06_0317 |
+| T-K06-0318 | No path with conditions 3 | fast | k06/test_T_K06_all.py | test_T_K06_0318 |
+| T-K06-0319 | No path with conditions 4 | fast | k06/test_T_K06_all.py | test_T_K06_0319 |
+| T-K06-0320 | No path with conditions 5 | fast | k06/test_T_K06_all.py | test_T_K06_0320 |
+| T-K06-0401 | Replay determinism 1 | fast | k06/test_T_K06_all.py | test_T_K06_0401 |
+| T-K06-0402 | Replay determinism 2 | fast | k06/test_T_K06_all.py | test_T_K06_0402 |
+| T-K06-0403 | Replay determinism 3 | fast | k06/test_T_K06_all.py | test_T_K06_0403 |
+| T-K06-0404 | Replay determinism 4 | fast | k06/test_T_K06_all.py | test_T_K06_0404 |
+| T-K06-0405 | Replay determinism 5 | fast | k06/test_T_K06_all.py | test_T_K06_0405 |
+| T-K06-0406 | Tenant isolation 1 | fast | k06/test_T_K06_all.py | test_T_K06_0406 |
+| T-K06-0407 | Tenant isolation 2 | fast | k06/test_T_K06_all.py | test_T_K06_0407 |
+| T-K06-0408 | Tenant isolation 3 | fast | k06/test_T_K06_all.py | test_T_K06_0408 |
+| T-K06-0409 | Tenant isolation 4 | fast | k06/test_T_K06_all.py | test_T_K06_0409 |
+| T-K06-0410 | Tenant isolation 5 | fast | k06/test_T_K06_all.py | test_T_K06_0410 |
+| T-K06-0501 | Status prefixed | fast | k06/test_T_K06_all.py | test_T_K06_0501 |
+| T-K06-0502 | INDICATIVE status | fast | k06/test_T_K06_all.py | test_T_K06_0502 |
+| T-K06-0503 | Plan has steps | fast | k06/test_T_K06_all.py | test_T_K06_0503 |
+| T-K06-0504 | Checklist entries | fast | k06/test_T_K06_all.py | test_T_K06_0504 |
+| T-K06-0505 | Credential status shown | fast | k06/test_T_K06_all.py | test_T_K06_0505 |
+| T-K06-0506 | Blockers listed | fast | k06/test_T_K06_all.py | test_T_K06_0506 |
+| T-K06-0507 | Pack id present | fast | k06/test_T_K06_all.py | test_T_K06_0507 |
+| T-K06-0508 | Pack version present | fast | k06/test_T_K06_all.py | test_T_K06_0508 |
+| T-K06-0509 | Synthetic flag | fast | k06/test_T_K06_all.py | test_T_K06_0509 |
+| T-K06-0510 | Evaluation time | fast | k06/test_T_K06_all.py | test_T_K06_0510 |
+| T-K06-0511 | No CP7 violation | fast | k06/test_T_K06_all.py | test_T_K06_0511 |
+| T-K06-0512 | View section | fast | k06/test_T_K06_all.py | test_T_K06_0512 |
+| T-K07-0001 | K07-S01 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0001 |
+| T-K07-0002 | K07-S02 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0002 |
+| T-K07-0003 | K07-S03 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0003 |
+| T-K07-0004 | K07-S04 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0004 |
+| T-K07-0005 | K07-S05 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0005 |
+| T-K07-0006 | K07-S06 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0006 |
+| T-K07-0007 | K07-S07 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0007 |
+| T-K07-0008 | K07-S08 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0008 |
+| T-K07-0009 | K07-S09 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0009 |
+| T-K07-0010 | K07-S10 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0010 |
+| T-K07-0011 | K07-S11 scenario | fast | k07/test_T_K07_all.py | test_T_K07_0011 |
+| T-K07-0101 | PROVIDED reachable | fast | k07/test_T_K07_all.py | test_T_K07_0101 |
+| T-K07-0102 | BLOCKED reachable | fast | k07/test_T_K07_all.py | test_T_K07_0102 |
+| T-K07-0103 | INDICATIVE reachable | fast | k07/test_T_K07_all.py | test_T_K07_0103 |
+| T-K07-0104 | NO_FEASIBLE_SCHEDULE reachable | fast | k07/test_T_K07_all.py | test_T_K07_0104 |
+| T-K07-0105 | TEMPLATE_MISSING reachable | fast | k07/test_T_K07_all.py | test_T_K07_0105 |
+| T-K07-0106 | CLOCK_MISSING reachable | fast | k07/test_T_K07_all.py | test_T_K07_0106 |
+| T-K07-0107 | INPUT_NOT_VERIFIED reachable | fast | k07/test_T_K07_all.py | test_T_K07_0107 |
+| T-K07-0108 | VERIFIER_MISMATCH exists | fast | k07/test_T_K07_all.py | test_T_K07_0108 |
+| T-K07-0201 | Invariant no release before resolution 1 | fast | k07/test_T_K07_all.py | test_T_K07_0201 |
+| T-K07-0202 | Invariant no release on ESCALATE 1 | fast | k07/test_T_K07_all.py | test_T_K07_0202 |
+| T-K07-0203 | Invariant no delivery on HOLD 1 | fast | k07/test_T_K07_all.py | test_T_K07_0203 |
+| T-K07-0204 | Relaxing cut-off never lengthens 1 | fast | k07/test_T_K07_all.py | test_T_K07_0204 |
+| T-K07-0205 | Shifting times shifts schedule 1 | fast | k07/test_T_K07_all.py | test_T_K07_0205 |
+| T-K07-0206 | Invariant no release before resolution 2 | fast | k07/test_T_K07_all.py | test_T_K07_0206 |
+| T-K07-0207 | Invariant no delivery on ESCALATE 2 | fast | k07/test_T_K07_all.py | test_T_K07_0207 |
+| T-K07-0208 | Determinism 1 | fast | k07/test_T_K07_all.py | test_T_K07_0208 |
+| T-K07-0209 | Determinism 2 | fast | k07/test_T_K07_all.py | test_T_K07_0209 |
+| T-K07-0210 | Determinism 3 | fast | k07/test_T_K07_all.py | test_T_K07_0210 |
+| T-K07-0211 | Invariant no release on HOLD 2 | fast | k07/test_T_K07_all.py | test_T_K07_0211 |
+| T-K07-0212 | Blocker resolved allows release | fast | k07/test_T_K07_all.py | test_T_K07_0212 |
+| T-K07-0213 | F07 not evaluated lists absent | fast | k07/test_T_K07_all.py | test_T_K07_0213 |
+| T-K07-0214 | F07 evaluated not listed | fast | k07/test_T_K07_all.py | test_T_K07_0214 |
+| T-K07-0215 | Relaxing cut-off 2 | fast | k07/test_T_K07_all.py | test_T_K07_0215 |
+| T-K07-0216 | Determinism 4 | fast | k07/test_T_K07_all.py | test_T_K07_0216 |
+| T-K07-0217 | Determinism 5 | fast | k07/test_T_K07_all.py | test_T_K07_0217 |
+| T-K07-0218 | Determinism 6 | fast | k07/test_T_K07_all.py | test_T_K07_0218 |
+| T-K07-0219 | Determinism 7 | fast | k07/test_T_K07_all.py | test_T_K07_0219 |
+| T-K07-0220 | Determinism 8 | fast | k07/test_T_K07_all.py | test_T_K07_0220 |
+| T-K07-0221 | Invariant no release before resolution 3 | fast | k07/test_T_K07_all.py | test_T_K07_0221 |
+| T-K07-0222 | Shifting times 2 | fast | k07/test_T_K07_all.py | test_T_K07_0222 |
+| T-K07-0223 | Shifting times 3 | fast | k07/test_T_K07_all.py | test_T_K07_0223 |
+| T-K07-0224 | Shifting times 4 | fast | k07/test_T_K07_all.py | test_T_K07_0224 |
+| T-K07-0225 | Shifting times 5 | fast | k07/test_T_K07_all.py | test_T_K07_0225 |
+| T-K07-0226 | Determinism 9 | fast | k07/test_T_K07_all.py | test_T_K07_0226 |
+| T-K07-0227 | Determinism 10 | fast | k07/test_T_K07_all.py | test_T_K07_0227 |
+| T-K07-0228 | Determinism 11 | fast | k07/test_T_K07_all.py | test_T_K07_0228 |
+| T-K07-0229 | Determinism 12 | fast | k07/test_T_K07_all.py | test_T_K07_0229 |
+| T-K07-0230 | Determinism 13 | fast | k07/test_T_K07_all.py | test_T_K07_0230 |
+| T-K07-0301 | Adversarial cyclic 1 | fast | k07/test_T_K07_all.py | test_T_K07_0301 |
+| T-K07-0302 | Adversarial zero-duration 1 | fast | k07/test_T_K07_all.py | test_T_K07_0302 |
+| T-K07-0303 | Adversarial zero-duration 2 | fast | k07/test_T_K07_all.py | test_T_K07_0303 |
+| T-K07-0304 | Adversarial 4 | fast | k07/test_T_K07_all.py | test_T_K07_0304 |
+| T-K07-0305 | Adversarial 5 | fast | k07/test_T_K07_all.py | test_T_K07_0305 |
+| T-K07-0306 | Adversarial 6 | fast | k07/test_T_K07_all.py | test_T_K07_0306 |
+| T-K07-0307 | Adversarial 7 | fast | k07/test_T_K07_all.py | test_T_K07_0307 |
+| T-K07-0308 | Adversarial 8 | fast | k07/test_T_K07_all.py | test_T_K07_0308 |
+| T-K07-0309 | Adversarial 9 | fast | k07/test_T_K07_all.py | test_T_K07_0309 |
+| T-K07-0310 | Adversarial 10 | fast | k07/test_T_K07_all.py | test_T_K07_0310 |
+| T-K07-0311 | Adversarial 11 | fast | k07/test_T_K07_all.py | test_T_K07_0311 |
+| T-K07-0312 | Adversarial 12 | fast | k07/test_T_K07_all.py | test_T_K07_0312 |
+| T-K07-0313 | Adversarial 13 | fast | k07/test_T_K07_all.py | test_T_K07_0313 |
+| T-K07-0314 | Adversarial 14 | fast | k07/test_T_K07_all.py | test_T_K07_0314 |
+| T-K07-0315 | Adversarial 15 | fast | k07/test_T_K07_all.py | test_T_K07_0315 |
+| T-K07-0316 | Adversarial 16 | fast | k07/test_T_K07_all.py | test_T_K07_0316 |
+| T-K07-0317 | Adversarial 17 | fast | k07/test_T_K07_all.py | test_T_K07_0317 |
+| T-K07-0318 | Adversarial 18 | fast | k07/test_T_K07_all.py | test_T_K07_0318 |
+| T-K07-0319 | Adversarial 19 | fast | k07/test_T_K07_all.py | test_T_K07_0319 |
+| T-K07-0320 | Adversarial 20 | fast | k07/test_T_K07_all.py | test_T_K07_0320 |
+| T-K07-0401 | Replay determinism 1 | fast | k07/test_T_K07_all.py | test_T_K07_0401 |
+| T-K07-0402 | Replay determinism 2 | fast | k07/test_T_K07_all.py | test_T_K07_0402 |
+| T-K07-0403 | Replay determinism 3 | fast | k07/test_T_K07_all.py | test_T_K07_0403 |
+| T-K07-0404 | Replay determinism 4 | fast | k07/test_T_K07_all.py | test_T_K07_0404 |
+| T-K07-0405 | Replay determinism 5 | fast | k07/test_T_K07_all.py | test_T_K07_0405 |
+| T-K07-0406 | Tenant isolation 1 | fast | k07/test_T_K07_all.py | test_T_K07_0406 |
+| T-K07-0407 | Tenant isolation 2 | fast | k07/test_T_K07_all.py | test_T_K07_0407 |
+| T-K07-0408 | Tenant isolation 3 | fast | k07/test_T_K07_all.py | test_T_K07_0408 |
+| T-K07-0409 | Tenant isolation 4 | fast | k07/test_T_K07_all.py | test_T_K07_0409 |
+| T-K07-0410 | Tenant isolation 5 | fast | k07/test_T_K07_all.py | test_T_K07_0410 |
+| T-K07-0501 | Status prefixed | fast | k07/test_T_K07_all.py | test_T_K07_0501 |
+| T-K07-0502 | Steps present | fast | k07/test_T_K07_all.py | test_T_K07_0502 |
+| T-K07-0503 | Blockers listed | fast | k07/test_T_K07_all.py | test_T_K07_0503 |
+| T-K07-0504 | Next actions present | fast | k07/test_T_K07_all.py | test_T_K07_0504 |
+| T-K07-0505 | Template id present | fast | k07/test_T_K07_all.py | test_T_K07_0505 |
+| T-K07-0506 | Template version present | fast | k07/test_T_K07_all.py | test_T_K07_0506 |
+| T-K07-0507 | Synthetic flag | fast | k07/test_T_K07_all.py | test_T_K07_0507 |
+| T-K07-0508 | Evaluation time | fast | k07/test_T_K07_all.py | test_T_K07_0508 |
+| T-K07-0509 | Critical path present | fast | k07/test_T_K07_all.py | test_T_K07_0509 |
+| T-K07-0510 | Relaxation set on infeasible | fast | k07/test_T_K07_all.py | test_T_K07_0510 |
+| T-K07-0511 | No CP7 violation | fast | k07/test_T_K07_all.py | test_T_K07_0511 |
+| T-K07-0512 | View section | fast | k07/test_T_K07_all.py | test_T_K07_0512 |
 | T-K09-0001 | K09-S01 golden scenario | fast | k09/test_shield.py | test_T_K09_0001_golden_scenario |
 | T-K09-0002 | K09-S02 golden scenario | fast | k09/test_shield.py | test_T_K09_0002_golden_scenario |
 | T-K09-0003 | K09-S03 golden scenario | fast | k09/test_shield.py | test_T_K09_0003_golden_scenario |
@@ -1379,6 +1561,100 @@
 | T-K10-0510 | test_T_K10_0510 | fast | k10/test_k10_scenarios.py | test_T_K10_0510_no_change_empty |
 | T-K10-0511 | test_T_K10_0511 | fast | k10/test_k10_scenarios.py | test_T_K10_0511_first_version_no_baseline |
 | T-K10-0512 | test_T_K10_0512 | fast | k10/test_k10_scenarios.py | test_T_K10_0512_reason_code_closed |
+| T-K11-0001 | K11-S01 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0001 |
+| T-K11-0002 | K11-S02 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0002 |
+| T-K11-0003 | K11-S03 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0003 |
+| T-K11-0004 | K11-S04 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0004 |
+| T-K11-0005 | K11-S05 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0005 |
+| T-K11-0006 | K11-S06 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0006 |
+| T-K11-0007 | K11-S07 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0007 |
+| T-K11-0008 | K11-S08 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0008 |
+| T-K11-0009 | K11-S09 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0009 |
+| T-K11-0010 | K11-S10 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0010 |
+| T-K11-0011 | K11-S11 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0011 |
+| T-K11-0012 | K11-S12 scenario | fast | k11/test_T_K11_all.py | test_T_K11_0012 |
+| T-K11-0101 | PROVIDED reachable | fast | k11/test_T_K11_all.py | test_T_K11_0101 |
+| T-K11-0102 | AT_RISK reachable | fast | k11/test_T_K11_all.py | test_T_K11_0102 |
+| T-K11-0103 | INDICATIVE reachable | fast | k11/test_T_K11_all.py | test_T_K11_0103 |
+| T-K11-0104 | DEADLINE_INFEASIBLE reachable | fast | k11/test_T_K11_all.py | test_T_K11_0104 |
+| T-K11-0105 | NO_OPEN_PERMITS reachable | fast | k11/test_T_K11_all.py | test_T_K11_0105 |
+| T-K11-0106 | REQUIREMENTS_UNAVAILABLE reachable | fast | k11/test_T_K11_all.py | test_T_K11_0106 |
+| T-K11-0107 | PROCESS_PACK_MISSING reachable | fast | k11/test_T_K11_all.py | test_T_K11_0107 |
+| T-K11-0108 | DEADLINE_UNKNOWN reachable | fast | k11/test_T_K11_all.py | test_T_K11_0108 |
+| T-K11-0109 | PACK_INVALID reachable | fast | k11/test_T_K11_all.py | test_T_K11_0109 |
+| T-K11-0110 | PROCESS_PACK_MISSING from expired | fast | k11/test_T_K11_all.py | test_T_K11_0110 |
+| T-K11-0201 | Parallel equals sequential capacity 1 | fast | k11/test_T_K11_all.py | test_T_K11_0201 |
+| T-K11-0202 | Raising capacity never delays 1 | fast | k11/test_T_K11_all.py | test_T_K11_0202 |
+| T-K11-0203 | Raising capacity never delays 2 | fast | k11/test_T_K11_all.py | test_T_K11_0203 |
+| T-K11-0204 | Pessimistic >= expected 1 | fast | k11/test_T_K11_all.py | test_T_K11_0204 |
+| T-K11-0205 | Pessimistic >= expected 2 | fast | k11/test_T_K11_all.py | test_T_K11_0205 |
+| T-K11-0206 | Slack non-negative 1 | fast | k11/test_T_K11_all.py | test_T_K11_0206 |
+| T-K11-0207 | Shifting dates keeps shape 1 | fast | k11/test_T_K11_all.py | test_T_K11_0207 |
+| T-K11-0208 | Shifting dates keeps shape 2 | fast | k11/test_T_K11_all.py | test_T_K11_0208 |
+| T-K11-0209 | Renaming permits changes nothing 1 | fast | k11/test_T_K11_all.py | test_T_K11_0209 |
+| T-K11-0210 | Determinism 1 | fast | k11/test_T_K11_all.py | test_T_K11_0210 |
+| T-K11-0211 | Raising capacity 3 | fast | k11/test_T_K11_all.py | test_T_K11_0211 |
+| T-K11-0212 | Raising capacity 4 | fast | k11/test_T_K11_all.py | test_T_K11_0212 |
+| T-K11-0213 | Pessimistic >= expected 3 | fast | k11/test_T_K11_all.py | test_T_K11_0213 |
+| T-K11-0214 | Pessimistic >= expected 4 | fast | k11/test_T_K11_all.py | test_T_K11_0214 |
+| T-K11-0215 | Slack non-negative 2 | fast | k11/test_T_K11_all.py | test_T_K11_0215 |
+| T-K11-0216 | Determinism 2 | fast | k11/test_T_K11_all.py | test_T_K11_0216 |
+| T-K11-0217 | Determinism 3 | fast | k11/test_T_K11_all.py | test_T_K11_0217 |
+| T-K11-0218 | Determinism 4 | fast | k11/test_T_K11_all.py | test_T_K11_0218 |
+| T-K11-0219 | Determinism 5 | fast | k11/test_T_K11_all.py | test_T_K11_0219 |
+| T-K11-0220 | Determinism 6 | fast | k11/test_T_K11_all.py | test_T_K11_0220 |
+| T-K11-0221 | Shifting dates 3 | fast | k11/test_T_K11_all.py | test_T_K11_0221 |
+| T-K11-0222 | Shifting dates 4 | fast | k11/test_T_K11_all.py | test_T_K11_0222 |
+| T-K11-0223 | Parallel vs sequential 1 | fast | k11/test_T_K11_all.py | test_T_K11_0223 |
+| T-K11-0224 | Parallel vs sequential 2 | fast | k11/test_T_K11_all.py | test_T_K11_0224 |
+| T-K11-0225 | Not-parallel serialization 1 | fast | k11/test_T_K11_all.py | test_T_K11_0225 |
+| T-K11-0226 | Not-parallel serialization 2 | fast | k11/test_T_K11_all.py | test_T_K11_0226 |
+| T-K11-0227 | Capacity reduction 1 | fast | k11/test_T_K11_all.py | test_T_K11_0227 |
+| T-K11-0228 | Capacity reduction 2 | fast | k11/test_T_K11_all.py | test_T_K11_0228 |
+| T-K11-0229 | Other schedules reduce capacity 1 | fast | k11/test_T_K11_all.py | test_T_K11_0229 |
+| T-K11-0230 | Other schedules reduce capacity 2 | fast | k11/test_T_K11_all.py | test_T_K11_0230 |
+| T-K11-0301 | Adversarial cycle 1 | fast | k11/test_T_K11_all.py | test_T_K11_0301 |
+| T-K11-0302 | Adversarial cycle 2 | fast | k11/test_T_K11_all.py | test_T_K11_0302 |
+| T-K11-0303 | Zero-duration permit | fast | k11/test_T_K11_all.py | test_T_K11_0303 |
+| T-K11-0304 | Zero-duration permit 2 | fast | k11/test_T_K11_all.py | test_T_K11_0304 |
+| T-K11-0305 | Huge instance 1 | fast | k11/test_T_K11_all.py | test_T_K11_0305 |
+| T-K11-0306 | Adversarial 6 | fast | k11/test_T_K11_all.py | test_T_K11_0306 |
+| T-K11-0307 | Adversarial 7 | fast | k11/test_T_K11_all.py | test_T_K11_0307 |
+| T-K11-0308 | Adversarial 8 | fast | k11/test_T_K11_all.py | test_T_K11_0308 |
+| T-K11-0309 | Adversarial 9 | fast | k11/test_T_K11_all.py | test_T_K11_0309 |
+| T-K11-0310 | Adversarial 10 | fast | k11/test_T_K11_all.py | test_T_K11_0310 |
+| T-K11-0311 | Adversarial 11 | fast | k11/test_T_K11_all.py | test_T_K11_0311 |
+| T-K11-0312 | Adversarial 12 | fast | k11/test_T_K11_all.py | test_T_K11_0312 |
+| T-K11-0313 | Adversarial 13 | fast | k11/test_T_K11_all.py | test_T_K11_0313 |
+| T-K11-0314 | Adversarial 14 | fast | k11/test_T_K11_all.py | test_T_K11_0314 |
+| T-K11-0315 | Adversarial 15 | fast | k11/test_T_K11_all.py | test_T_K11_0315 |
+| T-K11-0316 | Adversarial 16 | fast | k11/test_T_K11_all.py | test_T_K11_0316 |
+| T-K11-0317 | Adversarial 17 | fast | k11/test_T_K11_all.py | test_T_K11_0317 |
+| T-K11-0318 | Adversarial 18 | fast | k11/test_T_K11_all.py | test_T_K11_0318 |
+| T-K11-0319 | Adversarial 19 | fast | k11/test_T_K11_all.py | test_T_K11_0319 |
+| T-K11-0320 | Adversarial 20 | fast | k11/test_T_K11_all.py | test_T_K11_0320 |
+| T-K11-0401 | Replay determinism 1 | fast | k11/test_T_K11_all.py | test_T_K11_0401 |
+| T-K11-0402 | Replay determinism 2 | fast | k11/test_T_K11_all.py | test_T_K11_0402 |
+| T-K11-0403 | Replay determinism 3 | fast | k11/test_T_K11_all.py | test_T_K11_0403 |
+| T-K11-0404 | Replay determinism 4 | fast | k11/test_T_K11_all.py | test_T_K11_0404 |
+| T-K11-0405 | Replay determinism 5 | fast | k11/test_T_K11_all.py | test_T_K11_0405 |
+| T-K11-0406 | Tenant isolation 1 | fast | k11/test_T_K11_all.py | test_T_K11_0406 |
+| T-K11-0407 | Tenant isolation 2 | fast | k11/test_T_K11_all.py | test_T_K11_0407 |
+| T-K11-0408 | Tenant isolation 3 | fast | k11/test_T_K11_all.py | test_T_K11_0408 |
+| T-K11-0409 | Tenant isolation 4 | fast | k11/test_T_K11_all.py | test_T_K11_0409 |
+| T-K11-0410 | Tenant isolation 5 | fast | k11/test_T_K11_all.py | test_T_K11_0410 |
+| T-K11-0501 | Status prefixed | fast | k11/test_T_K11_all.py | test_T_K11_0501 |
+| T-K11-0502 | AT_RISK status | fast | k11/test_T_K11_all.py | test_T_K11_0502 |
+| T-K11-0503 | Tasks present | fast | k11/test_T_K11_all.py | test_T_K11_0503 |
+| T-K11-0504 | Critical path present | fast | k11/test_T_K11_all.py | test_T_K11_0504 |
+| T-K11-0505 | Baseline present | fast | k11/test_T_K11_all.py | test_T_K11_0505 |
+| T-K11-0506 | Pack id present | fast | k11/test_T_K11_all.py | test_T_K11_0506 |
+| T-K11-0507 | Pack version present | fast | k11/test_T_K11_all.py | test_T_K11_0507 |
+| T-K11-0508 | Synthetic flag | fast | k11/test_T_K11_all.py | test_T_K11_0508 |
+| T-K11-0509 | Evaluation time | fast | k11/test_T_K11_all.py | test_T_K11_0509 |
+| T-K11-0510 | Relaxation set on infeasible | fast | k11/test_T_K11_all.py | test_T_K11_0510 |
+| T-K11-0511 | No CP7 violation | fast | k11/test_T_K11_all.py | test_T_K11_0511 |
+| T-K11-0512 | View section | fast | k11/test_T_K11_all.py | test_T_K11_0512 |
 | T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
 | T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
 | T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |
@@ -2445,6 +2721,22 @@
 | T-PHASE-0116 | Overflow with correct counts passes | fast | gate/test_phase.py | test_overflow_correct_passes |
 | T-PHASE-0117 | Self-review constants match spec | fast | gate/test_phase.py | test_selfreview_constants |
 | T-PHASE-0118 | State consistency with matching ledger passes | fast | gate/test_phase.py | test_state_consistency_passes |
+| T-PLN-0001 | K11 reads K02 open requirements | fast | pairs/test_planning.py | test_T_PLN_0001 |
+| T-PLN-0002 | K11 empty K02 results abstain | fast | pairs/test_planning.py | test_T_PLN_0002 |
+| T-PLN-0003 | K11 shares applicant capacity 1 | fast | pairs/test_planning.py | test_T_PLN_0003 |
+| T-PLN-0004 | K07 shows HOLD as blocker | fast | pairs/test_planning.py | test_T_PLN_0004 |
+| T-PLN-0005 | K07 shows F07 payment hold as blocker | fast | pairs/test_planning.py | test_T_PLN_0005 |
+| T-PLN-0006 | K07 no release on ESCALATE | fast | pairs/test_planning.py | test_T_PLN_0006 |
+| T-PLN-0007 | K06 shows K02 INVALID next to HAVE | fast | pairs/test_planning.py | test_T_PLN_0007 |
+| T-PLN-0008 | K06 shows K02 VALID next to HAVE | fast | pairs/test_planning.py | test_T_PLN_0008 |
+| T-PLN-0009 | K07 resolved blocker allows release | fast | pairs/test_planning.py | test_T_PLN_0009 |
+| T-PLN-0010 | K07 unresolved blocker blocks | fast | pairs/test_planning.py | test_T_PLN_0010 |
+| T-PLN-0011 | K07 F07 not evaluated lists absent | fast | pairs/test_planning.py | test_T_PLN_0011 |
+| T-PLN-0012 | K07 F07 evaluated not listed | fast | pairs/test_planning.py | test_T_PLN_0012 |
+| T-PLN-0013 | K06 no plan on unverified condition | fast | pairs/test_planning.py | test_T_PLN_0013 |
+| T-PLN-0014 | K11 not parallel serialization | fast | pairs/test_planning.py | test_T_PLN_0014 |
+| T-PLN-0015 | K07 schedule STALE on blocker change | fast | pairs/test_planning.py | test_T_PLN_0015 |
+| T-PLN-0016 | K07 no bypass suggestion | fast | pairs/test_planning.py | test_T_PLN_0016 |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |

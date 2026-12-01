@@ -1,0 +1,24 @@
+{
+  "basis": "5.K07 T11 K07-S08",
+  "id": "K07-S08",
+  "inputs": {
+    "blockers": [],
+    "case_id": "c8",
+    "case_outcome": "ALLOW",
+    "credentials": [],
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "f03_clock_available": true,
+    "f07_evaluated": true,
+    "k02_evaluated": true,
+    "synthetic": true,
+    "tenant_id": "t1",
+    "upstream_present": true
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAINED",
+  "reason_codes": [
+    "K07.ABSTAIN.TEMPLATE_MISSING"
+  ],
+  "source_id": "SRC-SYNTHETIC-K07",
+  "test_id": "T-K07-0008"
+}

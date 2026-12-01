@@ -1,0 +1,31 @@
+{
+  "basis": "5.K11 T11 K11-S09",
+  "id": "K11-S09",
+  "inputs": {
+    "applicant_capacity": 3,
+    "case_id": "c9",
+    "deadline": "2000-03-01",
+    "evaluation_time": "2000-01-07T00:00:00+00:00",
+    "k02_evaluated": true,
+    "open_permits": [
+      {
+        "permit_type": "X",
+        "rule_id": "R-X"
+      },
+      {
+        "permit_type": "Y",
+        "rule_id": "R-Y"
+      }
+    ],
+    "other_open_schedules": 0,
+    "synthetic": true,
+    "tenant_id": "t1"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAINED",
+  "reason_codes": [
+    "K11.ABSTAIN.PACK_INVALID"
+  ],
+  "source_id": "SRC-SYNTHETIC-K11",
+  "test_id": "T-K11-0009"
+}
