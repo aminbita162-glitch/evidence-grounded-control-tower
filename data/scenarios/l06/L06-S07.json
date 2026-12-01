@@ -38,5 +38,6 @@
     },
     "evaluation_time": "2026-01-05T00:00:00Z"
   },
-  "status": "L06.PLAN.OPTIMAL"
+  "status": "L06.PLAN.OPTIMAL",
+  "test_id": "T-L06-0007"
 }

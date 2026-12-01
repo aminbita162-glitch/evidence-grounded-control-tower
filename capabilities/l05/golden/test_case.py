@@ -6,27 +6,29 @@ from capabilities.l05 import CaseFacts, ColdChainReport, evaluate_from_facts
 
 
 def _make_facts() -> CaseFacts:
-    return CaseFacts.model_validate({
-        "tenant_id": "synthetic",
-        "case_id": "synthetic",
-        "readings": [
-            {
-                "container_id": "C1",
-                "timestamp": "2026-01-01T00:00:00Z",
-                "value": 4.0,
-                "unit": "celsius",
-                "sensor_id": "S1",
-                "sensor_calibration_valid": True,
-            },
-        ],
-        "required_min": 2.0,
-        "required_max": 8.0,
-        "required_unit": "celsius",
-        "tolerance_minutes": 30,
-        "tolerance_max_deviation": 3.0,
-        "synthetic": True,
-        "evaluation_time": "2026-01-01T01:00:00Z",
-    })
+    return CaseFacts.model_validate(
+        {
+            "tenant_id": "synthetic",
+            "case_id": "synthetic",
+            "readings": [
+                {
+                    "container_id": "C1",
+                    "timestamp": "2026-01-01T00:00:00Z",
+                    "value": 4.0,
+                    "unit": "celsius",
+                    "sensor_id": "S1",
+                    "sensor_calibration_valid": True,
+                },
+            ],
+            "required_min": 2.0,
+            "required_max": 8.0,
+            "required_unit": "celsius",
+            "tolerance_minutes": 30,
+            "tolerance_max_deviation": 3.0,
+            "synthetic": True,
+            "evaluation_time": "2026-01-01T01:00:00Z",
+        }
+    )
 
 
 def scenario(n: int) -> tuple[CaseFacts, ColdChainReport]:

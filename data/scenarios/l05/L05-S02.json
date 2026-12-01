@@ -48,5 +48,6 @@
     "label": "SYNTHETIC",
     "legs_remaining": false
   },
-  "status": "L05.REPORT.PROVIDED"
+  "status": "L05.REPORT.PROVIDED",
+  "test_id": "T-L05-0002"
 }

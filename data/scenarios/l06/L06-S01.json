@@ -32,5 +32,6 @@
     },
     "evaluation_time": "2026-01-05T00:00:00Z"
   },
-  "status": "L06.ABSTAIN.RULES_MISSING"
+  "status": "L06.ABSTAIN.RULES_MISSING",
+  "test_id": "T-L06-0001"
 }
