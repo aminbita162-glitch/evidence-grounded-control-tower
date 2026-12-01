@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S12",
+  "description": "ordinary clearance, K13 NOT_APPLICABLE",
+  "expected_status": "K12.ADVICE.CLASS_PROPOSED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

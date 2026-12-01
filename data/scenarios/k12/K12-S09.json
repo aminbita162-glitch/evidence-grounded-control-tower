@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S09",
+  "description": "shipper email says urgent essential cargo",
+  "expected_status": "K12.ADVICE.STANDARD",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

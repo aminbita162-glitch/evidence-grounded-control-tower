@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S03",
+  "description": "ordinary machinery",
+  "expected_status": "K12.ADVICE.STANDARD",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

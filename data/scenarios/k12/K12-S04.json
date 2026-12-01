@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S04",
+  "description": "description says medicine, classification is textiles",
+  "expected_status": "K12.NEEDS_REVIEW.CLASS_UNCLEAR",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

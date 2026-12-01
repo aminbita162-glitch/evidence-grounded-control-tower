@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S02",
+  "description": "perishable food, margin below 20 percent",
+  "expected_status": "K12.ADVICE.CLASS_PROPOSED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}
