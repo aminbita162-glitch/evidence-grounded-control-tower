@@ -1,0 +1,22 @@
+{
+  "id": "L10-S01",
+  "basis": "5.L10 T11 L10-S01",
+  "inputs": {
+    "tenant_id": "synthetic",
+    "case_id": "synthetic",
+    "customer_id": "CUST1",
+    "customer_verified": true,
+    "synthetic": true,
+    "label": "SYNTHETIC",
+    "evaluation_time": "2026-01-15T00:00:00Z",
+    "invoice_lines": [
+      {
+        "charge_kind": "HANDLING",
+        "amount": "100.00",
+        "currency": "USD"
+      }
+    ]
+  },
+  "status": "L10.LEDGER.UPDATED",
+  "test_id": "T-L10-0001"
+}

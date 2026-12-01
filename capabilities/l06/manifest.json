@@ -1,0 +1,10 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L06",
+  "depends": [
+    "L02"
+  ],
+  "statistical": false,
+  "title": "Duty Cash-Flow & Instalment Planner",
+  "version": "1.0.0"
+}

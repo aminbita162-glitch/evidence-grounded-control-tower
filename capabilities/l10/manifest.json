@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L10",
+  "depends": [
+    "L01",
+    "L02"
+  ],
+  "statistical": false,
+  "title": "Cost-to-Serve Ledger",
+  "version": "1.0.0"
+}

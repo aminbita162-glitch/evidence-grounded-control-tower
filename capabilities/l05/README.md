@@ -1,0 +1,1 @@
+# L05 — Cold-Chain Excursion Risk\n\nReport recorded temperature readings and forward excursion risk.\n\nSpec: Part 5 <<P5-L05>>.\n

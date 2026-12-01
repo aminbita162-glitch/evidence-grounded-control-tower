@@ -1,0 +1,7 @@
+{
+  "tenant_id": "synthetic",
+  "case_id": "synthetic",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "evaluation_time": "2026-01-01T00:00:00Z"
+}
