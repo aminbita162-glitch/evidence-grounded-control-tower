@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S03",
+  "description": "depot closes before earliest arrival",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

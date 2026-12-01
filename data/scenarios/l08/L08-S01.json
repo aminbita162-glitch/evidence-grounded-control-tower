@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S01",
+  "description": "enough depot capacity and trucks",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

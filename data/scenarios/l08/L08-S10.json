@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S10",
+  "description": "email says container already returned",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

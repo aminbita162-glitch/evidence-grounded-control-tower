@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S05",
+  "description": "appointment capacity one per window, two containers",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}
