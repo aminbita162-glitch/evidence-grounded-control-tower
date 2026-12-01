@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S02",
+  "description": "depot not designated for the line",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

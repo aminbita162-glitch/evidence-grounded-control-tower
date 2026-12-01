@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S11",
+  "description": "K07 release time later than supplied ready time",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

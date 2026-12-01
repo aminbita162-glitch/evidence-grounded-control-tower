@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S09",
+  "description": "one extra slot would remove two charges",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

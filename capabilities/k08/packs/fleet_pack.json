@@ -1,0 +1,14 @@
+{
+  "pack_id": "K08-FLEET-SYN",
+  "version": "1.0.0",
+  "label": "SYNTHETIC",
+  "trucks": [
+    {
+      "truck_id": "T1",
+      "capacity": 1,
+      "window_start": 0,
+      "window_end": 10,
+      "cost_per_trip": "100"
+    }
+  ]
+}

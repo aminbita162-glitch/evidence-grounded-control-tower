@@ -88,7 +88,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P20 | Audit readiness | ☐ |
 | P21 | Release planning | ✓ December 2026 |
 | P22 | Disruption response | ✓ December 2026 |
-| P23 | Yard and priority operations | ☐ |
+| P23 | Yard and priority operations | ✓ December 2026 |
 
 ## 9 Quality gates
 

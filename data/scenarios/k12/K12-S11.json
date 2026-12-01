@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S11",
+  "description": "reviewer lowers the proposal with a reason",
+  "expected_status": "K12.ADVICE.CLASS_PROPOSED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

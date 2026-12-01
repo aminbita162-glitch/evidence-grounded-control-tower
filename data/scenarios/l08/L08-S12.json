@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S12",
+  "description": "confirmed appointment after depot cut-off",
+  "expected_status": "L08.NEEDS_REVIEW.APPOINTMENT_CONFLICT",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

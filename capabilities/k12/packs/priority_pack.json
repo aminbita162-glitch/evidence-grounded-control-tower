@@ -1,0 +1,10 @@
+{
+  "pack_id": "K12-PRIORITY-SYN",
+  "version": "1.0.0",
+  "label": "SYNTHETIC",
+  "classes": [
+    "CRITICAL",
+    "TIME_SENSITIVE",
+    "STANDARD"
+  ]
+}

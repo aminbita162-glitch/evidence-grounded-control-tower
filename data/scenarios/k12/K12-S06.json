@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S06",
+  "description": "K13 says HOLD",
+  "expected_status": "K12.ADVICE.CONSTRAINED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

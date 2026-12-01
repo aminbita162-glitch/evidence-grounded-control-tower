@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S05",
+  "description": "one container no feasible truck or slot",
+  "expected_status": "K08.NEEDS_REVIEW.UNASSIGNED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

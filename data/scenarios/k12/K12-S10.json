@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S10",
+  "description": "proposed class not yet approved",
+  "expected_status": "K12.ADVICE.STANDARD",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

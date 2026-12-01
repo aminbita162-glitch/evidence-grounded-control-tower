@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S01",
+  "description": "medical supplies with temperature requirement",
+  "expected_status": "K12.ADVICE.CLASS_PROPOSED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K08-S01",
+  "description": "enough slots and trucks",
+  "expected_status": "K08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

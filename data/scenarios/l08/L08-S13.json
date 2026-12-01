@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S13",
+  "description": "previous plan, one new container",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

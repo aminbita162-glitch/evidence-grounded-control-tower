@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S11",
+  "description": "confirmed appointment for one container",
+  "expected_status": "L08.PLAN.OPTIMAL",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

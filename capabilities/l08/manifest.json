@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "L08",
+  "depends": [
+    "F03",
+    "K08"
+  ],
+  "statistical": false,
+  "title": "Container Return Planner",
+  "version": "1.0.0"
+}

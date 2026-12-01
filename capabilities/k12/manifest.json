@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K12",
+  "depends": [
+    "F01",
+    "K13"
+  ],
+  "statistical": false,
+  "title": "Essential-Goods Priority Advisor",
+  "version": "1.0.0"
+}

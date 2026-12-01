@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S06",
+  "description": "no feasible depot for one container",
+  "expected_status": "L08.NEEDS_REVIEW.UNASSIGNED",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

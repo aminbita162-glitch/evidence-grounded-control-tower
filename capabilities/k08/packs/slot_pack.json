@@ -1,0 +1,14 @@
+{
+  "pack_id": "K08-SLOT-SYN",
+  "version": "1.0.0",
+  "label": "SYNTHETIC",
+  "slots": [
+    {
+      "slot_id": "S1",
+      "capacity": 2,
+      "window_start": 0,
+      "window_end": 10,
+      "cost_per_assignment": "200"
+    }
+  ]
+}

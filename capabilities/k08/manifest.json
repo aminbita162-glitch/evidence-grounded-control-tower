@@ -1,0 +1,11 @@
+{
+  "calibration_artifacts": [],
+  "capability_id": "K08",
+  "depends": [
+    "F03",
+    "K07"
+  ],
+  "statistical": false,
+  "title": "Truck and Slot Coordinator",
+  "version": "1.0.0"
+}

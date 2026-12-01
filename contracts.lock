@@ -429,6 +429,36 @@
       "hash": "2f493c92e6466888e0571a6e5a1348a4d25ef1c8c642b9377242cca1a350c508",
       "path": "capabilities/k20/schemas/output.json",
       "type": "schema"
+    },
+    {
+      "hash": "69eb92b6284a5b9649c05ca3362201bada720451d3304eb0097bd158bd58337e",
+      "path": "capabilities/k08/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "46f11b47c4ba731956532122595cde9acacaeb4fc2e88144a367c7671aa51d5d",
+      "path": "capabilities/k08/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "06c9576a00c8866482e4897c2d3886aded2fd28c576ccc43c9421463497afaad",
+      "path": "capabilities/l08/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "c1b7740fcfa859fd24a6eb3ce556deaadd6a6319fcc699ed6fcde6c0667d0d2c",
+      "path": "capabilities/l08/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "4dfabf5b748f8364f6f7329cd2d4f9f2ab8f86643d51662292cfc6995fce15eb",
+      "path": "capabilities/k12/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "e10afa78a0d603bbe21582c4b05e37faf542ce648964ef5f3514c1111286af6f",
+      "path": "capabilities/k12/schemas/output.json",
+      "type": "schema"
     }
   ]
 }

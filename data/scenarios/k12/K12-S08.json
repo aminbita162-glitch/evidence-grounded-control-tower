@@ -1,0 +1,7 @@
+{
+  "scenario_id": "K12-S08",
+  "description": "classification missing",
+  "expected_status": "K12.ABSTAIN.CLASSIFICATION_MISSING",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}

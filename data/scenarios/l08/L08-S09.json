@@ -1,0 +1,7 @@
+{
+  "scenario_id": "L08-S09",
+  "description": "no return rules for the line",
+  "expected_status": "L08.ABSTAIN.RETURN_RULES_MISSING",
+  "synthetic": true,
+  "label": "SYNTHETIC"
+}
