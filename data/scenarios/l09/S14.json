@@ -1,0 +1,8 @@
+{
+  "scenario_id": "L09-S14",
+  "capability_id": "L09",
+  "synthetic": true,
+  "label": "SYNTHETIC",
+  "description": "Scenario L09-S14",
+  "expected": "CROSS_CHECK_UNAVAILABLE"
+}
