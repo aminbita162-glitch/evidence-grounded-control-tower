@@ -136,3 +136,9 @@ name = "Disruption response"
 class = "M"
 capabilities = ["F05", "K20"]
 depends_on = ["P21"]
+
+[phase.P23]
+name = "Yard and priority operations"
+class = "M"
+capabilities = ["K08", "L08", "K12"]
+depends_on = ["P22"]

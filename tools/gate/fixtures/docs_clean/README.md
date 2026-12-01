@@ -31,3 +31,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P20 | Audit readiness | ☐ |
 | P21 | Release planning | ☐ |
 | P22 | Disruption response | ☐ |
+| P23 | Yard and priority operations | ☐ |
