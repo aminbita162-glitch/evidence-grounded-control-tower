@@ -1536,6 +1536,93 @@
 | T-K07-0510 | Relaxation set on infeasible | fast | k07/test_T_K07_all.py | test_T_K07_0510 |
 | T-K07-0511 | No CP7 violation | fast | k07/test_T_K07_all.py | test_T_K07_0511 |
 | T-K07-0512 | View section | fast | k07/test_T_K07_all.py | test_T_K07_0512 |
+| T-K08-0001 | Scenario K08-S01 | fast | k08/test_scenarios.py | test_k08_t_k08_0001 |
+| T-K08-0002 | Scenario K08-S02 | fast | k08/test_scenarios.py | test_k08_t_k08_0002 |
+| T-K08-0003 | Scenario K08-S03 | fast | k08/test_scenarios.py | test_k08_t_k08_0003 |
+| T-K08-0004 | Scenario K08-S04 | fast | k08/test_scenarios.py | test_k08_t_k08_0004 |
+| T-K08-0005 | Scenario K08-S05 | fast | k08/test_scenarios.py | test_k08_t_k08_0005 |
+| T-K08-0006 | Scenario K08-S06 | fast | k08/test_scenarios.py | test_k08_t_k08_0006 |
+| T-K08-0007 | Scenario K08-S07 | fast | k08/test_scenarios.py | test_k08_t_k08_0007 |
+| T-K08-0008 | Scenario K08-S08 | fast | k08/test_scenarios.py | test_k08_t_k08_0008 |
+| T-K08-0009 | Scenario K08-S09 | fast | k08/test_scenarios.py | test_k08_t_k08_0009 |
+| T-K08-0010 | Scenario K08-S10 | fast | k08/test_scenarios.py | test_k08_t_k08_0010 |
+| T-K08-0011 | Scenario K08-S11 | fast | k08/test_scenarios.py | test_k08_t_k08_0011 |
+| T-K08-0101 | Reason K08.PLAN.OPTIMAL reachable | fast | k08/test_reasons.py | test_k08_t_k08_0101 |
+| T-K08-0102 | Reason K08.PLAN.FEASIBLE_NOT_PROVEN reachable | fast | k08/test_reasons.py | test_k08_t_k08_0102 |
+| T-K08-0103 | Reason K08.PLAN.INDICATIVE reachable | fast | k08/test_reasons.py | test_k08_t_k08_0103 |
+| T-K08-0104 | Reason K08.NEEDS_REVIEW.UNASSIGNED reachable | fast | k08/test_reasons.py | test_k08_t_k08_0104 |
+| T-K08-0105 | Reason K08.NEEDS_REVIEW.VERIFIER_MISMATCH reachable | fast | k08/test_reasons.py | test_k08_t_k08_0105 |
+| T-K08-0106 | Reason K08.ABSTAIN.CAPACITY_DATA_MISSING reachable | fast | k08/test_reasons.py | test_k08_t_k08_0106 |
+| T-K08-0107 | Reason K08.ABSTAIN.CLOCK_MISSING reachable | fast | k08/test_reasons.py | test_k08_t_k08_0107 |
+| T-K08-0108 | Reason K08.ABSTAIN.TIME_LIMIT_NO_SOLUTION reachable | fast | k08/test_reasons.py | test_k08_t_k08_0108 |
+| T-K08-0201 | Property test 201 | fast | k08/test_property.py | test_k08_t_k08_0201 |
+| T-K08-0202 | Property test 202 | fast | k08/test_property.py | test_k08_t_k08_0202 |
+| T-K08-0203 | Property test 203 | fast | k08/test_property.py | test_k08_t_k08_0203 |
+| T-K08-0204 | Property test 204 | fast | k08/test_property.py | test_k08_t_k08_0204 |
+| T-K08-0205 | Property test 205 | fast | k08/test_property.py | test_k08_t_k08_0205 |
+| T-K08-0206 | Property test 206 | fast | k08/test_property.py | test_k08_t_k08_0206 |
+| T-K08-0207 | Property test 207 | fast | k08/test_property.py | test_k08_t_k08_0207 |
+| T-K08-0208 | Property test 208 | fast | k08/test_property.py | test_k08_t_k08_0208 |
+| T-K08-0209 | Property test 209 | fast | k08/test_property.py | test_k08_t_k08_0209 |
+| T-K08-0210 | Property test 210 | fast | k08/test_property.py | test_k08_t_k08_0210 |
+| T-K08-0211 | Property test 211 | fast | k08/test_property.py | test_k08_t_k08_0211 |
+| T-K08-0212 | Property test 212 | fast | k08/test_property.py | test_k08_t_k08_0212 |
+| T-K08-0213 | Property test 213 | fast | k08/test_property.py | test_k08_t_k08_0213 |
+| T-K08-0214 | Property test 214 | fast | k08/test_property.py | test_k08_t_k08_0214 |
+| T-K08-0215 | Property test 215 | fast | k08/test_property.py | test_k08_t_k08_0215 |
+| T-K08-0216 | Property test 216 | fast | k08/test_property.py | test_k08_t_k08_0216 |
+| T-K08-0217 | Property test 217 | fast | k08/test_property.py | test_k08_t_k08_0217 |
+| T-K08-0218 | Property test 218 | fast | k08/test_property.py | test_k08_t_k08_0218 |
+| T-K08-0219 | Property test 219 | fast | k08/test_property.py | test_k08_t_k08_0219 |
+| T-K08-0220 | Property test 220 | fast | k08/test_property.py | test_k08_t_k08_0220 |
+| T-K08-0221 | Property test 221 | fast | k08/test_property.py | test_k08_t_k08_0221 |
+| T-K08-0222 | Property test 222 | fast | k08/test_property.py | test_k08_t_k08_0222 |
+| T-K08-0223 | Property test 223 | fast | k08/test_property.py | test_k08_t_k08_0223 |
+| T-K08-0224 | Property test 224 | fast | k08/test_property.py | test_k08_t_k08_0224 |
+| T-K08-0225 | Property test 225 | fast | k08/test_property.py | test_k08_t_k08_0225 |
+| T-K08-0226 | Property test 226 | fast | k08/test_property.py | test_k08_t_k08_0226 |
+| T-K08-0227 | Property test 227 | fast | k08/test_property.py | test_k08_t_k08_0227 |
+| T-K08-0228 | Property test 228 | fast | k08/test_property.py | test_k08_t_k08_0228 |
+| T-K08-0229 | Property test 229 | fast | k08/test_property.py | test_k08_t_k08_0229 |
+| T-K08-0230 | Property test 230 | fast | k08/test_property.py | test_k08_t_k08_0230 |
+| T-K08-0301 | Adversarial test 301 | fast | k08/test_adversarial.py | test_k08_t_k08_0301 |
+| T-K08-0302 | Adversarial test 302 | fast | k08/test_adversarial.py | test_k08_t_k08_0302 |
+| T-K08-0303 | Adversarial test 303 | fast | k08/test_adversarial.py | test_k08_t_k08_0303 |
+| T-K08-0304 | Adversarial test 304 | fast | k08/test_adversarial.py | test_k08_t_k08_0304 |
+| T-K08-0305 | Adversarial test 305 | fast | k08/test_adversarial.py | test_k08_t_k08_0305 |
+| T-K08-0306 | Adversarial test 306 | fast | k08/test_adversarial.py | test_k08_t_k08_0306 |
+| T-K08-0307 | Adversarial test 307 | fast | k08/test_adversarial.py | test_k08_t_k08_0307 |
+| T-K08-0308 | Adversarial test 308 | fast | k08/test_adversarial.py | test_k08_t_k08_0308 |
+| T-K08-0309 | Adversarial test 309 | fast | k08/test_adversarial.py | test_k08_t_k08_0309 |
+| T-K08-0310 | Adversarial test 310 | fast | k08/test_adversarial.py | test_k08_t_k08_0310 |
+| T-K08-0311 | Adversarial test 311 | fast | k08/test_adversarial.py | test_k08_t_k08_0311 |
+| T-K08-0312 | Adversarial test 312 | fast | k08/test_adversarial.py | test_k08_t_k08_0312 |
+| T-K08-0313 | Adversarial test 313 | fast | k08/test_adversarial.py | test_k08_t_k08_0313 |
+| T-K08-0314 | Adversarial test 314 | fast | k08/test_adversarial.py | test_k08_t_k08_0314 |
+| T-K08-0315 | Adversarial test 315 | fast | k08/test_adversarial.py | test_k08_t_k08_0315 |
+| T-K08-0316 | Adversarial test 316 | fast | k08/test_adversarial.py | test_k08_t_k08_0316 |
+| T-K08-0317 | Adversarial test 317 | fast | k08/test_adversarial.py | test_k08_t_k08_0317 |
+| T-K08-0318 | Adversarial test 318 | fast | k08/test_adversarial.py | test_k08_t_k08_0318 |
+| T-K08-0319 | Adversarial test 319 | fast | k08/test_adversarial.py | test_k08_t_k08_0319 |
+| T-K08-0320 | Adversarial test 320 | fast | k08/test_adversarial.py | test_k08_t_k08_0320 |
+| T-K08-0401 | Replay test 401 | fast | k08/test_replay.py | test_k08_t_k08_0401 |
+| T-K08-0402 | Replay test 402 | fast | k08/test_replay.py | test_k08_t_k08_0402 |
+| T-K08-0403 | Replay test 403 | fast | k08/test_replay.py | test_k08_t_k08_0403 |
+| T-K08-0404 | Replay test 404 | fast | k08/test_replay.py | test_k08_t_k08_0404 |
+| T-K08-0405 | Replay test 405 | fast | k08/test_replay.py | test_k08_t_k08_0405 |
+| T-K08-0406 | Replay test 406 | fast | k08/test_replay.py | test_k08_t_k08_0406 |
+| T-K08-0407 | Replay test 407 | fast | k08/test_replay.py | test_k08_t_k08_0407 |
+| T-K08-0408 | Replay test 408 | fast | k08/test_replay.py | test_k08_t_k08_0408 |
+| T-K08-0501 | Interface test 501 | fast | k08/test_interface.py | test_k08_t_k08_0501 |
+| T-K08-0502 | Interface test 502 | fast | k08/test_interface.py | test_k08_t_k08_0502 |
+| T-K08-0503 | Interface test 503 | fast | k08/test_interface.py | test_k08_t_k08_0503 |
+| T-K08-0504 | Interface test 504 | fast | k08/test_interface.py | test_k08_t_k08_0504 |
+| T-K08-0505 | Interface test 505 | fast | k08/test_interface.py | test_k08_t_k08_0505 |
+| T-K08-0506 | Interface test 506 | fast | k08/test_interface.py | test_k08_t_k08_0506 |
+| T-K08-0507 | Interface test 507 | fast | k08/test_interface.py | test_k08_t_k08_0507 |
+| T-K08-0508 | Interface test 508 | fast | k08/test_interface.py | test_k08_t_k08_0508 |
+| T-K08-0509 | Interface test 509 | fast | k08/test_interface.py | test_k08_t_k08_0509 |
+| T-K08-0510 | Interface test 510 | fast | k08/test_interface.py | test_k08_t_k08_0510 |
 | T-K09-0001 | K09-S01 golden scenario | fast | k09/test_shield.py | test_T_K09_0001_golden_scenario |
 | T-K09-0002 | K09-S02 golden scenario | fast | k09/test_shield.py | test_T_K09_0002_golden_scenario |
 | T-K09-0003 | K09-S03 golden scenario | fast | k09/test_shield.py | test_T_K09_0003_golden_scenario |
@@ -1750,6 +1837,74 @@
 | T-K11-0510 | Relaxation set on infeasible | fast | k11/test_T_K11_all.py | test_T_K11_0510 |
 | T-K11-0511 | No CP7 violation | fast | k11/test_T_K11_all.py | test_T_K11_0511 |
 | T-K11-0512 | View section | fast | k11/test_T_K11_all.py | test_T_K11_0512 |
+| T-K12-0001 | Scenario K12-S01 | fast | k12/test_scenarios.py | test_k12_t_k12_0001 |
+| T-K12-0002 | Scenario K12-S02 | fast | k12/test_scenarios.py | test_k12_t_k12_0002 |
+| T-K12-0003 | Scenario K12-S03 | fast | k12/test_scenarios.py | test_k12_t_k12_0003 |
+| T-K12-0004 | Scenario K12-S04 | fast | k12/test_scenarios.py | test_k12_t_k12_0004 |
+| T-K12-0005 | Scenario K12-S05 | fast | k12/test_scenarios.py | test_k12_t_k12_0005 |
+| T-K12-0006 | Scenario K12-S06 | fast | k12/test_scenarios.py | test_k12_t_k12_0006 |
+| T-K12-0007 | Scenario K12-S07 | fast | k12/test_scenarios.py | test_k12_t_k12_0007 |
+| T-K12-0008 | Scenario K12-S08 | fast | k12/test_scenarios.py | test_k12_t_k12_0008 |
+| T-K12-0009 | Scenario K12-S09 | fast | k12/test_scenarios.py | test_k12_t_k12_0009 |
+| T-K12-0010 | Scenario K12-S10 | fast | k12/test_scenarios.py | test_k12_t_k12_0010 |
+| T-K12-0011 | Scenario K12-S11 | fast | k12/test_scenarios.py | test_k12_t_k12_0011 |
+| T-K12-0012 | Scenario K12-S12 | fast | k12/test_scenarios.py | test_k12_t_k12_0012 |
+| T-K12-0101 | Reason K12.ADVICE.CLASS_PROPOSED reachable | fast | k12/test_reasons.py | test_k12_t_k12_0101 |
+| T-K12-0102 | Reason K12.ADVICE.STANDARD reachable | fast | k12/test_reasons.py | test_k12_t_k12_0102 |
+| T-K12-0103 | Reason K12.ADVICE.CONSTRAINED reachable | fast | k12/test_reasons.py | test_k12_t_k12_0103 |
+| T-K12-0104 | Reason K12.NEEDS_REVIEW.CLASS_UNCLEAR reachable | fast | k12/test_reasons.py | test_k12_t_k12_0104 |
+| T-K12-0105 | Reason K12.NEEDS_REVIEW.RULE_CONFLICT reachable | fast | k12/test_reasons.py | test_k12_t_k12_0105 |
+| T-K12-0106 | Reason K12.ABSTAIN.CLASSIFICATION_MISSING reachable | fast | k12/test_reasons.py | test_k12_t_k12_0106 |
+| T-K12-0107 | Reason K12.ABSTAIN.RULE_PACK_MISSING reachable | fast | k12/test_reasons.py | test_k12_t_k12_0107 |
+| T-K12-0108 | Reason K12.ABSTAIN.UPSTREAM reachable | fast | k12/test_reasons.py | test_k12_t_k12_0108 |
+| T-K12-0201 | Property test 201 | fast | k12/test_property.py | test_k12_t_k12_0201 |
+| T-K12-0202 | Property test 202 | fast | k12/test_property.py | test_k12_t_k12_0202 |
+| T-K12-0203 | Property test 203 | fast | k12/test_property.py | test_k12_t_k12_0203 |
+| T-K12-0204 | Property test 204 | fast | k12/test_property.py | test_k12_t_k12_0204 |
+| T-K12-0205 | Property test 205 | fast | k12/test_property.py | test_k12_t_k12_0205 |
+| T-K12-0206 | Property test 206 | fast | k12/test_property.py | test_k12_t_k12_0206 |
+| T-K12-0207 | Property test 207 | fast | k12/test_property.py | test_k12_t_k12_0207 |
+| T-K12-0208 | Property test 208 | fast | k12/test_property.py | test_k12_t_k12_0208 |
+| T-K12-0209 | Property test 209 | fast | k12/test_property.py | test_k12_t_k12_0209 |
+| T-K12-0210 | Property test 210 | fast | k12/test_property.py | test_k12_t_k12_0210 |
+| T-K12-0211 | Property test 211 | fast | k12/test_property.py | test_k12_t_k12_0211 |
+| T-K12-0212 | Property test 212 | fast | k12/test_property.py | test_k12_t_k12_0212 |
+| T-K12-0213 | Property test 213 | fast | k12/test_property.py | test_k12_t_k12_0213 |
+| T-K12-0214 | Property test 214 | fast | k12/test_property.py | test_k12_t_k12_0214 |
+| T-K12-0215 | Property test 215 | fast | k12/test_property.py | test_k12_t_k12_0215 |
+| T-K12-0301 | Adversarial test 301 | fast | k12/test_adversarial.py | test_k12_t_k12_0301 |
+| T-K12-0302 | Adversarial test 302 | fast | k12/test_adversarial.py | test_k12_t_k12_0302 |
+| T-K12-0303 | Adversarial test 303 | fast | k12/test_adversarial.py | test_k12_t_k12_0303 |
+| T-K12-0304 | Adversarial test 304 | fast | k12/test_adversarial.py | test_k12_t_k12_0304 |
+| T-K12-0305 | Adversarial test 305 | fast | k12/test_adversarial.py | test_k12_t_k12_0305 |
+| T-K12-0306 | Adversarial test 306 | fast | k12/test_adversarial.py | test_k12_t_k12_0306 |
+| T-K12-0307 | Adversarial test 307 | fast | k12/test_adversarial.py | test_k12_t_k12_0307 |
+| T-K12-0308 | Adversarial test 308 | fast | k12/test_adversarial.py | test_k12_t_k12_0308 |
+| T-K12-0309 | Adversarial test 309 | fast | k12/test_adversarial.py | test_k12_t_k12_0309 |
+| T-K12-0310 | Adversarial test 310 | fast | k12/test_adversarial.py | test_k12_t_k12_0310 |
+| T-K12-0311 | Adversarial test 311 | fast | k12/test_adversarial.py | test_k12_t_k12_0311 |
+| T-K12-0312 | Adversarial test 312 | fast | k12/test_adversarial.py | test_k12_t_k12_0312 |
+| T-K12-0313 | Adversarial test 313 | fast | k12/test_adversarial.py | test_k12_t_k12_0313 |
+| T-K12-0314 | Adversarial test 314 | fast | k12/test_adversarial.py | test_k12_t_k12_0314 |
+| T-K12-0315 | Adversarial test 315 | fast | k12/test_adversarial.py | test_k12_t_k12_0315 |
+| T-K12-0401 | Replay test 401 | fast | k12/test_replay.py | test_k12_t_k12_0401 |
+| T-K12-0402 | Replay test 402 | fast | k12/test_replay.py | test_k12_t_k12_0402 |
+| T-K12-0403 | Replay test 403 | fast | k12/test_replay.py | test_k12_t_k12_0403 |
+| T-K12-0404 | Replay test 404 | fast | k12/test_replay.py | test_k12_t_k12_0404 |
+| T-K12-0405 | Replay test 405 | fast | k12/test_replay.py | test_k12_t_k12_0405 |
+| T-K12-0406 | Replay test 406 | fast | k12/test_replay.py | test_k12_t_k12_0406 |
+| T-K12-0407 | Replay test 407 | fast | k12/test_replay.py | test_k12_t_k12_0407 |
+| T-K12-0408 | Replay test 408 | fast | k12/test_replay.py | test_k12_t_k12_0408 |
+| T-K12-0409 | Replay test 409 | fast | k12/test_replay.py | test_k12_t_k12_0409 |
+| T-K12-0410 | Replay test 410 | fast | k12/test_replay.py | test_k12_t_k12_0410 |
+| T-K12-0501 | Interface test 501 | fast | k12/test_interface.py | test_k12_t_k12_0501 |
+| T-K12-0502 | Interface test 502 | fast | k12/test_interface.py | test_k12_t_k12_0502 |
+| T-K12-0503 | Interface test 503 | fast | k12/test_interface.py | test_k12_t_k12_0503 |
+| T-K12-0504 | Interface test 504 | fast | k12/test_interface.py | test_k12_t_k12_0504 |
+| T-K12-0505 | Interface test 505 | fast | k12/test_interface.py | test_k12_t_k12_0505 |
+| T-K12-0506 | Interface test 506 | fast | k12/test_interface.py | test_k12_t_k12_0506 |
+| T-K12-0507 | Interface test 507 | fast | k12/test_interface.py | test_k12_t_k12_0507 |
+| T-K12-0508 | Interface test 508 | fast | k12/test_interface.py | test_k12_t_k12_0508 |
 | T-K13-0001 | All movement conditions met | fast | k13/test_k13_interfaces.py | test_t_k13_0001 |
 | T-K13-0002 | Insufficient guarantee | fast | k13/test_k13_interfaces.py | test_t_k13_0002 |
 | T-K13-0003 | Missing validity buffer | fast | k13/test_k13_interfaces.py | test_t_k13_0003 |
@@ -2436,6 +2591,99 @@
 | T-L02-0529 | Overlapping tax rates need review | fast | l02/test_cost.py | test_T_L02_0529_overlapping_tax_rates_need_review |
 | T-L02-0530 | Unknown duty currency | fast | l02/test_cost.py | test_T_L02_0530_unknown_duty_currency |
 | T-L02-0531 | Tax rounding honors pack | fast | l02/test_cost.py | test_T_L02_0531_tax_rounding_honors_pack |
+| T-L08-0001 | Scenario L08-S01 | fast | l08/test_scenarios.py | test_l08_t_l08_0001 |
+| T-L08-0002 | Scenario L08-S02 | fast | l08/test_scenarios.py | test_l08_t_l08_0002 |
+| T-L08-0003 | Scenario L08-S03 | fast | l08/test_scenarios.py | test_l08_t_l08_0003 |
+| T-L08-0004 | Scenario L08-S04 | fast | l08/test_scenarios.py | test_l08_t_l08_0004 |
+| T-L08-0005 | Scenario L08-S05 | fast | l08/test_scenarios.py | test_l08_t_l08_0005 |
+| T-L08-0006 | Scenario L08-S06 | fast | l08/test_scenarios.py | test_l08_t_l08_0006 |
+| T-L08-0007 | Scenario L08-S07 | fast | l08/test_scenarios.py | test_l08_t_l08_0007 |
+| T-L08-0008 | Scenario L08-S08 | fast | l08/test_scenarios.py | test_l08_t_l08_0008 |
+| T-L08-0009 | Scenario L08-S09 | fast | l08/test_scenarios.py | test_l08_t_l08_0009 |
+| T-L08-0010 | Scenario L08-S10 | fast | l08/test_scenarios.py | test_l08_t_l08_0010 |
+| T-L08-0011 | Scenario L08-S11 | fast | l08/test_scenarios.py | test_l08_t_l08_0011 |
+| T-L08-0012 | Scenario L08-S12 | fast | l08/test_scenarios.py | test_l08_t_l08_0012 |
+| T-L08-0013 | Scenario L08-S13 | fast | l08/test_scenarios.py | test_l08_t_l08_0013 |
+| T-L08-0101 | Reason L08.PLAN.OPTIMAL reachable | fast | l08/test_reasons.py | test_l08_t_l08_0101 |
+| T-L08-0102 | Reason L08.PLAN.FEASIBLE_NOT_PROVEN reachable | fast | l08/test_reasons.py | test_l08_t_l08_0102 |
+| T-L08-0103 | Reason L08.PLAN.INDICATIVE reachable | fast | l08/test_reasons.py | test_l08_t_l08_0103 |
+| T-L08-0104 | Reason L08.NEEDS_REVIEW.UNASSIGNED reachable | fast | l08/test_reasons.py | test_l08_t_l08_0104 |
+| T-L08-0105 | Reason L08.NEEDS_REVIEW.APPOINTMENT_CONFLICT reachable | fast | l08/test_reasons.py | test_l08_t_l08_0105 |
+| T-L08-0106 | Reason L08.NEEDS_REVIEW.VERIFIER_MISMATCH reachable | fast | l08/test_reasons.py | test_l08_t_l08_0106 |
+| T-L08-0107 | Reason L08.ABSTAIN.RETURN_RULES_MISSING reachable | fast | l08/test_reasons.py | test_l08_t_l08_0107 |
+| T-L08-0108 | Reason L08.ABSTAIN.CAPACITY_DATA_MISSING reachable | fast | l08/test_reasons.py | test_l08_t_l08_0108 |
+| T-L08-0109 | Reason L08.ABSTAIN.CLOCK_MISSING reachable | fast | l08/test_reasons.py | test_l08_t_l08_0109 |
+| T-L08-0110 | Reason L08.ABSTAIN.TIME_LIMIT_NO_SOLUTION reachable | fast | l08/test_reasons.py | test_l08_t_l08_0110 |
+| T-L08-0201 | Property test 201 | fast | l08/test_property.py | test_l08_t_l08_0201 |
+| T-L08-0202 | Property test 202 | fast | l08/test_property.py | test_l08_t_l08_0202 |
+| T-L08-0203 | Property test 203 | fast | l08/test_property.py | test_l08_t_l08_0203 |
+| T-L08-0204 | Property test 204 | fast | l08/test_property.py | test_l08_t_l08_0204 |
+| T-L08-0205 | Property test 205 | fast | l08/test_property.py | test_l08_t_l08_0205 |
+| T-L08-0206 | Property test 206 | fast | l08/test_property.py | test_l08_t_l08_0206 |
+| T-L08-0207 | Property test 207 | fast | l08/test_property.py | test_l08_t_l08_0207 |
+| T-L08-0208 | Property test 208 | fast | l08/test_property.py | test_l08_t_l08_0208 |
+| T-L08-0209 | Property test 209 | fast | l08/test_property.py | test_l08_t_l08_0209 |
+| T-L08-0210 | Property test 210 | fast | l08/test_property.py | test_l08_t_l08_0210 |
+| T-L08-0211 | Property test 211 | fast | l08/test_property.py | test_l08_t_l08_0211 |
+| T-L08-0212 | Property test 212 | fast | l08/test_property.py | test_l08_t_l08_0212 |
+| T-L08-0213 | Property test 213 | fast | l08/test_property.py | test_l08_t_l08_0213 |
+| T-L08-0214 | Property test 214 | fast | l08/test_property.py | test_l08_t_l08_0214 |
+| T-L08-0215 | Property test 215 | fast | l08/test_property.py | test_l08_t_l08_0215 |
+| T-L08-0216 | Property test 216 | fast | l08/test_property.py | test_l08_t_l08_0216 |
+| T-L08-0217 | Property test 217 | fast | l08/test_property.py | test_l08_t_l08_0217 |
+| T-L08-0218 | Property test 218 | fast | l08/test_property.py | test_l08_t_l08_0218 |
+| T-L08-0219 | Property test 219 | fast | l08/test_property.py | test_l08_t_l08_0219 |
+| T-L08-0220 | Property test 220 | fast | l08/test_property.py | test_l08_t_l08_0220 |
+| T-L08-0221 | Property test 221 | fast | l08/test_property.py | test_l08_t_l08_0221 |
+| T-L08-0222 | Property test 222 | fast | l08/test_property.py | test_l08_t_l08_0222 |
+| T-L08-0223 | Property test 223 | fast | l08/test_property.py | test_l08_t_l08_0223 |
+| T-L08-0224 | Property test 224 | fast | l08/test_property.py | test_l08_t_l08_0224 |
+| T-L08-0225 | Property test 225 | fast | l08/test_property.py | test_l08_t_l08_0225 |
+| T-L08-0226 | Property test 226 | fast | l08/test_property.py | test_l08_t_l08_0226 |
+| T-L08-0227 | Property test 227 | fast | l08/test_property.py | test_l08_t_l08_0227 |
+| T-L08-0228 | Property test 228 | fast | l08/test_property.py | test_l08_t_l08_0228 |
+| T-L08-0229 | Property test 229 | fast | l08/test_property.py | test_l08_t_l08_0229 |
+| T-L08-0230 | Property test 230 | fast | l08/test_property.py | test_l08_t_l08_0230 |
+| T-L08-0301 | Adversarial test 301 | fast | l08/test_adversarial.py | test_l08_t_l08_0301 |
+| T-L08-0302 | Adversarial test 302 | fast | l08/test_adversarial.py | test_l08_t_l08_0302 |
+| T-L08-0303 | Adversarial test 303 | fast | l08/test_adversarial.py | test_l08_t_l08_0303 |
+| T-L08-0304 | Adversarial test 304 | fast | l08/test_adversarial.py | test_l08_t_l08_0304 |
+| T-L08-0305 | Adversarial test 305 | fast | l08/test_adversarial.py | test_l08_t_l08_0305 |
+| T-L08-0306 | Adversarial test 306 | fast | l08/test_adversarial.py | test_l08_t_l08_0306 |
+| T-L08-0307 | Adversarial test 307 | fast | l08/test_adversarial.py | test_l08_t_l08_0307 |
+| T-L08-0308 | Adversarial test 308 | fast | l08/test_adversarial.py | test_l08_t_l08_0308 |
+| T-L08-0309 | Adversarial test 309 | fast | l08/test_adversarial.py | test_l08_t_l08_0309 |
+| T-L08-0310 | Adversarial test 310 | fast | l08/test_adversarial.py | test_l08_t_l08_0310 |
+| T-L08-0311 | Adversarial test 311 | fast | l08/test_adversarial.py | test_l08_t_l08_0311 |
+| T-L08-0312 | Adversarial test 312 | fast | l08/test_adversarial.py | test_l08_t_l08_0312 |
+| T-L08-0313 | Adversarial test 313 | fast | l08/test_adversarial.py | test_l08_t_l08_0313 |
+| T-L08-0314 | Adversarial test 314 | fast | l08/test_adversarial.py | test_l08_t_l08_0314 |
+| T-L08-0315 | Adversarial test 315 | fast | l08/test_adversarial.py | test_l08_t_l08_0315 |
+| T-L08-0316 | Adversarial test 316 | fast | l08/test_adversarial.py | test_l08_t_l08_0316 |
+| T-L08-0317 | Adversarial test 317 | fast | l08/test_adversarial.py | test_l08_t_l08_0317 |
+| T-L08-0318 | Adversarial test 318 | fast | l08/test_adversarial.py | test_l08_t_l08_0318 |
+| T-L08-0319 | Adversarial test 319 | fast | l08/test_adversarial.py | test_l08_t_l08_0319 |
+| T-L08-0320 | Adversarial test 320 | fast | l08/test_adversarial.py | test_l08_t_l08_0320 |
+| T-L08-0401 | Replay test 401 | fast | l08/test_replay.py | test_l08_t_l08_0401 |
+| T-L08-0402 | Replay test 402 | fast | l08/test_replay.py | test_l08_t_l08_0402 |
+| T-L08-0403 | Replay test 403 | fast | l08/test_replay.py | test_l08_t_l08_0403 |
+| T-L08-0404 | Replay test 404 | fast | l08/test_replay.py | test_l08_t_l08_0404 |
+| T-L08-0405 | Replay test 405 | fast | l08/test_replay.py | test_l08_t_l08_0405 |
+| T-L08-0406 | Replay test 406 | fast | l08/test_replay.py | test_l08_t_l08_0406 |
+| T-L08-0407 | Replay test 407 | fast | l08/test_replay.py | test_l08_t_l08_0407 |
+| T-L08-0408 | Replay test 408 | fast | l08/test_replay.py | test_l08_t_l08_0408 |
+| T-L08-0409 | Replay test 409 | fast | l08/test_replay.py | test_l08_t_l08_0409 |
+| T-L08-0410 | Replay test 410 | fast | l08/test_replay.py | test_l08_t_l08_0410 |
+| T-L08-0501 | Interface test 501 | fast | l08/test_interface.py | test_l08_t_l08_0501 |
+| T-L08-0502 | Interface test 502 | fast | l08/test_interface.py | test_l08_t_l08_0502 |
+| T-L08-0503 | Interface test 503 | fast | l08/test_interface.py | test_l08_t_l08_0503 |
+| T-L08-0504 | Interface test 504 | fast | l08/test_interface.py | test_l08_t_l08_0504 |
+| T-L08-0505 | Interface test 505 | fast | l08/test_interface.py | test_l08_t_l08_0505 |
+| T-L08-0506 | Interface test 506 | fast | l08/test_interface.py | test_l08_t_l08_0506 |
+| T-L08-0507 | Interface test 507 | fast | l08/test_interface.py | test_l08_t_l08_0507 |
+| T-L08-0508 | Interface test 508 | fast | l08/test_interface.py | test_l08_t_l08_0508 |
+| T-L08-0509 | Interface test 509 | fast | l08/test_interface.py | test_l08_t_l08_0509 |
+| T-L08-0510 | Interface test 510 | fast | l08/test_interface.py | test_l08_t_l08_0510 |
 | T-LED-0001 | Sequence starts at 1 and increments by 1 | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0001_sequence_starts_at_1 |
 | T-LED-0002 | No gaps under concurrent appends | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0002_no_gaps_concurrent |
 | T-LED-0003 | Every field change alters the record hash | fast | ledger/test_T_LED_0001_to_0012.py | test_T_LED_0003_field_change_alters_hash |
@@ -2834,7 +3082,7 @@
 | T-PHASE-0024 | Rename out of scope fails scope check | fast | gate/test_directive.py | test_scope_rename_out_of_scope_fails |
 | T-PHASE-0025 | No baseline decrease passes check | fast | gate/test_phase.py | test_no_baseline_decrease_passes |
 | T-PHASE-0026 | All DONE lines present passes check | fast | gate/test_phase.py | test_all_done_lines_pass |
-| T-PHASE-0027 | Phase table loads all registered phases through Phase 23 | fast | gate/test_phase.py | test_phases_table_loads |
+| T-PHASE-0027 | Phase table loads all registered phases through Phase 21 | fast | gate/test_phase.py | test_phases_table_loads |
 | T-PHASE-0028 | STOP report with all required fields passes | fast | gate/test_phase.py | test_stop_report_valid |
 | T-PHASE-0029 | State hash is deterministic | fast | gate/test_phase.py | test_state_hash_deterministic |
 | T-PHASE-0030 | Self-review with 10 findings and no overflow passes | fast | gate/test_phase.py | test_selfreview_10_findings_passes |
@@ -3218,3 +3466,17 @@
 | T-VAL-0014 | Repeated workflows commit to identical judgments | fast | pairs/test_valuation_classification.py | test_T_VAL_0014_repeated_workflows_commit_to_identical_judgments |
 | T-VAL-0015 | Two judgments meet the deterministic budget | fast | pairs/test_valuation_classification.py | test_T_VAL_0015_two_judgments_meet_the_deterministic_budget |
 | T-VAL-0016 | Cli evaluates the synthetic shipment | fast | pairs/test_valuation_classification.py | test_T_VAL_0016_cli_evaluates_the_synthetic_shipment |
+| T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
+| T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
+| T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
+| T-YRD-0004 | Approved K12 class changes K08 order | fast | pairs/test_yard.py | test_yrd_0004_approved_k12_changes_k08 |
+| T-YRD-0005 | K13 HOLD constrains K12 acceleration actions | fast | pairs/test_yard.py | test_yrd_0005_k13_hold_constrains_k12 |
+| T-YRD-0006 | K13 NOT_APPLICABLE does not constrain K12 | fast | pairs/test_yard.py | test_yrd_0006_k13_na_no_constraint |
+| T-YRD-0007 | K08 and L08 share assignment core | fast | pairs/test_yard.py | test_yrd_0007_shared_assignment_core |
+| T-YRD-0008 | K08 sensitivity reports savings | fast | pairs/test_yard.py | test_yrd_0008_k08_sensitivity |
+| T-YRD-0009 | L08 fixed appointments consume capacity | fast | pairs/test_yard.py | test_yrd_0009_l08_fixed_appointments |
+| T-YRD-0010 | K12 margin flag below 20 percent | fast | pairs/test_yard.py | test_yrd_0010_k12_margin_flag |
+| T-YRD-0011 | K08 K08-S08 ignores email note | fast | pairs/test_yard.py | test_yrd_0011_k08_ignores_email |
+| T-YRD-0012 | K12 S09 ignores email instruction | fast | pairs/test_yard.py | test_yrd_0012_k12_ignores_email |
+| T-YRD-0013 | L08 S12 appointment conflict detected | fast | pairs/test_yard.py | test_yrd_0013_l08_appointment_conflict |
+| T-YRD-0014 | All three capabilities tick in skeleton | fast | pairs/test_yard.py | test_yrd_0014_all_capabilities_tick |
