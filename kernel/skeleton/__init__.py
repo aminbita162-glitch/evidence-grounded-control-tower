@@ -46,6 +46,7 @@ from kernel.skeleton.finance import (
 )
 from kernel.skeleton.intake import IntakePipelinePort, SourceDocument
 from kernel.skeleton.planning import PlanningResult
+from kernel.skeleton.terms import TradeResult
 from kernel.skeleton.yard import YardResult
 from kernel.types.decision import DecisionValue, combine_decisions
 
@@ -162,6 +163,7 @@ class SkeletonResult:
     audit_results: dict[str, AuditReport] = field(default_factory=dict)
     planning_results: dict[str, PlanningResult] = field(default_factory=dict)
     yard_results: dict[str, YardResult] = field(default_factory=dict)
+    trade_results: dict[str, TradeResult] = field(default_factory=dict)
 
 
 class WalkingSkeleton:
@@ -435,6 +437,7 @@ class WalkingSkeleton:
             simulations=simulations,
             compliance_results=compliance_results,
             audit_results=audit_results,
+            trade_results={},
         )
 
     async def _fixture_facts(self, chain: InMemoryCaseChain) -> list[FactEntry]:
