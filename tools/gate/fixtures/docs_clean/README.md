@@ -37,3 +37,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P26 | Red flags, confidence and red team | ☐ |
 | P27 | Views and demonstration | ☐ |
 | P28 | Full-system verification | ☐ |
+| P29 | Security and supply-chain audit | ☐ |

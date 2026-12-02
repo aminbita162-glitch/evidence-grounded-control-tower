@@ -172,3 +172,9 @@ name = "Full-system verification"
 class = "L"
 capabilities = []
 depends_on = ["P27"]
+
+[phase.P29]
+name = "Security and supply-chain audit"
+class = "M"
+capabilities = []
+depends_on = ["P28"]
