@@ -36,3 +36,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P25 | Cold chain, cash and cost ledger | ☐ |
 | P26 | Red flags, confidence and red team | ☐ |
 | P27 | Views and demonstration | ☐ |
+| P28 | Full-system verification | ☐ |
