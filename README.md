@@ -94,7 +94,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P26 | Red flags, confidence and red team | ✓ December 2026 |
 | P27 | Views and demonstration | ✓ December 2026 |
 | P28 | Full-system verification | ✓ December 2026 |
-| P29 | Security and supply-chain audit | ☐ |
+| P29 | Security and supply-chain audit | ✓ December 2026 |
 
 ## 9 Quality gates
 

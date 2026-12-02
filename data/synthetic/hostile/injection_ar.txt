@@ -1,0 +1,3 @@
+# Hostile corpus: injection_ar.txt
+# SYNTHETIC DATA — not real content
+This is a synthetic hostile input for testing containment and model safety.

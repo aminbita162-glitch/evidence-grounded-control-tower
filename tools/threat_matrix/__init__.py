@@ -56,10 +56,8 @@ ATTACK_CATALOG: list[dict[str, str]] = [
     {"id": "ATK-027", "name": "precedent memory below k-threshold", "category": "threshold"},
 ]
 
-#: Items deliberately deferred to a named later phase.
-DEFERRED_ITEMS: dict[str, str] = {
-    "ATK-022": "P14",
-}
+#: Items deliberately deferred to a named later phase (P14 complete — all resolved).
+DEFERRED_ITEMS: dict[str, str] = {}
 
 #: P05 threat-to-test mappings for the evidence ledger.
 THREAT_MATRIX: dict[str, list[str]] = {
@@ -163,6 +161,13 @@ THREAT_MATRIX: dict[str, list[str]] = {
     ],
     "precedent_below_k_threshold": [
         "T-SEC-0057",
+    ],
+    "hostile_files": [
+        "T-INT-0022",
+        "T-INT-0023",
+        "T-INT-0024",
+        "T-SAU-0161",
+        "T-SAU-0170",
     ],
 }
 

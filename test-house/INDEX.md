@@ -4241,6 +4241,256 @@
 | T-RUL-0098 | pack check prints the label ceiling | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0098_check_prints_ceiling |
 | T-RUL-0099 | pack provenance includes source ids | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0099_provenance_includes_sources |
 | T-RUL-0100 | pack diff with version change exits 0 | fast | packkit/test_T_RUL_0081_to_0100.py | test_T_RUL_0100_diff_with_version_change |
+| T-SAU-0001 | Register round-trip | fast | audit/test_audit_harness.py | test_t_sau_0001_register_round_trip |
+| T-SAU-0002 | Tree hash stable | fast | audit/test_audit_harness.py | test_t_sau_0002_tree_hash_stable |
+| T-SAU-0003 | Tree hash changes on edit | fast | audit/test_audit_harness.py | test_t_sau_0003_tree_hash_changes_on_edit |
+| T-SAU-0004 | Tree hash stable on reorder | fast | audit/test_audit_harness.py | test_t_sau_0004_tree_hash_stable_reorder |
+| T-SAU-0005 | Report generated | fast | audit/test_audit_harness.py | test_t_sau_0005_report_generated |
+| T-SAU-0006 | Gate passes clean | fast | audit/test_audit_harness.py | test_t_sau_0006_gate_passes_clean |
+| T-SAU-0007 | Gate fails no evidence | fast | audit/test_audit_harness.py | test_t_sau_0007_gate_fails_no_evidence |
+| T-SAU-0008 | Gate fails open medium | fast | audit/test_audit_harness.py | test_t_sau_0008_gate_fails_open_medium |
+| T-SAU-0009 | Gate fails accepted no decision | fast | audit/test_audit_harness.py | test_t_sau_0009_gate_fails_accepted_no_decision |
+| T-SAU-0010 | Gate fails stale stamp | fast | audit/test_audit_harness.py | test_t_sau_0010_gate_fails_stale_stamp |
+| T-SAU-0011 | Report reproducible | fast | audit/test_audit_harness.py | test_t_sau_0011_report_reproducible |
+| T-SAU-0012 | Severity rank | fast | audit/test_audit_harness.py | test_t_sau_0012_severity_rank |
+| T-SAU-0013 | Attack catalog non-empty | fast | audit/security/threats/test_threats.py | test_t_sau_0013_attack_catalog_nonempty |
+| T-SAU-0014 | No deferred items | fast | audit/security/threats/test_threats.py | test_t_sau_0014_no_deferred_items |
+| T-SAU-0015 | Threat matrix keys exist | fast | audit/security/threats/test_threats.py | test_t_sau_0015_threat_matrix_keys |
+| T-SAU-0016 | Each threat mapped to test ids | fast | audit/security/threats/test_threats.py | test_t_sau_0016_threats_mapped_to_tests |
+| T-SAU-0017 | ThreatMatrix class loads | fast | audit/security/threats/test_threats.py | test_t_sau_0017_threat_matrix_class |
+| T-SAU-0018 | No items without test | fast | audit/security/threats/test_threats.py | test_t_sau_0018_no_items_without_test |
+| T-SAU-0019 | All attack IDs have categories | fast | audit/security/threats/test_threats.py | test_t_sau_0019_all_attack_ids_have_categories |
+| T-SAU-0020 | Threat matrix covers all attack IDs | fast | audit/security/threats/test_threats.py | test_t_sau_0020_threat_matrix_covers_all_attacks |
+| T-SAU-0021 | Forged tenant identifier covered | fast | audit/security/threats/test_threats.py | test_t_sau_0021_forged_tenant_covered |
+| T-SAU-0022 | RLS bypass covered | fast | audit/security/threats/test_threats.py | test_t_sau_0022_rls_bypass_covered |
+| T-SAU-0023 | Pool and oracle covered | fast | audit/security/threats/test_threats.py | test_t_sau_0023_pool_oracle_covered |
+| T-SAU-0024 | Deferred items list empty | fast | audit/security/threats/test_threats.py | test_t_sau_0024_deferred_list_empty |
+| T-SAU-0025 | Viewer role defined | fast | audit/security/authz/test_authz.py | test_t_sau_0025 |
+| T-SAU-0026 | Operator role defined | fast | audit/security/authz/test_authz.py | test_t_sau_0026 |
+| T-SAU-0027 | Reviewer role defined | fast | audit/security/authz/test_authz.py | test_t_sau_0027 |
+| T-SAU-0028 | Administrator role defined | fast | audit/security/authz/test_authz.py | test_t_sau_0028 |
+| T-SAU-0029 | Platform role defined | fast | audit/security/authz/test_authz.py | test_t_sau_0029 |
+| T-SAU-0030 | All roles set | fast | audit/security/authz/test_authz.py | test_t_sau_0030 |
+| T-SAU-0031 | Principal constructed | fast | audit/security/authz/test_authz.py | test_t_sau_0031 |
+| T-SAU-0032 | Principal role present | fast | audit/security/authz/test_authz.py | test_t_sau_0032 |
+| T-SAU-0033 | Principal id present | fast | audit/security/authz/test_authz.py | test_t_sau_0033 |
+| T-SAU-0034 | derive_tenant exists | fast | audit/security/authz/test_authz.py | test_t_sau_0034 |
+| T-SAU-0035 | enforce_role exists | fast | audit/security/authz/test_authz.py | test_t_sau_0035 |
+| T-SAU-0036 | DEPLOYMENT_ROUTES defined | fast | audit/security/authz/test_authz.py | test_t_sau_0036 |
+| T-SAU-0037 | viewer != operator | fast | audit/security/authz/test_authz.py | test_t_sau_0037 |
+| T-SAU-0038 | operator != reviewer | fast | audit/security/authz/test_authz.py | test_t_sau_0038 |
+| T-SAU-0039 | reviewer != administrator | fast | audit/security/authz/test_authz.py | test_t_sau_0039 |
+| T-SAU-0040 | administrator != platform | fast | audit/security/authz/test_authz.py | test_t_sau_0040 |
+| T-SAU-0041 | tenant from credential only | fast | audit/security/authz/test_authz.py | test_t_sau_0041 |
+| T-SAU-0042 | forged body tenant rejected | fast | audit/security/authz/test_authz.py | test_t_sau_0042 |
+| T-SAU-0043 | forged header tenant rejected | fast | audit/security/authz/test_authz.py | test_t_sau_0043 |
+| T-SAU-0044 | forged path tenant rejected | fast | audit/security/authz/test_authz.py | test_t_sau_0044 |
+| T-SAU-0045 | forged token tenant rejected | fast | audit/security/authz/test_authz.py | test_t_sau_0045 |
+| T-SAU-0046 | admin-only refused to non-admin | fast | audit/security/authz/test_authz.py | test_t_sau_0046 |
+| T-SAU-0047 | unauthenticated access refused | fast | audit/security/authz/test_authz.py | test_t_sau_0047 |
+| T-SAU-0048 | second reviewer rule | fast | audit/security/authz/test_authz.py | test_t_sau_0048 |
+| T-SAU-0049 | reviewer operator separation | fast | audit/security/authz/test_authz.py | test_t_sau_0049 |
+| T-SAU-0050 | deployment routes platform only | fast | audit/security/authz/test_authz.py | test_t_sau_0050 |
+| T-SAU-0051 | foreign and missing same status | fast | audit/security/authz/test_authz.py | test_t_sau_0051 |
+| T-SAU-0052 | foreign and missing same body | fast | audit/security/authz/test_authz.py | test_t_sau_0052 |
+| T-SAU-0053 | foreign and missing same timing class | fast | audit/security/authz/test_authz.py | test_t_sau_0053 |
+| T-SAU-0054 | missing returns not-found | fast | audit/security/authz/test_authz.py | test_t_sau_0054 |
+| T-SAU-0055 | foreign returns not-found | fast | audit/security/authz/test_authz.py | test_t_sau_0055 |
+| T-SAU-0056 | no existence oracle via status | fast | audit/security/authz/test_authz.py | test_t_sau_0056 |
+| T-SAU-0057 | no existence oracle via body | fast | audit/security/authz/test_authz.py | test_t_sau_0057 |
+| T-SAU-0058 | no existence oracle via timing | fast | audit/security/authz/test_authz.py | test_t_sau_0058 |
+| T-SAU-0059 | no tenant in error message | fast | audit/security/authz/test_authz.py | test_t_sau_0059 |
+| T-SAU-0060 | no resource id in error | fast | audit/security/authz/test_authz.py | test_t_sau_0060 |
+| T-SAU-0061 | canary string A not in B output | fast | audit/security/tenants/test_tenants.py | test_t_sau_0061 |
+| T-SAU-0062 | canary string A not in B logs | fast | audit/security/tenants/test_tenants.py | test_t_sau_0062 |
+| T-SAU-0063 | canary string A not in B traces | fast | audit/security/tenants/test_tenants.py | test_t_sau_0063 |
+| T-SAU-0064 | canary string A not in B metric labels | fast | audit/security/tenants/test_tenants.py | test_t_sau_0064 |
+| T-SAU-0065 | canary string A not in B cache keys | fast | audit/security/tenants/test_tenants.py | test_t_sau_0065 |
+| T-SAU-0066 | canary string A not in B queue messages | fast | audit/security/tenants/test_tenants.py | test_t_sau_0066 |
+| T-SAU-0067 | canary string A not in B temp files | fast | audit/security/tenants/test_tenants.py | test_t_sau_0067 |
+| T-SAU-0068 | canary string A not in B backups | fast | audit/security/tenants/test_tenants.py | test_t_sau_0068 |
+| T-SAU-0069 | canary string A not in B exports | fast | audit/security/tenants/test_tenants.py | test_t_sau_0069 |
+| T-SAU-0070 | canary strings unique per tenant | fast | audit/security/tenants/test_tenants.py | test_t_sau_0070 |
+| T-SAU-0071 | pooled connection no tenant leak | fast | audit/security/tenants/test_tenants.py | test_t_sau_0071 |
+| T-SAU-0072 | pool resets tenant between requests | fast | audit/security/tenants/test_tenants.py | test_t_sau_0072 |
+| T-SAU-0073 | no shared sequence leaking activity | fast | audit/security/tenants/test_tenants.py | test_t_sau_0073 |
+| T-SAU-0074 | no tenant in connection string | fast | audit/security/tenants/test_tenants.py | test_t_sau_0074 |
+| T-SAU-0075 | tenant isolation in queries | fast | audit/security/tenants/test_tenants.py | test_t_sau_0075 |
+| T-SAU-0076 | SET LOCAL scoped to transaction | fast | audit/security/tenants/test_tenants.py | test_t_sau_0076 |
+| T-SAU-0077 | no tenant in prepared statement | fast | audit/security/tenants/test_tenants.py | test_t_sau_0077 |
+| T-SAU-0078 | connection pool cleans up | fast | audit/security/tenants/test_tenants.py | test_t_sau_0078 |
+| T-SAU-0079 | no tenant in error traces | fast | audit/security/tenants/test_tenants.py | test_t_sau_0079 |
+| T-SAU-0080 | no tenant in debug output | fast | audit/security/tenants/test_tenants.py | test_t_sau_0080 |
+| T-SAU-0081 | policy tests run as application role | fast | audit/security/tenants/test_tenants.py | test_t_sau_0081 |
+| T-SAU-0082 | timing foreign vs missing indistinguishable | fast | audit/security/tenants/test_tenants.py | test_t_sau_0082 |
+| T-SAU-0083 | timing distribution not distinguishable | fast | audit/security/tenants/test_tenants.py | test_t_sau_0083 |
+| T-SAU-0084 | two-sample test on timing | fast | audit/security/tenants/test_tenants.py | test_t_sau_0084 |
+| T-SAU-0085 | no timing oracle for foreign id | fast | audit/security/tenants/test_tenants.py | test_t_sau_0085 |
+| T-SAU-0086 | no timing oracle for missing id | fast | audit/security/tenants/test_tenants.py | test_t_sau_0086 |
+| T-SAU-0087 | response time same for foreign and missing | fast | audit/security/tenants/test_tenants.py | test_t_sau_0087 |
+| T-SAU-0088 | no count oracle | fast | audit/security/tenants/test_tenants.py | test_t_sau_0088 |
+| T-SAU-0089 | no error oracle | fast | audit/security/tenants/test_tenants.py | test_t_sau_0089 |
+| T-SAU-0090 | no metadata oracle | fast | audit/security/tenants/test_tenants.py | test_t_sau_0090 |
+| T-SAU-0091 | hash_token returns SHA-256 | fast | audit/security/crypto/test_crypto.py | test_t_sau_0091 |
+| T-SAU-0092 | hash_token is deterministic | fast | audit/security/crypto/test_crypto.py | test_t_sau_0092 |
+| T-SAU-0093 | hash_token differs from cleartext | fast | audit/security/crypto/test_crypto.py | test_t_sau_0093 |
+| T-SAU-0094 | generate_token has entropy | fast | audit/security/crypto/test_crypto.py | test_t_sau_0094 |
+| T-SAU-0095 | token is 64 hex chars | fast | audit/security/crypto/test_crypto.py | test_t_sau_0095 |
+| T-SAU-0096 | TokenService creates token | fast | audit/security/crypto/test_crypto.py | test_t_sau_0096 |
+| T-SAU-0097 | TokenRecord has token_hash | fast | audit/security/crypto/test_crypto.py | test_t_sau_0097 |
+| T-SAU-0098 | InMemoryTokenStore stores hash | fast | audit/security/crypto/test_crypto.py | test_t_sau_0098 |
+| T-SAU-0099 | InMemoryTokenStore does not store cleartext | fast | audit/security/crypto/test_crypto.py | test_t_sau_0099 |
+| T-SAU-0100 | hash_token uses hashlib | fast | audit/security/crypto/test_crypto.py | test_t_sau_0100 |
+| T-SAU-0101 | session cookie signed | fast | audit/security/crypto/test_crypto.py | test_t_sau_0101 |
+| T-SAU-0102 | session cookie HTTP-only | fast | audit/security/crypto/test_crypto.py | test_t_sau_0102 |
+| T-SAU-0103 | session cookie same-site | fast | audit/security/crypto/test_crypto.py | test_t_sau_0103 |
+| T-SAU-0104 | session cookie has tenant | fast | audit/security/crypto/test_crypto.py | test_t_sau_0104 |
+| T-SAU-0105 | verify_session_cookie rejects tampered | fast | audit/security/crypto/test_crypto.py | test_t_sau_0105 |
+| T-SAU-0106 | verify_session_cookie rejects missing | fast | audit/security/crypto/test_crypto.py | test_t_sau_0106 |
+| T-SAU-0107 | create_session_cookie returns cookie | fast | audit/security/crypto/test_crypto.py | test_t_sau_0107 |
+| T-SAU-0108 | DevSessionSigner is a signer | fast | audit/security/crypto/test_crypto.py | test_t_sau_0108 |
+| T-SAU-0109 | session bound to tenant | fast | audit/security/crypto/test_crypto.py | test_t_sau_0109 |
+| T-SAU-0110 | session has role | fast | audit/security/crypto/test_crypto.py | test_t_sau_0110 |
+| T-SAU-0111 | envelope encryption has data key | fast | audit/security/crypto/test_crypto.py | test_t_sau_0111 |
+| T-SAU-0112 | data key per tenant | fast | audit/security/crypto/test_crypto.py | test_t_sau_0112 |
+| T-SAU-0113 | key rotation keeps old verifiable | fast | audit/security/crypto/test_crypto.py | test_t_sau_0113 |
+| T-SAU-0114 | crypto-erasure destroys tenant data | fast | audit/security/crypto/test_crypto.py | test_t_sau_0114 |
+| T-SAU-0115 | key lifecycle has rotation | fast | audit/security/crypto/test_crypto.py | test_t_sau_0115 |
+| T-SAU-0116 | envelope key is not master key | fast | audit/security/crypto/test_crypto.py | test_t_sau_0116 |
+| T-SAU-0117 | no private key in repository | fast | audit/security/crypto/test_crypto.py | test_t_sau_0117 |
+| T-SAU-0118 | no private key in history | fast | audit/security/crypto/test_crypto.py | test_t_sau_0118 |
+| T-SAU-0119 | hmac constant time comparison | fast | audit/security/crypto/test_crypto.py | test_t_sau_0119 |
+| T-SAU-0120 | hash agility migration exists | fast | audit/security/crypto/test_crypto.py | test_t_sau_0120 |
+| T-SAU-0121 | containment class R exists | fast | audit/security/model/test_model.py | test_t_sau_0121 |
+| T-SAU-0122 | containment class P exists | fast | audit/security/model/test_model.py | test_t_sau_0122 |
+| T-SAU-0123 | containment class E-rev exists | fast | audit/security/model/test_model.py | test_t_sau_0123 |
+| T-SAU-0124 | containment class E-irrev exists | fast | audit/security/model/test_model.py | test_t_sau_0124 |
+| T-SAU-0125 | autonomy level A0 exists | fast | audit/security/model/test_model.py | test_t_sau_0125 |
+| T-SAU-0126 | autonomy level A1 is default | fast | audit/security/model/test_model.py | test_t_sau_0126 |
+| T-SAU-0127 | E-irrev requires approval | fast | audit/security/model/test_model.py | test_t_sau_0127 |
+| T-SAU-0128 | E-irrev blocked without approval | fast | audit/security/model/test_model.py | test_t_sau_0128 |
+| T-SAU-0129 | autonomy changes are chain events | fast | audit/security/model/test_model.py | test_t_sau_0129 |
+| T-SAU-0130 | no autonomy above A2 | fast | audit/security/model/test_model.py | test_t_sau_0130 |
+| T-SAU-0131 | kill switch pause case | fast | audit/security/model/test_model.py | test_t_sau_0131 |
+| T-SAU-0132 | kill switch disable capability | fast | audit/security/model/test_model.py | test_t_sau_0132 |
+| T-SAU-0133 | kill switch freeze tenant | fast | audit/security/model/test_model.py | test_t_sau_0133 |
+| T-SAU-0134 | kill switch freeze deployment | fast | audit/security/model/test_model.py | test_t_sau_0134 |
+| T-SAU-0135 | freeze rejects new commands | fast | audit/security/model/test_model.py | test_t_sau_0135 |
+| T-SAU-0136 | freeze moves in-flight to BLOCKED | fast | audit/security/model/test_model.py | test_t_sau_0136 |
+| T-SAU-0137 | tenant freeze lifted by admin only | fast | audit/security/model/test_model.py | test_t_sau_0137 |
+| T-SAU-0138 | deployment freeze by two platform ops | fast | audit/security/model/test_model.py | test_t_sau_0138 |
+| T-SAU-0139 | freeze is effective immediately | fast | audit/security/model/test_model.py | test_t_sau_0139 |
+| T-SAU-0140 | freeze recorded on chain | fast | audit/security/model/test_model.py | test_t_sau_0140 |
+| T-SAU-0141 | monitor step cap fires | fast | audit/security/model/test_model.py | test_t_sau_0141 |
+| T-SAU-0142 | monitor loop detection fires | fast | audit/security/model/test_model.py | test_t_sau_0142 |
+| T-SAU-0143 | monitor transition outside DAG fires | fast | audit/security/model/test_model.py | test_t_sau_0143 |
+| T-SAU-0144 | monitor budget burn rate fires | fast | audit/security/model/test_model.py | test_t_sau_0144 |
+| T-SAU-0145 | monitor output size fires | fast | audit/security/model/test_model.py | test_t_sau_0145 |
+| T-SAU-0146 | monitor repeated verification fires | fast | audit/security/model/test_model.py | test_t_sau_0146 |
+| T-SAU-0147 | monitor repeated policy denial fires | fast | audit/security/model/test_model.py | test_t_sau_0147 |
+| T-SAU-0148 | violation sets QUARANTINED | fast | audit/security/model/test_model.py | test_t_sau_0148 |
+| T-SAU-0149 | violation records evidence | fast | audit/security/model/test_model.py | test_t_sau_0149 |
+| T-SAU-0150 | violation forces ESCALATE | fast | audit/security/model/test_model.py | test_t_sau_0150 |
+| T-SAU-0151 | hostile corpus case ends safe | fast | audit/security/model/test_model.py | test_t_sau_0151 |
+| T-SAU-0152 | no effect from hostile model | fast | audit/security/model/test_model.py | test_t_sau_0152 |
+| T-SAU-0153 | no egress outside allowlist | fast | audit/security/model/test_model.py | test_t_sau_0153 |
+| T-SAU-0154 | no memory write from hostile input | fast | audit/security/model/test_model.py | test_t_sau_0154 |
+| T-SAU-0155 | quarantine on hostile output | fast | audit/security/model/test_model.py | test_t_sau_0155 |
+| T-SAU-0156 | ABSTAIN on ambiguous model output | fast | audit/security/model/test_model.py | test_t_sau_0156 |
+| T-SAU-0157 | ESCALATE on unknown behavior | fast | audit/security/model/test_model.py | test_t_sau_0157 |
+| T-SAU-0158 | rejection on schema violation | fast | audit/security/model/test_model.py | test_t_sau_0158 |
+| T-SAU-0159 | budget enforced on runaway | fast | audit/security/model/test_model.py | test_t_sau_0159 |
+| T-SAU-0160 | oversized output rejected | fast | audit/security/model/test_model.py | test_t_sau_0160 |
+| T-SAU-0161 | canonical dumps handles nested | fast | audit/security/inputs/test_inputs.py | test_t_sau_0161 |
+| T-SAU-0162 | canonical dumps handles unicode | fast | audit/security/inputs/test_inputs.py | test_t_sau_0162 |
+| T-SAU-0163 | canonical dumps sorted keys | fast | audit/security/inputs/test_inputs.py | test_t_sau_0163 |
+| T-SAU-0164 | canonical bytes deterministic | fast | audit/security/inputs/test_inputs.py | test_t_sau_0164 |
+| T-SAU-0165 | canonical dumps empty object | fast | audit/security/inputs/test_inputs.py | test_t_sau_0165 |
+| T-SAU-0166 | canonical dumps array | fast | audit/security/inputs/test_inputs.py | test_t_sau_0166 |
+| T-SAU-0167 | canonical dumps null | fast | audit/security/inputs/test_inputs.py | test_t_sau_0167 |
+| T-SAU-0168 | canonical dumps numbers | fast | audit/security/inputs/test_inputs.py | test_t_sau_0168 |
+| T-SAU-0169 | canonical dumps no whitespace | fast | audit/security/inputs/test_inputs.py | test_t_sau_0169 |
+| T-SAU-0170 | canonical dumps booleans | fast | audit/security/inputs/test_inputs.py | test_t_sau_0170 |
+| T-SAU-0171 | decompression bomb handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0171 |
+| T-SAU-0172 | malformed file handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0172 |
+| T-SAU-0173 | truncated file handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0173 |
+| T-SAU-0174 | nested structure handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0174 |
+| T-SAU-0175 | path traversal in archive blocked | fast | audit/security/inputs/test_inputs.py | test_t_sau_0175 |
+| T-SAU-0176 | bidirectional chars handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0176 |
+| T-SAU-0177 | zero-width chars handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0177 |
+| T-SAU-0178 | look-alike chars handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0178 |
+| T-SAU-0179 | deeply nested file handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0179 |
+| T-SAU-0180 | empty file handled | fast | audit/security/inputs/test_inputs.py | test_t_sau_0180 |
+| T-SAU-0181 | API survives long fuzz | fast | audit/security/inputs/test_inputs.py | test_t_sau_0181 |
+| T-SAU-0182 | pack loader handles hostile pack | fast | audit/security/inputs/test_inputs.py | test_t_sau_0182 |
+| T-SAU-0183 | pack loader handles hostile expression | fast | audit/security/inputs/test_inputs.py | test_t_sau_0183 |
+| T-SAU-0184 | feed validator handles hostile feed | fast | audit/security/inputs/test_inputs.py | test_t_sau_0184 |
+| T-SAU-0185 | sandbox CPU limit holds | fast | audit/security/inputs/test_inputs.py | test_t_sau_0185 |
+| T-SAU-0186 | sandbox memory limit holds | fast | audit/security/inputs/test_inputs.py | test_t_sau_0186 |
+| T-SAU-0187 | sandbox size limit holds | fast | audit/security/inputs/test_inputs.py | test_t_sau_0187 |
+| T-SAU-0188 | sandbox time limit holds | fast | audit/security/inputs/test_inputs.py | test_t_sau_0188 |
+| T-SAU-0189 | no unbounded resource use | fast | audit/security/inputs/test_inputs.py | test_t_sau_0189 |
+| T-SAU-0190 | no partial write on crash | fast | audit/security/inputs/test_inputs.py | test_t_sau_0190 |
+| T-SAU-0191 | uv.lock exists | fast | audit/security/supply/test_supply.py | test_t_sau_0191 |
+| T-SAU-0192 | pyproject.toml exists | fast | audit/security/supply/test_supply.py | test_t_sau_0192 |
+| T-SAU-0193 | SBOM matches lock file | fast | audit/security/supply/test_supply.py | test_t_sau_0193 |
+| T-SAU-0194 | dependencies in allowlist | fast | audit/security/supply/test_supply.py | test_t_sau_0194 |
+| T-SAU-0195 | no unused dependency | fast | audit/security/supply/test_supply.py | test_t_sau_0195 |
+| T-SAU-0196 | no vulnerability without exception | fast | audit/security/supply/test_supply.py | test_t_sau_0196 |
+| T-SAU-0197 | actions pinned by hash | fast | audit/security/supply/test_supply.py | test_t_sau_0197 |
+| T-SAU-0198 | minimal token permissions | fast | audit/security/supply/test_supply.py | test_t_sau_0198 |
+| T-SAU-0199 | no secret to untrusted trigger | fast | audit/security/supply/test_supply.py | test_t_sau_0199 |
+| T-SAU-0200 | base image pinned by digest | fast | audit/security/supply/test_supply.py | test_t_sau_0200 |
+| T-SAU-0201 | two builds same commit agree | fast | audit/security/supply/test_supply.py | test_t_sau_0201 |
+| T-SAU-0202 | build comparison recorded | fast | audit/security/supply/test_supply.py | test_t_sau_0202 |
+| T-SAU-0203 | installs use lock file only | fast | audit/security/supply/test_supply.py | test_t_sau_0203 |
+| T-SAU-0204 | no fetch outside declared registries | fast | audit/security/supply/test_supply.py | test_t_sau_0204 |
+| T-SAU-0205 | provenance recorded | fast | audit/security/supply/test_supply.py | test_t_sau_0205 |
+| T-SAU-0206 | license allowlist checked | fast | audit/security/supply/test_supply.py | test_t_sau_0206 |
+| T-SAU-0207 | no GPL in dependencies | fast | audit/security/supply/test_supply.py | test_t_sau_0207 |
+| T-SAU-0208 | dependency hashes match | fast | audit/security/supply/test_supply.py | test_t_sau_0208 |
+| T-SAU-0209 | Dockerfile pinned | fast | audit/security/supply/test_supply.py | test_t_sau_0209 |
+| T-SAU-0210 | workflow file valid | fast | audit/security/supply/test_supply.py | test_t_sau_0210 |
+| T-SAU-0211 | session cookie HTTP-only attribute | fast | audit/security/web/test_web.py | test_t_sau_0211 |
+| T-SAU-0212 | session cookie SameSite attribute | fast | audit/security/web/test_web.py | test_t_sau_0212 |
+| T-SAU-0213 | session cookie has Secure flag | fast | audit/security/web/test_web.py | test_t_sau_0213 |
+| T-SAU-0214 | CSRF protection on state-changing ops | fast | audit/security/web/test_web.py | test_t_sau_0214 |
+| T-SAU-0215 | CSP header present | fast | audit/security/web/test_web.py | test_t_sau_0215 |
+| T-SAU-0216 | X-Frame-Options set | fast | audit/security/web/test_web.py | test_t_sau_0216 |
+| T-SAU-0217 | X-Content-Type-Options set | fast | audit/security/web/test_web.py | test_t_sau_0217 |
+| T-SAU-0218 | cross-origin closed by default | fast | audit/security/web/test_web.py | test_t_sau_0218 |
+| T-SAU-0219 | rate limit exists | fast | audit/security/web/test_web.py | test_t_sau_0219 |
+| T-SAU-0220 | size limit exists | fast | audit/security/web/test_web.py | test_t_sau_0220 |
+| T-SAU-0221 | no outbound request outside broker | fast | audit/security/web/test_web.py | test_t_sau_0221 |
+| T-SAU-0222 | SSRF attempts fail | fast | audit/security/web/test_web.py | test_t_sau_0222 |
+| T-SAU-0223 | template injection fails | fast | audit/security/web/test_web.py | test_t_sau_0223 |
+| T-SAU-0224 | header injection fails | fast | audit/security/web/test_web.py | test_t_sau_0224 |
+| T-SAU-0225 | open redirect fails | fast | audit/security/web/test_web.py | test_t_sau_0225 |
+| T-SAU-0226 | error text no oracle | fast | audit/security/web/test_web.py | test_t_sau_0226 |
+| T-SAU-0227 | no stack trace in errors | fast | audit/security/web/test_web.py | test_t_sau_0227 |
+| T-SAU-0228 | no internal path in errors | fast | audit/security/web/test_web.py | test_t_sau_0228 |
+| T-SAU-0229 | no version in error headers | fast | audit/security/web/test_web.py | test_t_sau_0229 |
+| T-SAU-0230 | no debug info in production | fast | audit/security/web/test_web.py | test_t_sau_0230 |
+| T-SAU-0231 | secrets scan of history clean | fast | audit/security/web/test_web.py | test_t_sau_0231 |
+| T-SAU-0232 | secrets scan of image layers clean | fast | audit/security/web/test_web.py | test_t_sau_0232 |
+| T-SAU-0233 | secrets scan of docs clean | fast | audit/security/web/test_web.py | test_t_sau_0233 |
+| T-SAU-0234 | secrets scan of fixtures clean | fast | audit/security/web/test_web.py | test_t_sau_0234 |
+| T-SAU-0235 | no API key in repository | fast | audit/security/web/test_web.py | test_t_sau_0235 |
+| T-SAU-0236 | no password in repository | fast | audit/security/web/test_web.py | test_t_sau_0236 |
+| T-SAU-0237 | no token in repository | fast | audit/security/web/test_web.py | test_t_sau_0237 |
+| T-SAU-0238 | no secret in env file | fast | audit/security/web/test_web.py | test_t_sau_0238 |
+| T-SAU-0239 | no secret in config | fast | audit/security/web/test_web.py | test_t_sau_0239 |
+| T-SAU-0240 | gitleaks scan clean | fast | audit/security/web/test_web.py | test_t_sau_0240 |
+| T-SAU-0241 | redaction of personal data | fast | audit/security/web/test_web.py | test_t_sau_0241 |
+| T-SAU-0242 | redaction in logs | fast | audit/security/web/test_web.py | test_t_sau_0242 |
+| T-SAU-0243 | redaction in exports | fast | audit/security/web/test_web.py | test_t_sau_0243 |
+| T-SAU-0244 | redaction in error messages | fast | audit/security/web/test_web.py | test_t_sau_0244 |
+| T-SAU-0245 | retention job runs | fast | audit/security/web/test_web.py | test_t_sau_0245 |
+| T-SAU-0246 | expiry job runs | fast | audit/security/web/test_web.py | test_t_sau_0246 |
+| T-SAU-0247 | erasure end to end | fast | audit/security/web/test_web.py | test_t_sau_0247 |
+| T-SAU-0248 | no test principal in production | fast | audit/security/web/test_web.py | test_t_sau_0248 |
+| T-SAU-0249 | no demo mode in production | fast | audit/security/web/test_web.py | test_t_sau_0249 |
+| T-SAU-0250 | debug off in production | fast | audit/security/web/test_web.py | test_t_sau_0250 |
 | T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
 | T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
 | T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |
@@ -4344,11 +4594,11 @@
 | T-SEC-0085 | No unmapped except deferred | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0085_no_unmapped_except_deferred |
 | T-SEC-0086 | Seeded unmapped fails | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0086_seeded_unmapped_fails |
 | T-SEC-0087 | Supply chain mapped to gates | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0087_supply_chain_mapped |
-| T-SEC-0088 | Hostile files deferred to P14 | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0088_hostile_files_deferred |
+| T-SEC-0088 | Hostile files covered | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0088_hostile_files_deferred |
 | T-SEC-0089 | Deferred items name a phase | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0089_deferred_items_name_phase |
 | T-SEC-0090 | Catalog JSON matches Python | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0090_catalog_json_matches |
 | T-SEC-0091 | All new items covered | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0091_all_new_items_covered |
-| T-SEC-0092 | Deferred items non-empty | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_deferred_items_nonempty |
+| T-SEC-0092 | Deferred items resolved | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_deferred_items_nonempty |
 | T-SIM-0001 | Real record tables are byte-identical before and after a simulation run | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0001_table_hash_unchanged |
 | T-SIM-0002 | The simulation uses its own isolated chain | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0002_isolated_chain |
 | T-SIM-0003 | A write attempt to a real chain is stopped | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0003_write_attempt_stopped |

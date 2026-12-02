@@ -489,6 +489,10 @@ def main() -> int:
             from tools.gate.gates.soak import main as soak_main
 
             return soak_main()
+        if command == "audit":
+            from tools.gate.gates.audit import main as audit_main
+
+            return audit_main()
 
         catalogue = load_catalogue(_resolve_catalogue())
         current_phase = read_current_phase(state_path)
