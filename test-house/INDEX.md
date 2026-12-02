@@ -4367,6 +4367,141 @@
 | T-VAL-0014 | Repeated workflows commit to identical judgments | fast | pairs/test_valuation_classification.py | test_T_VAL_0014_repeated_workflows_commit_to_identical_judgments |
 | T-VAL-0015 | Two judgments meet the deterministic budget | fast | pairs/test_valuation_classification.py | test_T_VAL_0015_two_judgments_meet_the_deterministic_budget |
 | T-VAL-0016 | Cli evaluates the synthetic shipment | fast | pairs/test_valuation_classification.py | test_T_VAL_0016_cli_evaluates_the_synthetic_shipment |
+| T-VIW-0001 | OpenAPI contract includes read-model operations | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0001_openapi_has_readmodel_operations |
+| T-VIW-0002 | Board listing is paginated | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0002_board_listing_paginated |
+| T-VIW-0003 | Board unauthenticated 401 | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0003_board_unauthenticated_401 |
+| T-VIW-0004 | Timeline returns records | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0004_timeline_returns_records |
+| T-VIW-0005 | Evidence returns structured view | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0005_evidence_returns_structured |
+| T-VIW-0006 | Gate queue returns ordered queue | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0006_gate_queue_returns_ordered |
+| T-VIW-0007 | Workload returns report | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0007_workload_returns_report |
+| T-VIW-0008 | Memory returns entries | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0008_memory_returns_entries |
+| T-VIW-0009 | Simulations returns list | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0009_simulations_returns_list |
+| T-VIW-0010 | Autonomy returns state | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0010_autonomy_returns_state |
+| T-VIW-0011 | Capability registry has 40 entries | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0011_capability_registry_40 |
+| T-VIW-0012 | Foreign and missing indistinguishable | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0012_foreign_missing_indistinguishable |
+| T-VIW-0013 | Board page size enforced | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0013_board_page_size_enforced |
+| T-VIW-0014 | Board matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0014_board_recomputes_from_ledger |
+| T-VIW-0015 | Timeline matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0015_timeline_recomputes_from_ledger |
+| T-VIW-0016 | Evidence matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0016_evidence_recomputes_from_ledger |
+| T-VIW-0017 | Gate queue recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0017_gate_queue_recomputes |
+| T-VIW-0018 | Workload recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0018_workload_recomputes |
+| T-VIW-0019 | Memory recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0019_memory_recomputes |
+| T-VIW-0020 | Simulations recompute | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0020_simulations_recompute |
+| T-VIW-0021 | Autonomy recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0021_autonomy_recomputes |
+| T-VIW-0022 | Capability registry recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0022_capability_registry_recomputes |
+| T-VIW-0023 | OpenAPI additions only | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0023_openapi_additions_only |
+| T-VIW-0024 | Read model in leakage surface | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0024_leakage_surface_includes_readmodel |
+| T-VIW-0025 | Views import only api | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0025_views_import_only_api |
+| T-VIW-0026 | CSRF token present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0026_csrf_token_present |
+| T-VIW-0027 | Template injection escaped | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0027_template_injection_escaped |
+| T-VIW-0028 | No external resources | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0028_no_external_resources |
+| T-VIW-0029 | Error page shows code | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0029_error_page_shows_code |
+| T-VIW-0030 | SYNTHETIC banner present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0030_synthetic_banner_present |
+| T-VIW-0031 | RTL renders without overlap | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0031_rtl_renders |
+| T-VIW-0032 | CSP per-response nonce | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0032_csp_nonce |
+| T-VIW-0033 | Security headers present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0033_security_headers |
+| T-VIW-0034 | Advisory footer present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0034_advisory_footer |
+| T-VIW-0035 | Empty state shows EMPTY | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0035_empty_state_code |
+| T-VIW-0036 | Loading state shows LOADING | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0036_loading_state_code |
+| T-VIW-0037 | Blocked state shows BLOCKED | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0037_blocked_state_code |
+| T-VIW-0038 | Role display names beside ids | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0038_role_display_names |
+| T-VIW-0039 | Text catalogue complete | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0039_text_catalogue_complete |
+| T-VIW-0040 | CSP default-src none | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0040_csp_default_none |
+| T-VIW-0041 | All pages reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0041_all_pages_reachable |
+| T-VIW-0042 | Capability page reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0042_capability_page_reachable |
+| T-VIW-0043 | Case page reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0043_case_page_reachable |
+| T-VIW-0044 | 404 shows error state | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0044_all_404_shows_error_state |
+| T-VIW-0045 | Navigation has all items | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0045_nav_has_all_items |
+| T-VIW-0046 | Data origin stamp rendered | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0046_data_origin_stamp |
+| T-VIW-0047 | Label stamp rendered | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0047_label_stamp |
+| T-VIW-0048 | Confirmation shows proposal hash | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0048_confirmation_shows_proposal_hash |
+| T-VIW-0049 | SYNTHETIC banner text | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0049_synthetic_banner_text |
+| T-VIW-0050 | Advisory footer text | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0050_advisory_footer_text |
+| T-VIW-0051 | API client prefix | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0051_api_client_prefix |
+| T-VIW-0052 | Role display shows name beside id | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0052_role_display |
+| T-VIW-0053 | CSP no inline without nonce | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0053_csp_no_inline_without_nonce |
+| T-VIW-0054 | Security headers complete | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0054_security_headers_complete |
+| T-VIW-0055 | Layout has DOCTYPE | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0055_layout_has_doctype |
+| T-VIW-0056 | Layout has main landmark | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0056_layout_has_main_role |
+| T-VIW-0057 | Navigation has navigation role | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0057_nav_has_navigation_role |
+| T-VIW-0058 | Footer has contentinfo role | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0058_footer_has_contentinfo_role |
+| T-VIW-0059 | State codes unique | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0059_all_state_codes_unique |
+| T-VIW-0060 | Escape handles quotes | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0060_escape_handles_quotes |
+| T-VIW-0061 | Board renders | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0061_board_renders |
+| T-VIW-0062 | Board has table | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0062_board_has_table |
+| T-VIW-0063 | Board shows status | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0063_board_shows_status |
+| T-VIW-0064 | Board shows decision | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0064_board_shows_decision |
+| T-VIW-0065 | Board shows risk | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0065_board_shows_risk |
+| T-VIW-0066 | Quarantined not ALLOW | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0066_quarantined_not_allow |
+| T-VIW-0067 | As-of instant visible | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0067_as_of_visible |
+| T-VIW-0068 | Non-reviewer no reviewer indicators | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0068_non_reviewer_no_reviewer_indicators |
+| T-VIW-0069 | Board has filter | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0069_board_has_filter |
+| T-VIW-0070 | Board sort stable | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0070_board_sort_stable |
+| T-VIW-0071 | Board has pagination | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0071_board_has_pagination |
+| T-VIW-0072 | Board no cross-tenant | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0072_board_no_cross_tenant |
+| T-VIW-0073 | Board shows holds | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0073_board_shows_holds |
+| T-VIW-0074 | Board shows escalations | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0074_board_shows_escalations |
+| T-VIW-0075 | Board shows quarantine flag | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0075_board_shows_quarantine_flag |
+| T-VIW-0076 | Board shows open gate items | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0076_board_shows_open_gate_items |
+| T-VIW-0077 | Board has advisory footer | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0077_board_advisory_footer |
+| T-VIW-0078 | Board deterministic | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0078_board_deterministic |
+| T-VIW-0079 | Board shows deadlines | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0079_board_has_deadline_column |
+| T-VIW-0080 | Board risk severity | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0080_board_risk_indicator_severity |
+| T-VIW-0081 | Board SYNTHETIC banner | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0081_board_synthetic_banner |
+| T-VIW-0082 | Board no external resources | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0082_board_no_external_resources |
+| T-VIW-0083 | Board has nav | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0083_board_has_nav |
+| T-VIW-0084 | Board CSP header | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0084_board_csp_header |
+| T-VIW-0085 | Case page renders | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0085_case_page_renders |
+| T-VIW-0086 | Timeline present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0086_timeline_present |
+| T-VIW-0087 | Evidence viewer present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0087_evidence_viewer_present |
+| T-VIW-0088 | Decision explanation present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0088_decision_explanation_present |
+| T-VIW-0089 | Timeline has stages | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0089_timeline_has_stages |
+| T-VIW-0090 | Proof link present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0090_proof_link_present |
+| T-VIW-0091 | Narrative labelled | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0091_narrative_labelled |
+| T-VIW-0092 | Instruction text as text | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0092_instruction_text_as_text |
+| T-VIW-0093 | Case page advisory footer | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0093_case_page_advisory_footer |
+| T-VIW-0094 | Case page deterministic | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0094_case_page_deterministic |
+| T-VIW-0095 | Case id escaped | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0095_case_id_escaped |
+| T-VIW-0096 | Timeline has sequence | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0096_timeline_has_sequence |
+| T-VIW-0097 | Evidence shows facts | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0097_evidence_has_facts |
+| T-VIW-0098 | Evidence shows rule results | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0098_evidence_has_rule_results |
+| T-VIW-0099 | Timeline has ARIA label | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0099_timeline_aria_label |
+| T-VIW-0100 | Evidence has ARIA label | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0100_evidence_aria_label |
+| T-VIW-0101 | Case page has h1 | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0101_case_page_has_h1 |
+| T-VIW-0102 | Case page SYNTHETIC banner | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0102_case_page_synthetic_banner |
+| T-VIW-0103 | Case page CSP | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0103_case_page_csp |
+| T-VIW-0104 | Case page no external | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0104_case_page_no_external |
+| T-VIW-0105 | Case page has nav | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0105_case_page_nav |
+| T-VIW-0106 | Case page security headers | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0106_case_page_security_headers |
+| T-VIW-0107 | Timeline shows actor | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0107_timeline_actor_shown |
+| T-VIW-0108 | Timeline hash prefix | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0108_timeline_hash_prefix |
+| T-VIW-0109 | Decision reason codes | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0109_decision_reason_codes |
+| T-VIW-0110 | Evidence shows documents | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0110_evidence_documents |
+| T-VIW-0111 | Case page additional assertions | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0111_to_0120_combined |
+| T-VIW-0121 | Gate page renders | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0121_gate_page_renders |
+| T-VIW-0122 | Queue order shown | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0122_gate_queue_order_shown |
+| T-VIW-0123 | No bulk approval | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0123_gate_no_bulk_approval |
+| T-VIW-0124 | Gate confirmation hash | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0124_gate_confirmation_shows_hash |
+| T-VIW-0125 | Override requires justification | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0125_gate_override_requires_justification |
+| T-VIW-0126 | Operator no approval controls | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0126_gate_operator_no_approval |
+| T-VIW-0127 | Gate advisory footer | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0127_gate_advisory_footer |
+| T-VIW-0128 | Gate queue ARIA label | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0128_gate_aria_label |
+| T-VIW-0129 | Gate deterministic | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0129_gate_deterministic |
+| T-VIW-0130 | Gate SYNTHETIC banner | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0130_gate_synthetic_banner |
+| T-VIW-0131 | Gate additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0131_to_0145_combined |
+| T-VIW-0202 | All 40 capabilities reachable | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0202_all_40_capabilities_reachable |
+| T-VIW-0219 | Inventory equals registry | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0219_inventory_equals_registry |
+| T-VIW-0261 | Queue order ignores arrival | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0261_queue_order_ignores_arrival |
+| T-VIW-0262 | Grouping no approval change | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0262_grouping_no_approval_change |
+| T-VIW-0263 | Workload page renders | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0263_workload_page_renders |
+| T-VIW-0264 | Workload has report | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0264_workload_has_report |
+| T-VIW-0265 | Workload has targets | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0265_workload_has_targets |
+| T-VIW-0266 | Workload Red-Team statement | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0266_workload_redteam_statement |
+| T-VIW-0267 | Workload k-threshold | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0267_workload_k_threshold |
+| T-VIW-0268 | Missing target shows 'no target set' | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0268_workload_missing_target |
+| T-VIW-0269 | Exceeded target alert | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0269_workload_exceeded_alert |
+| T-VIW-0270 | Seed load no effect | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0270_workload_seed_no_effect |
+| T-VIW-0271 | Workload additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0271_to_0280_combined |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
