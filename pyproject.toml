@@ -92,7 +92,7 @@ module = ["kernel.canonical.*", "kernel.hashing.*", "kernel.types.*", "kernel.po
 disallow_any_explicit = false
 
 [[tool.mypy.overrides]]
-module = ["adapters.*", "api.*", "cli.*", "adapters.telemetry.*", "deploy.*"]
+module = ["adapters.*", "api.*", "cli.*", "adapters.telemetry.*", "deploy.*", "views.*"]
 disallow_any_explicit = false
 
 [[tool.mypy.overrides]]
@@ -107,6 +107,12 @@ name = "Kernel isolation"
 type = "forbidden"
 source_modules = ["kernel"]
 forbidden_modules = ["capabilities", "agents", "adapters", "views", "api"]
+
+[[tool.importlinter.contracts]]
+name = "Views API isolation"
+type = "forbidden"
+source_modules = ["views"]
+forbidden_modules = ["kernel", "capabilities", "agents", "adapters", "tools", "data", "schemas", "policies", "packs", "broker", "cli", "deploy", "evals"]
 
 [tool.pytest.ini_options]
 markers = [
