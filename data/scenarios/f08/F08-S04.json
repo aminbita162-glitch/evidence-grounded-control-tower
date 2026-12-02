@@ -1,0 +1,18 @@
+{
+  "basis": "5.F08 T11 F08-S04",
+  "id": "F08-S04",
+  "inputs": {
+    "decision_ref": "DEC-0004",
+    "pack_versions": {
+      "pack1": "v1",
+      "pack2": "v2"
+    }
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "F08.FINDING.PACK_VERSION_FLIP"
+  ],
+  "source_id": "SRC-SYNTHETIC-F08",
+  "test_id": "T-F08-0004"
+}
