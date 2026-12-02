@@ -14,12 +14,12 @@ import random
 
 import pytest
 
-from kernel.lib.conformal import calibrate
+from kernel.lib.conformal import CalibrationArtifact, calibrate
 
 _SEEDS = list(range(5))
 
 
-def _calibrate(seed: int, n: int = 1000) -> object:
+def _calibrate(seed: int, n: int = 1000) -> CalibrationArtifact:
     """Run a calibration with n trials using a seeded RNG."""
     rng = random.Random(seed)  # noqa: S311  # nosec B311
     scores = [min(abs(rng.gauss(0.5, 0.2)), 1.0) for _ in range(n)]
@@ -71,7 +71,7 @@ def test_T_SYS_0091_calibration_produces_artifact() -> None:
 def test_T_SYS_0092_coverage_label_synthetic() -> None:
     """Calibration artifact has SYNTHETIC label."""
     artifact = _calibrate(42)
-    assert artifact.coverage_label == "SYNTHETIC"  # type: ignore[attr-defined]
+    assert artifact.coverage_label == "SYNTHETIC"
 
 
 # --------------------------------------------------------------------------- #
@@ -93,7 +93,7 @@ def test_T_SYS_0093_calibration_deterministic() -> None:
     """Calibration is deterministic for same seed."""
     a1 = _calibrate(42)
     a2 = _calibrate(42)
-    assert a1.artifact_id == a2.artifact_id  # type: ignore[attr-defined]
+    assert a1.artifact_id == a2.artifact_id
 
 
 # --------------------------------------------------------------------------- #
@@ -115,7 +115,7 @@ def test_T_SYS_0094_different_seeds_different_ids() -> None:
     """Different seeds produce different artifact ids."""
     a1 = _calibrate(42)
     a2 = _calibrate(99)
-    assert a1.artifact_id != a2.artifact_id  # type: ignore[attr-defined]
+    assert a1.artifact_id != a2.artifact_id
 
 
 # --------------------------------------------------------------------------- #
@@ -136,7 +136,7 @@ def test_T_SYS_0094_different_seeds_different_ids() -> None:
 def test_T_SYS_0095_artifact_has_alpha() -> None:
     """Calibration artifact has alpha."""
     artifact = _calibrate(42)
-    assert artifact.alpha == 0.1  # type: ignore[attr-defined]
+    assert artifact.alpha == 0.1
 
 
 # --------------------------------------------------------------------------- #
@@ -157,7 +157,7 @@ def test_T_SYS_0095_artifact_has_alpha() -> None:
 def test_T_SYS_0096_artifact_has_source_id() -> None:
     """Calibration artifact has source_id."""
     artifact = _calibrate(42)
-    assert artifact.source_id == "SIM-CONFORMAL-001"  # type: ignore[attr-defined]
+    assert artifact.source_id == "SIM-CONFORMAL-001"
 
 
 # --------------------------------------------------------------------------- #
@@ -178,7 +178,7 @@ def test_T_SYS_0096_artifact_has_source_id() -> None:
 def test_T_SYS_0097_artifact_has_version() -> None:
     """Calibration artifact has version."""
     artifact = _calibrate(42)
-    assert artifact.version == "v-test-42"  # type: ignore[attr-defined]
+    assert artifact.version == "v-test-42"
 
 
 # --------------------------------------------------------------------------- #
@@ -199,7 +199,7 @@ def test_T_SYS_0097_artifact_has_version() -> None:
 def test_T_SYS_0098_artifact_has_thresholds() -> None:
     """Calibration artifact has thresholds."""
     artifact = _calibrate(42)
-    assert len(artifact.thresholds) > 0  # type: ignore[attr-defined]
+    assert len(artifact.thresholds) > 0
 
 
 # --------------------------------------------------------------------------- #
@@ -263,8 +263,8 @@ def test_T_SYS_0100_calibration_5_seeds() -> None:
 def test_T_SYS_0101_artifact_id_is_string() -> None:
     """Calibration artifact id is a string."""
     artifact = _calibrate(42)
-    assert isinstance(artifact.artifact_id, str)  # type: ignore[attr-defined]
-    assert len(artifact.artifact_id) > 0  # type: ignore[attr-defined]
+    assert isinstance(artifact.artifact_id, str)
+    assert len(artifact.artifact_id) > 0
 
 
 # --------------------------------------------------------------------------- #
@@ -285,7 +285,7 @@ def test_T_SYS_0101_artifact_id_is_string() -> None:
 def test_T_SYS_0102_artifact_has_digest() -> None:
     """Calibration artifact has digest."""
     artifact = _calibrate(42)
-    assert len(artifact.digest) > 0  # type: ignore[attr-defined]
+    assert len(artifact.digest) > 0
 
 
 # --------------------------------------------------------------------------- #
@@ -307,7 +307,7 @@ def test_T_SYS_0103_same_seed_same_digest() -> None:
     """Same seed same digest."""
     a1 = _calibrate(42)
     a2 = _calibrate(42)
-    assert a1.digest == a2.digest  # type: ignore[attr-defined]
+    assert a1.digest == a2.digest
 
 
 # --------------------------------------------------------------------------- #
@@ -328,7 +328,7 @@ def test_T_SYS_0103_same_seed_same_digest() -> None:
 def test_T_SYS_0104_artifact_validation_class() -> None:
     """Calibration artifact validation_class."""
     artifact = _calibrate(42)
-    assert len(artifact.validation_class) > 0  # type: ignore[attr-defined]
+    assert len(artifact.validation_class) > 0
 
 
 # --------------------------------------------------------------------------- #
@@ -378,7 +378,7 @@ def test_T_SYS_0106_thresholds_are_floats() -> None:
     """Calibration thresholds are floats."""
     artifact = _calibrate(42)
     for ct in artifact.thresholds:
-        thresh = ct.threshold  # type: ignore[attr-defined]
+        thresh = ct.threshold
         assert isinstance(thresh, float)
 
 
@@ -401,7 +401,8 @@ def test_T_SYS_0107_thresholds_in_range() -> None:
     """Calibration thresholds in zero to one."""
     artifact = _calibrate(42)
     for ct in artifact.thresholds:
-        thresh = ct.threshold  # type: ignore[attr-defined]
+        thresh = ct.threshold
+        assert thresh is not None
         assert 0.0 <= thresh <= 1.0
 
 
@@ -478,4 +479,5 @@ def test_T_SYS_0110_seeded_drop_detected() -> None:
     )
     # The threshold should be a valid float in [0, 1]
     for ct in artifact.thresholds:
+        assert ct.threshold is not None
         assert 0.0 <= ct.threshold <= 1.0

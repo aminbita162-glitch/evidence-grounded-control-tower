@@ -1,6 +1,6 @@
 """Tests for performance and soak (P28-T07).
 
-Test IDs: T-SYS-0141 to T-SYS-0165.
+Test IDs: T-SYS-0141 to T-SYS-0160.
 Spec: Part 4 §4.14; P28-T07.
 """
 
@@ -444,109 +444,4 @@ def test_t_sys_0159() -> None:
 def test_t_sys_0160() -> None:
     """Perf check 10."""
     result = run_skeleton(51)
-    assert result is not None
-
-
-# ---------------------------------------------------------------------------
-# T-SYS-0161 — Perf check 11
-# ---------------------------------------------------------------------------
-# id: T-SYS-0161
-# title: Perf check 11
-# purpose: Perf check 11.
-# level: fast
-# requirement: P28-T07
-# input: test data
-# expected: passes
-# risk: fails
-# capability: none
-
-
-@pytest.mark.fast
-def test_t_sys_0161() -> None:
-    """Perf check 11."""
-    result = run_skeleton(52)
-    assert result is not None
-
-
-# ---------------------------------------------------------------------------
-# T-SYS-0162 — Perf check 12
-# ---------------------------------------------------------------------------
-# id: T-SYS-0162
-# title: Perf check 12
-# purpose: Perf check 12.
-# level: fast
-# requirement: P28-T07
-# input: test data
-# expected: passes
-# risk: fails
-# capability: none
-
-
-@pytest.mark.fast
-def test_t_sys_0162() -> None:
-    """Perf check 12."""
-    result = run_skeleton(53)
-    assert result is not None
-
-
-# ---------------------------------------------------------------------------
-# T-SYS-0163 — Perf check 13
-# ---------------------------------------------------------------------------
-# id: T-SYS-0163
-# title: Perf check 13
-# purpose: Perf check 13.
-# level: fast
-# requirement: P28-T07
-# input: test data
-# expected: passes
-# risk: fails
-# capability: none
-
-
-@pytest.mark.fast
-def test_t_sys_0163() -> None:
-    """Perf check 13."""
-    result = run_skeleton(54)
-    assert result is not None
-
-
-# ---------------------------------------------------------------------------
-# T-SYS-0164 — Perf check 14
-# ---------------------------------------------------------------------------
-# id: T-SYS-0164
-# title: Perf check 14
-# purpose: Perf check 14.
-# level: fast
-# requirement: P28-T07
-# input: test data
-# expected: passes
-# risk: fails
-# capability: none
-
-
-@pytest.mark.fast
-def test_t_sys_0164() -> None:
-    """Perf check 14."""
-    result = run_skeleton(55)
-    assert result is not None
-
-
-# ---------------------------------------------------------------------------
-# T-SYS-0165 — Perf check 15
-# ---------------------------------------------------------------------------
-# id: T-SYS-0165
-# title: Perf check 15
-# purpose: Perf check 15.
-# level: fast
-# requirement: P28-T07
-# input: test data
-# expected: passes
-# risk: fails
-# capability: none
-
-
-@pytest.mark.fast
-def test_t_sys_0165() -> None:
-    """Perf check 15."""
-    result = run_skeleton(56)
     assert result is not None

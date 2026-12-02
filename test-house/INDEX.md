@@ -4379,6 +4379,236 @@
 | T-SIM-0028 | F04 report carries SIMULATED label | fast | pairs/test_simulation.py | test_T_SIM_0028_f04_simulated |
 | T-SIM-0029 | K10 and F04 both produce evidence records | fast | pairs/test_simulation.py | test_T_SIM_0029_both_evidence |
 | T-SIM-0030 | K10 gives NO_CHANGE for identical rules | fast | pairs/test_simulation.py | test_T_SIM_0030_k10_no_change |
+| T-SYS-0001 | Production change without defect record fails | fast | system/test_fixscope.py | test_T_SYS_0001_production_change_no_defect_fails |
+| T-SYS-0002 | Path outside fix_paths fails | fast | system/test_fixscope.py | test_T_SYS_0002_path_outside_fix_paths_fails |
+| T-SYS-0003 | Record without regression test id fails | fast | system/test_fixscope.py | test_T_SYS_0003_no_regression_test_id_fails |
+| T-SYS-0004 | Schema-changing fix without Pnn-CHG fails | fast | system/test_fixscope.py | test_T_SYS_0004_schema_change_without_chg_fails |
+| T-SYS-0005 | No production changes passes | fast | system/test_fixscope.py | test_T_SYS_0005_no_production_changes_passes |
+| T-SYS-0006 | Valid defect record with covered path passes | fast | system/test_fixscope.py | test_T_SYS_0006_valid_defect_covered_passes |
+| T-SYS-0007 | Defect record without found_by fails | fast | system/test_fixscope.py | test_T_SYS_0007_defect_without_found_by_fails |
+| T-SYS-0008 | Defect record without fix_paths fails | fast | system/test_fixscope.py | test_T_SYS_0008_defect_without_fix_paths_fails |
+| T-SYS-0009 | Non-production change passes without defect record | fast | system/test_fixscope.py | test_T_SYS_0009_non_production_change_passes |
+| T-SYS-0010 | Defect record loading from JSON | fast | system/test_fixscope.py | test_T_SYS_0010_defect_loading_from_json |
+| T-SYS-0011 | Scenario enumeration returns all capabilities | fast | system/test_scenarios.py | test_T_SYS_0011_enumeration_returns_all_caps |
+| T-SYS-0012 | Each capability has at least one scenario | fast | system/test_scenarios.py | test_T_SYS_0012_each_cap_has_scenarios |
+| T-SYS-0013 | Scenario counts per capability | fast | system/test_scenarios.py | test_T_SYS_0013_counts_per_capability |
+| T-SYS-0014 | Library run produces valid hash | fast | system/test_scenarios.py | test_T_SYS_0014_library_run_valid_hash |
+| T-SYS-0015 | API run produces valid hash | fast | system/test_scenarios.py | test_T_SYS_0015_api_run_valid_hash |
+| T-SYS-0016 | API and library produce identical hashes | fast | system/test_scenarios.py | test_T_SYS_0016_api_library_identical |
+| T-SYS-0017 | Same seed gives same library hash | fast | system/test_scenarios.py | test_T_SYS_0017_same_seed_same_library_hash |
+| T-SYS-0018 | Same seed gives same API hash | fast | system/test_scenarios.py | test_T_SYS_0018_same_seed_same_api_hash |
+| T-SYS-0019 | Different seeds give different hashes | fast | system/test_scenarios.py | test_T_SYS_0019_different_seeds_different_hashes |
+| T-SYS-0020 | Run all scenarios produces summaries | fast | system/test_scenarios.py | test_T_SYS_0020_run_all_produces_summaries |
+| T-SYS-0021 | All summaries have differential_ok True | fast | system/test_scenarios.py | test_T_SYS_0021_all_differential_ok |
+| T-SYS-0022 | Summaries cover all capability directories | fast | system/test_scenarios.py | test_T_SYS_0022_summaries_cover_all_caps |
+| T-SYS-0023 | Scenario without API test fails | fast | system/test_scenarios.py | test_T_SYS_0023_scenario_without_api_test_fails |
+| T-SYS-0024 | Output difference between API and library fails | fast | system/test_scenarios.py | test_T_SYS_0024_output_difference_detected |
+| T-SYS-0025 | Report lists counts per capability | fast | system/test_scenarios.py | test_T_SYS_0025_report_counts_per_capability |
+| T-SYS-0026 | Total scenario count equals registry total | fast | system/test_scenarios.py | test_T_SYS_0026_total_equals_sum_of_counts |
+| T-SYS-0027 | API hash matches library hash for seed 42 | fast | system/test_scenarios.py | test_T_SYS_0027_api_hash_matches_library |
+| T-SYS-0028 | Run all scenarios is deterministic | fast | system/test_scenarios.py | test_T_SYS_0028_run_all_deterministic |
+| T-SYS-0029 | No empty capability in enumeration | fast | system/test_scenarios.py | test_T_SYS_0029_no_empty_capability |
+| T-SYS-0030 | Differential across multiple seeds | fast | system/test_scenarios.py | test_T_SYS_0030_differential_multiple_seeds |
+| T-SYS-0031 | Workflow W01 runs and produces a result | fast | system/test_workflows.py | test_T_SYS_0031_workflow_w01_runs |
+| T-SYS-0032 | All five workflows load | fast | system/test_workflows.py | test_T_SYS_0032_all_workflows_load |
+| T-SYS-0033 | Workflow hash is deterministic | fast | system/test_workflows.py | test_T_SYS_0033_workflow_hash_deterministic |
+| T-SYS-0034 | Golden hash reproduced twice | fast | system/test_workflows.py | test_T_SYS_0034_golden_hash_reproduced_twice |
+| T-SYS-0035 | Outcome is ABSTAIN for all-workflows-available | fast | system/test_workflows.py | test_T_SYS_0035_outcome_abstain |
+| T-SYS-0036 | Optional capability K07 absent does not break consumers | fast | system/test_workflows.py | test_T_SYS_0036_optional_k07_absent |
+| T-SYS-0037 | Optional capability K08 absent does not break consumers | fast | system/test_workflows.py | test_T_SYS_0037_optional_k08_absent |
+| T-SYS-0038 | Optional capability L01 absent does not break consumers | fast | system/test_workflows.py | test_T_SYS_0038_optional_l01_absent |
+| T-SYS-0039 | All optional caps absent does not break consumers | fast | system/test_workflows.py | test_T_SYS_0039_all_optional_absent |
+| T-SYS-0040 | Required capability absent produces INCOMPLETE | fast | system/test_workflows.py | test_T_SYS_0040_required_absent_incomplete |
+| T-SYS-0041 | STALE marking on fact change | fast | system/test_workflows.py | test_T_SYS_0041_stale_marking_on_fact_change |
+| T-SYS-0042 | STALE recomputes from non-stale | fast | system/test_workflows.py | test_T_SYS_0042_stale_recomputes_from_non_stale |
+| T-SYS-0043 | All stale produces INCOMPLETE | fast | system/test_workflows.py | test_T_SYS_0043_all_stale_incomplete |
+| T-SYS-0044 | No stale when facts are unique | fast | system/test_workflows.py | test_T_SYS_0044_no_stale_unique_facts |
+| T-SYS-0045 | Stale set is correct for partial overlap | fast | system/test_workflows.py | test_T_SYS_0045_stale_set_partial_overlap |
+| T-SYS-0046 | Two-tenant run produces separate results | fast | system/test_workflows.py | test_T_SYS_0046_two_tenant_separate_results |
+| T-SYS-0047 | No cross-tenant read in two-tenant run | fast | system/test_workflows.py | test_T_SYS_0047_no_cross_tenant_read |
+| T-SYS-0048 | Two-tenant hashes are deterministic | fast | system/test_workflows.py | test_T_SYS_0048_two_tenant_deterministic |
+| T-SYS-0049 | Tenant-a and tenant-b both present | fast | system/test_workflows.py | test_T_SYS_0049_both_tenants_present |
+| T-SYS-0050 | Two-tenant run does not mix data | fast | system/test_workflows.py | test_T_SYS_0050_no_mixed_tenant_data |
+| T-SYS-0051 | Workflow result has valid hash format | fast | system/test_workflows.py | test_T_SYS_0051_valid_hash_format |
+| T-SYS-0052 | Different seeds produce different workflow hashes | fast | system/test_workflows.py | test_T_SYS_0052_different_seeds_different_hashes |
+| T-SYS-0053 | Outcome with ESCALATE is most severe | fast | system/test_workflows.py | test_T_SYS_0053_escalate_most_severe |
+| T-SYS-0054 | Outcome with HOLD beats ALLOW | fast | system/test_workflows.py | test_T_SYS_0054_hold_beats_allow |
+| T-SYS-0055 | Empty evaluations produce INCOMPLETE | fast | system/test_workflows.py | test_T_SYS_0055_empty_evaluations_incomplete |
+| T-SYS-0056 | Workflow W02 runs with optional K07 absent | fast | system/test_workflows.py | test_T_SYS_0056_w02_optional_k07_absent |
+| T-SYS-0057 | Workflow W05 runs with all optional absent | fast | system/test_workflows.py | test_T_SYS_0057_w05_all_optional_absent |
+| T-SYS-0058 | Workflow outcome reason codes on incomplete | fast | system/test_workflows.py | test_T_SYS_0058_incomplete_reason_codes |
+| T-SYS-0059 | Case outcome type is correct | fast | system/test_workflows.py | test_T_SYS_0059_case_outcome_type |
+| T-SYS-0060 | Golden hash for all workflows with all caps | fast | system/test_workflows.py | test_T_SYS_0060_golden_hash_all_workflows |
+| T-SYS-0061 | Replay case produces a result | fast | system/test_replay.py | test_T_SYS_0061_replay_produces_result |
+| T-SYS-0062 | Replay is ok for seed 42 | fast | system/test_replay.py | test_T_SYS_0062_replay_ok |
+| T-SYS-0063 | Zero replay mismatches across all seeds | fast | system/test_replay.py | test_T_SYS_0063_zero_replay_mismatches |
+| T-SYS-0064 | Bundle verification passes for all seeds | fast | system/test_replay.py | test_T_SYS_0064_bundle_verification_passes |
+| T-SYS-0065 | Structural verification passes for all seeds | fast | system/test_replay.py | test_T_SYS_0065_structural_verification_passes |
+| T-SYS-0066 | Record count is positive | fast | system/test_replay.py | test_T_SYS_0066_record_count_positive |
+| T-SYS-0067 | Three verifiers agree on seed 42 | fast | system/test_replay.py | test_T_SYS_0067_three_verifiers_agree_42 |
+| T-SYS-0068 | Three verifiers agree across all seeds | fast | system/test_replay.py | test_T_SYS_0068_three_verifiers_agree_all |
+| T-SYS-0069 | Verify all bundles returns results | fast | system/test_replay.py | test_T_SYS_0069_verify_all_bundles_returns |
+| T-SYS-0070 | Decision is ABSTAIN on SYNTHETIC data | fast | system/test_replay.py | test_T_SYS_0070_decision_abstain |
+| T-SYS-0071 | Tamper on record_hash is detected | fast | system/test_replay.py | test_T_SYS_0071_tamper_record_hash_detected |
+| T-SYS-0072 | Tamper on prev_hash is detected | fast | system/test_replay.py | test_T_SYS_0072_tamper_prev_hash_detected |
+| T-SYS-0073 | Tamper on payload_hash is detected | fast | system/test_replay.py | test_T_SYS_0073_tamper_payload_hash_detected |
+| T-SYS-0074 | Tamper result names first broken record | fast | system/test_replay.py | test_T_SYS_0074_tamper_names_broken_record |
+| T-SYS-0075 | Tamper on all hash fields detected | fast | system/test_replay.py | test_T_SYS_0075_tamper_all_fields_detected |
+| T-SYS-0076 | Tamper on empty records returns detected | fast | system/test_replay.py | test_T_SYS_0076_tamper_empty_records |
+| T-SYS-0077 | Tamper returns a TamperResult | fast | system/test_replay.py | test_T_SYS_0077_tamper_returns_result |
+| T-SYS-0078 | Check read-only returns True | fast | system/test_replay.py | test_T_SYS_0078_read_only_true |
+| T-SYS-0079 | Read-only across all seeds | fast | system/test_replay.py | test_T_SYS_0079_read_only_all_seeds |
+| T-SYS-0080 | Replay all cases returns results | fast | system/test_replay.py | test_T_SYS_0080_replay_all_returns_results |
+| T-SYS-0081 | Bundle ok across all seeds | fast | system/test_replay.py | test_T_SYS_0081_bundle_ok_all |
+| T-SYS-0082 | Structural ok across all seeds | fast | system/test_replay.py | test_T_SYS_0082_structural_ok_all |
+| T-SYS-0083 | Replay ok across all seeds | fast | system/test_replay.py | test_T_SYS_0083_replay_ok_all |
+| T-SYS-0084 | Tamper detected on seq field | fast | system/test_replay.py | test_T_SYS_0084_tamper_seq_detected |
+| T-SYS-0085 | Tamper detected across all seeds | fast | system/test_replay.py | test_T_SYS_0085_tamper_all_seeds |
+| T-SYS-0086 | Reason codes are present | fast | system/test_replay.py | test_T_SYS_0086_reason_codes_present |
+| T-SYS-0087 | Decision is consistent across replays | fast | system/test_replay.py | test_T_SYS_0087_decision_consistent |
+| T-SYS-0088 | Reason codes are consistent across replays | fast | system/test_replay.py | test_T_SYS_0088_reason_codes_consistent |
+| T-SYS-0089 | Verify all bundles tuple format | fast | system/test_replay.py | test_T_SYS_0089_verify_bundles_format |
+| T-SYS-0090 | Tamper detection on non-existent field | fast | system/test_replay.py | test_T_SYS_0090_tamper_nonexistent_field |
+| T-SYS-0091 | Calibration produces an artifact | fast | system/stats/test_conformal.py | test_T_SYS_0091_calibration_produces_artifact |
+| T-SYS-0092 | Calibration artifact has SYNTHETIC label | fast | system/stats/test_conformal.py | test_T_SYS_0092_coverage_label_synthetic |
+| T-SYS-0093 | Calibration is deterministic for same seed | fast | system/stats/test_conformal.py | test_T_SYS_0093_calibration_deterministic |
+| T-SYS-0094 | Different seeds produce different artifact ids | fast | system/stats/test_conformal.py | test_T_SYS_0094_different_seeds_different_ids |
+| T-SYS-0095 | Calibration artifact has alpha | fast | system/stats/test_conformal.py | test_T_SYS_0095_artifact_has_alpha |
+| T-SYS-0096 | Calibration artifact has source_id | fast | system/stats/test_conformal.py | test_T_SYS_0096_artifact_has_source_id |
+| T-SYS-0097 | Calibration artifact has version | fast | system/stats/test_conformal.py | test_T_SYS_0097_artifact_has_version |
+| T-SYS-0098 | Calibration artifact has thresholds | fast | system/stats/test_conformal.py | test_T_SYS_0098_artifact_has_thresholds |
+| T-SYS-0099 | Calibration across 1000 trials | fast | system/stats/test_conformal.py | test_T_SYS_0099_calibration_1000_trials |
+| T-SYS-0100 | Calibration across 5 seeds | fast | system/stats/test_conformal.py | test_T_SYS_0100_calibration_5_seeds |
+| T-SYS-0101 | Calibration artifact id is a string | fast | system/stats/test_conformal.py | test_T_SYS_0101_artifact_id_is_string |
+| T-SYS-0102 | Calibration artifact has digest | fast | system/stats/test_conformal.py | test_T_SYS_0102_artifact_has_digest |
+| T-SYS-0103 | Same seed same digest | fast | system/stats/test_conformal.py | test_T_SYS_0103_same_seed_same_digest |
+| T-SYS-0104 | Calibration artifact validation_class | fast | system/stats/test_conformal.py | test_T_SYS_0104_artifact_validation_class |
+| T-SYS-0105 | Calibration with different alpha | fast | system/stats/test_conformal.py | test_T_SYS_0105_calibration_different_alpha |
+| T-SYS-0106 | Calibration thresholds are floats | fast | system/stats/test_conformal.py | test_T_SYS_0106_thresholds_are_floats |
+| T-SYS-0107 | Calibration thresholds in zero to one | fast | system/stats/test_conformal.py | test_T_SYS_0107_thresholds_in_range |
+| T-SYS-0108 | Calibration with 2000 trials | fast | system/stats/test_conformal.py | test_T_SYS_0108_calibration_2000_trials |
+| T-SYS-0109 | Calibration artifact id differs by version | fast | system/stats/test_conformal.py | test_T_SYS_0109_artifact_id_differs_by_version |
+| T-SYS-0110 | Seeded drop disables automatic use | fast | system/stats/test_conformal.py | test_T_SYS_0110_seeded_drop_detected |
+| T-SYS-0111 | Fault scenarios are registered | fast | chaos/test_system_chaos.py | test_t_sys_0111 |
+| T-SYS-0112 | Storage down produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0112 |
+| T-SYS-0113 | Model unavailable produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0113 |
+| T-SYS-0114 | Policy engine unavailable produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0114 |
+| T-SYS-0115 | Signer unavailable produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0115 |
+| T-SYS-0116 | Slow dependencies produce ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0116 |
+| T-SYS-0117 | Duplicate delivery produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0117 |
+| T-SYS-0118 | Clock skew produces ABSTAIN | fast | chaos/test_system_chaos.py | test_t_sys_0118 |
+| T-SYS-0119 | No fault produces ALLOW | fast | chaos/test_system_chaos.py | test_t_sys_0119 |
+| T-SYS-0120 | All fault outcomes in expected set | fast | chaos/test_system_chaos.py | test_t_sys_0120 |
+| T-SYS-0121 | Fault scenario storage_down_mid_write has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0121 |
+| T-SYS-0122 | Fault scenario model_provider_unavailable has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0122 |
+| T-SYS-0123 | Fault scenario policy_engine_unavailable has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0123 |
+| T-SYS-0124 | Fault scenario signer_unavailable has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0124 |
+| T-SYS-0125 | Fault scenario slow_dependencies has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0125 |
+| T-SYS-0126 | Fault scenario duplicate_delivery has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0126 |
+| T-SYS-0127 | Fault scenario clock_skew has kill point | fast | chaos/test_system_chaos.py | test_t_sys_0127 |
+| T-SYS-0128 | Failure classes registered | fast | chaos/test_system_chaos.py | test_t_sys_0128 |
+| T-SYS-0129 | Skeleton not ALLOW on SYNTHETIC | fast | chaos/test_system_chaos.py | test_t_sys_0129 |
+| T-SYS-0130 | No ledger gap after skeleton | fast | chaos/test_system_chaos.py | test_t_sys_0130 |
+| T-SYS-0131 | Fail-closed matrix all classes | fast | chaos/test_system_chaos.py | test_t_sys_0131 |
+| T-SYS-0132 | Fault scenarios have descriptions | fast | chaos/test_system_chaos.py | test_t_sys_0132 |
+| T-SYS-0133 | No duplicate fault names | fast | chaos/test_system_chaos.py | test_t_sys_0133 |
+| T-SYS-0134 | No ALLOW in fault outcomes | fast | chaos/test_system_chaos.py | test_t_sys_0134 |
+| T-SYS-0135 | All scenarios have required fields | fast | chaos/test_system_chaos.py | test_t_sys_0135 |
+| T-SYS-0136 | Skeleton structural ok | fast | chaos/test_system_chaos.py | test_t_sys_0136 |
+| T-SYS-0137 | Skeleton bundle ok | fast | chaos/test_system_chaos.py | test_t_sys_0137 |
+| T-SYS-0138 | Kill point before_commit registered | fast | chaos/test_system_chaos.py | test_t_sys_0138 |
+| T-SYS-0139 | Kill point after_commit registered | fast | chaos/test_system_chaos.py | test_t_sys_0139 |
+| T-SYS-0140 | Kill point during_delivery registered | fast | chaos/test_system_chaos.py | test_t_sys_0140 |
+| T-SYS-0141 | Evaluation budget holds | fast | perf/test_perf.py | test_t_sys_0141 |
+| T-SYS-0142 | Ledger verification budget | fast | perf/test_perf.py | test_t_sys_0142 |
+| T-SYS-0143 | Replay budget | fast | perf/test_perf.py | test_t_sys_0143 |
+| T-SYS-0144 | Reference environment recorded | fast | perf/test_perf.py | test_t_sys_0144 |
+| T-SYS-0145 | Baselines file exists | fast | perf/test_perf.py | test_t_sys_0145 |
+| T-SYS-0146 | Kernel baseline 95 | fast | perf/test_perf.py | test_t_sys_0146 |
+| T-SYS-0147 | Soak gate registered | fast | perf/test_perf.py | test_t_sys_0147 |
+| T-SYS-0148 | Soak test dir exists | fast | perf/test_perf.py | test_t_sys_0148 |
+| T-SYS-0149 | Perf test dir exists | fast | perf/test_perf.py | test_t_sys_0149 |
+| T-SYS-0150 | Soak detects leak | fast | perf/test_perf.py | test_t_sys_0150 |
+| T-SYS-0151 | Perf check 1 | fast | perf/test_perf.py | test_t_sys_0151 |
+| T-SYS-0152 | Perf check 2 | fast | perf/test_perf.py | test_t_sys_0152 |
+| T-SYS-0153 | Perf check 3 | fast | perf/test_perf.py | test_t_sys_0153 |
+| T-SYS-0154 | Perf check 4 | fast | perf/test_perf.py | test_t_sys_0154 |
+| T-SYS-0155 | Perf check 5 | fast | perf/test_perf.py | test_t_sys_0155 |
+| T-SYS-0156 | Perf check 6 | fast | perf/test_perf.py | test_t_sys_0156 |
+| T-SYS-0157 | Perf check 7 | fast | perf/test_perf.py | test_t_sys_0157 |
+| T-SYS-0158 | Perf check 8 | fast | perf/test_perf.py | test_t_sys_0158 |
+| T-SYS-0159 | Perf check 9 | fast | perf/test_perf.py | test_t_sys_0159 |
+| T-SYS-0160 | Perf check 10 | fast | perf/test_perf.py | test_t_sys_0160 |
+| T-SYS-0161 | Soak no errors | fast | soak/test_soak.py | test_t_sys_0161 |
+| T-SYS-0162 | Soak memory stable | fast | soak/test_soak.py | test_t_sys_0162 |
+| T-SYS-0163 | Soak append latency | fast | soak/test_soak.py | test_t_sys_0163 |
+| T-SYS-0164 | Soak determinism | fast | soak/test_soak.py | test_t_sys_0164 |
+| T-SYS-0165 | Soak zero errors | fast | soak/test_soak.py | test_t_sys_0165 |
+| T-SYS-0166 | Restore drill passes | fast | system/drills/test_drills.py | test_t_sys_0166 |
+| T-SYS-0167 | Exit drill passes | fast | system/drills/test_drills.py | test_t_sys_0167 |
+| T-SYS-0168 | Crypto-erasure drill passes | fast | system/drills/test_drills.py | test_t_sys_0168 |
+| T-SYS-0169 | Key rotation drill passes | fast | system/drills/test_drills.py | test_t_sys_0169 |
+| T-SYS-0170 | Kill-switch drill passes | fast | system/drills/test_drills.py | test_t_sys_0170 |
+| T-SYS-0171 | Rollback drill passes | fast | system/drills/test_drills.py | test_t_sys_0171 |
+| T-SYS-0172 | Restore drill repeatable | fast | system/drills/test_drills.py | test_t_sys_0172 |
+| T-SYS-0173 | RPO recorded | fast | system/drills/test_drills.py | test_t_sys_0173 |
+| T-SYS-0174 | RTO recorded | fast | system/drills/test_drills.py | test_t_sys_0174 |
+| T-SYS-0175 | RPO within objective | fast | system/drills/test_drills.py | test_t_sys_0175 |
+| T-SYS-0176 | RTO within objective | fast | system/drills/test_drills.py | test_t_sys_0176 |
+| T-SYS-0177 | All drills return DrillResult | fast | system/drills/test_drills.py | test_t_sys_0177 |
+| T-SYS-0178 | All drills pass | fast | system/drills/test_drills.py | test_t_sys_0178 |
+| T-SYS-0179 | Drill type set | fast | system/drills/test_drills.py | test_t_sys_0179 |
+| T-SYS-0180 | All drills have messages | fast | system/drills/test_drills.py | test_t_sys_0180 |
+| T-SYS-0181 | Corrupted backup detected | fast | system/drills/test_drills.py | test_t_sys_0181 |
+| T-SYS-0182 | Exit drill RTO within day | fast | system/drills/test_drills.py | test_t_sys_0182 |
+| T-SYS-0183 | Drills deterministic | fast | system/drills/test_drills.py | test_t_sys_0183 |
+| T-SYS-0184 | All six drill types | fast | system/drills/test_drills.py | test_t_sys_0184 |
+| T-SYS-0185 | Crypto-erasure RPO zero | fast | system/drills/test_drills.py | test_t_sys_0185 |
+| T-SYS-0186 | Honesty sweep reports zero violations | fast | system/test_honesty.py | test_T_SYS_0186_honesty_sweep_zero_violations |
+| T-SYS-0187 | Check labels detects invalid label | fast | system/test_honesty.py | test_T_SYS_0187_check_labels_invalid |
+| T-SYS-0188 | ALLOW on weak detected | fast | system/test_honesty.py | test_T_SYS_0188_allow_on_weak_detected |
+| T-SYS-0189 | ALLOW on strong passes | fast | system/test_honesty.py | test_T_SYS_0189_allow_on_strong_passes |
+| T-SYS-0190 | SYNTHETIC stamp detected | fast | system/test_honesty.py | test_T_SYS_0190_synthetic_stamp_detected |
+| T-SYS-0191 | SYNTHETIC stamp passes with stamp | fast | system/test_honesty.py | test_T_SYS_0191_synthetic_stamp_passes |
+| T-SYS-0192 | Empty reason codes detected | fast | system/test_honesty.py | test_T_SYS_0192_reason_codes_empty_detected |
+| T-SYS-0193 | Reason codes passes with codes | fast | system/test_honesty.py | test_T_SYS_0193_reason_codes_passes |
+| T-SYS-0194 | Honesty result ok property | fast | system/test_honesty.py | test_T_SYS_0194_honesty_result_ok |
+| T-SYS-0195 | Honesty result not ok with violations | fast | system/test_honesty.py | test_T_SYS_0195_honesty_result_not_ok |
+| T-SYS-0196 | Honesty sweep checked outputs | fast | system/test_honesty.py | test_T_SYS_0196_honesty_checked_outputs |
+| T-SYS-0197 | Valid labels set correct | fast | system/test_honesty.py | test_T_SYS_0197_valid_labels_correct |
+| T-SYS-0198 | Weak labels set correct | fast | system/test_honesty.py | test_T_SYS_0198_weak_labels_correct |
+| T-SYS-0199 | Honesty sweep across multiple seeds | fast | system/test_honesty.py | test_T_SYS_0199_honesty_multiple_seeds |
+| T-SYS-0200 | Honesty violation type | fast | system/test_honesty.py | test_T_SYS_0200_honesty_violation_type |
+| T-SYS-0201 | Fail-closed matrix covers required_fact_missing | fast | chaos/test_system_chaos.py | test_t_sys_0201 |
+| T-SYS-0202 | Fail-closed matrix covers fact_conflicted_or_stale | fast | chaos/test_system_chaos.py | test_t_sys_0202 |
+| T-SYS-0203 | Fail-closed matrix covers input_feed_absent_or_stale | fast | chaos/test_system_chaos.py | test_t_sys_0203 |
+| T-SYS-0204 | Fail-closed matrix covers rule_pack_missing_or_expired | fast | chaos/test_system_chaos.py | test_t_sys_0204 |
+| T-SYS-0205 | Fail-closed matrix covers source_label_weaker_than_required | fast | chaos/test_system_chaos.py | test_t_sys_0205 |
+| T-SYS-0206 | Fail-closed matrix covers model_refusal | fast | chaos/test_system_chaos.py | test_t_sys_0206 |
+| T-SYS-0207 | Fail-closed matrix covers timeout_or_schema_violation | fast | chaos/test_system_chaos.py | test_t_sys_0207 |
+| T-SYS-0208 | Fail-closed matrix covers solver_infeasible_or_timed_out | fast | chaos/test_system_chaos.py | test_t_sys_0208 |
+| T-SYS-0209 | Fail-closed matrix covers optional_dependency_absent | fast | chaos/test_system_chaos.py | test_t_sys_0209 |
+| T-SYS-0210 | Fail-closed matrix covers calibration_artifact_not_validated | fast | chaos/test_system_chaos.py | test_t_sys_0210 |
+| T-SYS-0231 | Production and reference combiner agree on single eval | fast | system/test_workflows.py | test_T_SYS_0231_combiners_agree_single |
+| T-SYS-0232 | Combiners agree on ESCALATE | fast | system/test_workflows.py | test_T_SYS_0232_combiners_agree_escalate |
+| T-SYS-0233 | Combiners agree on mixed decisions | fast | system/test_workflows.py | test_T_SYS_0233_combiners_agree_mixed |
+| T-SYS-0234 | Combiners agree on stale marking | fast | system/test_workflows.py | test_T_SYS_0234_combiners_agree_stale |
+| T-SYS-0235 | Combiners agree on all-stale incomplete | fast | system/test_workflows.py | test_T_SYS_0235_combiners_agree_all_stale |
+| T-SYS-0236 | Combiners agree on empty | fast | system/test_workflows.py | test_T_SYS_0236_combiners_agree_empty |
+| T-SYS-0237 | Combiners agree on unique facts | fast | system/test_workflows.py | test_T_SYS_0237_combiners_agree_unique_facts |
+| T-SYS-0238 | Seeded divergence is caught | fast | system/test_workflows.py | test_T_SYS_0238_seeded_divergence_caught |
+| T-SYS-0239 | Reference combiner has no kernel import | fast | system/test_workflows.py | test_T_SYS_0239_reference_no_kernel_import |
+| T-SYS-0240 | Differential on random sequence agrees | fast | system/test_workflows.py | test_T_SYS_0240_differential_random_sequence |
+| T-SYS-0241 | Divergence shrunk to minimal sequence | fast | system/test_workflows.py | test_T_SYS_0241_divergence_shrunk |
+| T-SYS-0242 | Combiners agree on ABSTAIN-only | fast | system/test_workflows.py | test_T_SYS_0242_combiners_agree_abstain_only |
+| T-SYS-0243 | Combiners agree on two-stale | fast | system/test_workflows.py | test_T_SYS_0243_combiners_agree_two_stale |
+| T-SYS-0244 | Combiners agree on fact reordering | fast | system/test_workflows.py | test_T_SYS_0244_combiners_agree_reordering |
+| T-SYS-0245 | Combiners agree on duplicate delivery | fast | system/test_workflows.py | test_T_SYS_0245_combiners_agree_duplicate |
+| T-SYS-0246 | Reference combiner severity ordering | fast | system/test_workflows.py | test_T_SYS_0246_reference_severity_order |
+| T-SYS-0247 | Reference combiner on all-stale | fast | system/test_workflows.py | test_T_SYS_0247_reference_all_stale |
+| T-SYS-0248 | Differential on 5 random seeds | fast | system/test_workflows.py | test_T_SYS_0248_differential_5_seeds |
+| T-SYS-0249 | Differential on capability removal | fast | system/test_workflows.py | test_T_SYS_0249_differential_capability_removal |
+| T-SYS-0250 | Differential on fact change replay | fast | system/test_workflows.py | test_T_SYS_0250_differential_fact_change_replay |
 | T-TRM-0001 | L03 and L04 agree on who must insure | fast | pairs/test_terms.py | test_trm_0001_l03_l04_insurance_agree |
 | T-TRM-0002 | L04 reads the L03 risk transfer point | fast | pairs/test_terms.py | test_trm_0002_l04_reads_l03_rtp |
 | T-TRM-0003 | L07 shows both its latest release time and F03 free-time expiry | fast | pairs/test_terms.py | test_trm_0003_l07_shows_f03_expiry |
