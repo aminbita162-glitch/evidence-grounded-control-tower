@@ -1,0 +1,27 @@
+{
+  "basis": "5.K21 T11 K21-S03",
+  "id": "K21-S03",
+  "inputs": {
+    "facts": [
+      {
+        "key": "arrival_date",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "2026-11-01"
+      },
+      {
+        "key": "shipped_on_board_date",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "2026-11-05"
+      }
+    ],
+    "outcome": "ESCALATE",
+    "reason_codes": [
+      "K21.REVIEW.HIGH_INDICATOR"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0003"
+}

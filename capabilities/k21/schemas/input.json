@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "calibration": {
+      "type": "object"
+    },
+    "evaluation_time": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array"
+    },
+    "history": {
+      "type": "array"
+    },
+    "indicator_pack": {
+      "type": "object"
+    },
+    "jurisdiction_list": {
+      "type": "object"
+    },
+    "origin": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "facts",
+    "evaluation_time",
+    "origin"
+  ],
+  "title": "K21 input",
+  "type": "object"
+}

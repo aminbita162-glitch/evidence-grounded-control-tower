@@ -1,0 +1,13 @@
+{
+  "calibration_artifacts": [
+    "threshold"
+  ],
+  "capability_id": "K21",
+  "depends": [
+    "F01",
+    "K05"
+  ],
+  "statistical": true,
+  "title": "TBML Red-Flags",
+  "version": "1.0.0"
+}

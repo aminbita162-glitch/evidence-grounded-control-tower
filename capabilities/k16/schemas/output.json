@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "monitoring": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "outputs"
+  ],
+  "title": "K16 output",
+  "type": "object"
+}

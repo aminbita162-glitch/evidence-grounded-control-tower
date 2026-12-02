@@ -1,0 +1,19 @@
+{
+  "basis": "5.K16 T11 K16-S13",
+  "id": "K16-S13",
+  "inputs": {
+    "outputs": [
+      {
+        "alpha": 0.1,
+        "capability": "F02"
+      }
+    ]
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K16.REPORT.PROVIDED"
+  ],
+  "source_id": "SRC-SYNTHETIC-K16",
+  "test_id": "T-K16-0013"
+}

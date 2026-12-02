@@ -1,0 +1,57 @@
+[
+  {
+    "case": "data/scenarios/f08/F08-S01.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0001"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S02.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0002"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S03.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0003"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S04.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0004"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S05.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0005"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S06.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0006"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S07.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0007"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S08.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0008"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S09.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0009"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S10.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0010"
+  },
+  {
+    "case": "data/scenarios/f08/F08-S11.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-F08-0011"
+  }
+]

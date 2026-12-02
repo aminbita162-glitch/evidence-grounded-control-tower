@@ -1,0 +1,18 @@
+{
+  "basis": "5.F08 T11 F08-S06",
+  "id": "F08-S06",
+  "inputs": {
+    "cross_outputs": {
+      "F03": "stopped",
+      "F07": "later"
+    },
+    "decision_ref": "DEC-0006"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "F08.FINDING.CROSS_CAPABILITY_CONFLICT"
+  ],
+  "source_id": "SRC-SYNTHETIC-F08",
+  "test_id": "T-F08-0006"
+}

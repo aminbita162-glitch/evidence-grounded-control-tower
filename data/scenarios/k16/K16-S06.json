@@ -1,0 +1,14 @@
+{
+  "basis": "5.K16 T11 K16-S06",
+  "id": "K16-S06",
+  "inputs": {
+    "outputs": []
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ABSTAINED",
+  "reason_codes": [
+    "K16.ABSTAIN.NO_PROBABILISTIC_OUTPUT"
+  ],
+  "source_id": "SRC-SYNTHETIC-K16",
+  "test_id": "T-K16-0006"
+}

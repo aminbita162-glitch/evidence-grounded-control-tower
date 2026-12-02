@@ -1,0 +1,20 @@
+{
+  "basis": "5.F08 T11 F08-S05",
+  "id": "F08-S05",
+  "inputs": {
+    "decision_ref": "DEC-0005",
+    "facts": [
+      {
+        "key": "fact1",
+        "perturbation_flip": true
+      }
+    ]
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "F08.FINDING.PERTURBATION_UNSTABLE"
+  ],
+  "source_id": "SRC-SYNTHETIC-F08",
+  "test_id": "T-F08-0005"
+}

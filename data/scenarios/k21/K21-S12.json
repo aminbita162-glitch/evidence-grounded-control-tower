@@ -1,0 +1,23 @@
+{
+  "basis": "5.K21 T11 K21-S12",
+  "id": "K21-S12",
+  "inputs": {
+    "facts": [
+      {
+        "key": "seller_country",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "US"
+      }
+    ],
+    "list_age_days": 20,
+    "list_limit_days": 7,
+    "outcome": "ABSTAIN",
+    "reason_codes": [
+      "K21.ABSTAIN.LIST_STALE"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0012"
+}

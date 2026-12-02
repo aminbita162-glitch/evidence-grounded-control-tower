@@ -1,0 +1,20 @@
+{
+  "basis": "5.F08 T11 F08-S03",
+  "id": "F08-S03",
+  "inputs": {
+    "decision_ref": "DEC-0003",
+    "facts": [
+      {
+        "at_window_edge": true,
+        "key": "fact1"
+      }
+    ]
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ESCALATE",
+  "reason_codes": [
+    "F08.FINDING.WINDOW_FLIP"
+  ],
+  "source_id": "SRC-SYNTHETIC-F08",
+  "test_id": "T-F08-0003"
+}

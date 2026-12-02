@@ -1,0 +1,23 @@
+{
+  "basis": "5.K16 T11 K16-S03",
+  "id": "K16-S03",
+  "inputs": {
+    "monitoring": {
+      "k": 10,
+      "n": 12
+    },
+    "outputs": [
+      {
+        "alpha": 0.1,
+        "capability": "F02"
+      }
+    ]
+  },
+  "label": "SYNTHETIC",
+  "outcome": "PROVIDED",
+  "reason_codes": [
+    "K16.REPORT.PARTIAL"
+  ],
+  "source_id": "SRC-SYNTHETIC-K16",
+  "test_id": "T-K16-0003"
+}

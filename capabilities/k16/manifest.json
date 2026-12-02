@@ -1,0 +1,13 @@
+{
+  "calibration_artifacts": [
+    "wilson"
+  ],
+  "capability_id": "K16",
+  "depends": [
+    "F02",
+    "K05"
+  ],
+  "statistical": true,
+  "title": "Calibrated Confidence Report",
+  "version": "1.0.0"
+}

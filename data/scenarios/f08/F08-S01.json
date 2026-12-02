@@ -1,0 +1,14 @@
+{
+  "basis": "5.F08 T11 F08-S01",
+  "id": "F08-S01",
+  "inputs": {
+    "decision_ref": "DEC-0001"
+  },
+  "label": "SYNTHETIC",
+  "outcome": "ALLOW",
+  "reason_codes": [
+    "F08.OK.NO_FINDINGS"
+  ],
+  "source_id": "SRC-SYNTHETIC-F08",
+  "test_id": "T-F08-0001"
+}

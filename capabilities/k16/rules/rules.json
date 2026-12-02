@@ -1,0 +1,20 @@
+[
+  {
+    "code": "K16.REPORT.PROVIDED"
+  },
+  {
+    "code": "K16.REPORT.PARTIAL"
+  },
+  {
+    "code": "K16.NEEDS_REVIEW.COVERAGE_DRIFT"
+  },
+  {
+    "code": "K16.ABSTAIN.NO_PROBABILISTIC_OUTPUT"
+  },
+  {
+    "code": "K16.ABSTAIN.CALIBRATION_MISSING"
+  },
+  {
+    "code": "K16.ABSTAIN.UPSTREAM"
+  }
+]

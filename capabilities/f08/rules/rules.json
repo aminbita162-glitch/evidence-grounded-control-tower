@@ -1,0 +1,32 @@
+[
+  {
+    "code": "F08.OK.NO_FINDINGS"
+  },
+  {
+    "code": "F08.FINDING.EVIDENCE_WEAK"
+  },
+  {
+    "code": "F08.FINDING.LABEL_OVERSTATED"
+  },
+  {
+    "code": "F08.FINDING.WINDOW_FLIP"
+  },
+  {
+    "code": "F08.FINDING.PACK_VERSION_FLIP"
+  },
+  {
+    "code": "F08.FINDING.PERTURBATION_UNSTABLE"
+  },
+  {
+    "code": "F08.FINDING.CROSS_CAPABILITY_CONFLICT"
+  },
+  {
+    "code": "F08.OBS.SENSITIVE"
+  },
+  {
+    "code": "F08.ABSTAIN.NOTHING_TO_REVIEW"
+  },
+  {
+    "code": "F08.REFUSED.SENSITIVE_DETAIL"
+  }
+]
