@@ -154,3 +154,9 @@ name = "Cold chain, cash and cost ledger"
 class = "M"
 capabilities = ["L05", "L06", "L10"]
 depends_on = ["P24"]
+
+[phase.P26]
+name = "Red flags, confidence and red team"
+class = "M"
+capabilities = ["K21", "K16", "F08"]
+depends_on = ["P25"]
