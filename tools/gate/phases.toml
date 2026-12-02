@@ -160,3 +160,9 @@ name = "Red flags, confidence and red team"
 class = "M"
 capabilities = ["K21", "K16", "F08"]
 depends_on = ["P25"]
+
+[phase.P27]
+name = "Views and demonstration"
+class = "L"
+capabilities = []
+depends_on = ["P26"]

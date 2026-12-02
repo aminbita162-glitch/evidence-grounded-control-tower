@@ -92,6 +92,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P24 | Trade terms, insurance, stock and quotations | ✓ December 2026 |
 | P25 | Cold chain, cash and cost ledger | ✓ December 2026 |
 | P26 | Red flags, confidence and red team | ✓ December 2026 |
+| P27 | Views and demonstration | ☐ |
 
 ## 9 Quality gates
 
