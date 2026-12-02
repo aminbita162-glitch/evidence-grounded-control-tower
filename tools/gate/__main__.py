@@ -481,6 +481,14 @@ def main() -> int:
             from tools.gate.gates.a11y import main as a11y_main
 
             return a11y_main()
+        if command == "fixscope":
+            from tools.gate.gates.fixscope import main as fixscope_main
+
+            return fixscope_main()
+        if command == "soak":
+            from tools.gate.gates.soak import main as soak_main
+
+            return soak_main()
 
         catalogue = load_catalogue(_resolve_catalogue())
         current_phase = read_current_phase(state_path)
