@@ -95,6 +95,128 @@
 | T-API-0070 | search or aggregate endpoint mapped to test | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0070_search_aggregate_mapped |
 | T-API-0071 | gate run chaos exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0071_gate_run_chaos_exits_0 |
 | T-API-0072 | gate run contract exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0072_gate_run_contract_exits_0 |
+| T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
+| T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
+| T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |
+| T-ARC-0004 | I4 model-proposes-never-decides item enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0004_invariant_i4_model_proposes |
+| T-ARC-0005 | I5 fail-closed item enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0005_invariant_i5_fail_closed |
+| T-ARC-0006 | I6 through I14 are all enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0006_to_0014_invariants_enumerated |
+| T-ARC-0015 | All 14 invariants are enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0015_all_14_invariants_present |
+| T-ARC-0016 | All 30 architecture conformance items are enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0016_all_30_conformance_items |
+| T-ARC-0017 | check_items passes when every item has a passing check with neg.ctrl | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0017_check_items_all_pass |
+| T-ARC-0018 | check_items fails when an item has no check result | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0018_neg_item_without_check_fails |
+| T-ARC-0019 | check_items fails when a check passes on its negative control fixture | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0019_neg_bad_negative_control_fails |
+| T-ARC-0020 | generate_conformance_report produces identical output on repeated calls | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0020_conformance_report_reproducible |
+| T-ARC-0021 | Conformance results save and load correctly | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0021_conformance_results_round_trip |
+| T-ARC-0022 | check_items fails when a check result is passed=False | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0022_neg_failing_check_detected |
+| T-ARC-0023 | Conformance report embeds the tree hash | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0023_report_contains_tree_hash |
+| T-ARC-0024 | Import boundary check - views do not import kernel internals | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0024_views_do_not_import_kernel |
+| T-ARC-0025 | No float type for money values in kernel | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0025_no_float_for_money_in_kernel |
+| T-ARC-0026 | Float-money negative control fixture is detected | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0026_neg_float_money_fixture_detected |
+| T-ARC-0027 | Every capability directory contains a manifest file | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0027_capabilities_have_manifests |
+| T-ARC-0028 | A capability directory without a manifest is detected | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0028_neg_capability_without_manifest_detected |
+| T-ARC-0029 | I8 (label lattice) references labels gate | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0029_i8_label_lattice_references_labels_gate |
+| T-ARC-0030 | ALL_ITEMS is the union of INVARIANTS and CONFORMANCE_ITEMS | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0030_all_items_complete |
+| T-ARC-0031 | Shared module table is defined and covers all 6.10 modules | fast | audit/architecture/test_shared_modules.py | test_t_arc_0031_shared_module_table_complete |
+| T-ARC-0032 | No duplicate module names in the shared module table | fast | audit/architecture/test_shared_modules.py | test_t_arc_0032_no_duplicate_module_names |
+| T-ARC-0033 | kernel.money module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0033_kernel_money_exists |
+| T-ARC-0034 | tools.trace module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0034_trace_tool_exists |
+| T-ARC-0035 | kernel.crosscheck or equivalent exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0035_crosscheck_helper_exists |
+| T-ARC-0036 | kernel.solver shared module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0036_solver_harness_exists |
+| T-ARC-0037 | kernel.conformal shared module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0037_conformal_core_exists |
+| T-ARC-0038 | Capabilities do not define their own Money class | fast | audit/architecture/test_shared_modules.py | test_t_arc_0038_capabilities_no_private_money_impl |
+| T-ARC-0039 | A copied Money class in a capability file is detected | fast | audit/architecture/test_shared_modules.py | test_t_arc_0039_neg_copied_money_class_detected |
+| T-ARC-0040 | A consumer that does not import the canonical module but defines a local equivalent | fast | audit/architecture/test_shared_modules.py | test_t_arc_0040_neg_consumer_without_canonical_import |
+| T-ARC-0041 | Text normalization shared module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0041_text_normalization_exists |
+| T-ARC-0042 | kernel.persistence shared module exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0042_persistence_layer_exists |
+| T-ARC-0043 | Walking skeleton test harness exists | fast | audit/architecture/test_shared_modules.py | test_t_arc_0043_walking_skeleton_exists |
+| T-ARC-0044 | TraceMatrix not re-defined in capability or adapter files | fast | audit/architecture/test_shared_modules.py | test_t_arc_0044_no_private_trace_matrix |
+| T-ARC-0045 | kernel.money import_graph — money module is importable | fast | audit/architecture/test_shared_modules.py | test_t_arc_0045_money_module_importable |
+| T-ARC-0046 | tools.trace module is importable | fast | audit/architecture/test_shared_modules.py | test_t_arc_0046_trace_module_importable |
+| T-ARC-0047 | tools.audit.architecture is importable | fast | audit/architecture/test_shared_modules.py | test_t_arc_0047_architecture_audit_importable |
+| T-ARC-0048 | tools.claims is importable | fast | audit/architecture/test_shared_modules.py | test_t_arc_0048_claims_module_importable |
+| T-ARC-0049 | Shared module audit covers every module listed in §6.10 | fast | audit/architecture/test_shared_modules.py | test_t_arc_0049_shared_module_table_covers_610 |
+| T-ARC-0050 | Negative control — a fixture capability with a re-implemented conformal function fails | fast | audit/architecture/test_shared_modules.py | test_t_arc_0050_neg_conformal_reimpl_fixture_detected |
+| T-ARC-0051 | contracts.lock exists in the repository root | fast | audit/architecture/test_contract_audit.py | test_t_arc_0051_contracts_lock_exists |
+| T-ARC-0052 | contracts.lock is parseable | fast | audit/architecture/test_contract_audit.py | test_t_arc_0052_contracts_lock_parseable |
+| T-ARC-0053 | contracts.lock lists kernel contracts | fast | audit/architecture/test_contract_audit.py | test_t_arc_0053_contracts_lock_has_kernel_entry |
+| T-ARC-0054 | Generated contract artifacts exist | fast | audit/architecture/test_contract_audit.py | test_t_arc_0054_generated_artifacts_present |
+| T-ARC-0055 | Generated files are in tracked source locations | fast | audit/architecture/test_contract_audit.py | test_t_arc_0055_generated_files_in_source_dirs |
+| T-ARC-0056 | Seeded hash drift in contracts.lock is detected | fast | audit/architecture/test_contract_audit.py | test_t_arc_0056_neg_hash_drift_detected |
+| T-ARC-0057 | OpenAPI contract file exists | fast | audit/architecture/test_contract_audit.py | test_t_arc_0057_openapi_contract_exists |
+| T-ARC-0058 | contracts.lock hash is stable on re-read | fast | audit/architecture/test_contract_audit.py | test_t_arc_0058_contracts_lock_hash_stable |
+| T-ARC-0059 | An undocumented route would be detectable | fast | audit/architecture/test_contract_audit.py | test_t_arc_0059_neg_undocumented_route_detected |
+| T-ARC-0060 | A hand-edited golden file is detectable | fast | audit/architecture/test_contract_audit.py | test_t_arc_0060_neg_hand_edited_golden_detected |
+| T-ARC-0061 | Generated files directory tree is non-empty when kernel contracts exist | fast | audit/architecture/test_contract_audit.py | test_t_arc_0061_generated_dirs_non_empty |
+| T-ARC-0062 | kernel contracts directory contains at least one contract schema | fast | audit/architecture/test_contract_audit.py | test_t_arc_0062_kernel_contracts_generated |
+| T-ARC-0063 | contracts.lock and generated files structure are consistent | fast | audit/architecture/test_contract_audit.py | test_t_arc_0063_contracts_lock_references_exist |
+| T-ARC-0064 | Negative control - contracts.lock entry with wrong hash is flagged | fast | audit/architecture/test_contract_audit.py | test_t_arc_0064_neg_contract_hash_mismatch_detected |
+| T-ARC-0065 | Architecture conformance table covers ARC-13 (contracts) | fast | audit/architecture/test_contract_audit.py | test_t_arc_0065_conformance_table_covers_contracts |
+| T-ARC-0066 | Architecture audit checklist ARC-01 to ARC-20 are covered in audit tool | fast | audit/architecture/test_contract_audit.py | test_t_arc_0066_all_arc_audit_concepts_covered |
+| T-ARC-0067 | contracts.lock does not contain an empty hash value | fast | audit/architecture/test_contract_audit.py | test_t_arc_0067_contracts_lock_no_empty_hashes |
+| T-ARC-0068 | Architecture conformance report structure is well-formed | fast | audit/architecture/test_contract_audit.py | test_t_arc_0068_conformance_report_well_formed |
+| T-ARC-0069 | test t arc 0069 neg check items returns string messages | fast | audit/architecture/test_contract_audit.py | test_t_arc_0069_neg_check_items_returns_string_messages |
+| T-ARC-0070 | test t arc 0070 conformance results empty list | fast | audit/architecture/test_contract_audit.py | test_t_arc_0070_conformance_results_empty_list |
+| T-ARC-0071 | test t arc 0071 load missing results file | fast | audit/architecture/test_contract_audit.py | test_t_arc_0071_load_missing_results_file |
+| T-ARC-0072 | test t arc 0072 contracts lock exists or not | fast | audit/architecture/test_contract_audit.py | test_t_arc_0072_contracts_lock_exists_or_not |
+| T-ARC-0073 | test t arc 0073 conformance report has summary | fast | audit/architecture/test_contract_audit.py | test_t_arc_0073_conformance_report_has_summary |
+| T-ARC-0074 | test t arc 0074 conformance items have checks | fast | audit/architecture/test_contract_audit.py | test_t_arc_0074_conformance_items_have_checks |
+| T-ARC-0075 | test t arc 0075 conformance items have descriptions | fast | audit/architecture/test_contract_audit.py | test_t_arc_0075_conformance_items_have_descriptions |
+| T-ARC-0076 | Requirements map covers PR-01 to PR-17 | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0076_requirements_map_complete |
+| T-ARC-0077 | Every requirement maps to at least one gate | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0077_requirements_all_have_gates |
+| T-ARC-0078 | A requirement without a passing check is detectable | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0078_neg_requirement_without_check_fails |
+| T-ARC-0079 | Capability registry file exists | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0079_capability_registry_exists |
+| T-ARC-0080 | Exactly 40 capabilities are defined | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0080_forty_capabilities_present |
+| T-ARC-0081 | Every capability has a schema or spec file | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0081_capabilities_have_schemas |
+| T-ARC-0082 | Traceability matrix tool build_matrix is callable | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0082_trace_matrix_callable |
+| T-ARC-0083 | Traceability chain produces a result without broken links | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0083_trace_matrix_builds |
+| T-ARC-0084 | STATE.json contains a capability status map | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0084_state_has_capability_status |
+| T-ARC-0085 | A capability card with a dead evidence link is detectable | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0085_neg_dead_evidence_link_detected |
+| T-ARC-0086 | requirements PR-01 to PR-17 all map to known gates | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0086_requirement_gates_in_catalogue |
+| T-ARC-0087 | Definition of Done items are defined in the trace tool | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0087_dod_items_in_trace |
+| T-ARC-0088 | Capability status map covers all 40 capabilities | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0088_capability_status_map_complete |
+| T-ARC-0089 | test t arc 0089 arc17 requirements in conformance | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0089_arc17_requirements_in_conformance |
+| T-ARC-0090 | test t arc 0090 check matrix callable | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0090_check_matrix_callable |
+| T-ARC-0091 | test t arc 0091 requirements map no inactive gates | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0091_requirements_map_no_inactive_gates |
+| T-ARC-0092 | test t arc 0092 pr11 maps to label gates | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0092_pr11_maps_to_label_gates |
+| T-ARC-0093 | test t arc 0093 pr04 maps to leakage | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0093_pr04_maps_to_leakage |
+| T-ARC-0094 | test t arc 0094 pr05 maps to replay | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0094_pr05_maps_to_replay |
+| T-ARC-0095 | test t arc 0095 capability dir naming | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0095_capability_dir_naming |
+| T-ARC-0096 | test t arc 0096 pr01 coverage check | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0096_pr01_coverage_check |
+| T-ARC-0097 | test t arc 0097 registry consistent with caps dir | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0097_registry_consistent_with_caps_dir |
+| T-ARC-0098 | test t arc 0098 dod includes tests pass | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0098_dod_includes_tests_pass |
+| T-ARC-0099 | test t arc 0099 trace shared exists | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0099_trace_shared_exists |
+| T-ARC-0100 | test t arc 0100 all 44 items in table | fast | audit/architecture/test_requirements_coverage.py | test_t_arc_0100_all_44_items_in_table |
+| T-ARC-0101 | Source Registry exists | fast | audit/architecture/test_label_provenance.py | test_t_arc_0101_source_registry_exists |
+| T-ARC-0102 | Label values are from the closed set | fast | audit/architecture/test_label_provenance.py | test_t_arc_0102_valid_labels_closed_set |
+| T-ARC-0103 | Label strength ordering is correct | fast | audit/architecture/test_label_provenance.py | test_t_arc_0103_label_lattice_ordering |
+| T-ARC-0104 | Pack manifests contain label fields | fast | audit/architecture/test_label_provenance.py | test_t_arc_0104_pack_manifests_have_labels |
+| T-ARC-0105 | An unlabelled datum in a manifest is detectable | fast | audit/architecture/test_label_provenance.py | test_t_arc_0105_neg_unlabelled_datum_detected |
+| T-ARC-0106 | An unregistered source reference in a manifest is detectable | fast | audit/architecture/test_label_provenance.py | test_t_arc_0106_neg_unregistered_source_detected |
+| T-ARC-0107 | A pack text field over the length limit without a mark fails | fast | audit/architecture/test_label_provenance.py | test_t_arc_0107_neg_unmarked_long_text_fails |
+| T-ARC-0108 | labels gate is active in the gate catalogue | fast | audit/architecture/test_label_provenance.py | test_t_arc_0108_labels_gate_active |
+| T-ARC-0109 | data gate is active in the gate catalogue | fast | audit/architecture/test_label_provenance.py | test_t_arc_0109_data_gate_active |
+| T-ARC-0110 | I8 (label lattice) prevents stale data from supporting ALLOW | fast | audit/architecture/test_label_provenance.py | test_t_arc_0110_i8_covers_stale_data |
+| T-ARC-0111 | Allowed fixed sentence A-08 is in the claims tool | fast | audit/architecture/test_label_provenance.py | test_t_arc_0111_a08_in_allowed_sentences |
+| T-ARC-0112 | test t arc 0112 neg datum without retrieval month | fast | audit/architecture/test_label_provenance.py | test_t_arc_0112_neg_datum_without_retrieval_month |
+| T-ARC-0113 | test t arc 0113 neg stale datum past max age | fast | audit/architecture/test_label_provenance.py | test_t_arc_0113_neg_stale_datum_past_max_age |
+| T-ARC-0114 | test t arc 0114 refreshed datum not stale | fast | audit/architecture/test_label_provenance.py | test_t_arc_0114_refreshed_datum_not_stale |
+| T-ARC-0115 | test t arc 0115 scan lexicon has absolute class | fast | audit/architecture/test_label_provenance.py | test_t_arc_0115_scan_lexicon_has_absolute_class |
+| T-ARC-0116 | test t arc 0116 forbidden phrases complete | fast | audit/architecture/test_label_provenance.py | test_t_arc_0116_forbidden_phrases_complete |
+| T-ARC-0117 | test t arc 0117 allowed sentences count | fast | audit/architecture/test_label_provenance.py | test_t_arc_0117_allowed_sentences_count |
+| T-ARC-0118 | test t arc 0118 a09 in allowed sentences | fast | audit/architecture/test_label_provenance.py | test_t_arc_0118_a09_in_allowed_sentences |
+| T-ARC-0119 | test t arc 0119 labels gate importable | fast | audit/architecture/test_label_provenance.py | test_t_arc_0119_labels_gate_importable |
+| T-ARC-0120 | test t arc 0120 data gate importable | fast | audit/architecture/test_label_provenance.py | test_t_arc_0120_data_gate_importable |
+| T-ARC-0121 | test t arc 0121 one month old not stale | fast | audit/architecture/test_label_provenance.py | test_t_arc_0121_one_month_old_not_stale |
+| T-ARC-0122 | test t arc 0122 neg thirteen months old stale | fast | audit/architecture/test_label_provenance.py | test_t_arc_0122_neg_thirteen_months_old_stale |
+| T-ARC-0123 | test t arc 0123 stale datum allow is defect | fast | audit/architecture/test_label_provenance.py | test_t_arc_0123_stale_datum_allow_is_defect |
+| T-ARC-0124 | test t arc 0124 official label requires verification | fast | audit/architecture/test_label_provenance.py | test_t_arc_0124_official_label_requires_verification |
+| T-ARC-0125 | test t arc 0125 derived label requires source chain | fast | audit/architecture/test_label_provenance.py | test_t_arc_0125_derived_label_requires_source_chain |
+| T-ARC-0126 | test t arc 0126 synthetic origin propagates | fast | audit/architecture/test_label_provenance.py | test_t_arc_0126_synthetic_origin_propagates |
+| T-ARC-0127 | test t arc 0127 simulated not on allow path | fast | audit/architecture/test_label_provenance.py | test_t_arc_0127_simulated_not_on_allow_path |
+| T-ARC-0128 | test t arc 0128 downgraded label appears in claims report | fast | audit/architecture/test_label_provenance.py | test_t_arc_0128_downgraded_label_appears_in_claims_report |
+| T-ARC-0129 | test t arc 0129 claims register round trip | fast | audit/architecture/test_label_provenance.py | test_t_arc_0129_claims_register_round_trip |
+| T-ARC-0130 | test t arc 0130 load register missing file | fast | audit/architecture/test_label_provenance.py | test_t_arc_0130_load_register_missing_file |
 | T-AUD-0001 | K03 finds Passport swapped between cases | fast | pairs/test_T_AUD_all.py | test_T_AUD_0001_passport_swap |
 | T-AUD-0002 | K03 finds missing Override justification | fast | pairs/test_T_AUD_all.py | test_T_AUD_0002_override_incomplete |
 | T-AUD-0003 | K03 gaps visible in K19 | fast | pairs/test_T_AUD_all.py | test_T_AUD_0003_gaps_visible |
@@ -191,6 +313,74 @@
 | T-BCH-0073 | A malformed hash fails | fast | review/test_T_BCH_0067_to_0074.py | test_T_BCH_0073_malformed_hash_fails |
 | T-BCH-0074 | Status file equals the generated one | fast | review/test_T_BCH_0067_to_0074.py | test_T_BCH_0074_status_file_roundtrip |
 | T-CI-0001 | CI workflows use only gate and build steps with actions pinned by hash | fast | gate/test_ci.py | test_ci_workflows_structure |
+| T-CLM-0001 | Claims register tool is importable | fast | audit/claims/test_claims.py | test_t_clm_0001_claims_tool_importable |
+| T-CLM-0002 | Claims register saves and loads correctly | fast | audit/claims/test_claims.py | test_t_clm_0002_claims_register_round_trip |
+| T-CLM-0003 | check_register_consistency passes for valid claims | fast | audit/claims/test_claims.py | test_t_clm_0003_claims_consistency_valid |
+| T-CLM-0004 | An unregistered claim (empty evidence) is detected | fast | audit/claims/test_claims.py | test_t_clm_0004_neg_unregistered_claim_fails |
+| T-CLM-0005 | A claim with invalid type is detected | fast | audit/claims/test_claims.py | test_t_clm_0005_neg_claim_invalid_type_fails |
+| T-CLM-0006 | Forbidden phrase "certified" fails outright anywhere | fast | audit/claims/test_claims.py | test_t_clm_0006_neg_forbidden_word_certified |
+| T-CLM-0007 | "guaranteed" is in FORBIDDEN_PHRASES | fast | audit/claims/test_claims.py | test_t_clm_0007_forbidden_guaranteed |
+| T-CLM-0008 | WordingScan skips allowed fixed sentences | fast | audit/claims/test_claims.py | test_t_clm_0008_allowed_fixed_sentence_skipped |
+| T-CLM-0009 | Wording scan detects absolute claim about the system | fast | audit/claims/test_claims.py | test_t_clm_0009_absolute_claim_detected |
+| T-CLM-0010 | Domain word "all documents" does not trigger an absolute hit | fast | audit/claims/test_claims.py | test_t_clm_0010_domain_word_all_not_flagged |
+| T-CLM-0011 | SCAN_LEXICON has a comparative class | fast | audit/claims/test_claims.py | test_t_clm_0011_scan_lexicon_has_comparative |
+| T-CLM-0012 | "state of the art" is in FORBIDDEN_PHRASES | fast | audit/claims/test_claims.py | test_t_clm_0012_state_of_the_art_forbidden |
+| T-CLM-0013 | check_register_consistency rejects claims with no locations | fast | audit/claims/test_claims.py | test_t_clm_0013_neg_claim_no_locations |
+| T-CLM-0014 | load_register returns empty list for missing file | fast | audit/claims/test_claims.py | test_t_clm_0014_load_register_missing_file |
+| T-CLM-0015 | generate_claims_report embeds tree hash | fast | audit/claims/test_claims.py | test_t_clm_0015_claims_report_has_tree_hash |
+| T-CLM-0016 | FORBIDDEN_PHRASES does not include allowed-fixed-sentence phrases | fast | audit/claims/test_claims.py | test_t_clm_0016_forbidden_excludes_advisory_sentences |
+| T-CLM-0017 | ClaimsRegister.claims_without_evidence lists empty-evidence claims | fast | audit/claims/test_claims.py | test_t_clm_0017_claims_register_without_evidence |
+| T-CLM-0018 | "best in class" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0018_best_in_class_forbidden |
+| T-CLM-0019 | Wording scan does not scan test files | fast | audit/claims/test_claims.py | test_t_clm_0019_scan_skips_test_files |
+| T-CLM-0020 | generate_claims_report mentions forbidden phrase hits | fast | audit/claims/test_claims.py | test_t_clm_0020_report_includes_forbidden_hits |
+| T-CLM-0021 | SCAN_LEXICON has an assurance class | fast | audit/claims/test_claims.py | test_t_clm_0021_scan_lexicon_assurance |
+| T-CLM-0022 | SCAN_LEXICON has a legal_adjacent class | fast | audit/claims/test_claims.py | test_t_clm_0022_scan_lexicon_legal_adjacent |
+| T-CLM-0023 | Duplicate claim ids are detected by consistency check | fast | audit/claims/test_claims.py | test_t_clm_0023_neg_duplicate_claim_ids |
+| T-CLM-0024 | Empty wording is detected | fast | audit/claims/test_claims.py | test_t_clm_0024_neg_empty_wording |
+| T-CLM-0025 | save_register creates parent directory | fast | audit/claims/test_claims.py | test_t_clm_0025_save_register_creates_dirs |
+| T-CLM-0026 | generate_claims_report is reproducible | fast | audit/claims/test_claims.py | test_t_clm_0026_claims_report_reproducible |
+| T-CLM-0027 | "approved by" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0027_approved_by_forbidden |
+| T-CLM-0028 | "endorsed by" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0028_endorsed_by_forbidden |
+| T-CLM-0029 | "is compliant" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0029_is_compliant_forbidden |
+| T-CLM-0030 | Wording scan excludes docs/ledger/ from scan scope | fast | audit/claims/test_claims.py | test_t_clm_0030_scan_excludes_ledger |
+| T-CLM-0031 | STATISTICAL claim type is in valid claim types | fast | audit/claims/test_claims.py | test_t_clm_0031_statistical_claim_type_valid |
+| T-CLM-0032 | SOLVER claim type is accepted | fast | audit/claims/test_claims.py | test_t_clm_0032_solver_claim_type_valid |
+| T-CLM-0033 | Negative control: STATISTICAL claim without diagnostics hash fails | fast | audit/claims/test_claims.py | test_t_clm_0033_neg_statistical_claim_needs_evidence |
+| T-CLM-0034 | A-06 (marginal coverage sentence) is in ALLOWED_FIXED_SENTENCES | fast | audit/claims/test_claims.py | test_t_clm_0034_a06_coverage_sentence |
+| T-CLM-0035 | A-07 (solver results) is in ALLOWED_FIXED_SENTENCES | fast | audit/claims/test_claims.py | test_t_clm_0035_a07_solver_sentence |
+| T-CLM-0036 | Negative control: a statement stronger than evidence fails | fast | audit/claims/test_claims.py | test_t_clm_0036_neg_stronger_than_evidence |
+| T-CLM-0037 | Diagnostic hash in evidence references is detected | fast | audit/claims/test_claims.py | test_t_clm_0037_statistical_claim_with_evidence_accepted |
+| T-CLM-0038 | PERFORMANCE claim type is accepted | fast | audit/claims/test_claims.py | test_t_clm_0038_performance_claim_type |
+| T-CLM-0039 | SECURITY claim type is accepted | fast | audit/claims/test_claims.py | test_t_clm_0039_security_claim_type |
+| T-CLM-0040 | EXPLANATORY claim type is accepted | fast | audit/claims/test_claims.py | test_t_clm_0040_explanatory_claim_type |
+| T-CLM-0041 | Multiple valid claims all accepted together | fast | audit/claims/test_claims.py | test_t_clm_0041_multiple_valid_claims |
+| T-CLM-0042 | test t clm 0042 a01 in allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0042_a01_in_allowed_sentences |
+| T-CLM-0043 | test t clm 0043 a02 in allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0043_a02_in_allowed_sentences |
+| T-CLM-0044 | test t clm 0044 a05 in allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0044_a05_in_allowed_sentences |
+| T-CLM-0045 | test t clm 0045 a10 in allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0045_a10_in_allowed_sentences |
+| T-CLM-0046 | test t clm 0046 a11 in allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0046_a11_in_allowed_sentences |
+| T-CLM-0047 | test t clm 0047 comparative better in lexicon | fast | audit/claims/test_claims.py | test_t_clm_0047_comparative_better_in_lexicon |
+| T-CLM-0048 | test t clm 0048 comparative best in lexicon | fast | audit/claims/test_claims.py | test_t_clm_0048_comparative_best_in_lexicon |
+| T-CLM-0049 | test t clm 0049 scan hit fields | fast | audit/claims/test_claims.py | test_t_clm_0049_scan_hit_fields |
+| T-CLM-0050 | test t clm 0050 scan lexicon accessibility | fast | audit/claims/test_claims.py | test_t_clm_0050_scan_lexicon_accessibility |
+| T-CLM-0051 | Comparative claim fixture is detected | fast | audit/claims/test_claims.py | test_t_clm_0051_neg_comparative_claim_detected |
+| T-CLM-0052 | Novelty claim fixture without study record is detected (conceptual) | fast | audit/claims/test_claims.py | test_t_clm_0052_neg_novelty_claim_without_study |
+| T-CLM-0053 | Statement of provenance "proven" is in absolute lexicon | fast | audit/claims/test_claims.py | test_t_clm_0053_proven_in_absolute_lexicon |
+| T-CLM-0054 | "validated" is in assurance lexicon | fast | audit/claims/test_claims.py | test_t_clm_0054_validated_in_assurance |
+| T-CLM-0055 | "verified" (whole-system) is in assurance lexicon | fast | audit/claims/test_claims.py | test_t_clm_0055_verified_in_assurance |
+| T-CLM-0056 | Wording scan does not scan docs/phase-reports/ | fast | audit/claims/test_claims.py | test_t_clm_0056_scan_excludes_phase_reports |
+| T-CLM-0057 | Wording scan does not scan docs/decisions/ | fast | audit/claims/test_claims.py | test_t_clm_0057_scan_excludes_decisions |
+| T-CLM-0058 | "legally binding" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0058_legally_binding_forbidden |
+| T-CLM-0059 | "error-free" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0059_error_free_forbidden |
+| T-CLM-0060 | "risk-free" is forbidden | fast | audit/claims/test_claims.py | test_t_clm_0060_risk_free_forbidden |
+| T-CLM-0061 | Wording scan of README does not trigger false positives for allowed sentences | fast | audit/claims/test_claims.py | test_t_clm_0061_readme_scan_no_allowed_false_positives |
+| T-CLM-0062 | test t clm 0062 forbidden phrases count | fast | audit/claims/test_claims.py | test_t_clm_0062_forbidden_phrases_count |
+| T-CLM-0063 | test t clm 0063 scan lexicon classes | fast | audit/claims/test_claims.py | test_t_clm_0063_scan_lexicon_classes |
+| T-CLM-0064 | test t clm 0064 readme no forbidden phrases | fast | audit/claims/test_claims.py | test_t_clm_0064_readme_no_forbidden_phrases |
+| T-CLM-0071 | test t clm 0071 neg wcag aa without reference | fast | audit/claims/test_claims.py | test_t_clm_0071_neg_wcag_aa_without_reference |
+| T-CLM-0072 | test t clm 0072 wcag not audited fails | fast | audit/claims/test_claims.py | test_t_clm_0072_wcag_not_audited_fails |
+| T-CLM-0073 | test t clm 0073 a11y check statement in allowed | fast | audit/claims/test_claims.py | test_t_clm_0073_a11y_check_statement_in_allowed |
+| T-CLM-0074 | test t clm 0074 all valid claim types accepted | fast | audit/claims/test_claims.py | test_t_clm_0074_all_valid_claim_types_accepted |
 | T-DATA-0001 | Label strength order is a total preorder with stated tie | fast | data/test_T_DATA_0001_to_0006.py | test_T_DATA_0001_label_order |
 | T-DATA-0002 | SIMULATED_RULE and SYNTHETIC are tied in strength | fast | data/test_T_DATA_0001_to_0006.py | test_T_DATA_0002_simulated_rule_synthetic_tied |
 | T-DATA-0003 | weakest_of is commutative | fast | data/test_T_DATA_0001_to_0006.py | test_T_DATA_0003_weakest_of_commutative |
@@ -3997,7 +4187,7 @@
 | T-PHASE-0024 | Rename out of scope fails scope check | fast | gate/test_directive.py | test_scope_rename_out_of_scope_fails |
 | T-PHASE-0025 | No baseline decrease passes check | fast | gate/test_phase.py | test_no_baseline_decrease_passes |
 | T-PHASE-0026 | All DONE lines present passes check | fast | gate/test_phase.py | test_all_done_lines_pass |
-| T-PHASE-0027 | Phase table loads all registered phases through Phase 29 | fast | gate/test_phase.py | test_phases_table_loads |
+| T-PHASE-0027 | Phase table loads all registered phases through Phase 30 | fast | gate/test_phase.py | test_phases_table_loads |
 | T-PHASE-0028 | STOP report with all required fields passes | fast | gate/test_phase.py | test_stop_report_valid |
 | T-PHASE-0029 | State hash is deterministic | fast | gate/test_phase.py | test_state_hash_deterministic |
 | T-PHASE-0030 | Self-review with 10 findings and no overflow passes | fast | gate/test_phase.py | test_selfreview_10_findings_passes |

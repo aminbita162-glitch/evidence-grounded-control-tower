@@ -1,0 +1,152 @@
+{
+  "claims": [
+    {
+      "evidence": [
+        "T-ARC-0006",
+        "T-ARC-0014"
+      ],
+      "id": "CLM-A-01",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-01.",
+      "type": "FUNCTIONAL",
+      "wording": "Outputs are advisory pre-checks based on the listed sources and labels."
+    },
+    {
+      "evidence": [
+        "T-ARC-0006"
+      ],
+      "id": "CLM-A-02",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-02.",
+      "type": "FUNCTIONAL",
+      "wording": "A person decides before any irreversible action."
+    },
+    {
+      "evidence": [
+        "T-ARC-0001",
+        "T-ARC-0007"
+      ],
+      "id": "CLM-A-03",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-03.",
+      "type": "FUNCTIONAL",
+      "wording": "Every Decision records the date of evaluation and the exact versions of the rule packs, sources and capabilities it used."
+    },
+    {
+      "evidence": [
+        "T-ARC-0007",
+        "T-ARC-0020"
+      ],
+      "id": "CLM-A-04",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-04.",
+      "type": "FUNCTIONAL",
+      "wording": "Evidence records are hash-chained and can be verified offline with the standalone verifier."
+    },
+    {
+      "evidence": [
+        "T-ARC-0008"
+      ],
+      "id": "CLM-A-05",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-05.",
+      "type": "FUNCTIONAL",
+      "wording": "Test data is SYNTHETIC unless a record states another origin."
+    },
+    {
+      "evidence": [
+        "T-CLM-0034"
+      ],
+      "id": "CLM-A-06",
+      "label": "DERIVED",
+      "locations": [
+        "docs"
+      ],
+      "notes": "Allowed fixed sentence A-06.",
+      "type": "STATISTICAL",
+      "wording": "Probabilistic outputs state their basis; coverage figures are marginal coverage under exchangeability on the named calibration data and say nothing about real data."
+    },
+    {
+      "evidence": [
+        "T-CLM-0035"
+      ],
+      "id": "CLM-A-07",
+      "label": "DERIVED",
+      "locations": [
+        "docs"
+      ],
+      "notes": "Allowed fixed sentence A-07.",
+      "type": "SOLVER",
+      "wording": "Solver results hold relative to the encoded model."
+    },
+    {
+      "evidence": [
+        "T-ARC-0110",
+        "T-ARC-0122"
+      ],
+      "id": "CLM-A-08",
+      "label": "DERIVED",
+      "locations": [
+        "docs"
+      ],
+      "notes": "Allowed fixed sentence A-08.",
+      "type": "FUNCTIONAL",
+      "wording": "Reference data older than its maximum age cannot support an ALLOW."
+    },
+    {
+      "evidence": [
+        "T-ARC-0003"
+      ],
+      "id": "CLM-A-09",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-09.",
+      "type": "FUNCTIONAL",
+      "wording": "The product does not provide legal advice or customs advice."
+    },
+    {
+      "evidence": [
+        "T-CLM-0062"
+      ],
+      "id": "CLM-A-10",
+      "label": "DERIVED",
+      "locations": [
+        "docs"
+      ],
+      "notes": "Allowed fixed sentence A-10.",
+      "type": "FUNCTIONAL",
+      "wording": "The residual-risk report lists risks, controls and acceptance status; it makes no claim of compliance, certification or conformity."
+    },
+    {
+      "evidence": [
+        "T-CLM-0046"
+      ],
+      "id": "CLM-A-11",
+      "label": "DERIVED",
+      "locations": [
+        "README.md"
+      ],
+      "notes": "Allowed fixed sentence A-11.",
+      "type": "FUNCTIONAL",
+      "wording": "Level labels describe an engineering target, not a present claim."
+    }
+  ],
+  "tree_hash": "32eab9ad47822dfbcf6a1a3ee6905f71a2a40baee0581fa4b90360f28f96f5a0"
+}

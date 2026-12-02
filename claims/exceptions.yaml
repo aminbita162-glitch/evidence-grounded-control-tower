@@ -1,0 +1,15 @@
+# Claims scan exceptions register (P30-T06).
+#
+# Each entry names the exact sentence hash, the reason and the evidence.
+# At most 25 entries (Part 7 §7.5 section 6).
+# This file is protected; changes need a task that lists it.
+#
+# Format:
+#   - sentence_hash: sha256 of exact sentence text (hex)
+#     reason: why the exception is granted
+#     evidence: test ids, gate results or decision ids that justify it
+#
+# No exceptions are recorded at P30. This file is here to initialize the
+# exceptions register structure for use by P30-T10 and later phases.
+
+exceptions: []

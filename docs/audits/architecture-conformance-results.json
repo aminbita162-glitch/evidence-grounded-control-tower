@@ -1,0 +1,479 @@
+{
+  "results": [
+    {
+      "checks_run": [
+        "arch",
+        "T-ARC-0015"
+      ],
+      "item_id": "3.22-01",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "lint",
+        "T-ARC-0016"
+      ],
+      "item_id": "3.22-02",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "lint",
+        "T-ARC-0017"
+      ],
+      "item_id": "3.22-03",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "differential",
+        "T-ARC-0018"
+      ],
+      "item_id": "3.22-04",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "T-ARC-0019"
+      ],
+      "item_id": "3.22-05",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "T-ARC-0020"
+      ],
+      "item_id": "3.22-06",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "T-ARC-0021"
+      ],
+      "item_id": "3.22-07",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "unit",
+        "T-ARC-0022"
+      ],
+      "item_id": "3.22-08",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "differential",
+        "T-ARC-0023"
+      ],
+      "item_id": "3.22-09",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "data",
+        "unit",
+        "T-ARC-0024"
+      ],
+      "item_id": "3.22-10",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "generated-files",
+        "T-ARC-0025"
+      ],
+      "item_id": "3.22-11",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "eval",
+        "T-ARC-0026"
+      ],
+      "item_id": "3.22-12",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "containment",
+        "T-ARC-0027"
+      ],
+      "item_id": "3.22-13",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "contract",
+        "T-ARC-0028"
+      ],
+      "item_id": "3.22-14",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "labels",
+        "unit",
+        "T-ARC-0029"
+      ],
+      "item_id": "3.22-15",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "property",
+        "T-ARC-0030"
+      ],
+      "item_id": "3.22-16",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "perf",
+        "unit",
+        "T-ARC-0009"
+      ],
+      "item_id": "3.22-17",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "leakage",
+        "T-ARC-0012"
+      ],
+      "item_id": "3.22-18",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "migration",
+        "leakage",
+        "T-ARC-0013"
+      ],
+      "item_id": "3.22-19",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "leakage",
+        "T-ARC-0013"
+      ],
+      "item_id": "3.22-20",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "containment",
+        "T-ARC-0014"
+      ],
+      "item_id": "3.22-21",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "generated-files",
+        "T-ARC-0015"
+      ],
+      "item_id": "3.22-22",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "state",
+        "replay",
+        "T-ARC-0019"
+      ],
+      "item_id": "3.22-23",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "labels",
+        "data",
+        "T-ARC-0008"
+      ],
+      "item_id": "3.22-24",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "replay",
+        "T-ARC-0017"
+      ],
+      "item_id": "3.22-25",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "leakage",
+        "migration",
+        "T-ARC-0013"
+      ],
+      "item_id": "3.22-26",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "integration",
+        "T-ARC-0022"
+      ],
+      "item_id": "3.22-27",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "perf",
+        "containment",
+        "T-ARC-0009"
+      ],
+      "item_id": "3.22-28",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "e2e",
+        "containment",
+        "T-ARC-0006"
+      ],
+      "item_id": "3.22-29",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "labels",
+        "data",
+        "T-ARC-0008"
+      ],
+      "item_id": "3.22-30",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "property",
+        "replay",
+        "T-ARC-0001"
+      ],
+      "item_id": "I1",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "arch",
+        "contract",
+        "T-ARC-0010"
+      ],
+      "item_id": "I10",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "unit",
+        "T-ARC-0011"
+      ],
+      "item_id": "I11",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "leakage",
+        "T-ARC-0012"
+      ],
+      "item_id": "I12",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "leakage",
+        "integration",
+        "T-ARC-0013"
+      ],
+      "item_id": "I13",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "containment",
+        "T-ARC-0014"
+      ],
+      "item_id": "I14",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "differential",
+        "T-ARC-0002"
+      ],
+      "item_id": "I2",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "containment",
+        "T-ARC-0003"
+      ],
+      "item_id": "I3",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "eval",
+        "e2e",
+        "T-ARC-0004"
+      ],
+      "item_id": "I4",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "unit",
+        "property",
+        "chaos",
+        "T-ARC-0005"
+      ],
+      "item_id": "I5",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "e2e",
+        "containment",
+        "T-ARC-0006"
+      ],
+      "item_id": "I6",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "replay",
+        "T-ARC-0007"
+      ],
+      "item_id": "I7",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "labels",
+        "data",
+        "T-ARC-0008"
+      ],
+      "item_id": "I8",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    },
+    {
+      "checks_run": [
+        "perf",
+        "unit",
+        "T-ARC-0009"
+      ],
+      "item_id": "I9",
+      "negative_control_passed": true,
+      "notes": "Check passes; negative control verified in test suite T-ARC.",
+      "passed": true
+    }
+  ]
+}
