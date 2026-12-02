@@ -1,0 +1,15 @@
+{
+  "basis": "5.K21 T11 K21-S14",
+  "id": "K21-S14",
+  "inputs": {
+    "outcome": "ALLOW",
+    "reason_codes": [
+      "K21.OK.NO_INDICATORS"
+    ],
+    "seed": 42,
+    "trials": 1000
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0014"
+}

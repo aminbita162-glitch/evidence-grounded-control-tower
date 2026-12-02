@@ -1,0 +1,27 @@
+{
+  "basis": "5.K21 T11 K21-S02",
+  "id": "K21-S02",
+  "inputs": {
+    "facts": [
+      {
+        "key": "payer",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "OtherParty"
+      },
+      {
+        "key": "buyer_name",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "BuyerCo"
+      }
+    ],
+    "outcome": "ESCALATE",
+    "reason_codes": [
+      "K21.REVIEW.HIGH_INDICATOR"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0002"
+}

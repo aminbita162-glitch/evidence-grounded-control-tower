@@ -1,0 +1,16 @@
+{
+  "basis": "5.K21 T11 K21-S07",
+  "id": "K21-S07",
+  "inputs": {
+    "facts": [],
+    "history_count": 25,
+    "outcome": "ALLOW",
+    "profile_deviation": true,
+    "reason_codes": [
+      "K21.OBS.PROFILE_DEVIATION_ALONE"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0007"
+}

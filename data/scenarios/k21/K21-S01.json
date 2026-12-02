@@ -1,0 +1,33 @@
+{
+  "basis": "5.K21 T11 K21-S01",
+  "id": "K21-S01",
+  "inputs": {
+    "facts": [
+      {
+        "key": "seller_country",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "US"
+      },
+      {
+        "key": "buyer_country",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "US"
+      },
+      {
+        "key": "goods_description",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "precision machined parts"
+      }
+    ],
+    "outcome": "ALLOW",
+    "reason_codes": [
+      "K21.OK.NO_INDICATORS"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0001"
+}

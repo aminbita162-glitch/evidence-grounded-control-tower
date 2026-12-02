@@ -1,0 +1,27 @@
+{
+  "basis": "5.K21 T11 K21-S04",
+  "id": "K21-S04",
+  "inputs": {
+    "facts": [
+      {
+        "key": "k05.anomaly",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "true"
+      },
+      {
+        "key": "seller_country",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "XR"
+      }
+    ],
+    "outcome": "ESCALATE",
+    "reason_codes": [
+      "K21.REVIEW.COMBINED_INDICATORS"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0004"
+}

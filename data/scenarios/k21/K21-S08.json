@@ -1,0 +1,23 @@
+{
+  "basis": "5.K21 T11 K21-S08",
+  "id": "K21-S08",
+  "inputs": {
+    "facts": [
+      {
+        "key": "goods_description",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "goods"
+      }
+    ],
+    "history_count": 25,
+    "outcome": "ESCALATE",
+    "profile_deviation": true,
+    "reason_codes": [
+      "K21.REVIEW.PROFILE_WITH_INDICATOR"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0008"
+}

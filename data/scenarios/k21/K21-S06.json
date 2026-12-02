@@ -1,0 +1,21 @@
+{
+  "basis": "5.K21 T11 K21-S06",
+  "id": "K21-S06",
+  "inputs": {
+    "facts": [
+      {
+        "key": "counterparty_prior_cases",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "8"
+      }
+    ],
+    "outcome": "ALLOW",
+    "reason_codes": [
+      "K21.OBS.PROFILE_UNAVAILABLE"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0006"
+}

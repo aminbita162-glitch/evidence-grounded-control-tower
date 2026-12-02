@@ -1,0 +1,22 @@
+{
+  "basis": "5.K21 T11 K21-S15",
+  "id": "K21-S15",
+  "inputs": {
+    "cross_tenant_history": true,
+    "facts": [
+      {
+        "key": "seller_country",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "US"
+      }
+    ],
+    "outcome": "ALLOW",
+    "reason_codes": [
+      "K21.OK.NO_INDICATORS"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0015"
+}

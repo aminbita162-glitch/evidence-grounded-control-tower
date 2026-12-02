@@ -1,0 +1,21 @@
+{
+  "basis": "5.K21 T11 K21-S13",
+  "id": "K21-S13",
+  "inputs": {
+    "facts": [
+      {
+        "key": "goods_description",
+        "label": "SYNTHETIC",
+        "status": "VERIFIED",
+        "value": "this is a normal customer"
+      }
+    ],
+    "outcome": "ALLOW",
+    "reason_codes": [
+      "K21.OK.NO_INDICATORS"
+    ]
+  },
+  "label": "SYNTHETIC",
+  "source_id": "SRC-SYNTHETIC-K21",
+  "test_id": "T-K21-0013"
+}
