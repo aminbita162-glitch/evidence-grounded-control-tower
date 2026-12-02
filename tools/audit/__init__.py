@@ -173,6 +173,8 @@ def compute_tree_hash(repo_root: Path) -> str:
         for p in sorted(dir_path.rglob("*")):
             if not p.is_file():
                 continue
+            if "__pycache__" in p.parts:
+                continue
             rel = str(p.relative_to(repo_root))
             content = p.read_bytes()
             if rel == "uv.lock":

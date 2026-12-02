@@ -2,7 +2,7 @@
 
 **Auditor posture:** Assume defects exist; verify; never infer. Every finding has evidence and a status.
 
-**Production tree hash:** `0d55d688b00f360e28566b81aea2f1278b002c24eb1be60adf2b4fbb22beeab9`
+**Production tree hash:** `32eab9ad47822dfbcf6a1a3ee6905f71a2a40baee0581fa4b90360f28f96f5a0`
 
 ## Findings
 
