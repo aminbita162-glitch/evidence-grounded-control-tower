@@ -339,11 +339,11 @@ clean_fixture = "../../test-house/ops/fixtures/image_clean"
 
 [gate.a11y]
 cadence = "P"
-command = "echo NOT_ACTIVE"
+command = "python -m tools.gate.gates.a11y"
 timeout = 300
 activates_in = "P27"
-violation_fixture = ""
-clean_fixture = ""
+violation_fixture = "fixtures/a11y_violation"
+clean_fixture = "fixtures/a11y_clean"
 
 [gate.soak]
 cadence = "P"

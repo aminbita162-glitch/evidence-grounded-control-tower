@@ -17,12 +17,24 @@ from dataclasses import dataclass, field
 
 from data.synthetic import SyntheticFactory
 from kernel.skeleton import SkeletonResult, WalkingSkeleton
+from tools.demo.tour import (
+    DEMO_CLOCK,
+    DEMO_SEED,
+    check_start_guard,
+    reset_demo,
+    run_tour,
+)
 
 __all__ = [
     "DemoHarness",
     "TwoTenantResult",
     "TwoTenantScenario",
     "TenantResult",
+    "run_tour",
+    "reset_demo",
+    "check_start_guard",
+    "DEMO_SEED",
+    "DEMO_CLOCK",
 ]
 
 #: Fixed evaluation timing for deterministic output.

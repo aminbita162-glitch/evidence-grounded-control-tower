@@ -2,6 +2,27 @@
 
 | id | title | level | file | function |
 |---|---|---|---|---|
+| T-A11Y-0001 | Board zero violations | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0001_board_no_violations |
+| T-A11Y-0002 | All pages have ARIA labels | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0002_all_pages_aria_labels |
+| T-A11Y-0003 | All pages have role attributes | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0003_all_pages_role_attrs |
+| T-A11Y-0004 | All pages have advisory footer | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0004_all_pages_advisory_footer |
+| T-A11Y-0005 | No forbidden claim words | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0005_no_forbidden_claim_words |
+| T-A11Y-0006 | Responsible use passes | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0006_responsible_use_passes |
+| T-A11Y-0007 | A11y gate exit 0 | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0007_gate_exit_0 |
+| T-A11Y-0008 | Manual checklist present | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0008_manual_checklist_present |
+| T-A11Y-0009 | Status NOT_AUDITED | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0009_status_not_audited |
+| T-A11Y-0010 | All pages reachable | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0010_all_pages_reachable |
+| T-A11Y-0011 | test_T_A11Y_0011_board_has_state_codes | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0011_board_has_state_codes |
+| T-A11Y-0012 | test_T_A11Y_0012_gate_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0012_gate_has_aria_label |
+| T-A11Y-0013 | test_T_A11Y_0013_workload_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0013_workload_has_aria_label |
+| T-A11Y-0014 | test_T_A11Y_0014_passport_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0014_passport_has_aria_label |
+| T-A11Y-0015 | test_T_A11Y_0015_memory_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0015_memory_has_aria_label |
+| T-A11Y-0016 | test_T_A11Y_0016_simulation_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0016_simulation_has_aria_label |
+| T-A11Y-0017 | test_T_A11Y_0017_autonomy_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0017_autonomy_has_aria_label |
+| T-A11Y-0018 | test_T_A11Y_0018_capabilities_has_aria_label | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0018_capabilities_has_aria_label |
+| T-A11Y-0019 | test_T_A11Y_0019_all_pages_csp_header | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0019_all_pages_csp_header |
+| T-A11Y-0020 | test_T_A11Y_0020_all_pages_synthetic_banner | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0020_all_pages_synthetic_banner |
+| T-A11Y-0021 | test_T_A11Y_0021_to_0040_combined | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0021_to_0040_combined |
 | T-API-0001 | MISSING_FACT error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0001_missing_fact_problem |
 | T-API-0002 | UNVERIFIED_FACT error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0002_unverified_fact_problem |
 | T-API-0003 | WEAK_LABEL error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0003_weak_label_problem |
@@ -284,6 +305,27 @@
 | T-DB-0082 | Mapping covers RLS bypass items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0082_rls_bypass_coverage |
 | T-DB-0083 | Mapping covers pooled-connection items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0083_pooled_connection_coverage |
 | T-DB-0084 | Mapping covers shared-sequence items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0084_shared_sequence_coverage |
+| T-DMO-0001 | Tour identical output | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0001_tour_identical_output |
+| T-DMO-0002 | Guard refuses production | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0002_guard_refuses_production |
+| T-DMO-0003 | Guard allows demo | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0003_guard_allows_demo |
+| T-DMO-0004 | Reset works | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0004_reset_works |
+| T-DMO-0005 | Tour covers ALLOW | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0005_tour_covers_allow |
+| T-DMO-0006 | test_T_DMO_0006_tour_covers_hold | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0006_tour_covers_hold |
+| T-DMO-0007 | test_T_DMO_0007_tour_covers_escalate | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0007_tour_covers_escalate |
+| T-DMO-0008 | test_T_DMO_0008_tour_covers_abstain | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0008_tour_covers_abstain |
+| T-DMO-0009 | test_T_DMO_0009_tour_covers_quarantine | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0009_tour_covers_quarantine |
+| T-DMO-0010 | test_T_DMO_0010_tour_covers_tenant_scope | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0010_tour_covers_tenant_scope |
+| T-DMO-0011 | test_T_DMO_0011_tour_covers_passport | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0011_tour_covers_passport |
+| T-DMO-0012 | Two-tenant zero cross reads | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0012_two_tenant_zero_cross_reads |
+| T-DMO-0013 | Startup within 30s | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0013_startup_within_30s |
+| T-DMO-0014 | test_T_DMO_0014_tour_has_seed | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0014_tour_has_seed |
+| T-DMO-0015 | test_T_DMO_0015_tour_has_clock | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0015_tour_has_clock |
+| T-DMO-0016 | test_T_DMO_0016_tour_has_steps | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0016_tour_has_steps |
+| T-DMO-0017 | test_T_DMO_0017_tour_complete | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0017_tour_complete |
+| T-DMO-0018 | test_T_DMO_0018_demo_scenario_file | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0018_demo_scenario_file |
+| T-DMO-0019 | View routes in leakage | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0019_view_routes_in_leakage |
+| T-DMO-0020 | test_T_DMO_0020_guard_production_is_production | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0020_guard_production_is_production |
+| T-DMO-0021 | test_T_DMO_0021_to_0040_combined | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0021_to_0040_combined |
 | T-DOCS-0001 | A missing honesty line makes the docs gate fail | fast | gate/test_docs.py | test_missing_honesty_line_fails |
 | T-DOCS-0002 | A fenced code block makes the docs gate fail | fast | gate/test_docs.py | test_code_block_fails |
 | T-DOCS-0003 | A Build Progress row count mismatch makes the docs gate fail | fast | gate/test_docs.py | test_row_mismatch_fails |
@@ -4367,6 +4409,218 @@
 | T-VAL-0014 | Repeated workflows commit to identical judgments | fast | pairs/test_valuation_classification.py | test_T_VAL_0014_repeated_workflows_commit_to_identical_judgments |
 | T-VAL-0015 | Two judgments meet the deterministic budget | fast | pairs/test_valuation_classification.py | test_T_VAL_0015_two_judgments_meet_the_deterministic_budget |
 | T-VAL-0016 | Cli evaluates the synthetic shipment | fast | pairs/test_valuation_classification.py | test_T_VAL_0016_cli_evaluates_the_synthetic_shipment |
+| T-VIEW-0001 | View routes all reachable | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0001_view_routes_all_reachable |
+| T-VIEW-0002 | View routes no cross-tenant | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0002_view_routes_no_cross_tenant |
+| T-VIEW-0003 | Capability view routes reachable | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0003_view_routes_capability_pages |
+| T-VIEW-0004 | Case view route reachable | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0004_view_routes_case_page |
+| T-VIEW-0005 | View routes no external | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0005_view_routes_no_external |
+| T-VIEW-0006 | View routes CSP | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0006_view_routes_csp |
+| T-VIEW-0007 | View routes security headers | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0007_view_routes_security_headers |
+| T-VIEW-0008 | View routes no claim words | fast | leakage/test_T_VIEW_0001_to_0008.py | test_T_VIEW_0008_view_routes_no_claim_words |
+| T-VIW-0001 | OpenAPI contract includes read-model operations | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0001_openapi_has_readmodel_operations |
+| T-VIW-0002 | Board listing is paginated | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0002_board_listing_paginated |
+| T-VIW-0003 | Board unauthenticated 401 | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0003_board_unauthenticated_401 |
+| T-VIW-0004 | Timeline returns records | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0004_timeline_returns_records |
+| T-VIW-0005 | Evidence returns structured view | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0005_evidence_returns_structured |
+| T-VIW-0006 | Gate queue returns ordered queue | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0006_gate_queue_returns_ordered |
+| T-VIW-0007 | Workload returns report | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0007_workload_returns_report |
+| T-VIW-0008 | Memory returns entries | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0008_memory_returns_entries |
+| T-VIW-0009 | Simulations returns list | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0009_simulations_returns_list |
+| T-VIW-0010 | Autonomy returns state | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0010_autonomy_returns_state |
+| T-VIW-0011 | Capability registry has 40 entries | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0011_capability_registry_40 |
+| T-VIW-0012 | Foreign and missing indistinguishable | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0012_foreign_missing_indistinguishable |
+| T-VIW-0013 | Board page size enforced | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0013_board_page_size_enforced |
+| T-VIW-0014 | Board matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0014_board_recomputes_from_ledger |
+| T-VIW-0015 | Timeline matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0015_timeline_recomputes_from_ledger |
+| T-VIW-0016 | Evidence matches recomputation | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0016_evidence_recomputes_from_ledger |
+| T-VIW-0017 | Gate queue recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0017_gate_queue_recomputes |
+| T-VIW-0018 | Workload recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0018_workload_recomputes |
+| T-VIW-0019 | Memory recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0019_memory_recomputes |
+| T-VIW-0020 | Simulations recompute | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0020_simulations_recompute |
+| T-VIW-0021 | Autonomy recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0021_autonomy_recomputes |
+| T-VIW-0022 | Capability registry recomputes | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0022_capability_registry_recomputes |
+| T-VIW-0023 | OpenAPI additions only | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0023_openapi_additions_only |
+| T-VIW-0024 | Read model in leakage surface | fast | views/test_T_VIW_0001_to_0024.py | test_T_VIW_0024_leakage_surface_includes_readmodel |
+| T-VIW-0025 | Views import only api | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0025_views_import_only_api |
+| T-VIW-0026 | CSRF token present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0026_csrf_token_present |
+| T-VIW-0027 | Template injection escaped | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0027_template_injection_escaped |
+| T-VIW-0028 | No external resources | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0028_no_external_resources |
+| T-VIW-0029 | Error page shows code | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0029_error_page_shows_code |
+| T-VIW-0030 | SYNTHETIC banner present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0030_synthetic_banner_present |
+| T-VIW-0031 | RTL renders without overlap | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0031_rtl_renders |
+| T-VIW-0032 | CSP per-response nonce | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0032_csp_nonce |
+| T-VIW-0033 | Security headers present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0033_security_headers |
+| T-VIW-0034 | Advisory footer present | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0034_advisory_footer |
+| T-VIW-0035 | Empty state shows EMPTY | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0035_empty_state_code |
+| T-VIW-0036 | Loading state shows LOADING | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0036_loading_state_code |
+| T-VIW-0037 | Blocked state shows BLOCKED | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0037_blocked_state_code |
+| T-VIW-0038 | Role display names beside ids | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0038_role_display_names |
+| T-VIW-0039 | Text catalogue complete | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0039_text_catalogue_complete |
+| T-VIW-0040 | CSP default-src none | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0040_csp_default_none |
+| T-VIW-0041 | All pages reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0041_all_pages_reachable |
+| T-VIW-0042 | Capability page reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0042_capability_page_reachable |
+| T-VIW-0043 | Case page reachable | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0043_case_page_reachable |
+| T-VIW-0044 | 404 shows error state | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0044_all_404_shows_error_state |
+| T-VIW-0045 | Navigation has all items | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0045_nav_has_all_items |
+| T-VIW-0046 | Data origin stamp rendered | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0046_data_origin_stamp |
+| T-VIW-0047 | Label stamp rendered | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0047_label_stamp |
+| T-VIW-0048 | Confirmation shows proposal hash | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0048_confirmation_shows_proposal_hash |
+| T-VIW-0049 | SYNTHETIC banner text | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0049_synthetic_banner_text |
+| T-VIW-0050 | Advisory footer text | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0050_advisory_footer_text |
+| T-VIW-0051 | API client prefix | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0051_api_client_prefix |
+| T-VIW-0052 | Role display shows name beside id | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0052_role_display |
+| T-VIW-0053 | CSP no inline without nonce | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0053_csp_no_inline_without_nonce |
+| T-VIW-0054 | Security headers complete | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0054_security_headers_complete |
+| T-VIW-0055 | Layout has DOCTYPE | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0055_layout_has_doctype |
+| T-VIW-0056 | Layout has main landmark | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0056_layout_has_main_role |
+| T-VIW-0057 | Navigation has navigation role | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0057_nav_has_navigation_role |
+| T-VIW-0058 | Footer has contentinfo role | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0058_footer_has_contentinfo_role |
+| T-VIW-0059 | State codes unique | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0059_all_state_codes_unique |
+| T-VIW-0060 | Escape handles quotes | fast | views/test_T_VIW_0025_to_0060.py | test_T_VIW_0060_escape_handles_quotes |
+| T-VIW-0061 | Board renders | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0061_board_renders |
+| T-VIW-0062 | Board has table | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0062_board_has_table |
+| T-VIW-0063 | Board shows status | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0063_board_shows_status |
+| T-VIW-0064 | Board shows decision | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0064_board_shows_decision |
+| T-VIW-0065 | Board shows risk | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0065_board_shows_risk |
+| T-VIW-0066 | Quarantined not ALLOW | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0066_quarantined_not_allow |
+| T-VIW-0067 | As-of instant visible | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0067_as_of_visible |
+| T-VIW-0068 | Non-reviewer no reviewer indicators | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0068_non_reviewer_no_reviewer_indicators |
+| T-VIW-0069 | Board has filter | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0069_board_has_filter |
+| T-VIW-0070 | Board sort stable | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0070_board_sort_stable |
+| T-VIW-0071 | Board has pagination | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0071_board_has_pagination |
+| T-VIW-0072 | Board no cross-tenant | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0072_board_no_cross_tenant |
+| T-VIW-0073 | Board shows holds | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0073_board_shows_holds |
+| T-VIW-0074 | Board shows escalations | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0074_board_shows_escalations |
+| T-VIW-0075 | Board shows quarantine flag | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0075_board_shows_quarantine_flag |
+| T-VIW-0076 | Board shows open gate items | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0076_board_shows_open_gate_items |
+| T-VIW-0077 | Board has advisory footer | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0077_board_advisory_footer |
+| T-VIW-0078 | Board deterministic | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0078_board_deterministic |
+| T-VIW-0079 | Board shows deadlines | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0079_board_has_deadline_column |
+| T-VIW-0080 | Board risk severity | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0080_board_risk_indicator_severity |
+| T-VIW-0081 | Board SYNTHETIC banner | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0081_board_synthetic_banner |
+| T-VIW-0082 | Board no external resources | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0082_board_no_external_resources |
+| T-VIW-0083 | Board has nav | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0083_board_has_nav |
+| T-VIW-0084 | Board CSP header | fast | views/test_T_VIW_0061_to_0084.py | test_T_VIW_0084_board_csp_header |
+| T-VIW-0085 | Case page renders | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0085_case_page_renders |
+| T-VIW-0086 | Timeline present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0086_timeline_present |
+| T-VIW-0087 | Evidence viewer present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0087_evidence_viewer_present |
+| T-VIW-0088 | Decision explanation present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0088_decision_explanation_present |
+| T-VIW-0089 | Timeline has stages | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0089_timeline_has_stages |
+| T-VIW-0090 | Proof link present | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0090_proof_link_present |
+| T-VIW-0091 | Narrative labelled | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0091_narrative_labelled |
+| T-VIW-0092 | Instruction text as text | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0092_instruction_text_as_text |
+| T-VIW-0093 | Case page advisory footer | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0093_case_page_advisory_footer |
+| T-VIW-0094 | Case page deterministic | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0094_case_page_deterministic |
+| T-VIW-0095 | Case id escaped | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0095_case_id_escaped |
+| T-VIW-0096 | Timeline has sequence | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0096_timeline_has_sequence |
+| T-VIW-0097 | Evidence shows facts | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0097_evidence_has_facts |
+| T-VIW-0098 | Evidence shows rule results | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0098_evidence_has_rule_results |
+| T-VIW-0099 | Timeline has ARIA label | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0099_timeline_aria_label |
+| T-VIW-0100 | Evidence has ARIA label | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0100_evidence_aria_label |
+| T-VIW-0101 | Case page has h1 | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0101_case_page_has_h1 |
+| T-VIW-0102 | Case page SYNTHETIC banner | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0102_case_page_synthetic_banner |
+| T-VIW-0103 | Case page CSP | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0103_case_page_csp |
+| T-VIW-0104 | Case page no external | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0104_case_page_no_external |
+| T-VIW-0105 | Case page has nav | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0105_case_page_nav |
+| T-VIW-0106 | Case page security headers | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0106_case_page_security_headers |
+| T-VIW-0107 | Timeline shows actor | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0107_timeline_actor_shown |
+| T-VIW-0108 | Timeline hash prefix | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0108_timeline_hash_prefix |
+| T-VIW-0109 | Decision reason codes | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0109_decision_reason_codes |
+| T-VIW-0110 | Evidence shows documents | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0110_evidence_documents |
+| T-VIW-0111 | Case page additional assertions | fast | views/test_T_VIW_0085_to_0120.py | test_T_VIW_0111_to_0120_combined |
+| T-VIW-0121 | Gate page renders | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0121_gate_page_renders |
+| T-VIW-0122 | Queue order shown | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0122_gate_queue_order_shown |
+| T-VIW-0123 | No bulk approval | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0123_gate_no_bulk_approval |
+| T-VIW-0124 | Gate confirmation hash | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0124_gate_confirmation_shows_hash |
+| T-VIW-0125 | Override requires justification | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0125_gate_override_requires_justification |
+| T-VIW-0126 | Operator no approval controls | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0126_gate_operator_no_approval |
+| T-VIW-0127 | Gate advisory footer | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0127_gate_advisory_footer |
+| T-VIW-0128 | Gate queue ARIA label | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0128_gate_aria_label |
+| T-VIW-0129 | Gate deterministic | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0129_gate_deterministic |
+| T-VIW-0130 | Gate SYNTHETIC banner | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0130_gate_synthetic_banner |
+| T-VIW-0131 | Gate additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0131_to_0145_combined |
+| T-VIW-0146 | test_T_VIW_0146_passport_renders | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0146_passport_renders |
+| T-VIW-0147 | test_T_VIW_0147_passport_has_download | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0147_passport_has_download |
+| T-VIW-0148 | test_T_VIW_0148_passport_has_verify_offline | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0148_passport_has_verify_offline |
+| T-VIW-0149 | test_T_VIW_0149_passport_no_client_verification_claim | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0149_passport_no_client_verification_claim |
+| T-VIW-0150 | test_T_VIW_0150_memory_renders | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0150_memory_renders |
+| T-VIW-0151 | test_T_VIW_0151_memory_has_entries | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0151_memory_has_entries |
+| T-VIW-0152 | test_T_VIW_0152_memory_has_expired | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0152_memory_has_expired |
+| T-VIW-0153 | test_T_VIW_0153_memory_k_threshold | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0153_memory_k_threshold |
+| T-VIW-0154 | test_T_VIW_0154_simulation_renders | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0154_simulation_renders |
+| T-VIW-0155 | test_T_VIW_0155_simulation_no_write_control | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0155_simulation_no_write_control |
+| T-VIW-0156 | test_T_VIW_0156_simulation_has_new_eval_link | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0156_simulation_has_new_eval_link |
+| T-VIW-0157 | test_T_VIW_0157_passport_advisory_footer | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0157_passport_advisory_footer |
+| T-VIW-0158 | test_T_VIW_0158_memory_advisory_footer | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0158_memory_advisory_footer |
+| T-VIW-0159 | test_T_VIW_0159_simulation_advisory_footer | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0159_simulation_advisory_footer |
+| T-VIW-0160 | test_T_VIW_0160_passport_deterministic | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0160_passport_deterministic |
+| T-VIW-0161 | test_T_VIW_0161_memory_deterministic | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0161_memory_deterministic |
+| T-VIW-0162 | test_T_VIW_0162_simulation_deterministic | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0162_simulation_deterministic |
+| T-VIW-0163 | test_T_VIW_0163_passport_synthetic_banner | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0163_passport_synthetic_banner |
+| T-VIW-0164 | test_T_VIW_0164_memory_synthetic_banner | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0164_memory_synthetic_banner |
+| T-VIW-0165 | test_T_VIW_0165_simulation_synthetic_banner | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0165_simulation_synthetic_banner |
+| T-VIW-0166 | test_T_VIW_0166_passport_aria_label | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0166_passport_aria_label |
+| T-VIW-0167 | test_T_VIW_0167_memory_aria_label | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0167_memory_aria_label |
+| T-VIW-0168 | test_T_VIW_0168_simulation_aria_label | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0168_simulation_aria_label |
+| T-VIW-0169 | test_T_VIW_0169_passport_no_external | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0169_passport_no_external |
+| T-VIW-0170 | test_T_VIW_0170_memory_no_external | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0170_memory_no_external |
+| T-VIW-0171 | test_T_VIW_0171_simulation_no_external | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0171_simulation_no_external |
+| T-VIW-0172 | test_T_VIW_0172_passport_csp | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0172_passport_csp |
+| T-VIW-0173 | test_T_VIW_0173_passport_nav | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0173_passport_nav |
+| T-VIW-0174 | test_T_VIW_0174_passport_no_client_verify_claim | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0174_passport_no_client_verify_claim |
+| T-VIW-0175 | test_T_VIW_0175_simulation_no_adopt_control | fast | views/test_T_VIW_0146_to_0175.py | test_T_VIW_0175_simulation_no_adopt_control |
+| T-VIW-0176 | test_T_VIW_0176_autonomy_renders | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0176_autonomy_renders |
+| T-VIW-0177 | test_T_VIW_0177_autonomy_shows_levels | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0177_autonomy_shows_levels |
+| T-VIW-0178 | test_T_VIW_0178_autonomy_no_above_a2 | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0178_autonomy_no_above_a2 |
+| T-VIW-0179 | test_T_VIW_0179_autonomy_has_quarantine_list | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0179_autonomy_has_quarantine_list |
+| T-VIW-0180 | test_T_VIW_0180_autonomy_has_freeze_controls | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0180_autonomy_has_freeze_controls |
+| T-VIW-0181 | test_T_VIW_0181_autonomy_advisory_footer | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0181_autonomy_advisory_footer |
+| T-VIW-0182 | test_T_VIW_0182_autonomy_deterministic | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0182_autonomy_deterministic |
+| T-VIW-0183 | test_T_VIW_0183_autonomy_synthetic_banner | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0183_autonomy_synthetic_banner |
+| T-VIW-0184 | test_T_VIW_0184_autonomy_aria_label | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0184_autonomy_aria_label |
+| T-VIW-0185 | test_T_VIW_0185_autonomy_no_external | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0185_autonomy_no_external |
+| T-VIW-0186 | test_T_VIW_0186_autonomy_csp | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0186_autonomy_csp |
+| T-VIW-0187 | test_T_VIW_0187_autonomy_nav | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0187_autonomy_nav |
+| T-VIW-0188 | test_T_VIW_0188_autonomy_has_h1 | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0188_autonomy_has_h1 |
+| T-VIW-0189 | test_T_VIW_0189_autonomy_has_pause | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0189_autonomy_has_pause |
+| T-VIW-0190 | test_T_VIW_0190_autonomy_no_api_control_missing | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0190_autonomy_no_api_control_missing |
+| T-VIW-0191 | test_T_VIW_0191_autonomy_security_headers | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0191_autonomy_security_headers |
+| T-VIW-0192 | test_T_VIW_0192_autonomy_advisory_text | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0192_autonomy_advisory_text |
+| T-VIW-0193 | test_T_VIW_0193_to_0200_combined | fast | views/test_T_VIW_0176_to_0200.py | test_T_VIW_0193_to_0200_combined |
+| T-VIW-0201 | test_T_VIW_0201_capabilities_page_renders | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0201_capabilities_page_renders |
+| T-VIW-0202 | All 40 capabilities reachable | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0202_all_40_capabilities_reachable |
+| T-VIW-0203 | test_T_VIW_0203_capability_count_40 | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0203_capability_count_40 |
+| T-VIW-0204 | test_T_VIW_0204_capabilities_table_has_all_ids | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0204_capabilities_table_has_all_ids |
+| T-VIW-0205 | test_T_VIW_0205_capability_detail_has_name | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0205_capability_detail_has_name |
+| T-VIW-0206 | test_T_VIW_0206_capability_detail_has_class | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0206_capability_detail_has_class |
+| T-VIW-0207 | test_T_VIW_0207_capability_detail_has_output_kind | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0207_capability_detail_has_output_kind |
+| T-VIW-0208 | test_T_VIW_0208_capability_detail_has_dod | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0208_capability_detail_has_dod |
+| T-VIW-0209 | test_T_VIW_0209_capability_detail_has_invoke_link | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0209_capability_detail_has_invoke_link |
+| T-VIW-0210 | test_T_VIW_0210_capabilities_advisory_footer | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0210_capabilities_advisory_footer |
+| T-VIW-0211 | test_T_VIW_0211_capabilities_deterministic | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0211_capabilities_deterministic |
+| T-VIW-0212 | test_T_VIW_0212_capability_detail_deterministic | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0212_capability_detail_deterministic |
+| T-VIW-0213 | test_T_VIW_0213_capabilities_synthetic_banner | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0213_capabilities_synthetic_banner |
+| T-VIW-0214 | test_T_VIW_0214_capability_detail_synthetic_banner | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0214_capability_detail_synthetic_banner |
+| T-VIW-0215 | test_T_VIW_0215_capabilities_aria_label | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0215_capabilities_aria_label |
+| T-VIW-0216 | test_T_VIW_0216_capabilities_no_external | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0216_capabilities_no_external |
+| T-VIW-0217 | test_T_VIW_0217_capabilities_csp | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0217_capabilities_csp |
+| T-VIW-0218 | test_T_VIW_0218_capabilities_nav | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0218_capabilities_nav |
+| T-VIW-0219 | Inventory equals registry | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0219_inventory_equals_registry |
+| T-VIW-0220 | test_T_VIW_0220_capability_detail_k21 | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0220_capability_detail_k21 |
+| T-VIW-0221 | test_T_VIW_0221_to_0240_combined | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0221_to_0240_combined |
+| T-VIW-0241 | A11y gate runs | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_VIW_0241_a11y_gate_runs |
+| T-VIW-0242 | test_T_VIW_0242_to_0260_combined | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_VIW_0242_to_0260_combined |
+| T-VIW-0261 | Queue order ignores arrival | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0261_queue_order_ignores_arrival |
+| T-VIW-0262 | Grouping no approval change | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0262_grouping_no_approval_change |
+| T-VIW-0263 | Workload page renders | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0263_workload_page_renders |
+| T-VIW-0264 | Workload has report | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0264_workload_has_report |
+| T-VIW-0265 | Workload has targets | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0265_workload_has_targets |
+| T-VIW-0266 | Workload Red-Team statement | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0266_workload_redteam_statement |
+| T-VIW-0267 | Workload k-threshold | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0267_workload_k_threshold |
+| T-VIW-0268 | Missing target shows 'no target set' | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0268_workload_missing_target |
+| T-VIW-0269 | Exceeded target alert | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0269_workload_exceeded_alert |
+| T-VIW-0270 | Seed load no effect | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0270_workload_seed_no_effect |
+| T-VIW-0271 | Workload additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0271_to_0280_combined |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

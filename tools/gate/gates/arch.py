@@ -27,6 +27,52 @@ FORBIDDEN_PATTERNS: list[tuple[str, str]] = [
 
 DISPLAY_NAMES = ["Conductor", "Reader", "Verifier", "Estimator", "Planner", "Sentinel"]
 
+#: Modules that views must never import (P27-T02: views import api/ only).
+VIEWS_FORBIDDEN_IMPORTS: frozenset[str] = frozenset(
+    {
+        "kernel",
+        "capabilities",
+        "agents",
+        "adapters",
+        "tools",
+        "data",
+        "schemas",
+        "policies",
+        "packs",
+        "broker",
+        "cli",
+        "deploy",
+        "evals",
+    }
+)
+
+
+def _views_import_violations(root: Path) -> list[str]:
+    """Check that views/ only imports from api/, views/, stdlib, and packages."""
+    views_dir = root / "views"
+    if not views_dir.is_dir():
+        return []
+    violations: list[str] = []
+    for py_file in views_dir.rglob("*.py"):
+        if "__pycache__" in py_file.parts:
+            continue
+        try:
+            tree = ast.parse(py_file.read_text(), filename=str(py_file))
+        except SyntaxError:
+            violations.append(f"{py_file.name}: syntax error")
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    if top in VIEWS_FORBIDDEN_IMPORTS:
+                        violations.append(f"{py_file.name}: views imports forbidden module {top!r}")
+            elif isinstance(node, ast.ImportFrom) and node.module is not None:
+                top = node.module.split(".")[0]
+                if top in VIEWS_FORBIDDEN_IMPORTS:
+                    violations.append(f"{py_file.name}: views imports forbidden module {top!r}")
+    return violations
+
 
 def _gate_root() -> Path:
     """Resolve the repository root, respecting GATE_ROOT if set."""
@@ -88,6 +134,8 @@ def main() -> int:
                     for source in capability.rglob("*.py"):
                         if "golden" not in source.relative_to(capability).parts:
                             violations.extend(_money_float_errors(source, source.read_text()))
+    # P27-T02: views import api/ only — no kernel, capabilities, etc.
+    violations.extend(_views_import_violations(root))
     if violations:
         for v in violations:
             print(f"arch: {v}", file=sys.stderr)

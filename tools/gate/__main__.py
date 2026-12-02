@@ -477,6 +477,10 @@ def main() -> int:
             from tools.gate.gates.leakage import main as leakage_main
 
             return leakage_main()
+        if command == "a11y":
+            from tools.gate.gates.a11y import main as a11y_main
+
+            return a11y_main()
 
         catalogue = load_catalogue(_resolve_catalogue())
         current_phase = read_current_phase(state_path)
