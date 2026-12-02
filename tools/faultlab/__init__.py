@@ -148,3 +148,67 @@ class FaultLab:
             if kp not in self._scenarios:
                 missing.append(kp)
         return missing
+
+
+#: P28 system-scale fault scenarios (Part 3 §3.16, P28-T06).
+P28_FAULT_SCENARIOS: list[dict[str, str]] = [
+    {
+        "name": "storage_down_mid_write",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "before_commit",
+        "description": "Storage unavailable mid-write — no partial write",
+    },
+    {
+        "name": "model_provider_unavailable",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "before_commit",
+        "description": "Model provider unavailable — extraction-dependent cases BLOCKED",
+    },
+    {
+        "name": "policy_engine_unavailable",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "before_commit",
+        "description": "Policy engine unavailable — capability reports ABSTAIN",
+    },
+    {
+        "name": "signer_unavailable",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "before_commit",
+        "description": "Signer unavailable — Passport cannot be signed",
+    },
+    {
+        "name": "slow_dependencies",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "after_commit",
+        "description": "Slow dependencies — timeout moves to BLOCKED",
+    },
+    {
+        "name": "duplicate_delivery",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "during_delivery",
+        "description": "Duplicate delivery — idempotency key prevents double effect",
+    },
+    {
+        "name": "clock_skew",
+        "expected_behavior": "ABSTAIN",
+        "kill_point": "before_commit",
+        "description": "Injected clock skew — evaluation time is explicit",
+    },
+]
+
+#: P28 failure classes for the fail-closed matrix.
+FAILURE_CLASSES: tuple[str, ...] = (
+    "required_fact_missing",
+    "fact_conflicted_or_stale",
+    "input_feed_absent_or_stale",
+    "rule_pack_missing_or_expired",
+    "source_label_weaker_than_required",
+    "model_refusal",
+    "timeout_or_schema_violation",
+    "solver_infeasible_or_timed_out",
+    "optional_dependency_absent",
+    "calibration_artifact_not_validated",
+)
+
+#: P28 expected outcome: never ALLOW during any fault.
+FAULT_EXPECTED_OUTCOMES: frozenset[str] = frozenset({"ABSTAIN", "HOLD", "ESCALATE", "BLOCKED"})
