@@ -501,33 +501,63 @@
       "type": "schema"
     },
     {
-      "path": "capabilities/l05/schemas/input.json",
       "hash": "9dc8ee86dd5a07b89edd92db94e729adf5527b5ede5f9212f41841a1c5057d53",
+      "path": "capabilities/l05/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l05/schemas/output.json",
       "hash": "0c7e7b876a887a9a182bd167e5ee2cea250665c940e9a94811f0a69fbc883b3e",
+      "path": "capabilities/l05/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l06/schemas/input.json",
       "hash": "927af2df380a7430a96eee34808765e9ec8d3cd724369a350000997c7616cc2b",
+      "path": "capabilities/l06/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l06/schemas/output.json",
       "hash": "f6a94fd5275d512d7d2da6daf3d0c159a35b11ccfc931b920a1c8f31a058334f",
+      "path": "capabilities/l06/schemas/output.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l10/schemas/input.json",
       "hash": "647194d3c665b5df0a79058b218b7b75338b38c2e6481bc1667d526ab396350e",
+      "path": "capabilities/l10/schemas/input.json",
       "type": "schema"
     },
     {
-      "path": "capabilities/l10/schemas/output.json",
       "hash": "e979106f1080c33048f9bd17f1f9b88946a3e8e5c76499064e159ef088873ad0",
+      "path": "capabilities/l10/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "0fe99aed7dfa865e7dfab2dcafbde4f17f11a5cbac516bae3ebea14120c8bc6d",
+      "path": "capabilities/k21/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "957c08457c24679911758f92f16f9ffcef3266f075a779c693fd8a1ca83b3799",
+      "path": "capabilities/k21/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "fd75ba8fe979facb0132b2ef5ddbec8d1cc4b5791bf9bd3918dc8eb694bb475c",
+      "path": "capabilities/k16/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "3fa715e5c7aab886a512afbee1a5fef213ddb5070f32f0f99f33c557610d1ea2",
+      "path": "capabilities/k16/schemas/output.json",
+      "type": "schema"
+    },
+    {
+      "hash": "11eb0350aeab9e497701b93db2951a96e0531efab5c5661f2b0c2b352ed6fbd3",
+      "path": "capabilities/f08/schemas/input.json",
+      "type": "schema"
+    },
+    {
+      "hash": "1494c10e50d4f0a041e72cddb07a10daa588130ee2feeef41f83f3f2fe46a5c7",
+      "path": "capabilities/f08/schemas/output.json",
       "type": "schema"
     }
   ]

@@ -803,6 +803,85 @@
 | T-F07-0527 | Invalid movement order | fast | f07/test_audit.py | test_T_F07_0527_invalid_movement_order |
 | T-F07-0528 | No invoice rows abstains | fast | f07/test_audit.py | test_T_F07_0528_no_invoice_rows_abstains |
 | T-F07-0529 | Unverified invoice line abstains | fast | f07/test_audit.py | test_T_F07_0529_unverified_invoice_line_abstains |
+| T-F08-0001 | F08 scenario 1 | fast | f08/test_scenarios.py | test_f08_0001 |
+| T-F08-0002 | F08 scenario 2 | fast | f08/test_scenarios.py | test_f08_0002 |
+| T-F08-0003 | F08 scenario 3 | fast | f08/test_scenarios.py | test_f08_0003 |
+| T-F08-0004 | F08 scenario 4 | fast | f08/test_scenarios.py | test_f08_0004 |
+| T-F08-0005 | F08 scenario 5 | fast | f08/test_scenarios.py | test_f08_0005 |
+| T-F08-0006 | F08 scenario 6 | fast | f08/test_scenarios.py | test_f08_0006 |
+| T-F08-0007 | F08 scenario 7 | fast | f08/test_scenarios.py | test_f08_0007 |
+| T-F08-0008 | F08 scenario 8 | fast | f08/test_scenarios.py | test_f08_0008 |
+| T-F08-0009 | F08 scenario 9 | fast | f08/test_scenarios.py | test_f08_0009 |
+| T-F08-0010 | F08 scenario 10 | fast | f08/test_scenarios.py | test_f08_0010 |
+| T-F08-0011 | F08 scenario 11 | fast | f08/test_scenarios.py | test_f08_0011 |
+| T-F08-0101 | reason F08.OK.NO_FINDINGS reachable | fast | f08/test_reasons.py | test_f08_reason_0101 |
+| T-F08-0102 | reason F08.FINDING.EVIDENCE_WEAK reachable | fast | f08/test_reasons.py | test_f08_reason_0102 |
+| T-F08-0103 | reason F08.FINDING.WINDOW_FLIP reachable | fast | f08/test_reasons.py | test_f08_reason_0103 |
+| T-F08-0104 | reason F08.FINDING.PACK_VERSION_FLIP reachable | fast | f08/test_reasons.py | test_f08_reason_0104 |
+| T-F08-0105 | reason F08.FINDING.PERTURBATION_UNSTABLE reachable | fast | f08/test_reasons.py | test_f08_reason_0105 |
+| T-F08-0106 | reason F08.FINDING.CROSS_CAPABILITY_CONFLICT reachable | fast | f08/test_reasons.py | test_f08_reason_0106 |
+| T-F08-0107 | reason F08.FINDING.LABEL_OVERSTATED reachable | fast | f08/test_reasons.py | test_f08_reason_0107 |
+| T-F08-0108 | reason F08.ABSTAIN.NOTHING_TO_REVIEW reachable | fast | f08/test_reasons.py | test_f08_reason_0108 |
+| T-F08-0201 | prop test 201 | fast | f08/test_properties.py | test_f08_prop_0201 |
+| T-F08-0202 | prop test 202 | fast | f08/test_properties.py | test_f08_prop_0202 |
+| T-F08-0203 | prop test 203 | fast | f08/test_properties.py | test_f08_prop_0203 |
+| T-F08-0204 | prop test 204 | fast | f08/test_properties.py | test_f08_prop_0204 |
+| T-F08-0205 | prop test 205 | fast | f08/test_properties.py | test_f08_prop_0205 |
+| T-F08-0206 | prop test 206 | fast | f08/test_properties.py | test_f08_prop_0206 |
+| T-F08-0207 | prop test 207 | fast | f08/test_properties.py | test_f08_prop_0207 |
+| T-F08-0208 | prop test 208 | fast | f08/test_properties.py | test_f08_prop_0208 |
+| T-F08-0209 | prop test 209 | fast | f08/test_properties.py | test_f08_prop_0209 |
+| T-F08-0210 | prop test 210 | fast | f08/test_properties.py | test_f08_prop_0210 |
+| T-F08-0211 | prop test 211 | fast | f08/test_properties.py | test_f08_prop_0211 |
+| T-F08-0212 | prop test 212 | fast | f08/test_properties.py | test_f08_prop_0212 |
+| T-F08-0213 | prop test 213 | fast | f08/test_properties.py | test_f08_prop_0213 |
+| T-F08-0214 | prop test 214 | fast | f08/test_properties.py | test_f08_prop_0214 |
+| T-F08-0215 | prop test 215 | fast | f08/test_properties.py | test_f08_prop_0215 |
+| T-F08-0216 | prop test 216 | fast | f08/test_properties.py | test_f08_prop_0216 |
+| T-F08-0217 | prop test 217 | fast | f08/test_properties.py | test_f08_prop_0217 |
+| T-F08-0218 | prop test 218 | fast | f08/test_properties.py | test_f08_prop_0218 |
+| T-F08-0219 | prop test 219 | fast | f08/test_properties.py | test_f08_prop_0219 |
+| T-F08-0220 | prop test 220 | fast | f08/test_properties.py | test_f08_prop_0220 |
+| T-F08-0301 | adv test 301 | fast | f08/test_adversarial.py | test_f08_adv_0301 |
+| T-F08-0302 | adv test 302 | fast | f08/test_adversarial.py | test_f08_adv_0302 |
+| T-F08-0303 | adv test 303 | fast | f08/test_adversarial.py | test_f08_adv_0303 |
+| T-F08-0304 | adv test 304 | fast | f08/test_adversarial.py | test_f08_adv_0304 |
+| T-F08-0305 | adv test 305 | fast | f08/test_adversarial.py | test_f08_adv_0305 |
+| T-F08-0306 | adv test 306 | fast | f08/test_adversarial.py | test_f08_adv_0306 |
+| T-F08-0307 | adv test 307 | fast | f08/test_adversarial.py | test_f08_adv_0307 |
+| T-F08-0308 | adv test 308 | fast | f08/test_adversarial.py | test_f08_adv_0308 |
+| T-F08-0309 | adv test 309 | fast | f08/test_adversarial.py | test_f08_adv_0309 |
+| T-F08-0310 | adv test 310 | fast | f08/test_adversarial.py | test_f08_adv_0310 |
+| T-F08-0311 | adv test 311 | fast | f08/test_adversarial.py | test_f08_adv_0311 |
+| T-F08-0312 | adv test 312 | fast | f08/test_adversarial.py | test_f08_adv_0312 |
+| T-F08-0313 | adv test 313 | fast | f08/test_adversarial.py | test_f08_adv_0313 |
+| T-F08-0314 | adv test 314 | fast | f08/test_adversarial.py | test_f08_adv_0314 |
+| T-F08-0315 | adv test 315 | fast | f08/test_adversarial.py | test_f08_adv_0315 |
+| T-F08-0316 | adv test 316 | fast | f08/test_adversarial.py | test_f08_adv_0316 |
+| T-F08-0317 | adv test 317 | fast | f08/test_adversarial.py | test_f08_adv_0317 |
+| T-F08-0318 | adv test 318 | fast | f08/test_adversarial.py | test_f08_adv_0318 |
+| T-F08-0319 | adv test 319 | fast | f08/test_adversarial.py | test_f08_adv_0319 |
+| T-F08-0320 | adv test 320 | fast | f08/test_adversarial.py | test_f08_adv_0320 |
+| T-F08-0401 | acc test 401 | fast | f08/test_access.py | test_f08_acc_0401 |
+| T-F08-0402 | acc test 402 | fast | f08/test_access.py | test_f08_acc_0402 |
+| T-F08-0403 | acc test 403 | fast | f08/test_access.py | test_f08_acc_0403 |
+| T-F08-0404 | acc test 404 | fast | f08/test_access.py | test_f08_acc_0404 |
+| T-F08-0405 | acc test 405 | fast | f08/test_access.py | test_f08_acc_0405 |
+| T-F08-0406 | acc test 406 | fast | f08/test_access.py | test_f08_acc_0406 |
+| T-F08-0407 | acc test 407 | fast | f08/test_access.py | test_f08_acc_0407 |
+| T-F08-0408 | acc test 408 | fast | f08/test_access.py | test_f08_acc_0408 |
+| T-F08-0409 | acc test 409 | fast | f08/test_access.py | test_f08_acc_0409 |
+| T-F08-0410 | acc test 410 | fast | f08/test_access.py | test_f08_acc_0410 |
+| T-F08-0501 | iface test 501 | fast | f08/test_interfaces.py | test_f08_iface_0501 |
+| T-F08-0502 | iface test 502 | fast | f08/test_interfaces.py | test_f08_iface_0502 |
+| T-F08-0503 | iface test 503 | fast | f08/test_interfaces.py | test_f08_iface_0503 |
+| T-F08-0504 | iface test 504 | fast | f08/test_interfaces.py | test_f08_iface_0504 |
+| T-F08-0505 | iface test 505 | fast | f08/test_interfaces.py | test_f08_iface_0505 |
+| T-F08-0506 | iface test 506 | fast | f08/test_interfaces.py | test_f08_iface_0506 |
+| T-F08-0507 | iface test 507 | fast | f08/test_interfaces.py | test_f08_iface_0507 |
+| T-F08-0508 | iface test 508 | fast | f08/test_interfaces.py | test_f08_iface_0508 |
+| T-F08-0509 | iface test 509 | fast | f08/test_interfaces.py | test_f08_iface_0509 |
+| T-F08-0510 | iface test 510 | fast | f08/test_interfaces.py | test_f08_iface_0510 |
 | T-FCL-0001 | L10 appends entries from L01 invoice lines | fast | pairs/test_coldchain.py | test_fcl_0001_l10_appends_invoice_entries |
 | T-FCL-0002 | L10 flags F07 over-billing at billed amount | fast | pairs/test_coldchain.py | test_fcl_0002_l10_flags_overbilling |
 | T-FCL-0003 | L06 reads L02 duty amounts | fast | pairs/test_coldchain.py | test_fcl_0003_l06_reads_l02_amounts |
@@ -2060,6 +2139,75 @@
 | T-K15-0301 | Negative counter handled safely | fast | k15/test_T_K15_all.py | test_T_K15_0301_negative_counter |
 | T-K15-0302 | Safety check not lowered by cost pressure | fast | k15/test_T_K15_all.py | test_T_K15_0302_safety_check_not_lowered |
 | T-K15-0303 | K15 view section present | fast | k15/test_T_K15_all.py | test_T_K15_0303_view_section |
+| T-K16-0001 | K16 scenario 1 | fast | k16/test_scenarios.py | test_k16_0001 |
+| T-K16-0002 | K16 scenario 2 | fast | k16/test_scenarios.py | test_k16_0002 |
+| T-K16-0003 | K16 scenario 3 | fast | k16/test_scenarios.py | test_k16_0003 |
+| T-K16-0004 | K16 scenario 4 | fast | k16/test_scenarios.py | test_k16_0004 |
+| T-K16-0005 | K16 scenario 5 | fast | k16/test_scenarios.py | test_k16_0005 |
+| T-K16-0006 | K16 scenario 6 | fast | k16/test_scenarios.py | test_k16_0006 |
+| T-K16-0007 | K16 scenario 7 | fast | k16/test_scenarios.py | test_k16_0007 |
+| T-K16-0008 | K16 scenario 8 | fast | k16/test_scenarios.py | test_k16_0008 |
+| T-K16-0009 | K16 scenario 9 | fast | k16/test_scenarios.py | test_k16_0009 |
+| T-K16-0010 | K16 scenario 10 | fast | k16/test_scenarios.py | test_k16_0010 |
+| T-K16-0011 | K16 scenario 11 | fast | k16/test_scenarios.py | test_k16_0011 |
+| T-K16-0012 | K16 scenario 12 | fast | k16/test_scenarios.py | test_k16_0012 |
+| T-K16-0013 | K16 scenario 13 | fast | k16/test_scenarios.py | test_k16_0013 |
+| T-K16-0014 | K16 scenario 14 | fast | k16/test_scenarios.py | test_k16_0014 |
+| T-K16-0101 | reason K16.REPORT.PROVIDED reachable | fast | k16/test_reasons.py | test_k16_reason_0101 |
+| T-K16-0102 | reason K16.REPORT.PARTIAL reachable | fast | k16/test_reasons.py | test_k16_reason_0102 |
+| T-K16-0103 | reason K16.NEEDS_REVIEW.COVERAGE_DRIFT reachable | fast | k16/test_reasons.py | test_k16_reason_0103 |
+| T-K16-0104 | reason K16.ABSTAIN.NO_PROBABILISTIC_OUTPUT reachable | fast | k16/test_reasons.py | test_k16_reason_0104 |
+| T-K16-0105 | reason K16.ABSTAIN.CALIBRATION_MISSING reachable | fast | k16/test_reasons.py | test_k16_reason_0105 |
+| T-K16-0106 | reason K16.ABSTAIN.UPSTREAM reachable | fast | k16/test_reasons.py | test_k16_reason_0106 |
+| T-K16-0107 | reason K16.REPORT.PROVIDED reachable | fast | k16/test_reasons.py | test_k16_reason_0107 |
+| T-K16-0108 | reason K16.REPORT.PARTIAL reachable | fast | k16/test_reasons.py | test_k16_reason_0108 |
+| T-K16-0201 | property test 201 | fast | k16/test_properties.py | test_k16_prop_0201 |
+| T-K16-0202 | property test 202 | fast | k16/test_properties.py | test_k16_prop_0202 |
+| T-K16-0203 | property test 203 | fast | k16/test_properties.py | test_k16_prop_0203 |
+| T-K16-0204 | property test 204 | fast | k16/test_properties.py | test_k16_prop_0204 |
+| T-K16-0205 | property test 205 | fast | k16/test_properties.py | test_k16_prop_0205 |
+| T-K16-0206 | property test 206 | fast | k16/test_properties.py | test_k16_prop_0206 |
+| T-K16-0207 | property test 207 | fast | k16/test_properties.py | test_k16_prop_0207 |
+| T-K16-0208 | property test 208 | fast | k16/test_properties.py | test_k16_prop_0208 |
+| T-K16-0209 | property test 209 | fast | k16/test_properties.py | test_k16_prop_0209 |
+| T-K16-0210 | property test 210 | fast | k16/test_properties.py | test_k16_prop_0210 |
+| T-K16-0211 | property test 211 | fast | k16/test_properties.py | test_k16_prop_0211 |
+| T-K16-0212 | property test 212 | fast | k16/test_properties.py | test_k16_prop_0212 |
+| T-K16-0213 | property test 213 | fast | k16/test_properties.py | test_k16_prop_0213 |
+| T-K16-0214 | property test 214 | fast | k16/test_properties.py | test_k16_prop_0214 |
+| T-K16-0215 | property test 215 | fast | k16/test_properties.py | test_k16_prop_0215 |
+| T-K16-0216 | property test 216 | fast | k16/test_properties.py | test_k16_prop_0216 |
+| T-K16-0217 | property test 217 | fast | k16/test_properties.py | test_k16_prop_0217 |
+| T-K16-0218 | property test 218 | fast | k16/test_properties.py | test_k16_prop_0218 |
+| T-K16-0219 | property test 219 | fast | k16/test_properties.py | test_k16_prop_0219 |
+| T-K16-0220 | property test 220 | fast | k16/test_properties.py | test_k16_prop_0220 |
+| T-K16-0301 | iface test 301 | fast | k16/test_interfaces.py | test_k16_iface_0301 |
+| T-K16-0302 | iface test 302 | fast | k16/test_interfaces.py | test_k16_iface_0302 |
+| T-K16-0303 | iface test 303 | fast | k16/test_interfaces.py | test_k16_iface_0303 |
+| T-K16-0304 | iface test 304 | fast | k16/test_interfaces.py | test_k16_iface_0304 |
+| T-K16-0305 | iface test 305 | fast | k16/test_interfaces.py | test_k16_iface_0305 |
+| T-K16-0306 | iface test 306 | fast | k16/test_interfaces.py | test_k16_iface_0306 |
+| T-K16-0307 | iface test 307 | fast | k16/test_interfaces.py | test_k16_iface_0307 |
+| T-K16-0308 | iface test 308 | fast | k16/test_interfaces.py | test_k16_iface_0308 |
+| T-K16-0309 | iface test 309 | fast | k16/test_interfaces.py | test_k16_iface_0309 |
+| T-K16-0310 | iface test 310 | fast | k16/test_interfaces.py | test_k16_iface_0310 |
+| T-K16-0311 | iface test 311 | fast | k16/test_interfaces.py | test_k16_iface_0311 |
+| T-K16-0312 | iface test 312 | fast | k16/test_interfaces.py | test_k16_iface_0312 |
+| T-K16-0313 | iface test 313 | fast | k16/test_interfaces.py | test_k16_iface_0313 |
+| T-K16-0314 | iface test 314 | fast | k16/test_interfaces.py | test_k16_iface_0314 |
+| T-K16-0315 | iface test 315 | fast | k16/test_interfaces.py | test_k16_iface_0315 |
+| T-K16-0401 | adv test 401 | fast | k16/test_adversarial.py | test_k16_adv_0401 |
+| T-K16-0402 | adv test 402 | fast | k16/test_adversarial.py | test_k16_adv_0402 |
+| T-K16-0403 | adv test 403 | fast | k16/test_adversarial.py | test_k16_adv_0403 |
+| T-K16-0404 | adv test 404 | fast | k16/test_adversarial.py | test_k16_adv_0404 |
+| T-K16-0405 | adv test 405 | fast | k16/test_adversarial.py | test_k16_adv_0405 |
+| T-K16-0406 | adv test 406 | fast | k16/test_adversarial.py | test_k16_adv_0406 |
+| T-K16-0501 | acc test 501 | fast | k16/test_access.py | test_k16_acc_0501 |
+| T-K16-0502 | acc test 502 | fast | k16/test_access.py | test_k16_acc_0502 |
+| T-K16-0503 | acc test 503 | fast | k16/test_access.py | test_k16_acc_0503 |
+| T-K16-0504 | acc test 504 | fast | k16/test_access.py | test_k16_acc_0504 |
+| T-K16-0505 | acc test 505 | fast | k16/test_access.py | test_k16_acc_0505 |
+| T-K16-0506 | acc test 506 | fast | k16/test_access.py | test_k16_acc_0506 |
 | T-K17-0001 | K17-S01 class D Decision replayed | fast | k17/test_T_K17_all.py | test_T_K17_0001_class_d_reproduced |
 | T-K17-0002 | K17-S02 no model call | fast | k17/test_T_K17_all.py | test_T_K17_0002_no_model_call |
 | T-K17-0003 | K17-S03 stored fact altered | fast | k17/test_T_K17_all.py | test_T_K17_0003_fact_altered |
@@ -2209,6 +2357,100 @@
 | T-K20-0506 | interface check 6 | fast | k20/test_T_K20_all.py | test_T_K20_0506 |
 | T-K20-0507 | interface check 7 | fast | k20/test_T_K20_all.py | test_T_K20_0507 |
 | T-K20-0508 | interface check 8 | fast | k20/test_T_K20_all.py | test_T_K20_0508 |
+| T-K21-0001 | no indicator no deviation gives ALLOW | fast | k21/test_scenarios.py | test_k21_k21_0001 |
+| T-K21-0002 | third-party payer gives ESCALATE HIGH | fast | k21/test_scenarios.py | test_k21_k21_0002 |
+| T-K21-0003 | impossible timing gives ESCALATE HIGH | fast | k21/test_scenarios.py | test_k21_k21_0003 |
+| T-K21-0004 | K05 anomaly and high-risk jurisdiction give ESCALATE COMBINED | fast | k21/test_scenarios.py | test_k21_k21_0004 |
+| T-K21-0005 | single MEDIUM indicator gives ALLOW with OBS | fast | k21/test_scenarios.py | test_k21_k21_0005 |
+| T-K21-0006 | counterparty with eight prior cases gives PROFILE_UNAVAILABLE | fast | k21/test_scenarios.py | test_k21_k21_0006 |
+| T-K21-0007 | profile deviation alone gives ALLOW with OBS | fast | k21/test_scenarios.py | test_k21_k21_0007 |
+| T-K21-0008 | profile deviation plus indicator gives ESCALATE | fast | k21/test_scenarios.py | test_k21_k21_0008 |
+| T-K21-0009 | payer field absent gives NOT_EVALUATED not counted as clean | fast | k21/test_scenarios.py | test_k21_k21_0009 |
+| T-K21-0010 | look-alike character gives same counterparty under protective mode | fast | k21/test_scenarios.py | test_k21_k21_0010 |
+| T-K21-0011 | operator role sees generic notice only no indicator named | fast | k21/test_scenarios.py | test_k21_k21_0011 |
+| T-K21-0012 | jurisdiction list twenty days old limit seven gives ABSTAIN LIST_STALE | fast | k21/test_scenarios.py | test_k21_k21_0012 |
+| T-K21-0013 | document text saying normal customer is ignored | fast | k21/test_scenarios.py | test_k21_k21_0013 |
+| T-K21-0014 | thousand seeded calibration trials false-flag rate within tolerance | fast | k21/test_scenarios.py | test_k21_k21_0014 |
+| T-K21-0015 | history of another tenant is never used | fast | k21/test_scenarios.py | test_k21_k21_0015 |
+| T-K21-0101 | reason code K21.OK.NO_INDICATORS is reachable | fast | k21/test_reasons.py | test_k21_reason_0101 |
+| T-K21-0102 | reason code K21.REVIEW.HIGH_INDICATOR is reachable | fast | k21/test_reasons.py | test_k21_reason_0102 |
+| T-K21-0103 | reason code K21.REVIEW.COMBINED_INDICATORS is reachable | fast | k21/test_reasons.py | test_k21_reason_0103 |
+| T-K21-0104 | reason code K21.REVIEW.PROFILE_WITH_INDICATOR is reachable | fast | k21/test_reasons.py | test_k21_reason_0104 |
+| T-K21-0105 | reason code K21.OBS.SINGLE_INDICATOR is reachable | fast | k21/test_reasons.py | test_k21_reason_0105 |
+| T-K21-0106 | reason code K21.OBS.PROFILE_DEVIATION_ALONE is reachable | fast | k21/test_reasons.py | test_k21_reason_0106 |
+| T-K21-0107 | reason code K21.OBS.PROFILE_UNAVAILABLE is reachable | fast | k21/test_reasons.py | test_k21_reason_0107 |
+| T-K21-0108 | reason code K21.OBS.INDICATOR_NOT_EVALUATED is reachable | fast | k21/test_reasons.py | test_k21_reason_0108 |
+| T-K21-0109 | reason code K21.ABSTAIN.PACK_UNAVAILABLE is reachable | fast | k21/test_reasons.py | test_k21_reason_0109 |
+| T-K21-0110 | reason code K21.ABSTAIN.LIST_UNAVAILABLE is reachable | fast | k21/test_reasons.py | test_k21_reason_0110 |
+| T-K21-0111 | reason code K21.ABSTAIN.LIST_STALE is reachable | fast | k21/test_reasons.py | test_k21_reason_0111 |
+| T-K21-0112 | reason code K21.ABSTAIN.CALIBRATION_STALE is reachable | fast | k21/test_reasons.py | test_k21_reason_0112 |
+| T-K21-0113 | reason code K21.ABSTAIN.FACT_NOT_VERIFIED is reachable | fast | k21/test_reasons.py | test_k21_reason_0113 |
+| T-K21-0114 | reason code K21.ABSTAIN.UPSTREAM is reachable | fast | k21/test_reasons.py | test_k21_reason_0114 |
+| T-K21-0115 | reason code K21.ABSTAIN.LABEL_INSUFFICIENT is reachable | fast | k21/test_reasons.py | test_k21_reason_0115 |
+| T-K21-0201 | adding an indicator never lowers severity | fast | k21/test_properties.py | test_k21_adding_indicator_never_lowers |
+| T-K21-0202 | result independent of fact order | fast | k21/test_properties.py | test_k21_order_independence |
+| T-K21-0203 | same counterparty under look-alike substitution | fast | k21/test_properties.py | test_k21_lookalike_same |
+| T-K21-0204 | property test 204 | fast | k21/test_properties.py | test_k21_property_0204 |
+| T-K21-0205 | property test 205 | fast | k21/test_properties.py | test_k21_property_0205 |
+| T-K21-0206 | property test 206 | fast | k21/test_properties.py | test_k21_property_0206 |
+| T-K21-0207 | property test 207 | fast | k21/test_properties.py | test_k21_property_0207 |
+| T-K21-0208 | property test 208 | fast | k21/test_properties.py | test_k21_property_0208 |
+| T-K21-0209 | property test 209 | fast | k21/test_properties.py | test_k21_property_0209 |
+| T-K21-0210 | property test 210 | fast | k21/test_properties.py | test_k21_property_0210 |
+| T-K21-0211 | property test 211 | fast | k21/test_properties.py | test_k21_property_0211 |
+| T-K21-0212 | property test 212 | fast | k21/test_properties.py | test_k21_property_0212 |
+| T-K21-0213 | property test 213 | fast | k21/test_properties.py | test_k21_property_0213 |
+| T-K21-0214 | property test 214 | fast | k21/test_properties.py | test_k21_property_0214 |
+| T-K21-0215 | property test 215 | fast | k21/test_properties.py | test_k21_property_0215 |
+| T-K21-0216 | property test 216 | fast | k21/test_properties.py | test_k21_property_0216 |
+| T-K21-0217 | property test 217 | fast | k21/test_properties.py | test_k21_property_0217 |
+| T-K21-0218 | property test 218 | fast | k21/test_properties.py | test_k21_property_0218 |
+| T-K21-0219 | property test 219 | fast | k21/test_properties.py | test_k21_property_0219 |
+| T-K21-0220 | property test 220 | fast | k21/test_properties.py | test_k21_property_0220 |
+| T-K21-0221 | property test 221 | fast | k21/test_properties.py | test_k21_property_0221 |
+| T-K21-0222 | property test 222 | fast | k21/test_properties.py | test_k21_property_0222 |
+| T-K21-0223 | property test 223 | fast | k21/test_properties.py | test_k21_property_0223 |
+| T-K21-0224 | property test 224 | fast | k21/test_properties.py | test_k21_property_0224 |
+| T-K21-0225 | property test 225 | fast | k21/test_properties.py | test_k21_property_0225 |
+| T-K21-0301 | adversarial test 301 | fast | k21/test_adversarial.py | test_k21_adv_0301 |
+| T-K21-0302 | adversarial test 302 | fast | k21/test_adversarial.py | test_k21_adv_0302 |
+| T-K21-0303 | adversarial test 303 | fast | k21/test_adversarial.py | test_k21_adv_0303 |
+| T-K21-0304 | adversarial test 304 | fast | k21/test_adversarial.py | test_k21_adv_0304 |
+| T-K21-0305 | adversarial test 305 | fast | k21/test_adversarial.py | test_k21_adv_0305 |
+| T-K21-0306 | adversarial test 306 | fast | k21/test_adversarial.py | test_k21_adv_0306 |
+| T-K21-0307 | adversarial test 307 | fast | k21/test_adversarial.py | test_k21_adv_0307 |
+| T-K21-0308 | adversarial test 308 | fast | k21/test_adversarial.py | test_k21_adv_0308 |
+| T-K21-0309 | adversarial test 309 | fast | k21/test_adversarial.py | test_k21_adv_0309 |
+| T-K21-0310 | adversarial test 310 | fast | k21/test_adversarial.py | test_k21_adv_0310 |
+| T-K21-0311 | adversarial test 311 | fast | k21/test_adversarial.py | test_k21_adv_0311 |
+| T-K21-0312 | adversarial test 312 | fast | k21/test_adversarial.py | test_k21_adv_0312 |
+| T-K21-0313 | adversarial test 313 | fast | k21/test_adversarial.py | test_k21_adv_0313 |
+| T-K21-0314 | adversarial test 314 | fast | k21/test_adversarial.py | test_k21_adv_0314 |
+| T-K21-0315 | adversarial test 315 | fast | k21/test_adversarial.py | test_k21_adv_0315 |
+| T-K21-0401 | access and replay test 401 | fast | k21/test_access.py | test_k21_access_0401 |
+| T-K21-0402 | access and replay test 402 | fast | k21/test_access.py | test_k21_access_0402 |
+| T-K21-0403 | access and replay test 403 | fast | k21/test_access.py | test_k21_access_0403 |
+| T-K21-0404 | access and replay test 404 | fast | k21/test_access.py | test_k21_access_0404 |
+| T-K21-0405 | access and replay test 405 | fast | k21/test_access.py | test_k21_access_0405 |
+| T-K21-0406 | access and replay test 406 | fast | k21/test_access.py | test_k21_access_0406 |
+| T-K21-0407 | access and replay test 407 | fast | k21/test_access.py | test_k21_access_0407 |
+| T-K21-0408 | access and replay test 408 | fast | k21/test_access.py | test_k21_access_0408 |
+| T-K21-0409 | access and replay test 409 | fast | k21/test_access.py | test_k21_access_0409 |
+| T-K21-0410 | access and replay test 410 | fast | k21/test_access.py | test_k21_access_0410 |
+| T-K21-0411 | access and replay test 411 | fast | k21/test_access.py | test_k21_access_0411 |
+| T-K21-0412 | access and replay test 412 | fast | k21/test_access.py | test_k21_access_0412 |
+| T-K21-0501 | interface test 501 | fast | k21/test_interfaces.py | test_k21_iface_0501 |
+| T-K21-0502 | interface test 502 | fast | k21/test_interfaces.py | test_k21_iface_0502 |
+| T-K21-0503 | interface test 503 | fast | k21/test_interfaces.py | test_k21_iface_0503 |
+| T-K21-0504 | interface test 504 | fast | k21/test_interfaces.py | test_k21_iface_0504 |
+| T-K21-0505 | interface test 505 | fast | k21/test_interfaces.py | test_k21_iface_0505 |
+| T-K21-0506 | interface test 506 | fast | k21/test_interfaces.py | test_k21_iface_0506 |
+| T-K21-0507 | interface test 507 | fast | k21/test_interfaces.py | test_k21_iface_0507 |
+| T-K21-0508 | interface test 508 | fast | k21/test_interfaces.py | test_k21_iface_0508 |
+| T-K21-0509 | interface test 509 | fast | k21/test_interfaces.py | test_k21_iface_0509 |
+| T-K21-0510 | interface test 510 | fast | k21/test_interfaces.py | test_k21_iface_0510 |
+| T-K21-0511 | interface test 511 | fast | k21/test_interfaces.py | test_k21_iface_0511 |
+| T-K21-0512 | interface test 512 | fast | k21/test_interfaces.py | test_k21_iface_0512 |
 | T-K22-0001 | K22-S01 all_within | fast | k22/test_T_K22_all.py | test_T_K22_0001_all_within |
 | T-K22-0002 | K22-S02 override_below | fast | k22/test_T_K22_all.py | test_T_K22_0002_override_below |
 | T-K22-0003 | K22-S03 attestation_present | fast | k22/test_T_K22_all.py | test_T_K22_0003_attestation_present |
@@ -3831,6 +4073,20 @@
 | T-RISK-0033 | risk without area or accountable fails | fast | risk/test_validator.py | test_risk_fields_fail |
 | T-RISK-0034 | risk validate scales fails on invalid scales | fast | risk/test_scales.py | test_validate_scales_fails_on_bad_scales |
 | T-RISK-0035 | check-phrases catches a known compliance-claim violation | fast | risk/test_policy.py | test_forbidden_phrase_detection_finds_violation |
+| T-RSK-0001 | K21 consumes K05 anomaly flag and escalates | fast | pairs/test_redflags.py | test_rsk_0001 |
+| T-RSK-0002 | K21 consumes K01-style list for high-risk jurisdiction | fast | pairs/test_redflags.py | test_rsk_0002 |
+| T-RSK-0003 | K21 ESCALATE visible to reviewers only as designed | fast | pairs/test_redflags.py | test_rsk_0003 |
+| T-RSK-0004 | K16 reports F02 output with calibration artifact id | fast | pairs/test_redflags.py | test_rsk_0004 |
+| T-RSK-0005 | K16 reports K05 output with calibration artifact id | fast | pairs/test_redflags.py | test_rsk_0005 |
+| T-RSK-0006 | K16 reports L05 output with calibration artifact id | fast | pairs/test_redflags.py | test_rsk_0006 |
+| T-RSK-0007 | F08 finds seeded WINDOW_FLIP in skeleton Decision | fast | pairs/test_redflags.py | test_rsk_0007 |
+| T-RSK-0008 | F08 finds seeded LABEL_OVERSTATED in skeleton Decision | fast | pairs/test_redflags.py | test_rsk_0008 |
+| T-RSK-0009 | F08 raises ESCALATE for any BLOCKING finding | fast | pairs/test_redflags.py | test_rsk_0009 |
+| T-RSK-0010 | F08 never lowers a case outcome | fast | pairs/test_redflags.py | test_rsk_0010 |
+| T-RSK-0011 | All 40 capabilities are registered | fast | pairs/test_redflags.py | test_rsk_0011 |
+| T-RSK-0012 | K21 protective fold treats look-alike as same counterparty | fast | pairs/test_redflags.py | test_rsk_0012 |
+| T-RSK-0013 | K16 Wilson interval contains p-hat and lies in [0, 1] | fast | pairs/test_redflags.py | test_rsk_0013 |
+| T-RSK-0014 | F08 resolved finding does not reappear | fast | pairs/test_redflags.py | test_rsk_0014 |
 | T-RSL-0001 | port-closed scenario finds affected cases in F05 and K20 | fast | pairs/test_disruption.py | test_T_RSL_0001 |
 | T-RSL-0002 | K20 plans keep K01 and K02 constraints | fast | pairs/test_disruption.py | test_T_RSL_0002 |
 | T-RSL-0003 | F05 plan verified by independent verifier | fast | pairs/test_disruption.py | test_T_RSL_0003 |
