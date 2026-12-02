@@ -141,3 +141,7 @@ def _register_routes(app: FastAPI, ports: AppPorts) -> None:
     from api.health import register_health_routes
 
     register_health_routes(app)
+
+    from api.routes.readmodel import register_readmodel_routes
+
+    register_readmodel_routes(app)
