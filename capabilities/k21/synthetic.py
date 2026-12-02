@@ -51,6 +51,6 @@ def create_list() -> JurisdictionList:
 def create_calibration() -> Calibration:
     import random
 
-    rng = random.Random(42)  # noqa: S311
+    rng = random.Random(42)  # noqa: S311  # nosec B311
     draws = [abs(rng.gauss(0, 1)) for _ in range(600)]
     return calibrate_threshold(draws, pack_hash=_PACK_HASH, source_id=SOURCE_ID, alpha=ALPHA)

@@ -36,7 +36,7 @@ class RedTeamJudge:
             resolved_hashes=resolved_hashes,
             data_origin=data_origin,
         )
-        record = {
+        record: dict[str, object] = {
             "capability_id": CAPABILITY_ID,
             "decision_ref": decision_ref or "",
             "output_hash": domain_hash("ctc/payload/v1", report.view("reviewer")),
@@ -66,8 +66,9 @@ def register(
             data_origin=data_origin,
         )
     report = evaluate(decision_ref, data_origin=data_origin)
-    return report, {
+    record: dict[str, object] = {
         "capability_id": CAPABILITY_ID,
         "decision_ref": decision_ref or "",
         "output_hash": domain_hash("ctc/payload/v1", report.view("reviewer")),
     }
+    return report, record

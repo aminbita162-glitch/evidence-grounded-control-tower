@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 import pytest
 
@@ -375,7 +376,7 @@ def test_k21_reason_0111() -> None:
 
 @pytest.mark.fast
 def test_k21_reason_0112() -> None:
-    bad = Calibration("wrong", "x", "y", 0, 0, "s")
+    bad = Calibration("wrong", "x", "y", Decimal("0"), 0, "s")
     facts = [FactEntry("x", "y", "VERIFIED", "SYNTHETIC")]
     r = evaluate(
         facts,

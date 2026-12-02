@@ -436,7 +436,13 @@ def evaluate_profile(
     for name in feature_names:
         if name not in case_features:
             continue
-        hist_values = [float(h.get(name, 0.0)) for h in history if name in h]
+        hist_values: list[float] = []
+        for h in history:
+            if name not in h:
+                continue
+            v = h[name]
+            if isinstance(v, (int, float)):
+                hist_values.append(float(v))
         if len(hist_values) < 2:
             continue
         z = robust_zscore(hist_values, case_features[name])
@@ -550,8 +556,10 @@ def evaluate(
     profile_deviation = False
     if history is not None and len(history) > 0 and case_features:
         profile_available, nonconformity = evaluate_profile(case_features, history)
-        if profile_available and calibration and nonconformity > float(calibration.threshold):
-            profile_deviation = True
+        if profile_available and calibration is not None:
+            threshold_val = float(calibration.threshold)
+            if nonconformity > threshold_val:
+                profile_deviation = True
 
     reasons: list[Reason] = []
     if result.high_count > 0:

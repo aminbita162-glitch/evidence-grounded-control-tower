@@ -191,8 +191,10 @@ def evaluate(
     claims: list[ClaimEntry] = []
     stale: list[str] = []
     for out in outputs:
-        is_stale = (
-            out.calibration_artifact_id and out.pack_version and not out.calibration_artifact_hash
+        is_stale: bool = (
+            bool(out.calibration_artifact_id)
+            and bool(out.pack_version)
+            and not bool(out.calibration_artifact_hash)
         )
         if is_stale:
             stale.append(out.capability)
