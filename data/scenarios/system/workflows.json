@@ -1,0 +1,167 @@
+[
+  {
+    "id": "SYS-W01",
+    "name": "Import clearance intake to Passport",
+    "tenant_id": "tenant-a",
+    "steps": [
+      {
+        "capability": "K14",
+        "required": true,
+        "fact_key": "documents"
+      },
+      {
+        "capability": "F01",
+        "required": true,
+        "fact_key": "consistency"
+      },
+      {
+        "capability": "K01",
+        "required": true,
+        "fact_key": "screening"
+      },
+      {
+        "capability": "K02",
+        "required": true,
+        "fact_key": "credentials"
+      },
+      {
+        "capability": "K13",
+        "required": true,
+        "fact_key": "transit"
+      }
+    ],
+    "expected_outcome": "ABSTAIN",
+    "test_id": "T-SYS-0031"
+  },
+  {
+    "id": "SYS-W02",
+    "name": "Release planning",
+    "tenant_id": "tenant-a",
+    "steps": [
+      {
+        "capability": "K06",
+        "required": true,
+        "fact_key": "schedule"
+      },
+      {
+        "capability": "K11",
+        "required": true,
+        "fact_key": "release"
+      },
+      {
+        "capability": "K07",
+        "required": false,
+        "fact_key": "bond"
+      },
+      {
+        "capability": "K10",
+        "required": true,
+        "fact_key": "rules"
+      }
+    ],
+    "expected_outcome": "ABSTAIN",
+    "test_id": "T-SYS-0036"
+  },
+  {
+    "id": "SYS-W03",
+    "name": "Audit readiness",
+    "tenant_id": "tenant-b",
+    "steps": [
+      {
+        "capability": "K03",
+        "required": true,
+        "fact_key": "audit"
+      },
+      {
+        "capability": "K04",
+        "required": true,
+        "fact_key": "evidence"
+      },
+      {
+        "capability": "K22",
+        "required": true,
+        "fact_key": "trace"
+      },
+      {
+        "capability": "K17",
+        "required": true,
+        "fact_key": "ledger"
+      },
+      {
+        "capability": "K19",
+        "required": true,
+        "fact_key": "governance"
+      }
+    ],
+    "expected_outcome": "ABSTAIN",
+    "test_id": "T-SYS-0041"
+  },
+  {
+    "id": "SYS-W04",
+    "name": "Cost and cash",
+    "tenant_id": "tenant-b",
+    "steps": [
+      {
+        "capability": "L01",
+        "required": false,
+        "fact_key": "invoice"
+      },
+      {
+        "capability": "L02",
+        "required": true,
+        "fact_key": "landed_cost"
+      },
+      {
+        "capability": "L05",
+        "required": true,
+        "fact_key": "cold_chain"
+      },
+      {
+        "capability": "L06",
+        "required": true,
+        "fact_key": "cash"
+      },
+      {
+        "capability": "L10",
+        "required": true,
+        "fact_key": "cost_ledger"
+      }
+    ],
+    "expected_outcome": "ABSTAIN",
+    "test_id": "T-SYS-0046"
+  },
+  {
+    "id": "SYS-W05",
+    "name": "Disruption planning",
+    "tenant_id": "tenant-a",
+    "steps": [
+      {
+        "capability": "F05",
+        "required": true,
+        "fact_key": "disruption"
+      },
+      {
+        "capability": "K20",
+        "required": true,
+        "fact_key": "rerouting"
+      },
+      {
+        "capability": "K07",
+        "required": false,
+        "fact_key": "bond"
+      },
+      {
+        "capability": "K08",
+        "required": false,
+        "fact_key": "yard"
+      },
+      {
+        "capability": "L01",
+        "required": false,
+        "fact_key": "invoice"
+      }
+    ],
+    "expected_outcome": "ABSTAIN",
+    "test_id": "T-SYS-0051"
+  }
+]
