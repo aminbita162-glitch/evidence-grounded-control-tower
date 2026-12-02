@@ -178,3 +178,9 @@ name = "Security and supply-chain audit"
 class = "M"
 capabilities = []
 depends_on = ["P28"]
+
+[phase.P30]
+name = "Architecture-conformance and claims audit"
+class = "M"
+capabilities = []
+depends_on = ["P29"]
