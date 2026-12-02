@@ -1,0 +1,50 @@
+[
+  {
+    "code": "K21.OK.NO_INDICATORS"
+  },
+  {
+    "code": "K21.REVIEW.HIGH_INDICATOR"
+  },
+  {
+    "code": "K21.REVIEW.COMBINED_INDICATORS"
+  },
+  {
+    "code": "K21.REVIEW.PROFILE_WITH_INDICATOR"
+  },
+  {
+    "code": "K21.OBS.SINGLE_INDICATOR"
+  },
+  {
+    "code": "K21.OBS.PROFILE_DEVIATION_ALONE"
+  },
+  {
+    "code": "K21.OBS.PROFILE_UNAVAILABLE"
+  },
+  {
+    "code": "K21.OBS.INDICATOR_NOT_EVALUATED"
+  },
+  {
+    "code": "K21.ABSTAIN.PACK_UNAVAILABLE"
+  },
+  {
+    "code": "K21.ABSTAIN.LIST_UNAVAILABLE"
+  },
+  {
+    "code": "K21.ABSTAIN.LIST_STALE"
+  },
+  {
+    "code": "K21.ABSTAIN.CALIBRATION_STALE"
+  },
+  {
+    "code": "K21.ABSTAIN.FACT_NOT_VERIFIED"
+  },
+  {
+    "code": "K21.ABSTAIN.UPSTREAM"
+  },
+  {
+    "code": "K21.ABSTAIN.LABEL_INSUFFICIENT"
+  },
+  {
+    "code": "K21.REVIEW.UNVALIDATED_CALIBRATION"
+  }
+]

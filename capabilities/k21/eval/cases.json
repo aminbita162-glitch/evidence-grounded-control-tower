@@ -1,0 +1,77 @@
+[
+  {
+    "case": "data/scenarios/k21/K21-S01.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0001"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S02.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0002"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S03.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0003"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S04.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0004"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S05.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0005"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S06.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0006"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S07.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0007"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S08.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0008"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S09.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0009"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S10.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0010"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S11.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0011"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S12.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0012"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S13.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0013"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S14.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0014"
+  },
+  {
+    "case": "data/scenarios/k21/K21-S15.json",
+    "label": "SYNTHETIC",
+    "test_id": "T-K21-0015"
+  }
+]

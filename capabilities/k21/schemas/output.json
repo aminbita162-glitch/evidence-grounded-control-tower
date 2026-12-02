@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "coverage_claim": {
+      "type": "string"
+    },
+    "indicators": {
+      "type": "array"
+    },
+    "label": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "object"
+    },
+    "reason_codes": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "outcome",
+    "reason_codes"
+  ],
+  "title": "K21 output",
+  "type": "object"
+}
