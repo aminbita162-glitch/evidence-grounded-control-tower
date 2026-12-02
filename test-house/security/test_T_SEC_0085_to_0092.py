@@ -111,20 +111,20 @@ def test_T_SEC_0087_supply_chain_mapped() -> None:
 
 @pytest.mark.fast
 def test_T_SEC_0088_hostile_files_deferred() -> None:
-    """T-SEC-0088: hostile files are deferred to P14.
+    """T-SEC-0088: hostile files are covered by tests (P14 complete, deferral resolved).
 
     id: T-SEC-0088
-    title: Hostile files deferred to P14
-    purpose: Verify hostile files are deferred to the Intake phase (P14).
+    title: Hostile files covered
+    purpose: Verify hostile files are mapped to tests (no longer deferred).
     level: fast
-    requirement: PR-06; Part 3 §3.15; P11-T07
-    input: DEFERRED_ITEMS
-    expected: ATK-022 deferred to P14
-    risk: hostile files not deferred
+    requirement: PR-06; Part 3 §3.15; P11-T07; P29-T02
+    input: THREAT_MATRIX
+    expected: hostile_files in THREAT_MATRIX
+    risk: hostile files not covered
     owning capability: security
     """
-    assert "ATK-022" in DEFERRED_ITEMS
-    assert DEFERRED_ITEMS["ATK-022"] == "P14"
+    assert "hostile_files" in THREAT_MATRIX
+    assert len(THREAT_MATRIX["hostile_files"]) > 0
 
 
 # ---------------------------------------------------------------------------
@@ -212,16 +212,16 @@ def test_T_SEC_0091_all_new_items_covered() -> None:
 
 @pytest.mark.fast
 def test_T_SEC_0092_deferred_items_nonempty() -> None:
-    """T-SEC-0092: the deferred items list is non-empty (at least one deferral).
+    """T-SEC-0092: the deferred items list is empty (all deferrals resolved).
 
     id: T-SEC-0092
-    title: Deferred items non-empty
-    purpose: Verify at least one item is deferred to a named phase.
+    title: Deferred items resolved
+    purpose: Verify no item remains deferred to a later phase.
     level: fast
-    requirement: PR-06; Part 3 §3.15; P11-T07
+    requirement: PR-06; Part 3 §3.15; P11-T07; P29-T02
     input: DEFERRED_ITEMS
-    expected: at least one entry
-    risk: no deferral mechanism
+    expected: empty (all resolved)
+    risk: unresolved deferral
     owning capability: security
     """
-    assert len(DEFERRED_ITEMS) >= 1
+    assert len(DEFERRED_ITEMS) == 0
