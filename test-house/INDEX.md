@@ -294,6 +294,14 @@
 | T-DB-0082 | Mapping covers RLS bypass items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0082_rls_bypass_coverage |
 | T-DB-0083 | Mapping covers pooled-connection items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0083_pooled_connection_coverage |
 | T-DB-0084 | Mapping covers shared-sequence items | fast | tenancy/test_T_DB_0079_to_0084.py | test_T_DB_0084_shared_sequence_coverage |
+| T-DMO-0001 | Tour identical output | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0001_tour_identical_output |
+| T-DMO-0002 | Guard refuses production | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0002_guard_refuses_production |
+| T-DMO-0003 | Guard allows demo | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0003_guard_allows_demo |
+| T-DMO-0004 | Reset works | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0004_reset_works |
+| T-DMO-0005 | Tour covers ALLOW | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0005_tour_covers_allow |
+| T-DMO-0012 | Two-tenant zero cross reads | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0012_two_tenant_zero_cross_reads |
+| T-DMO-0013 | Startup within 30s | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0013_startup_within_30s |
+| T-DMO-0019 | View routes in leakage | fast | demo/test_T_DMO_0001_to_0040.py | test_T_DMO_0019_view_routes_in_leakage |
 | T-DOCS-0001 | A missing honesty line makes the docs gate fail | fast | gate/test_docs.py | test_missing_honesty_line_fails |
 | T-DOCS-0002 | A fenced code block makes the docs gate fail | fast | gate/test_docs.py | test_code_block_fails |
 | T-DOCS-0003 | A Build Progress row count mismatch makes the docs gate fail | fast | gate/test_docs.py | test_row_mismatch_fails |
@@ -4309,14 +4317,14 @@
 | T-SEC-0082 | Policy as application role | fast | leakage/test_T_SEC_0069_to_0084.py | test_T_SEC_0082_policy_as_application_role |
 | T-SEC-0083 | Frozen tenant blocks | fast | leakage/test_T_SEC_0069_to_0084.py | test_T_SEC_0083_frozen_tenant_blocks |
 | T-SEC-0084 | Tenant config isolation | fast | leakage/test_T_SEC_0069_to_0084.py | test_T_SEC_0084_tenant_config_isolation |
-| T-SEC-0085 | No unmapped except deferred | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0085_no_unmapped_except_deferred |
-| T-SEC-0086 | Seeded unmapped fails | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0086_seeded_unmapped_fails |
-| T-SEC-0087 | Supply chain mapped to gates | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0087_supply_chain_mapped |
-| T-SEC-0088 | Hostile files deferred to P14 | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0088_hostile_files_deferred |
-| T-SEC-0089 | Deferred items name a phase | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0089_deferred_items_name_phase |
-| T-SEC-0090 | Catalog JSON matches Python | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0090_catalog_json_matches |
-| T-SEC-0091 | All new items covered | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0091_all_new_items_covered |
-| T-SEC-0092 | Deferred items non-empty | fast | security/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_deferred_items_nonempty |
+| T-SEC-0085 | View routes all reachable | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0085_view_routes_all_reachable |
+| T-SEC-0086 | View routes no cross-tenant | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0086_view_routes_no_cross_tenant |
+| T-SEC-0087 | Capability view routes reachable | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0087_view_routes_capability_pages |
+| T-SEC-0088 | Case view route reachable | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0088_view_routes_case_page |
+| T-SEC-0089 | View routes no external | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0089_view_routes_no_external |
+| T-SEC-0090 | View routes CSP | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0090_view_routes_csp |
+| T-SEC-0091 | View routes security headers | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0091_view_routes_security_headers |
+| T-SEC-0092 | View routes no claim words | fast | leakage/test_T_SEC_0085_to_0092.py | test_T_SEC_0092_view_routes_no_claim_words |
 | T-SIM-0001 | Real record tables are byte-identical before and after a simulation run | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0001_table_hash_unchanged |
 | T-SIM-0002 | The simulation uses its own isolated chain | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0002_isolated_chain |
 | T-SIM-0003 | A write attempt to a real chain is stopped | fast | simulation/test_T_SIM_0001_to_0019.py | test_T_SIM_0003_write_attempt_stopped |

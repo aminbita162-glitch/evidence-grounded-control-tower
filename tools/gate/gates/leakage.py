@@ -28,6 +28,7 @@ LEAKAGE_SURFACES: list[str] = [
     "ledger_endpoints",
     "export_paths",
     "log_views",
+    "view_routes",
     "timing_oracle",
     "error_text_oracle",
 ]
