@@ -2,6 +2,16 @@
 
 | id | title | level | file | function |
 |---|---|---|---|---|
+| T-A11Y-0001 | Board zero violations | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0001_board_no_violations |
+| T-A11Y-0002 | All pages have ARIA labels | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0002_all_pages_aria_labels |
+| T-A11Y-0003 | All pages have role attributes | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0003_all_pages_role_attrs |
+| T-A11Y-0004 | All pages have advisory footer | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0004_all_pages_advisory_footer |
+| T-A11Y-0005 | No forbidden claim words | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0005_no_forbidden_claim_words |
+| T-A11Y-0006 | Responsible use passes | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0006_responsible_use_passes |
+| T-A11Y-0007 | A11y gate exit 0 | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0007_gate_exit_0 |
+| T-A11Y-0008 | Manual checklist present | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0008_manual_checklist_present |
+| T-A11Y-0009 | Status NOT_AUDITED | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0009_status_not_audited |
+| T-A11Y-0010 | All pages reachable | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_A11Y_0010_all_pages_reachable |
 | T-API-0001 | MISSING_FACT error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0001_missing_fact_problem |
 | T-API-0002 | UNVERIFIED_FACT error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0002_unverified_fact_problem |
 | T-API-0003 | WEAK_LABEL error code maps to problem response | fast | api/test_T_API_0001_to_0014.py | test_T_API_0003_weak_label_problem |
@@ -4491,6 +4501,7 @@
 | T-VIW-0131 | Gate additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0131_to_0145_combined |
 | T-VIW-0202 | All 40 capabilities reachable | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0202_all_40_capabilities_reachable |
 | T-VIW-0219 | Inventory equals registry | fast | views/test_T_VIW_0201_to_0240.py | test_T_VIW_0219_inventory_equals_registry |
+| T-VIW-0241 | A11y gate runs | fast | a11y/test_T_A11Y_0001_to_0040.py | test_T_VIW_0241_a11y_gate_runs |
 | T-VIW-0261 | Queue order ignores arrival | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0261_queue_order_ignores_arrival |
 | T-VIW-0262 | Grouping no approval change | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0262_grouping_no_approval_change |
 | T-VIW-0263 | Workload page renders | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0263_workload_page_renders |
