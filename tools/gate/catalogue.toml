@@ -360,3 +360,11 @@ timeout = 60
 activates_in = "P28"
 violation_fixture = "fixtures/fixscope_violation"
 clean_fixture = "fixtures/fixscope_clean"
+
+[gate.audit]
+cadence = "P"
+command = "python -m tools.gate.gates.audit"
+timeout = 120
+activates_in = "P29"
+violation_fixture = "fixtures/audit_violation"
+clean_fixture = "fixtures/audit_clean"
