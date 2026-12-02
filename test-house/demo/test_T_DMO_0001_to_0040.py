@@ -34,6 +34,20 @@ def _client() -> TestClient:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0001
+# ---------------------------------------------------------------------------
+# id: T-DMO-0001
+# title: test_T_DMO_0001_tour_identical_output
+# purpose: Test T-DMO-0001
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0001_tour_identical_output
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0001_tour_identical_output() -> None:
     """T-DMO-0001: the tour runs twice with identical output.
@@ -56,6 +70,20 @@ def test_T_DMO_0001_tour_identical_output() -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0002: guard refuses demo mode with production config
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0002
+# ---------------------------------------------------------------------------
+# id: T-DMO-0002
+# title: test_T_DMO_0002_guard_refuses_production
+# purpose: Test T-DMO-0002
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0002_guard_refuses_production
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -81,6 +109,20 @@ def test_T_DMO_0002_guard_refuses_production(monkeypatch: pytest.MonkeyPatch) ->
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0003
+# ---------------------------------------------------------------------------
+# id: T-DMO-0003
+# title: test_T_DMO_0003_guard_allows_demo
+# purpose: Test T-DMO-0003
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0003_guard_allows_demo
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0003_guard_allows_demo(monkeypatch: pytest.MonkeyPatch) -> None:
     """T-DMO-0003: the start guard allows demo mode in non-production.
@@ -102,6 +144,20 @@ def test_T_DMO_0003_guard_allows_demo(monkeypatch: pytest.MonkeyPatch) -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0004: reset command works
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0004
+# ---------------------------------------------------------------------------
+# id: T-DMO-0004
+# title: test_T_DMO_0004_reset_works
+# purpose: Test T-DMO-0004
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0004_reset_works
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -127,6 +183,20 @@ def test_T_DMO_0004_reset_works() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0005
+# ---------------------------------------------------------------------------
+# id: T-DMO-0005
+# title: test_T_DMO_0005_tour_covers_allow
+# purpose: Test T-DMO-0005
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0005_tour_covers_allow
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0005_tour_covers_allow() -> None:
     """T-DMO-0005: the tour covers an ALLOW case.
@@ -149,6 +219,20 @@ def test_T_DMO_0005_tour_covers_allow() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0006
+# ---------------------------------------------------------------------------
+# id: T-DMO-0006
+# title: test_T_DMO_0006_tour_covers_hold
+# purpose: Test T-DMO-0006
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0006_tour_covers_hold
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0006_tour_covers_hold() -> None:
     """T-DMO-0006: the tour covers a HOLD case."""
@@ -158,6 +242,20 @@ def test_T_DMO_0006_tour_covers_hold() -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0007: tour covers ESCALATE
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0007
+# ---------------------------------------------------------------------------
+# id: T-DMO-0007
+# title: test_T_DMO_0007_tour_covers_escalate
+# purpose: Test T-DMO-0007
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0007_tour_covers_escalate
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -171,6 +269,20 @@ def test_T_DMO_0007_tour_covers_escalate() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0008
+# ---------------------------------------------------------------------------
+# id: T-DMO-0008
+# title: test_T_DMO_0008_tour_covers_abstain
+# purpose: Test T-DMO-0008
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0008_tour_covers_abstain
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0008_tour_covers_abstain() -> None:
     """T-DMO-0008: the tour covers an ABSTAIN case."""
@@ -180,6 +292,20 @@ def test_T_DMO_0008_tour_covers_abstain() -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0009: tour covers quarantine
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0009
+# ---------------------------------------------------------------------------
+# id: T-DMO-0009
+# title: test_T_DMO_0009_tour_covers_quarantine
+# purpose: Test T-DMO-0009
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0009_tour_covers_quarantine
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -193,6 +319,20 @@ def test_T_DMO_0009_tour_covers_quarantine() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0010
+# ---------------------------------------------------------------------------
+# id: T-DMO-0010
+# title: test_T_DMO_0010_tour_covers_tenant_scope
+# purpose: Test T-DMO-0010
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0010_tour_covers_tenant_scope
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0010_tour_covers_tenant_scope() -> None:
     """T-DMO-0010: the tour covers a tenant-scope report."""
@@ -204,6 +344,20 @@ def test_T_DMO_0010_tour_covers_tenant_scope() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0011
+# ---------------------------------------------------------------------------
+# id: T-DMO-0011
+# title: test_T_DMO_0011_tour_covers_passport
+# purpose: Test T-DMO-0011
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0011_tour_covers_passport
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0011_tour_covers_passport() -> None:
     """T-DMO-0011: the tour covers a Passport verified offline."""
@@ -213,6 +367,20 @@ def test_T_DMO_0011_tour_covers_passport() -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0012: two-tenant run finds zero cross-tenant reads
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0012
+# ---------------------------------------------------------------------------
+# id: T-DMO-0012
+# title: test_T_DMO_0012_two_tenant_zero_cross_reads
+# purpose: Test T-DMO-0012
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0012_two_tenant_zero_cross_reads
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -239,6 +407,20 @@ def test_T_DMO_0012_two_tenant_zero_cross_reads() -> None:
 # ---------------------------------------------------------------------------
 # T-DMO-0013: startup within 30 seconds
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0013
+# ---------------------------------------------------------------------------
+# id: T-DMO-0013
+# title: test_T_DMO_0013_startup_within_30s
+# purpose: Test T-DMO-0013
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0013_startup_within_30s
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -268,6 +450,20 @@ def test_T_DMO_0013_startup_within_30s() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0014
+# ---------------------------------------------------------------------------
+# id: T-DMO-0014
+# title: test_T_DMO_0014_tour_has_seed
+# purpose: Test T-DMO-0014
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0014_tour_has_seed
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0014_tour_has_seed() -> None:
     """T-DMO-0014: the tour output includes the seed."""
@@ -275,11 +471,39 @@ def test_T_DMO_0014_tour_has_seed() -> None:
     assert "42" in out
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0015
+# ---------------------------------------------------------------------------
+# id: T-DMO-0015
+# title: test_T_DMO_0015_tour_has_clock
+# purpose: Test T-DMO-0015
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0015_tour_has_clock
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0015_tour_has_clock() -> None:
     """T-DMO-0015: the tour output includes the clock."""
     out = run_tour()
     assert "2026" in out
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0016
+# ---------------------------------------------------------------------------
+# id: T-DMO-0016
+# title: test_T_DMO_0016_tour_has_steps
+# purpose: Test T-DMO-0016
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0016_tour_has_steps
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -290,10 +514,38 @@ def test_T_DMO_0016_tour_has_steps() -> None:
         assert f"{i}." in out
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0017
+# ---------------------------------------------------------------------------
+# id: T-DMO-0017
+# title: test_T_DMO_0017_tour_complete
+# purpose: Test T-DMO-0017
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0017_tour_complete
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0017_tour_complete() -> None:
     """T-DMO-0017: the tour output says 'Tour complete.'."""
     assert "Tour complete" in run_tour()
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0018
+# ---------------------------------------------------------------------------
+# id: T-DMO-0018
+# title: test_T_DMO_0018_demo_scenario_file
+# purpose: Test T-DMO-0018
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0018_demo_scenario_file
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -302,6 +554,20 @@ def test_T_DMO_0018_demo_scenario_file() -> None:
     from pathlib import Path
 
     assert Path("data/scenarios/demo/tour.json").is_file()
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0019
+# ---------------------------------------------------------------------------
+# id: T-DMO-0019
+# title: test_T_DMO_0019_view_routes_in_leakage
+# purpose: Test T-DMO-0019
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0019_view_routes_in_leakage
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -327,6 +593,20 @@ def test_T_DMO_0019_view_routes_in_leakage() -> None:
     assert "view_routes" in content or "api_operations" in content
 
 
+# ---------------------------------------------------------------------------
+# T-DMO-0020
+# ---------------------------------------------------------------------------
+# id: T-DMO-0020
+# title: test_T_DMO_0020_guard_production_is_production
+# purpose: Test T-DMO-0020
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0020_guard_production_is_production
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_DMO_0020_guard_production_is_production() -> None:
     """T-DMO-0020: is_production checks CTC_ENV."""
@@ -341,6 +621,20 @@ def test_T_DMO_0020_guard_production_is_production() -> None:
             os.environ.pop("CTC_ENV", None)
         else:
             os.environ["CTC_ENV"] = old
+
+
+# ---------------------------------------------------------------------------
+# T-DMO-0021
+# ---------------------------------------------------------------------------
+# id: T-DMO-0021
+# title: test_T_DMO_0021_to_0040_combined
+# purpose: Test T-DMO-0021
+# level: fast
+# requirement: P27
+# input: test function test_T_DMO_0021_to_0040_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast

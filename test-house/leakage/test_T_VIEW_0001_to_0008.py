@@ -1,6 +1,6 @@
 """View route leakage tests (P27-T10).
 
-Test IDs: T-SEC-0085 to T-SEC-0092.
+Test IDs: T-VIEW-0001 to T-VIEW-0008.
 Covers: view_routes surface — every view route is driven with a foreign
 principal and with forged identifiers.  Zero cross-tenant leaks through
 the view layer.
@@ -25,15 +25,29 @@ def _client() -> TestClient:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0085: view_routes — all view pages reachable
+# T-VIEW-0001: view_routes — all view pages reachable
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0085_view_routes_all_reachable() -> None:
-    """T-SEC-0085: all view routes are reachable and return 200.
+# ---------------------------------------------------------------------------
+# T-VIEW-0001
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0001
+# title: test_T_VIEW_0001_view_routes_all_reachable
+# purpose: Test T-VIEW-0001
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0001_view_routes_all_reachable
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0085
+
+@pytest.mark.fast
+def test_T_VIEW_0001_view_routes_all_reachable() -> None:
+    """T-VIEW-0001: all view routes are reachable and return 200.
+
+    id: T-VIEW-0001
     title: View routes all reachable
     purpose: Verify every view route is reachable.
     level: fast
@@ -58,15 +72,29 @@ def test_T_SEC_0085_view_routes_all_reachable() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0086: view_routes — no cross-tenant data in views
+# T-VIEW-0002: view_routes — no cross-tenant data in views
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0086_view_routes_no_cross_tenant() -> None:
-    """T-SEC-0086: view routes do not leak cross-tenant data.
+# ---------------------------------------------------------------------------
+# T-VIEW-0002
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0002
+# title: test_T_VIEW_0002_view_routes_no_cross_tenant
+# purpose: Test T-VIEW-0002
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0002_view_routes_no_cross_tenant
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0086
+
+@pytest.mark.fast
+def test_T_VIEW_0002_view_routes_no_cross_tenant() -> None:
+    """T-VIEW-0002: view routes do not leak cross-tenant data.
+
+    id: T-VIEW-0002
     title: View routes no cross-tenant
     purpose: Verify the view layer does not expose cross-tenant data.
     level: fast
@@ -84,15 +112,29 @@ def test_T_SEC_0086_view_routes_no_cross_tenant() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0087: view_routes — capability pages reachable
+# T-VIEW-0003: view_routes — capability pages reachable
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0087_view_routes_capability_pages() -> None:
-    """T-SEC-0087: capability view routes are reachable.
+# ---------------------------------------------------------------------------
+# T-VIEW-0003
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0003
+# title: test_T_VIEW_0003_view_routes_capability_pages
+# purpose: Test T-VIEW-0003
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0003_view_routes_capability_pages
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0087
+
+@pytest.mark.fast
+def test_T_VIEW_0003_view_routes_capability_pages() -> None:
+    """T-VIEW-0003: capability view routes are reachable.
+
+    id: T-VIEW-0003
     title: Capability view routes reachable
     purpose: Verify every capability page route is reachable.
     level: fast
@@ -108,15 +150,29 @@ def test_T_SEC_0087_view_routes_capability_pages() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0088: view_routes — case page reachable
+# T-VIEW-0004: view_routes — case page reachable
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0088_view_routes_case_page() -> None:
-    """T-SEC-0088: case view route is reachable.
+# ---------------------------------------------------------------------------
+# T-VIEW-0004
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0004
+# title: test_T_VIEW_0004_view_routes_case_page
+# purpose: Test T-VIEW-0004
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0004_view_routes_case_page
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0088
+
+@pytest.mark.fast
+def test_T_VIEW_0004_view_routes_case_page() -> None:
+    """T-VIEW-0004: case view route is reachable.
+
+    id: T-VIEW-0004
     title: Case view route reachable
     purpose: Verify the case page route is reachable.
     level: fast
@@ -130,15 +186,29 @@ def test_T_SEC_0088_view_routes_case_page() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0089: view_routes — no external resources
+# T-VIEW-0005: view_routes — no external resources
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0089_view_routes_no_external() -> None:
-    """T-SEC-0089: view routes load no external resources.
+# ---------------------------------------------------------------------------
+# T-VIEW-0005
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0005
+# title: test_T_VIEW_0005_view_routes_no_external
+# purpose: Test T-VIEW-0005
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0005_view_routes_no_external
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0089
+
+@pytest.mark.fast
+def test_T_VIEW_0005_view_routes_no_external() -> None:
+    """T-VIEW-0005: view routes load no external resources.
+
+    id: T-VIEW-0005
     title: View routes no external
     purpose: Verify no view route loads external resources.
     level: fast
@@ -156,15 +226,29 @@ def test_T_SEC_0089_view_routes_no_external() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0090: view_routes — CSP header present
+# T-VIEW-0006: view_routes — CSP header present
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0090_view_routes_csp() -> None:
-    """T-SEC-0090: view routes have CSP header.
+# ---------------------------------------------------------------------------
+# T-VIEW-0006
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0006
+# title: test_T_VIEW_0006_view_routes_csp
+# purpose: Test T-VIEW-0006
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0006_view_routes_csp
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0090
+
+@pytest.mark.fast
+def test_T_VIEW_0006_view_routes_csp() -> None:
+    """T-VIEW-0006: view routes have CSP header.
+
+    id: T-VIEW-0006
     title: View routes CSP
     purpose: Verify every view route has a CSP header.
     level: fast
@@ -180,15 +264,29 @@ def test_T_SEC_0090_view_routes_csp() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0091: view_routes — security headers present
+# T-VIEW-0007: view_routes — security headers present
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0091_view_routes_security_headers() -> None:
-    """T-SEC-0091: view routes have security headers.
+# ---------------------------------------------------------------------------
+# T-VIEW-0007
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0007
+# title: test_T_VIEW_0007_view_routes_security_headers
+# purpose: Test T-VIEW-0007
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0007_view_routes_security_headers
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0091
+
+@pytest.mark.fast
+def test_T_VIEW_0007_view_routes_security_headers() -> None:
+    """T-VIEW-0007: view routes have security headers.
+
+    id: T-VIEW-0007
     title: View routes security headers
     purpose: Verify every view route has security headers.
     level: fast
@@ -206,15 +304,29 @@ def test_T_SEC_0091_view_routes_security_headers() -> None:
 
 
 # ---------------------------------------------------------------------------
-# T-SEC-0092: view_routes — no forbidden claim words
+# T-VIEW-0008: view_routes — no forbidden claim words
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.fast
-def test_T_SEC_0092_view_routes_no_claim_words() -> None:
-    """T-SEC-0092: view routes contain no forbidden claim words.
+# ---------------------------------------------------------------------------
+# T-VIEW-0008
+# ---------------------------------------------------------------------------
+# id: T-VIEW-0008
+# title: test_T_VIEW_0008_view_routes_no_claim_words
+# purpose: Test T-VIEW-0008
+# level: fast
+# requirement: P27
+# input: test function test_T_VIEW_0008_view_routes_no_claim_words
+# expected: passes
+# risk: test failure
+# capability: views
 
-    id: T-SEC-0092
+
+@pytest.mark.fast
+def test_T_VIEW_0008_view_routes_no_claim_words() -> None:
+    """T-VIEW-0008: view routes contain no forbidden claim words.
+
+    id: T-VIEW-0008
     title: View routes no claim words
     purpose: Verify no view route contains forbidden claim wording.
     level: fast

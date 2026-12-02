@@ -165,7 +165,7 @@ def render_capabilities(*, is_synthetic: bool = False) -> str:
         )
     parts = [
         "<h1>Capabilities</h1>",
-        '<table class="cap-table" role="table">',
+        '<table class="cap-table" role="table" aria-label="Capability registry">',
         "<thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Output</th></tr></thead>",
         f"<tbody>{''.join(rows)}</tbody>",
         "</table>",

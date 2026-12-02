@@ -29,12 +29,12 @@ class ApiClient:
     def __init__(
         self,
         base_url: str = "",
-        token: str = "",
+        token: str | None = None,
         headers: dict[str, str] | None = None,
     ) -> None:
         """Initialize the client."""
         self._base_url = base_url.rstrip("/")
-        self._token = token
+        self._token: str | None = token
         self._headers = headers or {}
 
     @property

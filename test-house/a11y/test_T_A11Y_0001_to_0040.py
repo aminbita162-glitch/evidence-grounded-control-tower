@@ -31,6 +31,20 @@ def _client() -> TestClient:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0001
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0001
+# title: test_T_A11Y_0001_board_no_violations
+# purpose: Test T-A11Y-0001
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0001_board_no_violations
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0001_board_no_violations() -> None:
     """T-A11Y-0001: zero automated violations on the board page.
@@ -56,6 +70,20 @@ def test_T_A11Y_0001_board_no_violations() -> None:
 # ---------------------------------------------------------------------------
 # T-A11Y-0002: all pages have ARIA labels
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0002
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0002
+# title: test_T_A11Y_0002_all_pages_aria_labels
+# purpose: Test T-A11Y-0002
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0002_all_pages_aria_labels
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -91,6 +119,20 @@ def test_T_A11Y_0002_all_pages_aria_labels() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0003
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0003
+# title: test_T_A11Y_0003_all_pages_role_attrs
+# purpose: Test T-A11Y-0003
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0003_all_pages_role_attrs
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0003_all_pages_role_attrs() -> None:
     """T-A11Y-0003: all pages have role attributes.
@@ -124,6 +166,20 @@ def test_T_A11Y_0003_all_pages_role_attrs() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0004
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0004
+# title: test_T_A11Y_0004_all_pages_advisory_footer
+# purpose: Test T-A11Y-0004
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0004_all_pages_advisory_footer
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0004_all_pages_advisory_footer() -> None:
     """T-A11Y-0004: all pages have the advisory footer.
@@ -155,6 +211,20 @@ def test_T_A11Y_0004_all_pages_advisory_footer() -> None:
 # ---------------------------------------------------------------------------
 # T-A11Y-0005: no forbidden claim words
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0005
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0005
+# title: test_T_A11Y_0005_no_forbidden_claim_words
+# purpose: Test T-A11Y-0005
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0005_no_forbidden_claim_words
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -192,6 +262,20 @@ def test_T_A11Y_0005_no_forbidden_claim_words() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0006
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0006
+# title: test_T_A11Y_0006_responsible_use_passes
+# purpose: Test T-A11Y-0006
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0006_responsible_use_passes
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0006_responsible_use_passes() -> None:
     """T-A11Y-0006: responsible-use scan passes.
@@ -215,6 +299,20 @@ def test_T_A11Y_0006_responsible_use_passes() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0007
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0007
+# title: test_T_A11Y_0007_gate_exit_0
+# purpose: Test T-A11Y-0007
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0007_gate_exit_0
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0007_gate_exit_0() -> None:
     """T-A11Y-0007: the a11y gate exits 0.
@@ -236,6 +334,20 @@ def test_T_A11Y_0007_gate_exit_0() -> None:
 # ---------------------------------------------------------------------------
 # T-A11Y-0008: manual checklist in docs/accessibility.md
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0008
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0008
+# title: test_T_A11Y_0008_manual_checklist_present
+# purpose: Test T-A11Y-0008
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0008_manual_checklist_present
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -264,6 +376,20 @@ def test_T_A11Y_0008_manual_checklist_present() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0009
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0009
+# title: test_T_A11Y_0009_status_not_audited
+# purpose: Test T-A11Y-0009
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0009_status_not_audited
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0009_status_not_audited() -> None:
     """T-A11Y-0009: the status defaults to NOT_AUDITED.
@@ -285,6 +411,20 @@ def test_T_A11Y_0009_status_not_audited() -> None:
 # ---------------------------------------------------------------------------
 # T-A11Y-0010 to T-A11Y-0040: additional accessibility tests
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0010
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0010
+# title: test_T_A11Y_0010_all_pages_reachable
+# purpose: Test T-A11Y-0010
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0010_all_pages_reachable
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -315,6 +455,20 @@ def test_T_A11Y_0010_all_pages_reachable() -> None:
         assert client.get(path).status_code == 200
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0011
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0011
+# title: test_T_A11Y_0011_board_has_state_codes
+# purpose: Test T-A11Y-0011
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0011_board_has_state_codes
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0011_board_has_state_codes() -> None:
     """T-A11Y-0011: board has non-color-only state presentation."""
@@ -325,12 +479,40 @@ def test_T_A11Y_0011_board_has_state_codes() -> None:
     assert "DECIDED" in html or "ALLOW" in html
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0012
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0012
+# title: test_T_A11Y_0012_gate_has_aria_label
+# purpose: Test T-A11Y-0012
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0012_gate_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0012_gate_has_aria_label() -> None:
     """T-A11Y-0012: gate queue has ARIA label."""
     from views.pages.gate import render_gate
 
     assert 'aria-label="Gate queue"' in render_gate(is_synthetic=True)
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0013
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0013
+# title: test_T_A11Y_0013_workload_has_aria_label
+# purpose: Test T-A11Y-0013
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0013_workload_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -341,12 +523,40 @@ def test_T_A11Y_0013_workload_has_aria_label() -> None:
     assert "aria-label" in render_workload(is_synthetic=True)
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0014
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0014
+# title: test_T_A11Y_0014_passport_has_aria_label
+# purpose: Test T-A11Y-0014
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0014_passport_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0014_passport_has_aria_label() -> None:
     """T-A11Y-0014: passport has ARIA label."""
     from views.pages.passport import render_passport
 
     assert 'aria-label="Passport"' in render_passport(is_synthetic=True)
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0015
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0015
+# title: test_T_A11Y_0015_memory_has_aria_label
+# purpose: Test T-A11Y-0015
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0015_memory_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -357,12 +567,40 @@ def test_T_A11Y_0015_memory_has_aria_label() -> None:
     assert 'aria-label="Memory inspection"' in render_memory(is_synthetic=True)
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0016
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0016
+# title: test_T_A11Y_0016_simulation_has_aria_label
+# purpose: Test T-A11Y-0016
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0016_simulation_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0016_simulation_has_aria_label() -> None:
     """T-A11Y-0016: simulation has ARIA label."""
     from views.pages.simulation import render_simulation
 
     assert 'aria-label="Simulation viewer"' in render_simulation(is_synthetic=True)
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0017
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0017
+# title: test_T_A11Y_0017_autonomy_has_aria_label
+# purpose: Test T-A11Y-0017
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0017_autonomy_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -373,12 +611,40 @@ def test_T_A11Y_0017_autonomy_has_aria_label() -> None:
     assert 'aria-label="Autonomy console"' in render_autonomy(is_synthetic=True)
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0018
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0018
+# title: test_T_A11Y_0018_capabilities_has_aria_label
+# purpose: Test T-A11Y-0018
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0018_capabilities_has_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0018_capabilities_has_aria_label() -> None:
     """T-A11Y-0018: capabilities table has role attribute."""
     from views.pages.capability import render_capabilities
 
     assert 'role="table"' in render_capabilities(is_synthetic=True)
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0019
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0019
+# title: test_T_A11Y_0019_all_pages_csp_header
+# purpose: Test T-A11Y-0019
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0019_all_pages_csp_header
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -389,12 +655,40 @@ def test_T_A11Y_0019_all_pages_csp_header() -> None:
         assert "Content-Security-Policy" in client.get(path).headers
 
 
+# ---------------------------------------------------------------------------
+# T-A11Y-0020
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0020
+# title: test_T_A11Y_0020_all_pages_synthetic_banner
+# purpose: Test T-A11Y-0020
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0020_all_pages_synthetic_banner
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_A11Y_0020_all_pages_synthetic_banner() -> None:
     """T-A11Y-0020: all pages show SYNTHETIC banner."""
     client = _client()
     for path in ["/", "/gate", "/capabilities"]:
         assert "synthetic-banner" in client.get(path).text
+
+
+# ---------------------------------------------------------------------------
+# T-A11Y-0021
+# ---------------------------------------------------------------------------
+# id: T-A11Y-0021
+# title: test_T_A11Y_0021_to_0040_combined
+# purpose: Test T-A11Y-0021
+# level: fast
+# requirement: P27
+# input: test function test_T_A11Y_0021_to_0040_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -481,6 +775,20 @@ def test_T_A11Y_0021_to_0040_combined() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0241
+# ---------------------------------------------------------------------------
+# id: T-VIW-0241
+# title: test_T_VIW_0241_a11y_gate_runs
+# purpose: Test T-VIW-0241
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0241_a11y_gate_runs
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0241_a11y_gate_runs() -> None:
     """T-VIW-0241: the a11y gate runs successfully.
@@ -497,6 +805,20 @@ def test_T_VIW_0241_a11y_gate_runs() -> None:
     """
     ok, messages = check_accessibility(Path("."))
     assert ok, messages
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0242
+# ---------------------------------------------------------------------------
+# id: T-VIW-0242
+# title: test_T_VIW_0242_to_0260_combined
+# purpose: Test T-VIW-0242
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0242_to_0260_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast

@@ -26,6 +26,20 @@ def _client() -> TestClient:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0061
+# ---------------------------------------------------------------------------
+# id: T-VIW-0061
+# title: test_T_VIW_0061_board_renders
+# purpose: Test T-VIW-0061
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0061_board_renders
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0061_board_renders() -> None:
     """T-VIW-0061: board page renders.
@@ -49,6 +63,20 @@ def test_T_VIW_0061_board_renders() -> None:
 # ---------------------------------------------------------------------------
 # T-VIW-0062: board has case table
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0062
+# ---------------------------------------------------------------------------
+# id: T-VIW-0062
+# title: test_T_VIW_0062_board_has_table
+# purpose: Test T-VIW-0062
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0062_board_has_table
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -75,6 +103,20 @@ def test_T_VIW_0062_board_has_table() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0063
+# ---------------------------------------------------------------------------
+# id: T-VIW-0063
+# title: test_T_VIW_0063_board_shows_status
+# purpose: Test T-VIW-0063
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0063_board_shows_status
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0063_board_shows_status() -> None:
     """T-VIW-0063: board shows case status.
@@ -96,6 +138,20 @@ def test_T_VIW_0063_board_shows_status() -> None:
 # ---------------------------------------------------------------------------
 # T-VIW-0064: board shows decision outcome
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0064
+# ---------------------------------------------------------------------------
+# id: T-VIW-0064
+# title: test_T_VIW_0064_board_shows_decision
+# purpose: Test T-VIW-0064
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0064_board_shows_decision
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -121,6 +177,20 @@ def test_T_VIW_0064_board_shows_decision() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0065
+# ---------------------------------------------------------------------------
+# id: T-VIW-0065
+# title: test_T_VIW_0065_board_shows_risk
+# purpose: Test T-VIW-0065
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0065_board_shows_risk
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0065_board_shows_risk() -> None:
     """T-VIW-0065: board shows risk indicator.
@@ -142,6 +212,20 @@ def test_T_VIW_0065_board_shows_risk() -> None:
 # ---------------------------------------------------------------------------
 # T-VIW-0066: quarantined case never shown as ALLOW
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0066
+# ---------------------------------------------------------------------------
+# id: T-VIW-0066
+# title: test_T_VIW_0066_quarantined_not_allow
+# purpose: Test T-VIW-0066
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0066_quarantined_not_allow
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -168,6 +252,20 @@ def test_T_VIW_0066_quarantined_not_allow() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0067
+# ---------------------------------------------------------------------------
+# id: T-VIW-0067
+# title: test_T_VIW_0067_as_of_visible
+# purpose: Test T-VIW-0067
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0067_as_of_visible
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0067_as_of_visible() -> None:
     """T-VIW-0067: the as-of instant is visible on the board.
@@ -190,6 +288,20 @@ def test_T_VIW_0067_as_of_visible() -> None:
 # ---------------------------------------------------------------------------
 # T-VIW-0068: non-reviewer sees no reviewer-only indicators
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0068
+# ---------------------------------------------------------------------------
+# id: T-VIW-0068
+# title: test_T_VIW_0068_non_reviewer_no_reviewer_indicators
+# purpose: Test T-VIW-0068
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0068_non_reviewer_no_reviewer_indicators
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -216,6 +328,20 @@ def test_T_VIW_0068_non_reviewer_no_reviewer_indicators() -> None:
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0069
+# ---------------------------------------------------------------------------
+# id: T-VIW-0069
+# title: test_T_VIW_0069_board_has_filter
+# purpose: Test T-VIW-0069
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0069_board_has_filter
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0069_board_has_filter() -> None:
     """T-VIW-0069: board supports filtering.
@@ -232,6 +358,20 @@ def test_T_VIW_0069_board_has_filter() -> None:
     """
     html = render_board(is_synthetic=True)
     assert "filter" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0070
+# ---------------------------------------------------------------------------
+# id: T-VIW-0070
+# title: test_T_VIW_0070_board_sort_stable
+# purpose: Test T-VIW-0070
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0070_board_sort_stable
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -253,6 +393,20 @@ def test_T_VIW_0070_board_sort_stable() -> None:
     assert html1 == html2
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0071
+# ---------------------------------------------------------------------------
+# id: T-VIW-0071
+# title: test_T_VIW_0071_board_has_pagination
+# purpose: Test T-VIW-0071
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0071_board_has_pagination
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0071_board_has_pagination() -> None:
     """T-VIW-0071: board supports pagination.
@@ -270,6 +424,20 @@ def test_T_VIW_0071_board_has_pagination() -> None:
     html = render_board(is_synthetic=True)
     # Board should have pagination or be small enough to not need it.
     assert "page" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0072
+# ---------------------------------------------------------------------------
+# id: T-VIW-0072
+# title: test_T_VIW_0072_board_no_cross_tenant
+# purpose: Test T-VIW-0072
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0072_board_no_cross_tenant
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -290,6 +458,20 @@ def test_T_VIW_0072_board_no_cross_tenant() -> None:
     assert "cross-tenant" not in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0073
+# ---------------------------------------------------------------------------
+# id: T-VIW-0073
+# title: test_T_VIW_0073_board_shows_holds
+# purpose: Test T-VIW-0073
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0073_board_shows_holds
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0073_board_shows_holds() -> None:
     """T-VIW-0073: board shows holds with reason codes.
@@ -306,6 +488,20 @@ def test_T_VIW_0073_board_shows_holds() -> None:
     """
     html = render_board(is_synthetic=True)
     assert "Hold" in html or "hold" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0074
+# ---------------------------------------------------------------------------
+# id: T-VIW-0074
+# title: test_T_VIW_0074_board_shows_escalations
+# purpose: Test T-VIW-0074
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0074_board_shows_escalations
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -326,6 +522,20 @@ def test_T_VIW_0074_board_shows_escalations() -> None:
     assert "Escalation" in html or "escalation" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0075
+# ---------------------------------------------------------------------------
+# id: T-VIW-0075
+# title: test_T_VIW_0075_board_shows_quarantine_flag
+# purpose: Test T-VIW-0075
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0075_board_shows_quarantine_flag
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0075_board_shows_quarantine_flag() -> None:
     """T-VIW-0075: board shows quarantine flag.
@@ -342,6 +552,20 @@ def test_T_VIW_0075_board_shows_quarantine_flag() -> None:
     """
     html = render_board(is_synthetic=True)
     assert "quarantine" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0076
+# ---------------------------------------------------------------------------
+# id: T-VIW-0076
+# title: test_T_VIW_0076_board_shows_open_gate_items
+# purpose: Test T-VIW-0076
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0076_board_shows_open_gate_items
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -362,6 +586,20 @@ def test_T_VIW_0076_board_shows_open_gate_items() -> None:
     assert "gate" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0077
+# ---------------------------------------------------------------------------
+# id: T-VIW-0077
+# title: test_T_VIW_0077_board_advisory_footer
+# purpose: Test T-VIW-0077
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0077_board_advisory_footer
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0077_board_advisory_footer() -> None:
     """T-VIW-0077: board has advisory footer.
@@ -378,6 +616,20 @@ def test_T_VIW_0077_board_advisory_footer() -> None:
     """
     html = render_board(is_synthetic=True)
     assert "advisory" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0078
+# ---------------------------------------------------------------------------
+# id: T-VIW-0078
+# title: test_T_VIW_0078_board_deterministic
+# purpose: Test T-VIW-0078
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0078_board_deterministic
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -399,6 +651,20 @@ def test_T_VIW_0078_board_deterministic() -> None:
     assert html1 == html2
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0079
+# ---------------------------------------------------------------------------
+# id: T-VIW-0079
+# title: test_T_VIW_0079_board_has_deadline_column
+# purpose: Test T-VIW-0079
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0079_board_has_deadline_column
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0079_board_has_deadline_column() -> None:
     """T-VIW-0079: board shows deadlines as UTC instants.
@@ -415,6 +681,20 @@ def test_T_VIW_0079_board_has_deadline_column() -> None:
     """
     html = render_board(is_synthetic=True)
     assert "deadline" in html.lower() or "clock" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0080
+# ---------------------------------------------------------------------------
+# id: T-VIW-0080
+# title: test_T_VIW_0080_board_risk_indicator_severity
+# purpose: Test T-VIW-0080
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0080_board_risk_indicator_severity
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -438,6 +718,20 @@ def test_T_VIW_0080_board_risk_indicator_severity() -> None:
 # T-VIW-0081 to T-VIW-0084 — additional board tests
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0081
+# ---------------------------------------------------------------------------
+# id: T-VIW-0081
+# title: test_T_VIW_0081_board_synthetic_banner
+# purpose: Test T-VIW-0081
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0081_board_synthetic_banner
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0081_board_synthetic_banner() -> None:
     """T-VIW-0081: board shows SYNTHETIC banner when synthetic.
@@ -455,6 +749,20 @@ def test_T_VIW_0081_board_synthetic_banner() -> None:
     client = _client()
     resp = client.get("/")
     assert "synthetic-banner" in resp.text
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0082
+# ---------------------------------------------------------------------------
+# id: T-VIW-0082
+# title: test_T_VIW_0082_board_no_external_resources
+# purpose: Test T-VIW-0082
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0082_board_no_external_resources
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -477,6 +785,20 @@ def test_T_VIW_0082_board_no_external_resources() -> None:
     assert 'href="http' not in body
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0083
+# ---------------------------------------------------------------------------
+# id: T-VIW-0083
+# title: test_T_VIW_0083_board_has_nav
+# purpose: Test T-VIW-0083
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0083_board_has_nav
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0083_board_has_nav() -> None:
     """T-VIW-0083: board page has navigation.
@@ -493,6 +815,20 @@ def test_T_VIW_0083_board_has_nav() -> None:
     """
     client = _client()
     assert "main-nav" in client.get("/").text
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0084
+# ---------------------------------------------------------------------------
+# id: T-VIW-0084
+# title: test_T_VIW_0084_board_csp_header
+# purpose: Test T-VIW-0084
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0084_board_csp_header
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast

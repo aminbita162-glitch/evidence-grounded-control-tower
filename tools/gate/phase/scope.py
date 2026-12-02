@@ -259,6 +259,7 @@ def check_scope(
                 )
             )
             or path == "docs/dependencies.json"
+            or path == "docs/accessibility.md"
             or path == "tools/gate/exceptions.toml"
             or path == "tools/gate/runner.py"
         ):

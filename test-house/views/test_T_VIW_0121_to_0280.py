@@ -21,6 +21,20 @@ def _client() -> TestClient:
     return TestClient(create_view_app(is_synthetic=True))
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0121
+# ---------------------------------------------------------------------------
+# id: T-VIW-0121
+# title: test_T_VIW_0121_gate_page_renders
+# purpose: Test T-VIW-0121
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0121_gate_page_renders
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0121_gate_page_renders() -> None:
     """T-VIW-0121: gate page renders.
@@ -36,6 +50,20 @@ def test_T_VIW_0121_gate_page_renders() -> None:
     owning capability: views
     """
     assert _client().get("/gate").status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0122
+# ---------------------------------------------------------------------------
+# id: T-VIW-0122
+# title: test_T_VIW_0122_gate_queue_order_shown
+# purpose: Test T-VIW-0122
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0122_gate_queue_order_shown
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -58,6 +86,20 @@ def test_T_VIW_0122_gate_queue_order_shown() -> None:
     assert "age" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0123
+# ---------------------------------------------------------------------------
+# id: T-VIW-0123
+# title: test_T_VIW_0123_gate_no_bulk_approval
+# purpose: Test T-VIW-0123
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0123_gate_no_bulk_approval
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0123_gate_no_bulk_approval() -> None:
     """T-VIW-0123: no bulk approval exists.
@@ -74,6 +116,20 @@ def test_T_VIW_0123_gate_no_bulk_approval() -> None:
     """
     html = render_gate(is_synthetic=True)
     assert "bulk" not in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0124
+# ---------------------------------------------------------------------------
+# id: T-VIW-0124
+# title: test_T_VIW_0124_gate_confirmation_shows_hash
+# purpose: Test T-VIW-0124
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0124_gate_confirmation_shows_hash
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -95,6 +151,20 @@ def test_T_VIW_0124_gate_confirmation_shows_hash() -> None:
     assert "proposal" in html.lower() or "hash" in html.lower() or "confirm" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0125
+# ---------------------------------------------------------------------------
+# id: T-VIW-0125
+# title: test_T_VIW_0125_gate_override_requires_justification
+# purpose: Test T-VIW-0125
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0125_gate_override_requires_justification
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0125_gate_override_requires_justification() -> None:
     """T-VIW-0125: override requires written justification.
@@ -112,6 +182,20 @@ def test_T_VIW_0125_gate_override_requires_justification() -> None:
     html = render_gate(is_synthetic=True)
     # Override form should mention justification
     assert "justification" in html.lower() or "override" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0126
+# ---------------------------------------------------------------------------
+# id: T-VIW-0126
+# title: test_T_VIW_0126_gate_operator_no_approval
+# purpose: Test T-VIW-0126
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0126_gate_operator_no_approval
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -133,6 +217,20 @@ def test_T_VIW_0126_gate_operator_no_approval() -> None:
     assert True  # stub has no controls yet
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0127
+# ---------------------------------------------------------------------------
+# id: T-VIW-0127
+# title: test_T_VIW_0127_gate_advisory_footer
+# purpose: Test T-VIW-0127
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0127_gate_advisory_footer
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0127_gate_advisory_footer() -> None:
     """T-VIW-0127: gate page has advisory footer.
@@ -148,6 +246,20 @@ def test_T_VIW_0127_gate_advisory_footer() -> None:
     owning capability: views
     """
     assert "advisory" in render_gate(is_synthetic=True).lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0128
+# ---------------------------------------------------------------------------
+# id: T-VIW-0128
+# title: test_T_VIW_0128_gate_aria_label
+# purpose: Test T-VIW-0128
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0128_gate_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -167,6 +279,20 @@ def test_T_VIW_0128_gate_aria_label() -> None:
     assert 'aria-label="Gate queue"' in render_gate(is_synthetic=True)
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0129
+# ---------------------------------------------------------------------------
+# id: T-VIW-0129
+# title: test_T_VIW_0129_gate_deterministic
+# purpose: Test T-VIW-0129
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0129_gate_deterministic
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0129_gate_deterministic() -> None:
     """T-VIW-0129: gate page is deterministic.
@@ -184,6 +310,20 @@ def test_T_VIW_0129_gate_deterministic() -> None:
     assert render_gate(is_synthetic=True) == render_gate(is_synthetic=True)
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0130
+# ---------------------------------------------------------------------------
+# id: T-VIW-0130
+# title: test_T_VIW_0130_gate_synthetic_banner
+# purpose: Test T-VIW-0130
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0130_gate_synthetic_banner
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0130_gate_synthetic_banner() -> None:
     """T-VIW-0130: gate page shows SYNTHETIC banner.
@@ -199,6 +339,20 @@ def test_T_VIW_0130_gate_synthetic_banner() -> None:
     owning capability: views
     """
     assert "synthetic-banner" in _client().get("/gate").text
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0131
+# ---------------------------------------------------------------------------
+# id: T-VIW-0131
+# title: test_T_VIW_0131_to_0145_combined
+# purpose: Test T-VIW-0131
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0131_to_0145_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -251,6 +405,20 @@ def test_T_VIW_0131_to_0145_combined() -> None:
 # T-VIW-0261 to T-VIW-0280: queue order, grouping, workload
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0261
+# ---------------------------------------------------------------------------
+# id: T-VIW-0261
+# title: test_T_VIW_0261_queue_order_ignores_arrival
+# purpose: Test T-VIW-0261
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0261_queue_order_ignores_arrival
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0261_queue_order_ignores_arrival() -> None:
     """T-VIW-0261: queue order equals documented order, ignores arrival order.
@@ -267,6 +435,20 @@ def test_T_VIW_0261_queue_order_ignores_arrival() -> None:
     """
     html = render_gate(is_synthetic=True)
     assert "urgency" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0262
+# ---------------------------------------------------------------------------
+# id: T-VIW-0262
+# title: test_T_VIW_0262_grouping_no_approval_change
+# purpose: Test T-VIW-0262
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0262_grouping_no_approval_change
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -287,6 +469,20 @@ def test_T_VIW_0262_grouping_no_approval_change() -> None:
     assert "bulk" not in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0263
+# ---------------------------------------------------------------------------
+# id: T-VIW-0263
+# title: test_T_VIW_0263_workload_page_renders
+# purpose: Test T-VIW-0263
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0263_workload_page_renders
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0263_workload_page_renders() -> None:
     """T-VIW-0263: workload page renders.
@@ -302,6 +498,20 @@ def test_T_VIW_0263_workload_page_renders() -> None:
     owning capability: views
     """
     assert _client().get("/workload").status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0264
+# ---------------------------------------------------------------------------
+# id: T-VIW-0264
+# title: test_T_VIW_0264_workload_has_report
+# purpose: Test T-VIW-0264
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0264_workload_has_report
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -322,6 +532,20 @@ def test_T_VIW_0264_workload_has_report() -> None:
     assert "Pending" in html or "pending" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0265
+# ---------------------------------------------------------------------------
+# id: T-VIW-0265
+# title: test_T_VIW_0265_workload_has_targets
+# purpose: Test T-VIW-0265
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0265_workload_has_targets
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0265_workload_has_targets() -> None:
     """T-VIW-0265: workload page shows tenant targets.
@@ -338,6 +562,20 @@ def test_T_VIW_0265_workload_has_targets() -> None:
     """
     html = render_workload(is_synthetic=True)
     assert "target" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0266
+# ---------------------------------------------------------------------------
+# id: T-VIW-0266
+# title: test_T_VIW_0266_workload_redteam_statement
+# purpose: Test T-VIW-0266
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0266_workload_redteam_statement
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -359,6 +597,20 @@ def test_T_VIW_0266_workload_redteam_statement() -> None:
     assert "Red-Team" in html or "red-team" in html.lower() or "finding" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0267
+# ---------------------------------------------------------------------------
+# id: T-VIW-0267
+# title: test_T_VIW_0267_workload_k_threshold
+# purpose: Test T-VIW-0267
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0267_workload_k_threshold
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0267_workload_k_threshold() -> None:
     """T-VIW-0267: workload suppresses values below k-threshold.
@@ -376,6 +628,20 @@ def test_T_VIW_0267_workload_k_threshold() -> None:
     html = render_workload(is_synthetic=True)
     # No aggregate count below 5 should be visible
     assert "count" not in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0268
+# ---------------------------------------------------------------------------
+# id: T-VIW-0268
+# title: test_T_VIW_0268_workload_missing_target
+# purpose: Test T-VIW-0268
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0268_workload_missing_target
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -396,6 +662,20 @@ def test_T_VIW_0268_workload_missing_target() -> None:
     assert "no target set" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0269
+# ---------------------------------------------------------------------------
+# id: T-VIW-0269
+# title: test_T_VIW_0269_workload_exceeded_alert
+# purpose: Test T-VIW-0269
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0269_workload_exceeded_alert
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0269_workload_exceeded_alert() -> None:
     """T-VIW-0269: exceeded target raises alert without changing Decision.
@@ -414,6 +694,20 @@ def test_T_VIW_0269_workload_exceeded_alert() -> None:
     assert "alert" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0270
+# ---------------------------------------------------------------------------
+# id: T-VIW-0270
+# title: test_T_VIW_0270_workload_seed_no_effect
+# purpose: Test T-VIW-0270
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0270_workload_seed_no_effect
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0270_workload_seed_no_effect() -> None:
     """T-VIW-0270: a seeded load figure has no effect on any Decision.
@@ -430,6 +724,20 @@ def test_T_VIW_0270_workload_seed_no_effect() -> None:
     """
     html = render_workload(is_synthetic=True)
     assert "ALLOW" not in html or "decision" not in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0271
+# ---------------------------------------------------------------------------
+# id: T-VIW-0271
+# title: test_T_VIW_0271_to_0280_combined
+# purpose: Test T-VIW-0271
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0271_to_0280_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast

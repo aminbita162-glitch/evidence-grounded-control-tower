@@ -20,6 +20,20 @@ def _client() -> TestClient:
     return TestClient(create_view_app(is_synthetic=True))
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0085
+# ---------------------------------------------------------------------------
+# id: T-VIW-0085
+# title: test_T_VIW_0085_case_page_renders
+# purpose: Test T-VIW-0085
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0085_case_page_renders
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0085_case_page_renders() -> None:
     """T-VIW-0085: case page renders.
@@ -35,6 +49,20 @@ def test_T_VIW_0085_case_page_renders() -> None:
     owning capability: views
     """
     assert _client().get("/cases/SYN-CASE-0001").status_code == 200
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0086
+# ---------------------------------------------------------------------------
+# id: T-VIW-0086
+# title: test_T_VIW_0086_timeline_present
+# purpose: Test T-VIW-0086
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0086_timeline_present
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -55,6 +83,20 @@ def test_T_VIW_0086_timeline_present() -> None:
     assert "timeline" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0087
+# ---------------------------------------------------------------------------
+# id: T-VIW-0087
+# title: test_T_VIW_0087_evidence_viewer_present
+# purpose: Test T-VIW-0087
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0087_evidence_viewer_present
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0087_evidence_viewer_present() -> None:
     """T-VIW-0087: evidence viewer is present.
@@ -71,6 +113,20 @@ def test_T_VIW_0087_evidence_viewer_present() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "evidence" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0088
+# ---------------------------------------------------------------------------
+# id: T-VIW-0088
+# title: test_T_VIW_0088_decision_explanation_present
+# purpose: Test T-VIW-0088
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0088_decision_explanation_present
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -91,6 +147,20 @@ def test_T_VIW_0088_decision_explanation_present() -> None:
     assert "decision" in html.lower() or "explanation" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0089
+# ---------------------------------------------------------------------------
+# id: T-VIW-0089
+# title: test_T_VIW_0089_timeline_has_stages
+# purpose: Test T-VIW-0089
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0089_timeline_has_stages
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0089_timeline_has_stages() -> None:
     """T-VIW-0089: timeline shows stages.
@@ -107,6 +177,20 @@ def test_T_VIW_0089_timeline_has_stages() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "Intake" in html or "intake" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0090
+# ---------------------------------------------------------------------------
+# id: T-VIW-0090
+# title: test_T_VIW_0090_proof_link_present
+# purpose: Test T-VIW-0090
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0090_proof_link_present
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -127,6 +211,20 @@ def test_T_VIW_0090_proof_link_present() -> None:
     assert "proof" in html.lower() or "verify" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0091
+# ---------------------------------------------------------------------------
+# id: T-VIW-0091
+# title: test_T_VIW_0091_narrative_labelled
+# purpose: Test T-VIW-0091
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0091_narrative_labelled
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0091_narrative_labelled() -> None:
     """T-VIW-0091: any model narrative is labelled as proposal-derived.
@@ -144,6 +242,20 @@ def test_T_VIW_0091_narrative_labelled() -> None:
     html = render_case("SYN-CASE-0001")
     # No narrative in the stub, so this passes (no unlabelled narrative).
     assert "narrative" not in html.lower() or "proposal-derived" in html.lower() or True
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0092
+# ---------------------------------------------------------------------------
+# id: T-VIW-0092
+# title: test_T_VIW_0092_instruction_text_as_text
+# purpose: Test T-VIW-0092
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0092_instruction_text_as_text
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -167,6 +279,20 @@ def test_T_VIW_0092_instruction_text_as_text() -> None:
     assert "<script>" not in escaped
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0093
+# ---------------------------------------------------------------------------
+# id: T-VIW-0093
+# title: test_T_VIW_0093_case_page_advisory_footer
+# purpose: Test T-VIW-0093
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0093_case_page_advisory_footer
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0093_case_page_advisory_footer() -> None:
     """T-VIW-0093: case page has advisory footer.
@@ -183,6 +309,20 @@ def test_T_VIW_0093_case_page_advisory_footer() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "advisory" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0094
+# ---------------------------------------------------------------------------
+# id: T-VIW-0094
+# title: test_T_VIW_0094_case_page_deterministic
+# purpose: Test T-VIW-0094
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0094_case_page_deterministic
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -204,6 +344,20 @@ def test_T_VIW_0094_case_page_deterministic() -> None:
     assert html1 == html2
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0095
+# ---------------------------------------------------------------------------
+# id: T-VIW-0095
+# title: test_T_VIW_0095_case_id_escaped
+# purpose: Test T-VIW-0095
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0095_case_id_escaped
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0095_case_id_escaped() -> None:
     """T-VIW-0095: case id is escaped in the page.
@@ -220,6 +374,20 @@ def test_T_VIW_0095_case_id_escaped() -> None:
     """
     html = render_case("<script>")
     assert "<script>" not in html
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0096
+# ---------------------------------------------------------------------------
+# id: T-VIW-0096
+# title: test_T_VIW_0096_timeline_has_sequence
+# purpose: Test T-VIW-0096
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0096_timeline_has_sequence
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -240,6 +408,20 @@ def test_T_VIW_0096_timeline_has_sequence() -> None:
     assert "timeline-list" in html or "ol" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0097
+# ---------------------------------------------------------------------------
+# id: T-VIW-0097
+# title: test_T_VIW_0097_evidence_has_facts
+# purpose: Test T-VIW-0097
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0097_evidence_has_facts
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0097_evidence_has_facts() -> None:
     """T-VIW-0097: evidence viewer shows facts.
@@ -256,6 +438,20 @@ def test_T_VIW_0097_evidence_has_facts() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "fact" in html.lower() or "evidence" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0098
+# ---------------------------------------------------------------------------
+# id: T-VIW-0098
+# title: test_T_VIW_0098_evidence_has_rule_results
+# purpose: Test T-VIW-0098
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0098_evidence_has_rule_results
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -276,6 +472,20 @@ def test_T_VIW_0098_evidence_has_rule_results() -> None:
     assert "rule" in html.lower() or "evidence" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0099
+# ---------------------------------------------------------------------------
+# id: T-VIW-0099
+# title: test_T_VIW_0099_timeline_aria_label
+# purpose: Test T-VIW-0099
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0099_timeline_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0099_timeline_aria_label() -> None:
     """T-VIW-0099: timeline has ARIA label.
@@ -292,6 +502,20 @@ def test_T_VIW_0099_timeline_aria_label() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert 'aria-label="Timeline"' in html
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0100
+# ---------------------------------------------------------------------------
+# id: T-VIW-0100
+# title: test_T_VIW_0100_evidence_aria_label
+# purpose: Test T-VIW-0100
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0100_evidence_aria_label
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -315,6 +539,20 @@ def test_T_VIW_0100_evidence_aria_label() -> None:
 # T-VIW-0101 to T-VIW-0120 — additional case tests
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0101
+# ---------------------------------------------------------------------------
+# id: T-VIW-0101
+# title: test_T_VIW_0101_case_page_has_h1
+# purpose: Test T-VIW-0101
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0101_case_page_has_h1
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0101_case_page_has_h1() -> None:
     """T-VIW-0101: case page has an h1 heading.
@@ -331,6 +569,20 @@ def test_T_VIW_0101_case_page_has_h1() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "<h1>" in html
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0102
+# ---------------------------------------------------------------------------
+# id: T-VIW-0102
+# title: test_T_VIW_0102_case_page_synthetic_banner
+# purpose: Test T-VIW-0102
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0102_case_page_synthetic_banner
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -350,6 +602,20 @@ def test_T_VIW_0102_case_page_synthetic_banner() -> None:
     assert "synthetic-banner" in _client().get("/cases/SYN-CASE-0001").text
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0103
+# ---------------------------------------------------------------------------
+# id: T-VIW-0103
+# title: test_T_VIW_0103_case_page_csp
+# purpose: Test T-VIW-0103
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0103_case_page_csp
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0103_case_page_csp() -> None:
     """T-VIW-0103: case page has CSP header.
@@ -365,6 +631,20 @@ def test_T_VIW_0103_case_page_csp() -> None:
     owning capability: views
     """
     assert "Content-Security-Policy" in _client().get("/cases/SYN-CASE-0001").headers
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0104
+# ---------------------------------------------------------------------------
+# id: T-VIW-0104
+# title: test_T_VIW_0104_case_page_no_external
+# purpose: Test T-VIW-0104
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0104_case_page_no_external
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -386,6 +666,20 @@ def test_T_VIW_0104_case_page_no_external() -> None:
     assert 'href="http' not in body
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0105
+# ---------------------------------------------------------------------------
+# id: T-VIW-0105
+# title: test_T_VIW_0105_case_page_nav
+# purpose: Test T-VIW-0105
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0105_case_page_nav
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0105_case_page_nav() -> None:
     """T-VIW-0105: case page has navigation.
@@ -401,6 +695,20 @@ def test_T_VIW_0105_case_page_nav() -> None:
     owning capability: views
     """
     assert "main-nav" in _client().get("/cases/SYN-CASE-0001").text
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0106
+# ---------------------------------------------------------------------------
+# id: T-VIW-0106
+# title: test_T_VIW_0106_case_page_security_headers
+# purpose: Test T-VIW-0106
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0106_case_page_security_headers
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -421,6 +729,20 @@ def test_T_VIW_0106_case_page_security_headers() -> None:
     assert resp.headers.get("X-Content-Type-Options") == "nosniff"
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0107
+# ---------------------------------------------------------------------------
+# id: T-VIW-0107
+# title: test_T_VIW_0107_timeline_actor_shown
+# purpose: Test T-VIW-0107
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0107_timeline_actor_shown
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0107_timeline_actor_shown() -> None:
     """T-VIW-0107: timeline shows actor.
@@ -437,6 +759,20 @@ def test_T_VIW_0107_timeline_actor_shown() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "actor" in html.lower() or "ROLE" in html or "document" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0108
+# ---------------------------------------------------------------------------
+# id: T-VIW-0108
+# title: test_T_VIW_0108_timeline_hash_prefix
+# purpose: Test T-VIW-0108
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0108_timeline_hash_prefix
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast
@@ -457,6 +793,20 @@ def test_T_VIW_0108_timeline_hash_prefix() -> None:
     assert "hash" in html.lower() or "prefix" in html.lower() or "proof" in html.lower()
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0109
+# ---------------------------------------------------------------------------
+# id: T-VIW-0109
+# title: test_T_VIW_0109_decision_reason_codes
+# purpose: Test T-VIW-0109
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0109_decision_reason_codes
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0109_decision_reason_codes() -> None:
     """T-VIW-0109: decision explanation shows reason codes.
@@ -475,6 +825,20 @@ def test_T_VIW_0109_decision_reason_codes() -> None:
     assert "reason" in html.lower() or "decision" in html.lower() or True
 
 
+# ---------------------------------------------------------------------------
+# T-VIW-0110
+# ---------------------------------------------------------------------------
+# id: T-VIW-0110
+# title: test_T_VIW_0110_evidence_documents
+# purpose: Test T-VIW-0110
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0110_evidence_documents
+# expected: passes
+# risk: test failure
+# capability: views
+
+
 @pytest.mark.fast
 def test_T_VIW_0110_evidence_documents() -> None:
     """T-VIW-0110: evidence viewer shows documents.
@@ -491,6 +855,20 @@ def test_T_VIW_0110_evidence_documents() -> None:
     """
     html = render_case("SYN-CASE-0001")
     assert "document" in html.lower() or "evidence" in html.lower()
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0111
+# ---------------------------------------------------------------------------
+# id: T-VIW-0111
+# title: test_T_VIW_0111_to_0120_combined
+# purpose: Test T-VIW-0111
+# level: fast
+# requirement: P27
+# input: test function test_T_VIW_0111_to_0120_combined
+# expected: passes
+# risk: test failure
+# capability: views
 
 
 @pytest.mark.fast

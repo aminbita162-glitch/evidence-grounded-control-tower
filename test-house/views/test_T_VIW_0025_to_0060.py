@@ -84,7 +84,7 @@ def test_T_VIW_0026_csrf_token_present() -> None:
     owning capability: views
     """
     resp = render_page("Test", "<form></form>", is_synthetic=True)
-    assert "csrf-token" in resp.body.decode()
+    assert "csrf-token" in bytes(resp.body).decode()
 
 
 # ---------------------------------------------------------------------------
