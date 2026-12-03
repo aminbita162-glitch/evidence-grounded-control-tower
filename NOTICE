@@ -1,0 +1,48 @@
+Evidence-Grounded Control Tower
+Copyright (c) 2026 Amin Azimi, Azimi Innovation Lab. All rights reserved.
+
+This software and its documentation are proprietary.
+No licence or right of any kind is granted to any person except under a
+separate written agreement signed by the copyright holder.
+Use, copying, modification, distribution, sublicensing and sale are not
+permitted without the prior written permission of the copyright holder.
+
+---
+
+Third-party dependency licences
+--------------------------------
+
+This product includes software developed by third parties.
+The full list of dependencies and their licences is maintained in
+docs/dependencies.json (source) and docs/reference/dependencies.md (generated).
+
+Abbreviated summary:
+
+  ruff        — MIT licence
+  pytest      — MIT licence
+  pyyaml      — MIT licence
+  hypothesis  — MPL-2.0 (unmodified use)
+  import-linter — BSD-2-Clause
+  mypy        — MIT licence
+  bandit      — Apache-2.0
+  pip-audit   — Apache-2.0
+  gitleaks    — MIT licence
+  uv          — MIT OR Apache-2.0
+
+For the complete licence texts of these packages, see the respective
+upstream projects. This notice file does not grant any rights to those
+projects' source code.
+
+---
+
+Responsible disclosure
+-----------------------
+
+Security vulnerabilities may be disclosed privately to the copyright holder
+before public disclosure. A 90-day responsible-disclosure window applies.
+Security reporters may request credit in a future version of this NOTICE file.
+
+---
+
+A person's worth lies in their honesty.
+This holds regardless of position, title or role.

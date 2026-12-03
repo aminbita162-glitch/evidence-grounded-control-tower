@@ -582,6 +582,16 @@
 | T-DOCS-0158 | Usage guide mentions the SYNTHETIC label disclaimer | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_disclaimer_present |
 | T-DOCS-0159 | Usage guide file is non-empty and substantial | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_guide_is_substantial |
 | T-DOCS-0160 | Usage guide links to reference and architecture documents | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_guide_cross_references_docs |
+| T-DOCS-0161 | NOTICE file exists in the repository root | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_notice_file_exists |
+| T-DOCS-0162 | NOTICE contains the copyright line | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_has_copyright |
+| T-DOCS-0163 | NOTICE mentions third-party dependencies | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_mentions_third_party |
+| T-DOCS-0164 | Security controls document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0164_security_controls_exists |
+| T-DOCS-0165 | Security controls document covers prompt injection | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0165_security_controls_covers_prompt_injection |
+| T-DOCS-0166 | Data model document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0166_data_model_exists |
+| T-DOCS-0167 | Data model document covers erasure | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0167_data_model_covers_erasure |
+| T-DOCS-0168 | Licence summary document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_licence_summary_exists |
+| T-DOCS-0169 | Licence summary mentions MIT and Apache-2.0 licences | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_licence_summary_covers_key_licences |
+| T-DOCS-0170 | Security and data documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_no_todo_in_security_docs |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
