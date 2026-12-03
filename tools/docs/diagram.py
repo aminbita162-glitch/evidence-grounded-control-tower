@@ -90,7 +90,7 @@ def generate_svg_diagram() -> str:
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}">',
-        f'  <text x="20" y="24" font-family="monospace" font-size="14" font-weight="bold">'
+        '  <text x="20" y="24" font-family="monospace" font-size="14" font-weight="bold">'
         "Kernel Pipeline</text>",
     ]
     for idx, stage in enumerate(PIPELINE_STAGES):
@@ -120,7 +120,7 @@ def generate_svg_diagram() -> str:
         f'  <text x="20" y="{role_top - 16}" font-family="monospace" '
         'font-size="13" font-weight="bold">Roles</text>'
     )
-    for idx, (role_name, display_name, role_id) in enumerate(ROLES):
+    for idx, (_role_name, display_name, role_id) in enumerate(ROLES):
         y = role_top + idx * (role_h + role_gap)
         parts.append(
             f'  <rect x="20" y="{y}" width="{role_w}" height="{role_h}" '
