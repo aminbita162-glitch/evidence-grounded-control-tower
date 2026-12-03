@@ -465,7 +465,12 @@ def generate_label_legend(output_dir: Path, root: Path) -> None:
     with labels_path.open(encoding="utf-8") as fh:
         data: dict[str, object] = json.load(fh)
     labels: list[str] = data.get("labels", [])  # type: ignore[assignment]
-    ranks: dict[str, int] = data.get("strength_order", {}).get("ranks", {})  # type: ignore[union-attr]
+    strength_order = data.get("strength_order", {})
+    ranks: dict[str, int] = (
+        strength_order.get("ranks", {})
+        if isinstance(strength_order, dict)
+        else {}
+    )
     allow_eligible: list[str] = data.get("allow_eligible", [])  # type: ignore[assignment]
     lines: list[str] = [
         "# Label Legend",
@@ -690,7 +695,7 @@ def generate_gate_table(output_dir: Path, root: Path) -> None:
         raise FileNotFoundError(f"catalogue.toml not found at {catalogue_path}")
     with catalogue_path.open("rb") as fh:
         raw = tomllib.load(fh)
-    gates: dict[str, dict[str, object]] = raw.get("gate", {})  # type: ignore[assignment]
+    gates: dict[str, dict[str, object]] = raw.get("gate", {})
     lines: list[str] = [
         "# Gate Table",
         "",

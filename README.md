@@ -138,6 +138,7 @@ A person decides before any irreversible action. The system does not take an irr
 | P28 | Full-system verification | ✓ December 2026 |
 | P29 | Security and supply-chain audit | ✓ December 2026 |
 | P30 | Architecture-conformance and claims audit | ✓ December 2026 |
+| P31 | Documentation | ☐ |
 
 ## 9 Quality gates
 
