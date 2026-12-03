@@ -522,6 +522,26 @@
 | T-DOCS-0004 | A broken local link makes the docs gate fail | fast | gate/test_docs.py | test_broken_link_fails |
 | T-DOCS-0005 | A hand-edited tick in Build Progress makes the docs gate fail | fast | gate/test_docs.py | test_hand_edited_tick_fails |
 | T-DOCS-0006 | A forbidden pattern in the README makes the docs gate fail | fast | gate/test_docs.py | test_forbidden_pattern_fails |
+| T-DOCS-0101 | Every expected reference file exists in docs/reference/ | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0101_reference_files_exist |
+| T-DOCS-0102 | capabilities.md lists exactly 40 capabilities | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0102_capabilities_count |
+| T-DOCS-0103 | capabilities.md contains Count 40 | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0103_capabilities_count_line |
+| T-DOCS-0104 | Re-running the generator produces byte-identical output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0104_regeneration_byte_identical |
+| T-DOCS-0105 | No reference file is empty | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0105_reference_files_non_empty |
+| T-DOCS-0106 | capabilities.md contains all 40 capability IDs | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0106_all_capability_ids_present |
+| T-DOCS-0107 | error-codes.md lists at least 5 error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0107_error_codes_present |
+| T-DOCS-0108 | labels.md contains all 7 label names | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0108_label_legend_complete |
+| T-DOCS-0109 | glossary.md contains key canonical terms | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0109_glossary_contains_canonical_terms |
+| T-DOCS-0110 | sources.md contains a source ID from the registry | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0110_sources_references_yaml |
+| T-DOCS-0111 | dependencies.md references at least one dependency | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0111_dependencies_non_empty |
+| T-DOCS-0112 | test-index.md contains Total tests with a positive number | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0112_test_index_count |
+| T-DOCS-0113 | gates.md lists at least 30 gates | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0113_gate_table_complete |
+| T-DOCS-0114 | No reference file contains TODO or placeholder | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0114_no_todo_in_reference |
+| T-DOCS-0115 | Generated reference files carry the Never edit notice | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0115_generated_notice |
+| T-DOCS-0116 | The generator module exits 0 on success | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0116_generator_exits_zero |
+| T-DOCS-0117 | A hand-edited generated file differs from regeneration output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0117_hand_edit_detected |
+| T-DOCS-0118 | configuration.md documents max_model_calls | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0118_config_reference_complete |
+| T-DOCS-0119 | api.md mentions the /api/v1 prefix | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0119_api_reference_prefix |
+| T-DOCS-0120 | reason-codes.md and error-codes.md cover the same error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0120_reason_and_error_codes_consistent |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
