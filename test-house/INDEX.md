@@ -567,6 +567,21 @@
 | T-DOCS-0143 | No runbook contains TODO or placeholder | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_no_todo_in_runbooks |
 | T-DOCS-0144 | Every runbook has a Trigger section with substantive content | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_trigger_section_has_content |
 | T-DOCS-0145 | Risk-management runbooks directory has the template | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_risk_management_runbook_template_present |
+| T-DOCS-0146 | Usage guide file exists in docs/guide/ | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_usage_guide_exists |
+| T-DOCS-0147 | Usage guide covers all five reader roles | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_five_reader_sections_present |
+| T-DOCS-0148 | Usage guide contains at least two SYNTHETIC worked examples | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_synthetic_examples_present |
+| T-DOCS-0149 | Usage guide mentions the four Decision outcomes | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0149_decision_outcomes_explained |
+| T-DOCS-0150 | Usage guide references the /api/v1 path | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0150_api_path_present |
+| T-DOCS-0151 | Usage guide references at least 10 capability IDs | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0151_capability_ids_in_guide |
+| T-DOCS-0152 | Customs officer section explains case creation | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0152_customs_section_case_creation |
+| T-DOCS-0153 | Compliance section mentions D-39 open decision | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0153_compliance_mentions_d39_limitation |
+| T-DOCS-0154 | Operations section lists the runbook index | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0154_operations_section_has_runbook_index |
+| T-DOCS-0155 | Developer section explains error handling | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0155_developer_section_error_handling |
+| T-DOCS-0156 | Finance section includes a worked SYNTHETIC demurrage example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0156_finance_section_demurrage_example |
+| T-DOCS-0157 | Usage guide does not contain TODO or FIXME | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0157_no_todo_in_guide |
+| T-DOCS-0158 | Usage guide mentions the SYNTHETIC label disclaimer | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_disclaimer_present |
+| T-DOCS-0159 | Usage guide file is non-empty and substantial | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_guide_is_substantial |
+| T-DOCS-0160 | Usage guide links to reference and architecture documents | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_guide_cross_references_docs |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |

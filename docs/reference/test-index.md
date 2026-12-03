@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5348.
+Total tests: 5363.
 
 | Area | Count |
 |---|---|
@@ -17,7 +17,7 @@ Total tests: 5348.
 | DATA | 30 |
 | DB | 84 |
 | DMO | 21 |
-| DOCS | 52 |
+| DOCS | 67 |
 | EVI | 12 |
 | F01 | 23 |
 | F02 | 44 |
