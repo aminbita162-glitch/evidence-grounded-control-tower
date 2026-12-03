@@ -542,6 +542,16 @@
 | T-DOCS-0118 | configuration.md documents max_model_calls | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0118_config_reference_complete |
 | T-DOCS-0119 | api.md mentions the /api/v1 prefix | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0119_api_reference_prefix |
 | T-DOCS-0120 | reason-codes.md and error-codes.md cover the same error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0120_reason_and_error_codes_consistent |
+| T-DOCS-0121 | All architecture document files exist | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0121_arch_files_exist |
+| T-DOCS-0122 | Diagram regenerates byte-identically | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0122_diagram_regenerates_identically |
+| T-DOCS-0123 | pipeline.txt contains all pipeline stages | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0123_pipeline_stages_present |
+| T-DOCS-0124 | pipeline.txt contains all six role IDs | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0124_pipeline_roles_present |
+| T-DOCS-0125 | invariants.md names all 14 invariants | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0125_all_invariants_documented |
+| T-DOCS-0126 | invariants.md references architecture test markers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0126_invariants_reference_arch_tests |
+| T-DOCS-0127 | isolation-matrix.md covers all 8 isolation layers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0127_isolation_matrix_layers |
+| T-DOCS-0128 | evidence-model.md documents the hash domain tags | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0128_evidence_model_hash_tags |
+| T-DOCS-0129 | overview.md links to all architecture sub-documents | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0129_overview_links_to_subdocs |
+| T-DOCS-0130 | Architecture documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0130_no_todo_in_arch_docs |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
