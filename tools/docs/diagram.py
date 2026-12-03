@@ -72,9 +72,7 @@ def generate_ascii_diagram() -> str:
     for role_name, display_name, role_id in ROLES:
         lines.append(f"  {role_id:<20}  {display_name:<18}  ({role_name})")
     lines.append("")
-    lines.append(
-        "Manager orchestrates the pipeline. Workers are components with typed ports."
-    )
+    lines.append("Manager orchestrates the pipeline. Workers are components with typed ports.")
     return "\n".join(lines) + "\n"
 
 
@@ -131,7 +129,7 @@ def generate_svg_diagram() -> str:
         parts.append(
             f'  <text x="{20 + role_w // 2}" y="{y + 16}" '
             f'font-family="monospace" font-size="10" text-anchor="middle">'
-            f'{display_name} ({role_id})</text>'
+            f"{display_name} ({role_id})</text>"
         )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"

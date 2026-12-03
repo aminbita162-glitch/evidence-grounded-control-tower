@@ -467,9 +467,7 @@ def generate_label_legend(output_dir: Path, root: Path) -> None:
     labels: list[str] = data.get("labels", [])  # type: ignore[assignment]
     strength_order = data.get("strength_order", {})
     ranks: dict[str, int] = (
-        strength_order.get("ranks", {})
-        if isinstance(strength_order, dict)
-        else {}
+        strength_order.get("ranks", {}) if isinstance(strength_order, dict) else {}
     )
     allow_eligible: list[str] = data.get("allow_eligible", [])  # type: ignore[assignment]
     lines: list[str] = [
