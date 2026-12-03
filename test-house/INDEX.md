@@ -552,6 +552,21 @@
 | T-DOCS-0128 | evidence-model.md documents the hash domain tags | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0128_evidence_model_hash_tags |
 | T-DOCS-0129 | overview.md links to all architecture sub-documents | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0129_overview_links_to_subdocs |
 | T-DOCS-0130 | Architecture documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0130_no_todo_in_arch_docs |
+| T-DOCS-0131 | All runbook skeleton files exist in docs/runbook/ | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0131_runbook_files_exist |
+| T-DOCS-0132 | Every runbook has all required sections | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0132_runbook_has_required_sections |
+| T-DOCS-0133 | Every runbook has an ID header | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0133_runbook_has_id |
+| T-DOCS-0134 | Incident response runbook references the evidence ledger | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0134_incident_runbook_mentions_ledger |
+| T-DOCS-0135 | Chain break runbook references verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0135_chain_break_runbook_mentions_verify |
+| T-DOCS-0136 | Erasure runbook mentions crypto-erasure | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0136_erasure_runbook_mentions_crypto_erasure |
+| T-DOCS-0137 | Model outage runbook mentions the HELD queue | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0137_model_outage_runbook_mentions_held_queue |
+| T-DOCS-0138 | Budget breach runbook references K15 | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0138_budget_runbook_references_k15 |
+| T-DOCS-0139 | Pack update runbook includes a regression test step | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0139_pack_update_runbook_regression_test |
+| T-DOCS-0140 | Security vuln runbook mentions pip-audit | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0140_security_runbook_mentions_pip_audit |
+| T-DOCS-0141 | Backup recovery runbook includes verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0141_backup_runbook_mentions_verify |
+| T-DOCS-0142 | No runbook file is empty | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0142_runbook_non_empty |
+| T-DOCS-0143 | No runbook contains TODO or placeholder | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_no_todo_in_runbooks |
+| T-DOCS-0144 | Every runbook has a Trigger section with substantive content | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_trigger_section_has_content |
+| T-DOCS-0145 | Risk-management runbooks directory has the template | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_risk_management_runbook_template_present |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
