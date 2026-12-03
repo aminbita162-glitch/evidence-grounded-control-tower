@@ -598,6 +598,10 @@
 | T-DOCS-0174 | P31 residual risk report covers the D-39 open decision | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_p31_covers_d39 |
 | T-DOCS-0175 | P31 residual risk report includes a sign-off section | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_p31_has_signoff |
 | T-DOCS-0176 | P31 residual risk report contains no TODO or placeholder | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_no_todo_in_risk_report |
+| T-DOCS-0177 | Hero capture script exists in tools/media/ | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0177_hero_capture_script_exists |
+| T-DOCS-0178 | Hero capture dry-run exits 3 | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0178_hero_capture_dry_run_exits_3 |
+| T-DOCS-0179 | Hero capture dry-run prints OK message | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0179_hero_capture_dry_run_prints_ok |
+| T-DOCS-0180 | Hero capture script documents CAPTURE_STEPS | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0180_capture_steps_documented |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
