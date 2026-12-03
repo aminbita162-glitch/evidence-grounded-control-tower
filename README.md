@@ -49,14 +49,56 @@ The system reads case documents, extracts facts with sources and labels, applies
 
 ## 6 Capabilities
 
-Decision capabilities return ALLOW, ABSTAIN, HOLD or ESCALATE with reason codes and cited facts. Advisory capabilities report an estimate or its status.
+Decision capabilities return ALLOW, ABSTAIN, HOLD or ESCALATE with reason codes and cited facts.
+Advisory capabilities return an estimate or its status.
+Report capabilities aggregate evidence into a verifiable record.
 
-- K05 Valuation Anomaly ✓, view accessibility pending P27.
-- F02 Classification Judge ✓, English with the active synthetic pack, view accessibility pending P27.
-- F03 Free-Time Clock & Cost Shield ✓, view accessibility pending P27.
-- L01 Freight Invoice Audit ✓, view accessibility pending P27.
-- L02 Landed Cost Estimator ✓, view accessibility pending P27.
-- F07 Charge Control ✓, view accessibility pending P27.
+40 capabilities cover seven groups: Intake, Compliance, Logistics and Cost, Planner,
+Risk and Red-Team, Manager, and Assurance.
+Full reference: [docs/reference/capabilities.md](docs/reference/capabilities.md).
+
+| ID | Title | Out |
+|---|---|---|
+| F01 | Consistency Graph | DEC |
+| F02 | Classification Judge | DEC |
+| F03 | Free-Time Clock & Cost Shield | DEC |
+| F04 | Regulation Shock Simulator | SIMR |
+| F05 | Disruption Replan | ADV |
+| F06 | Shipment Passport | REP |
+| F07 | Charge Control | DEC |
+| F08 | Red Customs Officer | DEC |
+| K01 | Dual-Use & Sanctions Screening | DEC |
+| K02 | Credential Sentinel | DEC |
+| K03 | Pre-Audit Reconciliation | REP |
+| K04 | Voluntary Disclosure Navigator | ADV |
+| K05 | Valuation Anomaly | DEC |
+| K06 | FZ-Mainland Planner | ADV |
+| K07 | Release and DO Orchestrator | ADV |
+| K08 | Truck and Slot Coordinator | ADV |
+| K09 | Duplicate-Document Shield | DEC |
+| K10 | Regulation Change Radar | ADV |
+| K11 | Parallel Permit Scheduler | ADV |
+| K12 | Essential-Goods Priority Advisor | ADV |
+| K13 | Bonded & Transit Checker | DEC |
+| K14 | Bilingual Intake | ADV |
+| K15 | Cost and Token Governor | REP |
+| K16 | Calibrated Confidence Report | REP |
+| K17 | Decision Replay Viewer | REP |
+| K18 | Provable Compliance Certificate | REP |
+| K19 | Governance Report Generator | REP |
+| K20 | Resilience Report | SIMR |
+| K21 | TBML Red-Flags | DEC |
+| K22 | AEO Coach | ADV |
+| L01 | Freight Invoice Audit | DEC |
+| L02 | Landed Cost Estimator | ADV |
+| L03 | Incoterms Impact Checker | ADV |
+| L04 | Insurance Coverage Gap | ADV |
+| L05 | Cold-Chain Excursion Risk | ADV |
+| L06 | Duty Cash-Flow & Instalment Planner | ADV |
+| L07 | Stock-Cover vs ETA | ADV |
+| L08 | Container Return Planner | ADV |
+| L09 | Quote Normalizer | ADV |
+| L10 | Cost-to-Serve Ledger | REP |
 
 ## 7 Trust model
 
@@ -107,13 +149,23 @@ The system uses as a process reference the listed sources and labels. It address
 
 ## 11 Data, security and licence
 
-Test data is SYNTHETIC unless a record states another origin. The product does not provide legal advice or customs advice.
+Test data is SYNTHETIC unless a record states another origin.
+The product does not provide legal advice or customs advice.
 
-Residual risks are listed in the register with their scores, controls and acceptance status. Scores are estimates made with the stated scales and are not measurements. This statement makes no claim of compliance, certification or conformity with any standard or regulation.
+Data model and privacy: [docs/security/data-model.md](docs/security/data-model.md).
+Security controls: [docs/security/security-controls.md](docs/security/security-controls.md).
+Licence summary: [docs/security/licence-summary.md](docs/security/licence-summary.md).
 
-Licence: proprietary, all rights reserved.
+Residual risks are listed in the register with their scores, controls and acceptance
+status. Scores are estimates made with the stated scales and are not measurements.
+This statement makes no claim of compliance, certification or conformity with any
+standard or regulation.
+
+Licence: proprietary, all rights reserved. See NOTICE.
 
 ## 12 Usage guide and version
+
+Usage guide: [docs/guide/usage-guide.md](docs/guide/usage-guide.md).
 
 Version 1, November 2026.
 
