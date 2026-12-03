@@ -592,6 +592,12 @@
 | T-DOCS-0168 | Licence summary document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_licence_summary_exists |
 | T-DOCS-0169 | Licence summary mentions MIT and Apache-2.0 licences | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_licence_summary_covers_key_licences |
 | T-DOCS-0170 | Security and data documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_no_todo_in_security_docs |
+| T-DOCS-0171 | P31 residual risk report exists in docs/ledger/ | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_p31_residual_risk_exists |
+| T-DOCS-0172 | Residual risk report confirms no high or critical risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_no_high_or_critical_risks |
+| T-DOCS-0173 | P31 residual risk report covers documentation-specific risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_p31_covers_doc_risks |
+| T-DOCS-0174 | P31 residual risk report covers the D-39 open decision | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_p31_covers_d39 |
+| T-DOCS-0175 | P31 residual risk report includes a sign-off section | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_p31_has_signoff |
+| T-DOCS-0176 | P31 residual risk report contains no TODO or placeholder | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_no_todo_in_risk_report |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
