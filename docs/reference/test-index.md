@@ -1,0 +1,92 @@
+# Test-House Index Summary
+
+Generated from `test-house/INDEX.md`. Never edit this file.
+
+Total tests: 5383.
+
+| Area | Count |
+|---|---|
+| A11Y | 21 |
+| API | 72 |
+| ARC | 122 |
+| AUD | 14 |
+| BASELINE | 7 |
+| BCH | 74 |
+| CI | 1 |
+| CLM | 68 |
+| DATA | 30 |
+| DB | 84 |
+| DMO | 21 |
+| DOCS | 87 |
+| EVI | 12 |
+| F01 | 23 |
+| F02 | 44 |
+| F03 | 111 |
+| F04 | 92 |
+| F05 | 95 |
+| F06 | 34 |
+| F07 | 101 |
+| F08 | 79 |
+| FCL | 14 |
+| FIN | 17 |
+| GATE | 63 |
+| GWY | 96 |
+| INT | 19 |
+| K01 | 76 |
+| K02 | 73 |
+| K03 | 81 |
+| K04 | 70 |
+| K05 | 56 |
+| K06 | 91 |
+| K07 | 91 |
+| K08 | 87 |
+| K09 | 29 |
+| K10 | 91 |
+| K11 | 94 |
+| K12 | 68 |
+| K13 | 81 |
+| K14 | 34 |
+| K15 | 26 |
+| K16 | 69 |
+| K17 | 21 |
+| K18 | 23 |
+| K19 | 20 |
+| K20 | 85 |
+| K21 | 94 |
+| K22 | 72 |
+| KRN | 74 |
+| L01 | 133 |
+| L02 | 117 |
+| L03 | 73 |
+| L04 | 91 |
+| L05 | 91 |
+| L06 | 96 |
+| L07 | 72 |
+| L08 | 93 |
+| L09 | 102 |
+| L10 | 92 |
+| LED | 86 |
+| LIB | 112 |
+| OBS | 32 |
+| OPS | 52 |
+| ORC | 90 |
+| PHASE | 93 |
+| PLN | 16 |
+| RISK | 35 |
+| RSK | 14 |
+| RSL | 12 |
+| RUL | 100 |
+| SAU | 250 |
+| SCR | 16 |
+| SEC | 92 |
+| SIM | 30 |
+| SYS | 230 |
+| TRM | 14 |
+| VAL | 16 |
+| VIEW | 8 |
+| VIW | 204 |
+| YRD | 14 |
+
+Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).
+
+Source: `test-house/INDEX.md`.

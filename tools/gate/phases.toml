@@ -184,3 +184,9 @@ name = "Architecture-conformance and claims audit"
 class = "M"
 capabilities = []
 depends_on = ["P29"]
+
+[phase.P31]
+name = "Documentation"
+class = "M"
+capabilities = []
+depends_on = ["P30"]

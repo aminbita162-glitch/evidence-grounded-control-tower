@@ -1,0 +1,16 @@
++----------------------------------------------------------------------------------------------+
+|                                       KERNEL PIPELINE                                        |
++----------------------------------------------------------------------------------------------+
+| Intake --> Extract --> Facts --> Rules --> Decision --> Evidence --> Human Gate --> Passport |
++----------------------------------------------------------------------------------------------+
+
+ROLES
+-----
+  ROLE-MANAGER          Conductor           (Manager)
+  ROLE-INTAKE           Reader              (Intake and Extraction)
+  ROLE-COMPLIANCE       Verifier            (Compliance)
+  ROLE-LOGISTICS        Estimator           (Logistics and Cost)
+  ROLE-PLANNER          Planner             (Planner)
+  ROLE-RISK             Sentinel            (Risk and Red-Team)
+
+Manager orchestrates the pipeline. Workers are components with typed ports.

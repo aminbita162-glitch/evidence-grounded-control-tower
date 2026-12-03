@@ -522,6 +522,86 @@
 | T-DOCS-0004 | A broken local link makes the docs gate fail | fast | gate/test_docs.py | test_broken_link_fails |
 | T-DOCS-0005 | A hand-edited tick in Build Progress makes the docs gate fail | fast | gate/test_docs.py | test_hand_edited_tick_fails |
 | T-DOCS-0006 | A forbidden pattern in the README makes the docs gate fail | fast | gate/test_docs.py | test_forbidden_pattern_fails |
+| T-DOCS-0101 | Every expected reference file exists in docs/reference/ | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0101_reference_files_exist |
+| T-DOCS-0102 | capabilities.md lists exactly 40 capabilities | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0102_capabilities_count |
+| T-DOCS-0103 | capabilities.md contains Count 40 | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0103_capabilities_count_line |
+| T-DOCS-0104 | Re-running the generator produces byte-identical output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0104_regeneration_byte_identical |
+| T-DOCS-0105 | No reference file is empty | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0105_reference_files_non_empty |
+| T-DOCS-0106 | capabilities.md contains all 40 capability IDs | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0106_all_capability_ids_present |
+| T-DOCS-0107 | error-codes.md lists at least 5 error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0107_error_codes_present |
+| T-DOCS-0108 | labels.md contains all 7 label names | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0108_label_legend_complete |
+| T-DOCS-0109 | glossary.md contains key canonical terms | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0109_glossary_contains_canonical_terms |
+| T-DOCS-0110 | sources.md contains a source ID from the registry | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0110_sources_references_yaml |
+| T-DOCS-0111 | dependencies.md references at least one dependency | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0111_dependencies_non_empty |
+| T-DOCS-0112 | test-index.md contains Total tests with a positive number | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0112_test_index_count |
+| T-DOCS-0113 | gates.md lists at least 30 gates | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0113_gate_table_complete |
+| T-DOCS-0114 | No reference file contains TODO or placeholder | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0114_no_todo_in_reference |
+| T-DOCS-0115 | Generated reference files carry the Never edit notice | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0115_generated_notice |
+| T-DOCS-0116 | The generator module exits 0 on success | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0116_generator_exits_zero |
+| T-DOCS-0117 | A hand-edited generated file differs from regeneration output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0117_hand_edit_detected |
+| T-DOCS-0118 | configuration.md documents max_model_calls | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0118_config_reference_complete |
+| T-DOCS-0119 | api.md mentions the /api/v1 prefix | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0119_api_reference_prefix |
+| T-DOCS-0120 | reason-codes.md and error-codes.md cover the same error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0120_reason_and_error_codes_consistent |
+| T-DOCS-0121 | All architecture document files exist | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0121_arch_files_exist |
+| T-DOCS-0122 | Diagram regenerates byte-identically | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0122_diagram_regenerates_identically |
+| T-DOCS-0123 | pipeline.txt contains all pipeline stages | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0123_pipeline_stages_present |
+| T-DOCS-0124 | pipeline.txt contains all six role IDs | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0124_pipeline_roles_present |
+| T-DOCS-0125 | invariants.md names all 14 invariants | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0125_all_invariants_documented |
+| T-DOCS-0126 | invariants.md references architecture test markers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0126_invariants_reference_arch_tests |
+| T-DOCS-0127 | isolation-matrix.md covers all 8 isolation layers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0127_isolation_matrix_layers |
+| T-DOCS-0128 | evidence-model.md documents the hash domain tags | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0128_evidence_model_hash_tags |
+| T-DOCS-0129 | overview.md links to all architecture sub-documents | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0129_overview_links_to_subdocs |
+| T-DOCS-0130 | Architecture documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0130_no_todo_in_arch_docs |
+| T-DOCS-0131 | All runbook skeleton files exist in docs/runbook/ | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0131_runbook_files_exist |
+| T-DOCS-0132 | Every runbook has all required sections | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0132_runbook_has_required_sections |
+| T-DOCS-0133 | Every runbook has an ID header | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0133_runbook_has_id |
+| T-DOCS-0134 | Incident response runbook references the evidence ledger | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0134_incident_runbook_mentions_ledger |
+| T-DOCS-0135 | Chain break runbook references verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0135_chain_break_runbook_mentions_verify |
+| T-DOCS-0136 | Erasure runbook mentions crypto-erasure | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0136_erasure_runbook_mentions_crypto_erasure |
+| T-DOCS-0137 | Model outage runbook mentions the HELD queue | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0137_model_outage_runbook_mentions_held_queue |
+| T-DOCS-0138 | Budget breach runbook references K15 | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0138_budget_runbook_references_k15 |
+| T-DOCS-0139 | Pack update runbook includes a regression test step | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0139_pack_update_runbook_regression_test |
+| T-DOCS-0140 | Security vuln runbook mentions pip-audit | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0140_security_runbook_mentions_pip_audit |
+| T-DOCS-0141 | Backup recovery runbook includes verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0141_backup_runbook_mentions_verify |
+| T-DOCS-0142 | No runbook file is empty | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0142_runbook_non_empty |
+| T-DOCS-0143 | No runbook contains TODO or placeholder | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_no_todo_in_runbooks |
+| T-DOCS-0144 | Every runbook has a Trigger section with substantive content | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_trigger_section_has_content |
+| T-DOCS-0145 | Risk-management runbooks directory has the template | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_risk_management_runbook_template_present |
+| T-DOCS-0146 | Usage guide file exists in docs/guide/ | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_usage_guide_exists |
+| T-DOCS-0147 | Usage guide covers all five reader roles | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_five_reader_sections_present |
+| T-DOCS-0148 | Usage guide contains at least two SYNTHETIC worked examples | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_synthetic_examples_present |
+| T-DOCS-0149 | Usage guide mentions the four Decision outcomes | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0149_decision_outcomes_explained |
+| T-DOCS-0150 | Usage guide references the /api/v1 path | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0150_api_path_present |
+| T-DOCS-0151 | Usage guide references at least 10 capability IDs | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0151_capability_ids_in_guide |
+| T-DOCS-0152 | Customs officer section explains case creation | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0152_customs_section_case_creation |
+| T-DOCS-0153 | Compliance section mentions D-39 open decision | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0153_compliance_mentions_d39_limitation |
+| T-DOCS-0154 | Operations section lists the runbook index | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0154_operations_section_has_runbook_index |
+| T-DOCS-0155 | Developer section explains error handling | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0155_developer_section_error_handling |
+| T-DOCS-0156 | Finance section includes a worked SYNTHETIC demurrage example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0156_finance_section_demurrage_example |
+| T-DOCS-0157 | Usage guide does not contain TODO or FIXME | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0157_no_todo_in_guide |
+| T-DOCS-0158 | Usage guide mentions the SYNTHETIC label disclaimer | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_disclaimer_present |
+| T-DOCS-0159 | Usage guide file is non-empty and substantial | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_guide_is_substantial |
+| T-DOCS-0160 | Usage guide links to reference and architecture documents | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_guide_cross_references_docs |
+| T-DOCS-0161 | NOTICE file exists in the repository root | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_notice_file_exists |
+| T-DOCS-0162 | NOTICE contains the copyright line | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_has_copyright |
+| T-DOCS-0163 | NOTICE mentions third-party dependencies | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_mentions_third_party |
+| T-DOCS-0164 | Security controls document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0164_security_controls_exists |
+| T-DOCS-0165 | Security controls document covers prompt injection | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0165_security_controls_covers_prompt_injection |
+| T-DOCS-0166 | Data model document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0166_data_model_exists |
+| T-DOCS-0167 | Data model document covers erasure | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0167_data_model_covers_erasure |
+| T-DOCS-0168 | Licence summary document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_licence_summary_exists |
+| T-DOCS-0169 | Licence summary mentions MIT and Apache-2.0 licences | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_licence_summary_covers_key_licences |
+| T-DOCS-0170 | Security and data documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_no_todo_in_security_docs |
+| T-DOCS-0171 | P31 residual risk report exists in docs/ledger/ | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_p31_residual_risk_exists |
+| T-DOCS-0172 | Residual risk report confirms no high or critical risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_no_high_or_critical_risks |
+| T-DOCS-0173 | P31 residual risk report covers documentation-specific risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_p31_covers_doc_risks |
+| T-DOCS-0174 | P31 residual risk report covers the D-39 open decision | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_p31_covers_d39 |
+| T-DOCS-0175 | P31 residual risk report includes a sign-off section | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_p31_has_signoff |
+| T-DOCS-0176 | P31 residual risk report contains no TODO or placeholder | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_no_todo_in_risk_report |
+| T-DOCS-0177 | Hero capture script exists in tools/media/ | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0177_hero_capture_script_exists |
+| T-DOCS-0178 | Hero capture dry-run exits 3 | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0178_hero_capture_dry_run_exits_3 |
+| T-DOCS-0179 | Hero capture dry-run prints OK message | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0179_hero_capture_dry_run_prints_ok |
+| T-DOCS-0180 | Hero capture script documents CAPTURE_STEPS | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0180_capture_steps_documented |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
