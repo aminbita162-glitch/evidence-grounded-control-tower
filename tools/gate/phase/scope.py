@@ -71,6 +71,7 @@ _SCOPE_PATHS_RE = re.compile(r"Scope paths:\s*(.*)")
 _QUOTED_RE = re.compile(r"`([^`]+)`")
 _PHASE_SCOPE_EXTENSIONS = {
     "P17": ("api/app.py", "api/routes/capability.py", "cli/main.py"),
+    "P31": ("claims/register.json",),
 }
 
 
