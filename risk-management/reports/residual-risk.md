@@ -52,6 +52,9 @@ Register threshold: a residual score of 10 or more, or a residual severity of 5,
 | RSK-P-16 | Key compromise | product | 2x5 | 1x4 | 4 | low | reduce | open | CTL-PROD-16, CTL-SEC-03 |
 | RSK-DL-03 | Public-domain status of list data not verified | data-legal | 2x3 | 1x3 | 3 | low | reduce | open | CTL-DLR-03 |
 | RSK-DL-06 | Privacy of public list data not verified | data-legal | 2x3 | 1x3 | 3 | low | reduce | open | CTL-DLR-06 |
+| RSK-J-13 | Documentation claims more than the system shows | project | 3x3 | 1x3 | 3 | low | reduce | open | CTL-DOC-01, CTL-DOC-02 |
+| RSK-J-14 | Unsafe hero capture | project | 2x3 | 1x3 | 3 | low | reduce | open | CTL-DOC-03 |
+| RSK-J-15 | Residual risks hidden from readers | project | 2x3 | 1x3 | 3 | low | reduce | open | CTL-DOC-04 |
 | RSK-P-09 | Worker runaway | product | 3x3 | 1x3 | 3 | low | reduce | open | CTL-PROD-09 |
 | RSK-P-13 | Personal data in logs | product | 3x3 | 1x3 | 3 | low | reduce | open | CTL-PROD-13 |
 | RSK-P-14 | SYNTHETIC presented as real | product | 2x4 | 1x3 | 3 | low | reduce | open | CTL-PROD-14, CTL-LIB-02, CTL-VAL-01, CTL-FIN-06 |
@@ -66,6 +69,10 @@ Register threshold: a residual score of 10 or more, or a residual severity of 5,
 | CTL-DLR-04 | Official text validity check | IMPLEMENTED | P02 | T-DATA-0030 |
 | CTL-DLR-05 | Secondary legal claims verification | IMPLEMENTED | P02 | T-DATA-0030 |
 | CTL-DLR-06 | Privacy check for public list data | IMPLEMENTED | P02 | T-DATA-0030 |
+| CTL-DOC-01 | Documentation generated from the registers and claims mapped to evidence | VERIFIED | P31 | T-DOCS-0168, T-DOCS-0177, T-DOCS-0185, T-DOCS-0198 |
+| CTL-DOC-02 | Executed documentation examples | VERIFIED | P31 | T-DOCS-0134, T-DOCS-0135, T-DOCS-0149, T-DOCS-0197 |
+| CTL-DOC-03 | Safe hero capture | VERIFIED | P31 | T-MED-0014, T-MED-0017, T-MED-0019, T-DOCS-0199 |
+| CTL-DOC-04 | Generated residual-risk report linked from the README | VERIFIED | P31 | T-DOCS-0170, T-DOCS-0171, T-DOCS-0172, T-DOCS-0176 |
 | CTL-FIN-01 | Local tariff day calculation | VERIFIED | P16 | T-F03-0201, T-F03-0219, T-F03-0220, T-F03-0530 |
 | CTL-FIN-02 | Versioned working calendar | VERIFIED | P16 | T-F03-0005, T-F03-0012, T-F03-0109, T-F03-0203 |
 | CTL-FIN-03 | Exact amounts and traceable rounding | VERIFIED | P16 | T-F03-0204, T-L01-0202, T-L01-0528, T-L02-0202 |
@@ -105,8 +112,8 @@ Register threshold: a residual score of 10 or more, or a residual severity of 5,
 | CTL-PROD-02 | Propose-Verify-Gate and model cross-check | PLANNED | P08 | none recorded |
 | CTL-PROD-03 | Containment and corpus quarantine | PLANNED | P07 | none recorded |
 | CTL-PROD-04 | Pack validity windows | IMPLEMENTED | P02 | T-DATA-0030 |
-| CTL-PROD-05 | Classification pack tests and scenarios | VERIFIED | P17 | none recorded |
-| CTL-PROD-06 | Re-screening on list change | VERIFIED | P17 | none recorded |
+| CTL-PROD-05 | Classification pack tests and scenarios | VERIFIED | P17 | T-F02-0001, T-F02-0008, T-F02-0010, T-F02-0234 |
+| CTL-PROD-06 | Re-screening on list change | VERIFIED | P17 | T-K01-0003, T-K01-0013, T-K01-0015, T-K01-0018 |
 | CTL-PROD-07 | Row-level security and leakage gate | IMPLEMENTED | P04 | T-SEC-0069, T-SEC-0071, T-SEC-0082 |
 | CTL-PROD-08 | Append-only guard and ledger verifiers | PLANNED | P04 | none recorded |
 | CTL-PROD-09 | Budgets and kill switches | PLANNED | P07 | none recorded |
