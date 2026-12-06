@@ -32,7 +32,7 @@ Canonical terms. Never edit this file; source is the directive Part 2 §2.16.
 | **Free zone (FZ)** | A distinct customs regime separate from mainland. |
 | **Dual-use** | Goods usable for civil and military purposes. |
 | **Credential** | A licence, permit or certificate. |
-| **AEO** | Authorised Economic Operator — a certified trusted trader status. |
+| **AEO** | Authorised Economic Operator — a trusted trader status granted by customs. |
 | **TBML** | Trade-Based Money Laundering. |
 
 Allowed abbreviations: HS, FZ, DO, ETA, AEO, TBML, API, PII, SBOM.

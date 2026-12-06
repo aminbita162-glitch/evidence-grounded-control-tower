@@ -46,7 +46,7 @@ intact and verifiable. See runbook [RB-OPS-003](../runbook/RB-OPS-003-erasure.md
 
 ## Privacy notes
 
-The system provides advisory outputs only. It does not make legally binding decisions.
+The system provides advisory outputs only. A person decides before any irreversible action.
 No personal data is included in model prompts unless it appears in uploaded documents
 (which are tenant-controlled). Model responses do not contain personal data not already
 in the uploaded documents.
