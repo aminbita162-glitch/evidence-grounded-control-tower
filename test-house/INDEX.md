@@ -598,10 +598,20 @@
 | T-DOCS-0174 | An accepted risk without a decision id fails | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_acceptance_without_decision_fails |
 | T-DOCS-0175 | The compliance-claim scan finds nothing | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_compliance_scan_clean |
 | T-DOCS-0176 | The report is linked from the README and the guide | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_report_linked |
-| T-DOCS-0177 | Hero capture script exists in tools/media/ | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0177_hero_capture_script_exists |
-| T-DOCS-0178 | Hero capture dry-run exits 3 | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0178_hero_capture_dry_run_exits_3 |
-| T-DOCS-0179 | Hero capture dry-run prints OK message | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0179_hero_capture_dry_run_prints_ok |
-| T-DOCS-0180 | Hero capture script documents CAPTURE_STEPS | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0180_capture_steps_documented |
+| T-DOCS-0177 | README and badges equal their regeneration from facts | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0177_readme_regenerates |
+| T-DOCS-0178 | README sections follow the fixed order and titles | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0178_section_order |
+| T-DOCS-0179 | README carries every required fixed line | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0179_required_lines |
+| T-DOCS-0180 | README holds no code block | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0180_no_code_blocks |
+| T-DOCS-0181 | README holds no forbidden or marketing pattern | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0181_no_forbidden_patterns |
+| T-DOCS-0182 | The capability index has 40 rows mapped to facts | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0182_capability_index_facts |
+| T-DOCS-0183 | Build Progress lists every phase with gate-set marks | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0183_build_progress_rows |
+| T-DOCS-0184 | The gate summary equals the gate catalogue | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0184_gate_table_facts |
+| T-DOCS-0185 | The claims-versus-reality table equals the claims register | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0185_claims_table_facts |
+| T-DOCS-0186 | Badges equal the facts they state | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0186_badges_equal_facts |
+| T-DOCS-0187 | The planned-work table equals docs/planned-work.toml | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0187_planned_work_table |
+| T-DOCS-0188 | A planned-work row with an unresolved register id fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0188_unresolved_register_id_fails |
+| T-DOCS-0189 | A planned-work row with marketing or comparative wording fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0189_marketing_wording_fails |
+| T-DOCS-0190 | README dates are month-level and its links resolve | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0190_month_dates_and_links |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |

@@ -28,6 +28,17 @@ Below is the index of files in `docs/decisions/` with their content descriptions
 | `P19-closure-repair-D1902.md` | P19 | Repair decision for D19-02 |
 | `run-parameters.md` | Multiple | Run parameters (protected file; owner only) |
 
+## Decisions referenced by the README
+
+Transcribed from the decision register of the directive (Part 8 §8.4) for the
+decisions that `docs/planned-work.toml` names.
+
+| Decision | Subject | Status |
+|---|---|---|
+| D-39 | Publisher of the dual-use or strategic-goods control list (source SRC-DUAL-USE) | OPEN |
+| D-40 | Optional local scan reader behind the Document Reader interface; OCR-sourced facts stay PROPOSED until a reviewer confirms | APPROVED |
+| D-41 | Pack Authoring Kit (commands, label ceiling, no label promotion by tools) | APPROVED |
+
 ## Open decisions
 
 Open decisions (status OPEN in the register) block the features that depend on
