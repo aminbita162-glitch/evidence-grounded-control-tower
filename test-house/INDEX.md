@@ -552,21 +552,21 @@
 | T-DOCS-0128 | evidence-model.md documents the hash domain tags | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0128_evidence_model_hash_tags |
 | T-DOCS-0129 | overview.md links to all architecture sub-documents | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0129_overview_links_to_subdocs |
 | T-DOCS-0130 | Architecture documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0130_no_todo_in_arch_docs |
-| T-DOCS-0131 | All runbook skeleton files exist in docs/runbook/ | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0131_runbook_files_exist |
-| T-DOCS-0132 | Every runbook has all required sections | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0132_runbook_has_required_sections |
-| T-DOCS-0133 | Every runbook has an ID header | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0133_runbook_has_id |
-| T-DOCS-0134 | Incident response runbook references the evidence ledger | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0134_incident_runbook_mentions_ledger |
-| T-DOCS-0135 | Chain break runbook references verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0135_chain_break_runbook_mentions_verify |
-| T-DOCS-0136 | Erasure runbook mentions crypto-erasure | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0136_erasure_runbook_mentions_crypto_erasure |
-| T-DOCS-0137 | Model outage runbook mentions the HELD queue | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0137_model_outage_runbook_mentions_held_queue |
-| T-DOCS-0138 | Budget breach runbook references K15 | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0138_budget_runbook_references_k15 |
-| T-DOCS-0139 | Pack update runbook includes a regression test step | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0139_pack_update_runbook_regression_test |
-| T-DOCS-0140 | Security vuln runbook mentions pip-audit | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0140_security_runbook_mentions_pip_audit |
-| T-DOCS-0141 | Backup recovery runbook includes verify --structural | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0141_backup_runbook_mentions_verify |
-| T-DOCS-0142 | No runbook file is empty | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0142_runbook_non_empty |
-| T-DOCS-0143 | No runbook contains TODO or placeholder | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_no_todo_in_runbooks |
-| T-DOCS-0144 | Every runbook has a Trigger section with substantive content | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_trigger_section_has_content |
-| T-DOCS-0145 | Risk-management runbooks directory has the template | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_risk_management_runbook_template_present |
+| T-DOCS-0131 | The ten runbooks of the risk section exist | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0131_ten_runbooks_present |
+| T-DOCS-0132 | Every runbook follows the template order | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0132_template_sections_in_order |
+| T-DOCS-0133 | Every runbook carries an executable rehearsal | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0133_each_runbook_has_rehearsal |
+| T-DOCS-0134 | Each documented procedure runs to its documented result | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0134_procedures_reach_documented_result |
+| T-DOCS-0135 | A stale command fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0135_stale_command_fails |
+| T-DOCS-0136 | A changed documented result fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0136_changed_output_fails |
+| T-DOCS-0137 | A command the gate cannot run fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0137_foreign_command_fails |
+| T-DOCS-0138 | The operations document indexes every runbook | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0138_operations_index_links |
+| T-DOCS-0139 | The incident checklist covers the four named cases | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0139_incident_cases_covered |
+| T-DOCS-0140 | The command line prints what the gate compares | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0140_cli_matches_in_process |
+| T-DOCS-0141 | An unknown procedure exits 2 | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0141_unknown_procedure_exit_two |
+| T-DOCS-0142 | Every runbook procedure is deterministic | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0142_procedures_deterministic |
+| T-DOCS-0143 | Every runbook procedure is documented in its runbook | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_each_procedure_documented_once |
+| T-DOCS-0144 | The objectives table equals the declared objectives | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_objectives_equal_data |
+| T-DOCS-0145 | Operations documents hold no placeholder and no exact date | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_no_placeholder_or_exact_date |
 | T-DOCS-0146 | Usage guide file exists in docs/guide/ | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_usage_guide_exists |
 | T-DOCS-0147 | Usage guide covers all five reader roles | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_five_reader_sections_present |
 | T-DOCS-0148 | Usage guide contains at least two SYNTHETIC worked examples | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_synthetic_examples_present |
