@@ -21,7 +21,7 @@ defusedxml 0.7.1 — PSF-2.0
 et-xmlfile 2.0.0 — MIT
 execnet 2.1.2 — MIT
 fastapi 0.162.2 — MIT
-filelock 4.2.9 — MIT
+filelock 4.3.3 — MIT
 graphql-core 3.3.2 — MIT
 greenlet 3.5.6 — MIT AND PSF-2.0
 grimp 3.20 — BSD-2-Clause
