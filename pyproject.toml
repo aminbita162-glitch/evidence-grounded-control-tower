@@ -41,6 +41,7 @@ dev = [
     "import-linter==2.16",
     "pynacl==1.6.2",
     "schemathesis==4.33.1",
+    "playwright==1.64.1",
 ]
 
 [build-system]
