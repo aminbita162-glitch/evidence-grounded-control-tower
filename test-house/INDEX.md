@@ -582,16 +582,16 @@
 | T-DOCS-0158 | Examples use SYNTHETIC identifiers only | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_identifiers_only |
 | T-DOCS-0159 | Administrator examples mirror runbooks RB-01 to RB-10 | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_admin_examples_mirror_runbooks |
 | T-DOCS-0160 | The printed form records the browser tool and tagging | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_pdf_manifest_records_tool |
-| T-DOCS-0161 | NOTICE file exists in the repository root | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_notice_file_exists |
-| T-DOCS-0162 | NOTICE contains the copyright line | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_has_copyright |
-| T-DOCS-0163 | NOTICE mentions third-party dependencies | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_mentions_third_party |
-| T-DOCS-0164 | Security controls document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0164_security_controls_exists |
-| T-DOCS-0165 | Security controls document covers prompt injection | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0165_security_controls_covers_prompt_injection |
-| T-DOCS-0166 | Data model document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0166_data_model_exists |
-| T-DOCS-0167 | Data model document covers erasure | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0167_data_model_covers_erasure |
-| T-DOCS-0168 | Licence summary document exists | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_licence_summary_exists |
-| T-DOCS-0169 | Licence summary mentions MIT and Apache-2.0 licences | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_licence_summary_covers_key_licences |
-| T-DOCS-0170 | Security and data documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_no_todo_in_security_docs |
+| T-DOCS-0161 | NOTICE and the two summaries regenerate identically | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_outputs_regenerate |
+| T-DOCS-0162 | The NOTICE components equal the runtime SBOM content | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_equals_sbom_view |
+| T-DOCS-0163 | The NOTICE licences equal the licence manifest | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_equals_licence_manifest |
+| T-DOCS-0164 | Every NOTICE licence is on the allowlist | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0164_notice_licence_allowlisted |
+| T-DOCS-0165 | The project licence is stated exactly as in LICENSE | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0165_project_licence_exact |
+| T-DOCS-0166 | The third-party notices file is committed and not ignored | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0166_notices_file_committed |
+| T-DOCS-0167 | The data summary lists every registered source | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0167_data_summary_counts_registry |
+| T-DOCS-0168 | The security summary contains no claim absent from the registers | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_security_summary_supported |
+| T-DOCS-0169 | A security summary with an added claim fails | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_added_claim_fails |
+| T-DOCS-0170 | The security summary carries the fixed residual-risk statement | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_residual_statement_present |
 | T-DOCS-0171 | P31 residual risk report exists in docs/ledger/ | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_p31_residual_risk_exists |
 | T-DOCS-0172 | Residual risk report confirms no high or critical risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_no_high_or_critical_risks |
 | T-DOCS-0173 | P31 residual risk report covers documentation-specific risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_p31_covers_doc_risks |

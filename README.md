@@ -153,9 +153,8 @@ The system uses as a process reference the listed sources and labels. It address
 Test data is SYNTHETIC unless a record states another origin.
 The product does not provide legal advice or customs advice.
 
-Data model and privacy: [docs/security/data-model.md](docs/security/data-model.md).
-Security controls: [docs/security/security-controls.md](docs/security/security-controls.md).
-Licence summary: [docs/security/licence-summary.md](docs/security/licence-summary.md).
+Data, labels and licences: [docs/data-and-license.md](docs/data-and-license.md).
+Security summary: [docs/security.md](docs/security.md).
 
 Residual risks are listed in the register with their scores, controls and acceptance
 status. Scores are estimates made with the stated scales and are not measurements.

@@ -1,243 +1,261 @@
-"""Tests T-DOCS-0161 to T-DOCS-0170: Data, security, licence, notices (P31-T05).
+"""Tests T-DOCS-0161 to T-DOCS-0170: data, security and licence documents; notices (P31-T05).
 
-Spec: P31-T05.
+Spec: Part 4 section 4.12; P31-T05.
 """
 
 from __future__ import annotations
 
+import re
+import subprocess
 from pathlib import Path
 
 import pytest
 
-REPO = Path(__file__).resolve().parents[2]
-SECURITY_DIR = REPO / "docs" / "security"
-NOTICE_FILE = REPO / "NOTICE"
+from tools.docs.notices import (
+    check_security_summary,
+    generate,
+    licence_manifest,
+    runtime_components,
+)
+from tools.gate.gates.license import check_licenses
 
-SECURITY_FILES = [
-    "data-model.md",
-    "security-controls.md",
-    "licence-summary.md",
-]
+REPO = Path(__file__).resolve().parents[2]
+NOTICE = REPO / "NOTICE"
+SECURITY = REPO / "docs" / "security.md"
+DATA = REPO / "docs" / "data-and-license.md"
+NOTICES_TXT = REPO / "docs" / "THIRD_PARTY_NOTICES.txt"
+_LINE = re.compile(r"^(\S+) (\S+) — (.+)$")
+
+
+def _notice_components() -> list[tuple[str, str, str]]:
+    text = NOTICE.read_text(encoding="utf-8").split("Third-party components", 1)[1]
+    rows: list[tuple[str, str, str]] = []
+    for line in text.splitlines():
+        match = _LINE.match(line)
+        if match:
+            rows.append((match.group(1), match.group(2), match.group(3)))
+    return rows
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0161
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0161
-# title: NOTICE file exists in the repository root
-# purpose: The NOTICE file is present for licence compliance.
+# title: NOTICE and the two summaries regenerate identically
+# purpose: The committed files equal their regeneration from the sources.
 # level: fast
 # requirement: P31-T05
-# input: NOTICE
-# expected: NOTICE exists
-# risk: RSK-J-01
+# input: NOTICE, docs/security.md, docs/data-and-license.md
+# expected: byte equality
+# risk: documentation claiming more than the system shows
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0161_notice_file_exists() -> None:
-    """T-DOCS-0161."""
-    assert NOTICE_FILE.is_file(), "NOTICE not found in repository root"
+def test_T_DOCS_0161_outputs_regenerate() -> None:
+    """T-DOCS-0161: NOTICE and the two summaries regenerate identically."""
+    for path, text in generate(REPO).items():
+        assert (REPO / path).read_text(encoding="utf-8") == text, path
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0162
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0162
-# title: NOTICE contains the copyright line
-# purpose: NOTICE carries a valid copyright statement.
+# title: The NOTICE components equal the runtime SBOM content
+# purpose: Names and versions equal the runtime closure of the lock that the SBOM must equal.
 # level: fast
 # requirement: P31-T05
-# input: NOTICE
-# expected: Copyright (c) 2026 present
-# risk: RSK-J-01
+# input: NOTICE and uv.lock
+# expected: equal sets
+# risk: RSK-J-04
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0162_notice_has_copyright() -> None:
-    """T-DOCS-0162."""
-    text = NOTICE_FILE.read_text(encoding="utf-8")
-    assert "Copyright" in text, "NOTICE missing copyright statement"
-    assert "Amin Azimi" in text or "Azimi Innovation Lab" in text, "NOTICE missing copyright holder"
+def test_T_DOCS_0162_notice_equals_sbom_view() -> None:
+    """T-DOCS-0162: The NOTICE components equal the runtime SBOM content."""
+    listed = {(name, version) for name, version, _licence in _notice_components()}
+    assert listed == set(runtime_components(REPO / "uv.lock"))
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0163
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0163
-# title: NOTICE mentions third-party dependencies
-# purpose: NOTICE lists the third-party dependency licences.
+# title: The NOTICE licences equal the licence manifest
+# purpose: Each component licence equals its entry in THIRD_PARTY_NOTICES.txt.
 # level: fast
 # requirement: P31-T05
-# input: NOTICE
-# expected: Third-party dependency mention present
-# risk: RSK-J-01
+# input: NOTICE and the manifest
+# expected: equal licence per component
+# risk: RSK-J-05
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0163_notice_mentions_third_party() -> None:
-    """T-DOCS-0163."""
-    text = NOTICE_FILE.read_text(encoding="utf-8")
-    assert "third" in text.lower() or "dependency" in text.lower(), (
-        "NOTICE missing third-party dependency section"
-    )
+def test_T_DOCS_0163_notice_equals_licence_manifest() -> None:
+    """T-DOCS-0163: The NOTICE licences equal the licence manifest."""
+    manifest = licence_manifest(NOTICES_TXT)
+    rows = _notice_components()
+    assert rows
+    for name, version, licence in rows:
+        key = re.sub(r"[-_.]+", "-", name).lower()
+        assert manifest[key] == (version, licence), name
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0164
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0164
-# title: Security controls document exists
-# purpose: The security controls summary document is present.
+# title: Every NOTICE licence is on the allowlist
+# purpose: The licence gate accepts every component listed in NOTICE.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/security-controls.md
-# expected: File exists
-# risk: RSK-J-01
+# input: NOTICE rows
+# expected: no licence violation
+# risk: RSK-J-05
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0164_security_controls_exists() -> None:
-    """T-DOCS-0164."""
-    assert (SECURITY_DIR / "security-controls.md").is_file(), (
-        "docs/security/security-controls.md not found"
-    )
+def test_T_DOCS_0164_notice_licence_allowlisted() -> None:
+    """T-DOCS-0164: Every NOTICE licence is on the allowlist."""
+    packages = [
+        {"name": name, "version": version, "license": licence}
+        for name, version, licence in _notice_components()
+    ]
+    assert check_licenses(packages) == []
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0165
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0165
-# title: Security controls document covers prompt injection
-# purpose: The security controls document explains the prompt injection protection.
+# title: The project licence is stated exactly as in LICENSE
+# purpose: NOTICE starts with the LICENSE text and the data summary quotes it line by line.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/security-controls.md
-# expected: prompt injection mentioned
-# risk: RSK-J-01
+# input: LICENSE, NOTICE, docs/data-and-license.md
+# expected: exact text
+# risk: RSK-J-05
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0165_security_controls_covers_prompt_injection() -> None:
-    """T-DOCS-0165."""
-    text = (SECURITY_DIR / "security-controls.md").read_text(encoding="utf-8")
-    assert "prompt injection" in text.lower() or "Prompt injection" in text, (
-        "Security controls document missing prompt injection section"
-    )
+def test_T_DOCS_0165_project_licence_exact() -> None:
+    """T-DOCS-0165: The project licence is stated exactly as in LICENSE."""
+    licence = (REPO / "LICENSE").read_text(encoding="utf-8").rstrip("\n")
+    assert NOTICE.read_text(encoding="utf-8").startswith(licence + "\n")
+    quoted = "\n".join(f"> {line}" if line else ">" for line in licence.splitlines())
+    assert quoted in DATA.read_text(encoding="utf-8")
+    assert "proprietary, all rights reserved" in DATA.read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0166
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0166
-# title: Data model document exists
-# purpose: The data model and privacy document is present.
+# title: The third-party notices file is committed and not ignored
+# purpose: THIRD_PARTY_NOTICES.txt is tracked and no ignore entry names it.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/data-model.md
-# expected: File exists
-# risk: RSK-J-01
+# input: git and .gitignore
+# expected: tracked, not ignored
+# risk: RSK-J-05
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0166_data_model_exists() -> None:
-    """T-DOCS-0166."""
-    assert (SECURITY_DIR / "data-model.md").is_file(), "docs/security/data-model.md not found"
+def test_T_DOCS_0166_notices_file_committed() -> None:
+    """T-DOCS-0166: The third-party notices file is committed and not ignored."""
+    ignored = subprocess.run(
+        ["git", "check-ignore", "-q", "docs/THIRD_PARTY_NOTICES.txt"], cwd=REPO, check=False
+    )
+    assert ignored.returncode == 1
+    assert "docs/THIRD_PARTY_NOTICES.txt" not in (REPO / ".gitignore").read_text(encoding="utf-8")
+    tracked = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", "docs/THIRD_PARTY_NOTICES.txt"],
+        cwd=REPO,
+        capture_output=True,
+        check=False,
+    )
+    assert tracked.returncode == 0
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0167
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0167
-# title: Data model document covers erasure
-# purpose: The data model explains the crypto-erasure mechanism.
+# title: The data summary lists every registered source
+# purpose: One row per Source Registry entry, with its label and status.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/data-model.md
-# expected: crypto-erasure mentioned
-# risk: RSK-J-01
+# input: docs/data-and-license.md
+# expected: row count equals the registry
+# risk: RSK-J-06
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0167_data_model_covers_erasure() -> None:
-    """T-DOCS-0167."""
-    text = (SECURITY_DIR / "data-model.md").read_text(encoding="utf-8")
-    assert "crypto-erasure" in text or "erasure" in text.lower(), (
-        "Data model document missing erasure section"
-    )
+def test_T_DOCS_0167_data_summary_counts_registry() -> None:
+    """T-DOCS-0167: The data summary lists every registered source."""
+    import yaml
+
+    sources = yaml.safe_load((REPO / "data/registry/sources.yaml").read_text(encoding="utf-8"))[
+        "sources"
+    ]
+    text = DATA.read_text(encoding="utf-8")
+    assert f"The Source Registry lists {len(sources)} sources." in text
+    for source in sources:
+        assert f"| {source['source_id']} | {source['label']} | {source['status']} |" in text
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0168
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0168
-# title: Licence summary document exists
-# purpose: The licence summary is present.
+# title: The security summary contains no claim absent from the registers
+# purpose: Identifiers resolve, no claim word appears, the finding count equals the register.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/licence-summary.md
-# expected: File exists
-# risk: RSK-J-01
+# input: docs/security.md
+# expected: no unsupported statement
+# risk: documentation claiming more than the system shows
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0168_licence_summary_exists() -> None:
-    """T-DOCS-0168."""
-    assert (SECURITY_DIR / "licence-summary.md").is_file(), (
-        "docs/security/licence-summary.md not found"
-    )
+def test_T_DOCS_0168_security_summary_supported() -> None:
+    """T-DOCS-0168: The security summary contains no claim absent from the registers."""
+    assert check_security_summary(SECURITY.read_text(encoding="utf-8"), REPO) == []
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0169
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0169
-# title: Licence summary mentions MIT and Apache-2.0 licences
-# purpose: The licence summary covers the main open-source licences used.
+# title: A security summary with an added claim fails
+# purpose: An added assurance sentence and an unknown identifier are both reported.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/licence-summary.md
-# expected: MIT and Apache-2.0 mentioned
-# risk: RSK-J-01
+# input: the summary with two edits
+# expected: two errors
+# risk: documentation claiming more than the system shows
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0169_licence_summary_covers_key_licences() -> None:
-    """T-DOCS-0169."""
-    text = (SECURITY_DIR / "licence-summary.md").read_text(encoding="utf-8")
-    for licence in ["MIT", "Apache-2.0"]:
-        assert licence in text, f"Licence summary missing '{licence}'"
+def test_T_DOCS_0169_added_claim_fails() -> None:
+    """T-DOCS-0169: A security summary with an added claim fails."""
+    text = SECURITY.read_text(encoding="utf-8")
+    text += "\nThe system is secure against every attack (RSK-P-99).\n"
+    errors = check_security_summary(text, REPO)
+    assert any("RSK-P-99" in e for e in errors)
+    assert any("secure" in e for e in errors)
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0170
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0170
-# title: Security and data documents contain no TODO or placeholder
-# purpose: Security and data documents are complete.
+# title: The security summary carries the fixed residual-risk statement
+# purpose: The statement of the risk section is reproduced verbatim.
 # level: fast
 # requirement: P31-T05
-# input: docs/security/ directory, NOTICE
-# expected: No TODO or FIXME in any security or notice document
-# risk: RSK-J-01
+# input: docs/security.md
+# expected: statement present
+# risk: residual risks hidden from readers
 # capability: none
-
-
 @pytest.mark.fast
-@pytest.mark.parametrize(
-    "path",
-    [NOTICE_FILE] + [SECURITY_DIR / f for f in SECURITY_FILES],
-)
-def test_T_DOCS_0170_no_todo_in_security_docs(path: Path) -> None:
-    """T-DOCS-0170."""
-    text = path.read_text(encoding="utf-8")
-    for word in ["TODO", "FIXME", "PLACEHOLDER"]:
-        assert word not in text, f"{path.name} contains '{word}'"
+def test_T_DOCS_0170_residual_statement_present() -> None:
+    """T-DOCS-0170: The security summary carries the fixed residual-risk statement."""
+    statement = (
+        "Residual risks are listed in the register with their scores, controls and acceptance "
+        "status. Scores are estimates made with the stated scales and are not measurements. This "
+        "statement makes no claim of compliance, certification or conformity with any standard or "
+        "regulation."
+    )
+    assert statement in SECURITY.read_text(encoding="utf-8")
