@@ -368,7 +368,7 @@ release against a stale digest: refused (RELEASE_PREVIOUS_DIGEST_MISMATCH)
 Mirrors [RB-03](../runbook/RB-03-key-rotation.md).
 
 ```text
-$ python -m tools.docs.stack rb-03-key-rotation
+$ python -m tools.docs.stack rb-03-rotation
 new key differs from old key: yes
 old key kept for verification: yes
 rotation period in days: 90
@@ -474,7 +474,7 @@ A foreign case and a missing case answer with the same status and body.
 #### G-IN-01 Credential and tenant scope
 
 ```text
-$ python -m tools.docs.stack g-in-01-auth
+$ python -m tools.docs.stack g-in-01-sign-in
 request without credential: 401 AUTH_REQUIRED
 foreign tenant reads the case: 404
 foreign and missing case give the same body: yes

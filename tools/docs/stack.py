@@ -129,7 +129,7 @@ def _deploy_rollback() -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-@procedure("rb-03-key-rotation")
+@procedure("rb-03-rotation")
 def _key_rotation() -> list[str]:
     from kernel.crypto.keylifecycle import InMemoryKeyHistory, KeyLifecycle
 
@@ -719,7 +719,7 @@ def _g_rv_07() -> list[str]:
 # Integrator ----------------------------------------------------------------
 
 
-@procedure("g-in-01-auth")
+@procedure("g-in-01-sign-in")
 def _g_in_01() -> list[str]:
     demo = _Demo()
     anonymous = demo.client.get("/api/v1/capabilities")

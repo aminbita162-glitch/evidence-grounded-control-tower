@@ -192,7 +192,7 @@ release over the error budget: ROLLED_BACK (ERROR_BUDGET)
 release against a stale digest: refused (RELEASE_PREVIOUS_DIGEST_MISMATCH)</code></pre>
 <h4 id="g-ad-03-key-rotation">G-AD-03 Key rotation</h4>
 <p>Mirrors <a href="../runbook/RB-03-key-rotation.md">RB-03</a>.</p>
-<pre><code>$ python -m tools.docs.stack rb-03-key-rotation
+<pre><code>$ python -m tools.docs.stack rb-03-rotation
 new key differs from old key: yes
 old key kept for verification: yes
 rotation period in days: 90
@@ -252,7 +252,7 @@ fourth model call: refused (max_model_calls)</code></pre>
 <h3 id="i-1-authentication-and-tenant-scoping">I-1 Authentication and tenant scoping</h3>
 <p>Request: <code>GET /api/v1/capabilities</code> without a credential, then <code>GET /api/v1/capabilities/K14/result?case_id=&lt;id&gt;</code> with a credential of another tenant. A foreign case and a missing case answer with the same status and body.</p>
 <h4 id="g-in-01-credential-and-tenant-scope">G-IN-01 Credential and tenant scope</h4>
-<pre><code>$ python -m tools.docs.stack g-in-01-auth
+<pre><code>$ python -m tools.docs.stack g-in-01-sign-in
 request without credential: 401 AUTH_REQUIRED
 foreign tenant reads the case: 404
 foreign and missing case give the same body: yes</code></pre>

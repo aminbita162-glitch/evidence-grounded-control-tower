@@ -24,7 +24,7 @@ The new key id differs from the old one, the old key still verifies earlier reco
 Rehearsal on the demo stack (the docs gate runs this command and compares the output):
 
 ```text
-$ python -m tools.docs.stack rb-03-key-rotation
+$ python -m tools.docs.stack rb-03-rotation
 new key differs from old key: yes
 old key kept for verification: yes
 rotation period in days: 90
