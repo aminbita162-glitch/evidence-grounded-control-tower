@@ -39,3 +39,4 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P28 | Full-system verification | ☐ |
 | P29 | Security and supply-chain audit | ☐ |
 | P30 | Architecture-conformance and claims audit | ☐ |
+| P31 | Documentation | ☐ |
