@@ -1,0 +1,9 @@
+{
+  "source": "docs/guide/usage-guide.html",
+  "source_sha256": "149cf103df347e9d896a3db2be02995331c859aeb6a44dc24b7d66feeb54b118",
+  "pdf": "docs/guide/usage-guide.pdf",
+  "pdf_sha256": "dad089a04a3e657a636659db89d98525787a7daec99966e2264190dd399ef4a2",
+  "tagged": true,
+  "browser": "Chromium 149.0.7827.55",
+  "tool": "playwright"
+}

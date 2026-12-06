@@ -1,358 +1,389 @@
-"""Tests T-DOCS-0146 to T-DOCS-0160: Usage guide (P31-T04).
+"""Tests T-DOCS-0146 to T-DOCS-0160: usage guide (P31-T04).
 
-Spec: P31-T04.
+Spec: Part 7 section 7.6; P31-T04.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
+import re
 from pathlib import Path
 
 import pytest
+from pypdf import PdfReader
+from pypdf.generic import DictionaryObject
+
+from tools.docs.examples import check_examples, collect_examples
+from tools.docs.guide import GUIDE_HTML, GUIDE_MANIFEST, GUIDE_MD, GUIDE_PDF, render_html
+from tools.docs.links import check_links
 
 REPO = Path(__file__).resolve().parents[2]
-GUIDE_DIR = REPO / "docs" / "guide"
-GUIDE_FILE = GUIDE_DIR / "usage-guide.md"
+GUIDE = REPO / GUIDE_MD
+READERS = (
+    "Operator guide",
+    "Reviewer guide",
+    "Administrator guide",
+    "Integrator guide",
+    "Pack author guide",
+)
+OUTLINE = (
+    [f"O-{i}" for i in range(1, 8)]
+    + [f"R-{i}" for i in range(1, 8)]
+    + [f"A-{i}" for i in range(1, 11)]
+    + [f"I-{i}" for i in range(1, 10)]
+    + [f"W-{i}" for i in range(1, 9)]
+)
+EXAMPLES = (
+    [f"G-OP-{i:02d}" for i in range(1, 8)]
+    + [f"G-RV-{i:02d}" for i in range(1, 8)]
+    + [f"G-AD-{i:02d}" for i in range(1, 11)]
+    + [f"G-IN-{i:02d}" for i in range(1, 10)]
+    + [f"G-PA-{i:02d}" for i in range(1, 9)]
+)
 
-FIVE_READER_HEADINGS = [
-    "Customs officer",
-    "Compliance manager",
-    "Operations and IT",
-    "Finance and cost controller",
-    "Developer and integration engineer",
-]
 
-SYNTHETIC_MARKER = "SYNTHETIC"
+def _text() -> str:
+    return GUIDE.read_text(encoding="utf-8")
+
+
+def _manifest() -> dict[str, object]:
+    data = json.loads((REPO / GUIDE_MANIFEST).read_text(encoding="utf-8"))
+    assert isinstance(data, dict)
+    return data
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0146
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0146
-# title: Usage guide file exists in docs/guide/
-# purpose: The usage guide document is present.
+# title: The guide has a part for each of the five readers
+# purpose: Operator, reviewer, administrator, integrator and pack author are covered.
 # level: fast
 # requirement: P31-T04
 # input: docs/guide/usage-guide.md
-# expected: File exists
-# risk: RSK-J-01
+# expected: five reader sections in outline order
+# risk: RSK-P-15
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0146_usage_guide_exists() -> None:
-    """T-DOCS-0146."""
-    assert GUIDE_FILE.is_file(), "docs/guide/usage-guide.md not found"
+def test_T_DOCS_0146_five_readers() -> None:
+    """T-DOCS-0146: The guide has a part for each of the five readers."""
+    text = _text()
+    positions = [text.find(f"\n## {reader}\n") for reader in READERS]
+    assert all(p > 0 for p in positions)
+    assert positions == sorted(positions)
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0147
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0147
-# title: Usage guide covers all five reader roles
-# purpose: The guide has a section for each of the five reader roles.
+# title: Every outline item of the guide outline is present
+# purpose: Items O-1 to W-8 of the outline each have a heading.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: All five reader headings present
-# risk: RSK-J-01
+# input: the guide
+# expected: one heading per outline item
+# risk: RSK-P-15
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0147_five_reader_sections_present() -> None:
-    """T-DOCS-0147."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    for heading in FIVE_READER_HEADINGS:
-        assert heading in text, f"Reader section '{heading}' missing from usage guide"
+def test_T_DOCS_0147_outline_items() -> None:
+    """T-DOCS-0147: Every outline item of the guide outline is present."""
+    text = _text()
+    for item in OUTLINE:
+        assert re.search(rf"^### {re.escape(item)} ", text, re.MULTILINE), item
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0148
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0148
-# title: Usage guide contains at least two SYNTHETIC worked examples
-# purpose: The guide includes worked SYNTHETIC examples per spec.
+# title: Every worked example id has its example
+# purpose: G-OP-01 to G-PA-08 each carry one executable example.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: At least 2 occurrences of SYNTHETIC
-# risk: RSK-J-01
+# input: the guide
+# expected: one example heading followed by a command per id
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0148_synthetic_examples_present() -> None:
-    """T-DOCS-0148."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    occurrences = text.count(SYNTHETIC_MARKER)
-    assert occurrences >= 2, f"Expected at least 2 SYNTHETIC examples, found {occurrences}"
+def test_T_DOCS_0148_worked_example_ids() -> None:
+    """T-DOCS-0148: Every worked example id has its example."""
+    text = _text()
+    for example in EXAMPLES:
+        match = re.search(rf"^#### {example} .*?\n(.*?)(?=^#)", text, re.MULTILINE | re.DOTALL)
+        assert match, example
+        assert "$ python -m tools.docs.stack " in match.group(1), example
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0149
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0149
-# title: Usage guide mentions the four Decision outcomes
-# purpose: The guide explains ALLOW, HOLD, ESCALATE, ABSTAIN.
+# title: Every example output equals the stated output
+# purpose: The docs runner finds no difference in the guide.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: ALLOW, HOLD, ESCALATE, ABSTAIN all present
-# risk: RSK-J-01
+# input: all guide examples
+# expected: 41 examples run and no difference
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0149_decision_outcomes_explained() -> None:
-    """T-DOCS-0149."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    for outcome in ["ALLOW", "HOLD", "ESCALATE", "ABSTAIN"]:
-        assert outcome in text, f"Decision outcome '{outcome}' missing from usage guide"
+def test_T_DOCS_0149_examples_equal_stated_output() -> None:
+    """T-DOCS-0149: Every example output equals the stated output."""
+    count, errors = check_examples([GUIDE])
+    assert count == len(EXAMPLES)
+    assert errors == []
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0150
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0150
-# title: Usage guide references the /api/v1 path
-# purpose: The developer section documents the API path.
+# title: An edited example output fails
+# purpose: A guide copy with one changed output line is reported.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: /api/v1 present
-# risk: RSK-J-01
+# input: guide copy with an edit
+# expected: one difference
+# risk: documentation claiming more than the system shows
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0150_api_path_present() -> None:
-    """T-DOCS-0150."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert "/api/v1" in text, "API path /api/v1 missing from usage guide"
+def test_T_DOCS_0150_edited_output_fails(tmp_path: Path) -> None:
+    """T-DOCS-0150: An edited example output fails."""
+    copy = tmp_path / "guide.md"
+    copy.write_text(
+        _text().replace(
+            "approval of a changed proposal: refused", "approval of a changed proposal: accepted"
+        ),
+        encoding="utf-8",
+    )
+    _count, errors = check_examples([copy])
+    assert len(errors) == 1
+    assert "g-rv-02-approve-reject" in errors[0]
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0151
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0151
-# title: Usage guide references at least 10 capability IDs
-# purpose: The guide integrates with the capability reference.
+# title: The common front matter carries the fixed sentences
+# purpose: Sentences A-01, A-02, A-05 and A-09 appear verbatim.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: At least 10 capability IDs (F01, K01, etc.) present
-# risk: RSK-J-01
+# input: the guide
+# expected: each sentence present
+# risk: RSK-P-15
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0151_capability_ids_in_guide() -> None:
-    """T-DOCS-0151."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    all_caps = (
-        [f"F{n:02d}" for n in range(1, 9)]
-        + [f"K{n:02d}" for n in range(1, 23)]
-        + [f"L{n:02d}" for n in range(1, 11)]
-    )
-    found = [cap for cap in all_caps if cap in text]
-    assert len(found) >= 10, f"Expected at least 10 capability IDs in guide, found {len(found)}"
+def test_T_DOCS_0151_front_matter_sentences() -> None:
+    """T-DOCS-0151: The common front matter carries the fixed sentences."""
+    text = _text()
+    for sentence in (
+        "Outputs are advisory pre-checks based on the listed sources and labels.",
+        "A person decides before any irreversible action.",
+        "Test data is SYNTHETIC unless a record states another origin.",
+        "The product does not provide legal advice or customs advice.",
+    ):
+        assert sentence in text, sentence
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0152
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0152
-# title: Customs officer section explains case creation
-# purpose: The first reader section gives a step-by-step case creation flow.
+# title: The HTML form regenerates identically from the source
+# purpose: The committed HTML equals the rendering of the Markdown source.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: POST /api/v1/cases mentioned in customs officer section
-# risk: RSK-J-01
+# input: usage-guide.md and .html
+# expected: byte equality
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0152_customs_section_case_creation() -> None:
-    """T-DOCS-0152."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert "POST /api/v1/cases" in text, "POST /api/v1/cases missing from usage guide"
+def test_T_DOCS_0152_html_regenerates() -> None:
+    """T-DOCS-0152: The HTML form regenerates identically from the source."""
+    assert render_html(_text()) == (REPO / GUIDE_HTML).read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0153
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0153
-# title: Compliance section mentions D-39 open decision
-# purpose: The guide accurately states the dual-use limitation.
+# title: The printed form is bound to its HTML source
+# purpose: The PDF manifest names the hash of the current HTML and of the PDF.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: D-39 or ABSTAIN mentioned in compliance section
-# risk: RSK-J-01
+# input: usage-guide.pdf.json
+# expected: both hashes equal the files
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0153_compliance_mentions_d39_limitation() -> None:
-    """T-DOCS-0153."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert "D-39" in text or "dual-use" in text.lower(), (
-        "Compliance section missing D-39 open decision or dual-use limitation"
-    )
+def test_T_DOCS_0153_pdf_bound_to_source() -> None:
+    """T-DOCS-0153: The printed form is bound to its HTML source."""
+    manifest = _manifest()
+    html_hash = hashlib.sha256((REPO / GUIDE_HTML).read_bytes()).hexdigest()
+    pdf_hash = hashlib.sha256((REPO / GUIDE_PDF).read_bytes()).hexdigest()
+    assert manifest["source_sha256"] == html_hash
+    assert manifest["pdf_sha256"] == pdf_hash
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0154
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0154
-# title: Operations section lists the runbook index
-# purpose: The operations reader section cross-references all 8 runbooks.
+# title: The printed form is tagged and carries no timestamp
+# purpose: The PDF has a structure tree, marked content and no creation or modification date.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: RB-OPS-001 through RB-OPS-008 all mentioned
+# input: usage-guide.pdf
+# expected: tagged, no date fields
 # risk: RSK-J-01
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0154_operations_section_has_runbook_index() -> None:
-    """T-DOCS-0154."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    for rb_id in [f"RB-OPS-00{n}" for n in range(1, 9)]:
-        assert rb_id in text, f"Runbook {rb_id} missing from usage guide"
+def test_T_DOCS_0154_pdf_tagged_no_timestamp() -> None:
+    """T-DOCS-0154: The printed form is tagged and carries no timestamp."""
+    reader = PdfReader(REPO / GUIDE_PDF)
+    root = reader.trailer["/Root"].get_object()
+    assert isinstance(root, DictionaryObject)
+    assert "/StructTreeRoot" in root
+    mark = root["/MarkInfo"].get_object()
+    assert isinstance(mark, DictionaryObject)
+    assert mark["/Marked"]
+    metadata = reader.metadata
+    assert metadata is not None
+    assert "/CreationDate" not in metadata
+    assert "/ModDate" not in metadata
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0155
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0155
-# title: Developer section explains error handling
-# purpose: Developers are guided on error handling and retry behaviour.
+# title: The printed form holds every reader part and example
+# purpose: The text of the PDF contains each reader heading and each example id.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: RFC 9457, 429, and 503 mentioned
-# risk: RSK-J-01
+# input: usage-guide.pdf
+# expected: all headings and ids found
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0155_developer_section_error_handling() -> None:
-    """T-DOCS-0155."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    for item in ["RFC 9457", "429", "503"]:
-        assert item in text, f"Developer error handling guide missing '{item}'"
+def test_T_DOCS_0155_pdf_holds_guide_text() -> None:
+    """T-DOCS-0155: The printed form holds every reader part and example."""
+    reader = PdfReader(REPO / GUIDE_PDF)
+    text = " ".join(page.extract_text() for page in reader.pages)
+    for heading in (*READERS, *EXAMPLES):
+        assert heading in text, heading
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0156
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0156
-# title: Finance section includes a worked SYNTHETIC demurrage example
-# purpose: Finance reader has a concrete worked example.
+# title: Every link of the guide resolves
+# purpose: Relative links reach existing files and anchors.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: demurrage mentioned in finance section
-# risk: RSK-J-01
+# input: the guide
+# expected: no broken link
+# risk: residual risks hidden from readers
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0156_finance_section_demurrage_example() -> None:
-    """T-DOCS-0156."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert "demurrage" in text.lower() or "F07" in text, "Finance section missing demurrage example"
+def test_T_DOCS_0156_links_resolve() -> None:
+    """T-DOCS-0156: Every link of the guide resolves."""
+    assert check_links(GUIDE, REPO) == []
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0157
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0157
-# title: Usage guide does not contain TODO or FIXME
-# purpose: The guide has no incomplete sections.
+# title: A dead link fails
+# purpose: A link to a missing file, a missing anchor or a host outside the allowlist is reported.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: No TODO, FIXME, or placeholder
-# risk: RSK-J-01
+# input: a document with three bad links
+# expected: three errors
+# risk: residual risks hidden from readers
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0157_no_todo_in_guide() -> None:
-    """T-DOCS-0157."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    for word in ["TODO", "FIXME", "PLACEHOLDER"]:
-        assert word not in text, f"Usage guide contains '{word}'"
+def test_T_DOCS_0157_dead_link_fails(tmp_path: Path) -> None:
+    """T-DOCS-0157: A dead link fails."""
+    doc = tmp_path / "doc.md"
+    doc.write_text(
+        "# Title\n\n[a](missing.md) [b](#no-such-heading) [c](https://example.invalid/x)\n",
+        encoding="utf-8",
+    )
+    errors = check_links(doc, tmp_path)
+    assert len(errors) == 3
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0158
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0158
-# title: Usage guide mentions the SYNTHETIC label disclaimer
-# purpose: Synthetic examples are clearly labelled as not real data.
+# title: Examples use SYNTHETIC identifiers only
+# purpose: Every case, tenant and principal id in the guide is a SYN- identifier.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: Disclaimer about SYNTHETIC at end of guide
-# risk: RSK-J-01
+# input: the guide
+# expected: no other identifier form
+# risk: RSK-P-14
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0158_synthetic_disclaimer_present() -> None:
-    """T-DOCS-0158."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert (
-        "SYNTHETIC" in text
-        and "never represent" in text.lower()
-        or ("SYNTHETIC" in text and "not real" in text.lower())
-        or ("SYNTHETIC" in text and "invented" in text.lower())
-    )
+def test_T_DOCS_0158_synthetic_identifiers_only() -> None:
+    """T-DOCS-0158: Examples use SYNTHETIC identifiers only."""
+    text = _text()
+    for match in re.finditer(
+        r"\b([A-Z]+-)?(CASE|TEN|OPERATOR|REVIEWER|ADMIN|PACK|SRC)-[0-9A-Z]+", text
+    ):
+        assert match.group(0).startswith("SYN-"), match.group(0)
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0159
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0159
-# title: Usage guide file is non-empty and substantial
-# purpose: The guide has substantive content.
+# title: Administrator examples mirror runbooks RB-01 to RB-10
+# purpose: G-AD-nn runs the rehearsal procedure of RB-nn.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: File size > 2000 bytes
-# risk: RSK-J-01
+# input: the guide
+# expected: G-AD-nn uses rb-nn
+# risk: RSK-J-08
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0159_guide_is_substantial() -> None:
-    """T-DOCS-0159."""
-    size = GUIDE_FILE.stat().st_size
-    assert size > 2000, f"Usage guide is suspiciously small: {size} bytes"
+def test_T_DOCS_0159_admin_examples_mirror_runbooks() -> None:
+    """T-DOCS-0159: Administrator examples mirror runbooks RB-01 to RB-10."""
+    text = _text()
+    for number in range(1, 11):
+        block = re.search(
+            rf"^#### G-AD-{number:02d} .*?\$ python -m tools\.docs\.stack (\S+)",
+            text,
+            re.MULTILINE | re.DOTALL,
+        )
+        assert block, number
+        assert block.group(1).startswith(f"rb-{number:02d}-")
 
 
 # ---------------------------------------------------------------------------
 # T-DOCS-0160
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0160
-# title: Usage guide links to reference and architecture documents
-# purpose: The guide cross-references the reference and architecture docs.
+# title: The printed form records the browser tool and tagging
+# purpose: The manifest names the browser test tool, the Chromium build and tagged output.
 # level: fast
 # requirement: P31-T04
-# input: docs/guide/usage-guide.md
-# expected: Links to ../reference/ and ../architecture/overview.md
-# risk: RSK-J-01
+# input: usage-guide.pdf.json
+# expected: tool playwright, Chromium build, tagged true
+# risk: stale examples
 # capability: none
-
-
 @pytest.mark.fast
-def test_T_DOCS_0160_guide_cross_references_docs() -> None:
-    """T-DOCS-0160."""
-    text = GUIDE_FILE.read_text(encoding="utf-8")
-    assert "../reference/" in text, "Guide missing link to ../reference/"
-    assert "../architecture/" in text, "Guide missing link to ../architecture/"
+def test_T_DOCS_0160_pdf_manifest_records_tool() -> None:
+    """T-DOCS-0160: The printed form records the browser tool and tagging."""
+    manifest = _manifest()
+    assert manifest["tool"] == "playwright"
+    assert str(manifest["browser"]).startswith("Chromium ")
+    assert manifest["tagged"] is True
+    assert len(collect_examples(GUIDE)) == len(EXAMPLES)

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Usage guide</title>
+<style>body{font-family:Helvetica,Arial,sans-serif;font-size:11pt;line-height:1.45;color:#1b1f24;max-width:46em;margin:2em auto;padding:0 1em}h1,h2,h3,h4{color:#0b3d5c}h2{border-bottom:1px solid #9fb6c6;padding-bottom:.2em}table{border-collapse:collapse;margin:.6em 0}th,td{border:1px solid #9fb6c6;padding:.25em .5em;text-align:left;vertical-align:top}pre{background:#eef3f6;border-left:3px solid #0b3d5c;padding:.6em;white-space:pre-wrap}code{font-family:Menlo,Consolas,monospace;font-size:.92em}.banner{border:2px solid #0b3d5c;padding:.3em .6em;display:inline-block;font-weight:bold}</style>
+</head>
+<body>
+<p class="banner">SYNTHETIC DATA</p>
+<h1 id="usage-guide">Usage guide</h1>
+<p>Evidence-Grounded Control Tower, version 1. All examples use SYNTHETIC data on the demo stack.</p>
+<p>This guide is written for five readers: the operator, the reviewer, the administrator, the integrator and the pack author. Every worked example is a command that the docs gate runs against the demo stack; the lines under the command are the output it printed, and the gate fails when the real output differs. The printed form (<code>usage-guide.pdf</code>) is produced from the same source.</p>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#common-front-matter">Common front matter</a></li><li><a href="#operator-guide">Operator guide</a></li><li><a href="#reviewer-guide">Reviewer guide</a></li><li><a href="#administrator-guide">Administrator guide</a></li><li><a href="#integrator-guide">Integrator guide</a></li><li><a href="#pack-author-guide">Pack author guide</a></li><li><a href="#printed-form-and-rules-of-this-guide">Printed form and rules of this guide</a></li></ol>
+<h2 id="common-front-matter">Common front matter</h2>
+<h3 id="what-the-product-is-and-is-not">What the product is and is not</h3>
+<p>Outputs are advisory pre-checks based on the listed sources and labels.</p>
+<p>A person decides before any irreversible action.</p>
+<p>The product does not provide legal advice or customs advice.</p>
+<p>It reads case documents, records each fact with its source and label, applies rule packs from listed sources and returns one Decision per capability with reason codes and cited facts. It does not file anything with an authority.</p>
+<h3 id="label-legend">Label legend</h3>
+<p>Every datum carries one label. The full legend is in <a href="../reference/labels.md">the label reference</a>.</p>
+<table>
+<thead><tr><th>Label</th><th>ALLOW-eligible</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>OFFICIAL</td><td>yes</td><td>Taken from an official source with a recorded licence.</td></tr>
+<tr><td>DERIVED</td><td>yes</td><td>Computed from OFFICIAL data under a declared rule.</td></tr>
+<tr><td>SECONDARY</td><td>no</td><td>From a secondary or unverified official source.</td></tr>
+<tr><td>SIMULATED_RULE</td><td>no</td><td>Result of a simulation overlay; never an ALLOW basis.</td></tr>
+<tr><td>SYNTHETIC</td><td>no</td><td>Generated for testing or demonstration; never real data.</td></tr>
+<tr><td>ASSUMPTION</td><td>no</td><td>Design parameter, not yet measured or confirmed.</td></tr>
+<tr><td>UNVERIFIED</td><td>no</td><td>Not yet verified against an official source.</td></tr>
+</tbody></table>
+<p>A derived datum takes the weakest label of its inputs (example G-PA-08). On the demo stack an ALLOW is stamped SYNTHETIC and is not a basis for real work.</p>
+<h3 id="how-to-read-a-decision">How to read a Decision</h3>
+<p>A Decision has an outcome (ALLOW, ABSTAIN, HOLD or ESCALATE), its reason codes, the facts it cites, the as-of date and the versions of the rule packs, sources and capabilities it used.</p>
+<p>Every Decision records the date of evaluation and the exact versions of the rule packs, sources and capabilities it used.</p>
+<p>Reason codes are listed in <a href="../reference/reason-codes.md">the reason-code catalogue</a>. HOLD and ESCALATE come with unblock requirements (O-4).</p>
+<h3 id="the-synthetic-banner">The SYNTHETIC banner</h3>
+<p>Test data is SYNTHETIC unless a record states another origin.</p>
+<p>The views show a SYNTHETIC banner while the stack runs on SYNTHETIC data (example G-OP-01).</p>
+<h3 id="limits-and-budgets">Limits and budgets</h3>
+<p>Each case runs under the per-case limits of the Budget Governor; a case that reaches a limit stops with the name of the limit. The limits are listed in <a href="../runbook/RB-10-limits-budgets.md">RB-10</a>.</p>
+<h3 id="glossary-and-reporting-a-problem">Glossary and reporting a problem</h3>
+<p>Terms are defined in <a href="../reference/glossary.md">the glossary</a>. Report a problem to the operator on duty; the operator follows <a href="../runbook/RB-09-incident-checklist.md">the incident checklist</a>.</p>
+<h2 id="operator-guide">Operator guide</h2>
+<p>The operator creates cases, adds documents, reads results and handles blocked cases.</p>
+<h3 id="o-1-sign-in-and-read-the-board">O-1 Sign in and read the board</h3>
+<p>Sign in with the credential issued by the administrator. The board lists the cases of your tenant with their status, Decision and label.</p>
+<h4 id="g-op-01-read-the-board">G-OP-01 Read the board</h4>
+<pre><code>$ python -m tools.docs.stack g-op-01-board
+GET / (board view): 200
+SYNTHETIC banner on the board: yes
+advisory footer on the board: yes
+GET /api/v1/cases: 1 case on page 1
+first case label: SYNTHETIC</code></pre>
+<h3 id="o-2-create-a-case-and-add-documents">O-2 Create a case and add documents</h3>
+<p>Create a case with <code>POST /api/v1/cases</code> and an idempotency key, then add documents with <code>POST /api/v1/documents/ingest</code>. A repeated request with the same key returns the same case.</p>
+<h4 id="g-op-02-create-a-case-and-add-a-document">G-OP-02 Create a case and add a document</h4>
+<pre><code>$ python -m tools.docs.stack g-op-02-create-case
+POST /api/v1/cases: 200 state CREATED label SYNTHETIC
+case id: SYN-CASE- followed by 32 hex digits
+repeated request returns the same case: yes
+POST /api/v1/documents/ingest: 200 state INGESTED</code></pre>
+<h3 id="o-3-read-extraction-results-and-fix-missing-or-conflicting-facts">O-3 Read extraction results and fix missing or conflicting facts</h3>
+<p>Bilingual intake (K14) reads the documents and records each extracted fact with its source. Consistency (F01) compares the documents; disagreeing or missing values produce a reason code instead of an ALLOW. Fix a missing or conflicting value by adding the correct document.</p>
+<h4 id="g-op-03-read-intake-and-consistency-results">G-OP-03 Read intake and consistency results</h4>
+<pre><code>$ python -m tools.docs.stack g-op-03-extraction
+K14 bilingual intake: PROVIDED label SYNTHETIC
+F01 consistency decision: ALLOW
+F01 reason codes: F01.OK.ALL_AGREE
+K14 evidence records: 2</code></pre>
+<h3 id="o-4-hold-abstain-and-escalate-and-the-unblock-requirements">O-4 HOLD, ABSTAIN and ESCALATE and the unblock requirements</h3>
+<p>HOLD stops the case until a requirement is met; ABSTAIN means the system cannot state a result from its inputs; ESCALATE sends the case to a reviewer. For HOLD the unblock list names the smallest set of inputs that clears every active reason.</p>
+<h4 id="g-op-04-read-the-unblock-requirements-of-a-hold">G-OP-04 Read the unblock requirements of a HOLD</h4>
+<pre><code>$ python -m tools.docs.stack g-op-04-unblock
+open items for HOLD: 1
+provide FACT SYN-invoice-number for SYN.HOLD.EMPTY_CONSIGNEE, SYN.HOLD.MISSING_INVOICE
+open items for ALLOW: 0</code></pre>
+<h3 id="o-5-handle-a-quarantined-case">O-5 Handle a quarantined case</h3>
+<p>A quarantined case refuses workflow steps until the administrator releases it. Do not create a second case to work around a quarantine.</p>
+<h4 id="g-op-05-quarantine-and-release-a-case">G-OP-05 Quarantine and release a case</h4>
+<pre><code>$ python -m tools.docs.stack g-op-05-quarantine
+quarantined case refuses workflow steps: yes
+steps accepted after release by the administrator: yes
+GET /api/v1/autonomy quarantine list entries: 0</code></pre>
+<h3 id="o-6-run-a-tenant-scope-report">O-6 Run a tenant-scope report</h3>
+<p>The case list is tenant-scoped: it shows only the cases of your tenant.</p>
+<h4 id="g-op-06-tenant-scope-report">G-OP-06 Tenant-scope report</h4>
+<pre><code>$ python -m tools.docs.stack g-op-06-tenant-report
+tenants in the operator&#x27;s report: SYN-TEN-0001
+cases of tenant SYN-TEN-0001 in the report of tenant SYN-TEN-0002: 0</code></pre>
+<h3 id="o-7-download-a-case-bundle">O-7 Download a case bundle</h3>
+<p>A case bundle holds the case records with a manifest (record count, root hash, bundle hash).</p>
+<h4 id="g-op-07-export-a-case-bundle">G-OP-07 Export a case bundle</h4>
+<pre><code>$ python -m tools.docs.stack g-op-07-bundle
+bundle case: SYN-CASE-0042
+bundle records: 5
+root hash length: 64 hex digits
+bundle verifies: yes</code></pre>
+<h2 id="reviewer-guide">Reviewer guide</h2>
+<p>The reviewer decides at the Human Gate and reads the evidence behind each Decision.</p>
+<h3 id="r-1-the-human-gate-queue">R-1 The Human Gate queue</h3>
+<p>The queue lists items waiting for a reviewer, ordered by urgency, severity and age.</p>
+<h4 id="g-rv-01-read-the-human-gate-queue">G-RV-01 Read the Human Gate queue</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-01-queue
+GET /api/v1/gate/queue as reviewer: 200
+queue order: urgency, severity, age
+items waiting: 0</code></pre>
+<h3 id="r-2-approve-and-reject-with-the-exact-proposal-hash">R-2 Approve and reject with the exact proposal hash</h3>
+<p>An approval names the exact hash of the proposal it approves; an approval of a changed proposal is refused. A rejection needs a written justification.</p>
+<h4 id="g-rv-02-approve-and-reject">G-RV-02 Approve and reject</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-02-approve-reject
+approval of a changed proposal: refused
+approval with the exact proposal hash: APPROVE
+rejection without justification: refused
+rejection with justification: REJECT</code></pre>
+<h3 id="r-3-override-with-justification-and-the-second-reviewer-rule">R-3 Override with justification and the second-reviewer rule</h3>
+<p>An override of ESCALATE needs a written justification and a second, different reviewer. The override is a separate record and does not rewrite the Decision.</p>
+<h4 id="g-rv-03-override-an-escalate">G-RV-03 Override an ESCALATE</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-03-override
+override with no second reviewer: refused
+override with the same reviewer twice: refused
+override with a second, different reviewer: OVERRIDE</code></pre>
+<h3 id="r-4-the-evidence-viewer-and-the-timeline">R-4 The evidence viewer and the timeline</h3>
+<p>The evidence view lists, for each document, its hash, the output hash, the pack version and the model calls. The timeline lists the case records by stage.</p>
+<h4 id="g-rv-04-read-evidence-and-timeline">G-RV-04 Read evidence and timeline</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-04-evidence
+evidence records: 2
+evidence fields: calls, document_hash, normalization_counts, output_hash, pack_version
+timeline stages: Intake</code></pre>
+<h3 id="r-5-verify-a-passport-offline-with-the-standalone-verifier">R-5 Verify a Passport offline with the standalone verifier</h3>
+<p>Evidence records are hash-chained and can be verified offline with the standalone verifier; the verification level (self-attested, witnessed or anchored) states how far the operator has to be trusted.</p>
+<h4 id="g-rv-05-verify-passport-records-offline">G-RV-05 Verify Passport records offline</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-05-verify-passport
+Passport records: 6
+standalone verifier on the Passport records: pass
+standalone verifier on an altered copy: fail at record 1</code></pre>
+<h3 id="r-6-reviewer-only-indicator-details">R-6 Reviewer-only indicator details</h3>
+<p>Screening match details (K01) are shown to reviewers only; other roles are refused.</p>
+<h4 id="g-rv-06-reviewer-only-details">G-RV-06 Reviewer-only details</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-06-reviewer-only
+K01 match details as operator: 403 ROLE_DENIED
+K01 match details as reviewer: 404 (role accepted; no such evaluation)</code></pre>
+<h3 id="r-7-what-a-simulation-is-and-is-not">R-7 What a simulation is and is not</h3>
+<p>A simulation evaluates alternative inputs on a separate SIMULATED chain. Its result is not a Decision, and it cannot write to the real case chain.</p>
+<h4 id="g-rv-07-run-a-simulation">G-RV-07 Run a simulation</h4>
+<pre><code>$ python -m tools.docs.stack g-rv-07-simulation
+simulation label: SIMULATED
+simulated outcome: ALLOW
+simulation result is a Decision: no
+write to the real case chain: refused
+records on the real case chain: 0</code></pre>
+<h2 id="administrator-guide">Administrator guide</h2>
+<p>The administrator manages tenants, autonomy, keys, packs and the operating procedures. The worked examples G-AD-01 to G-AD-10 are the rehearsals of runbooks RB-01 to RB-10.</p>
+<h3 id="a-1-tenants-users-and-roles">A-1 Tenants, users and roles</h3>
+<p>The roles are viewer, operator, reviewer, administrator and platform. Every credential belongs to one tenant, except the platform role; the tenant is taken from the credential, not from the request body (example G-IN-01).</p>
+<h3 id="a-2-autonomy-levels-and-quarantine">A-2 Autonomy levels and quarantine</h3>
+<p>Autonomy levels are A0, A1 and A2 per capability and tenant; the default is A1 and no level above A2 exists. Quarantine is shown in O-5.</p>
+<h3 id="a-3-freeze-and-lift">A-3 Freeze and lift</h3>
+<p>A tenant freeze refuses state-changing commands of the tenant (G-AD-07).</p>
+<h3 id="a-4-pack-activation-and-reference-data-freshness">A-4 Pack activation and reference-data freshness</h3>
+<p>Reference data older than its maximum age cannot support an ALLOW.</p>
+<p>Packs are validated before activation (W-7); a tenant feed older than its maximum age is rejected as STALE (G-IN-07).</p>
+<h3 id="a-5-budgets-and-limits">A-5 Budgets and limits</h3>
+<p>See G-AD-10.</p>
+<h3 id="a-6-keys-rotation-and-signing">A-6 Keys: rotation and signing</h3>
+<p>See G-AD-03 and <code>docs/key-lifecycle.md</code>.</p>
+<h3 id="a-7-backup-restore-and-exit-to-a-second-host">A-7 Backup, restore and exit to a second host</h3>
+<p>See G-AD-05 and G-AD-06.</p>
+<h3 id="a-8-crypto-erasure-and-retention">A-8 Crypto-erasure and retention</h3>
+<p>See G-AD-04.</p>
+<h3 id="a-9-canary-case-and-objectives">A-9 Canary case and objectives</h3>
+<p>See G-AD-08 and <a href="../operations/README.md">the operations document</a>.</p>
+<h3 id="a-10-reading-the-residual-risk-report">A-10 Reading the residual-risk report</h3>
+<p>The residual-risk report lists risks, controls and acceptance status; it makes no claim of compliance, certification or conformity.</p>
+<p>It is <a href="../../risk-management/report/RESIDUAL.md">the residual-risk report</a>. Read the scores as estimates made with the stated scales; risks at or above the register threshold list their owner acceptance or their open status.</p>
+<h3 id="worked-examples-g-ad-01-to-g-ad-10">Worked examples G-AD-01 to G-AD-10</h3>
+<h4 id="g-ad-01-start-and-stop">G-AD-01 Start and stop</h4>
+<p>Mirrors <a href="../runbook/RB-01-start-stop.md">RB-01</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-01-start-stop
+stack: started
+GET /api/v1/health: 200
+GET /api/v1/ready: 200
+stack: stopped</code></pre>
+<h4 id="g-ad-02-deployment-and-rollback">G-AD-02 Deployment and rollback</h4>
+<p>Mirrors <a href="../runbook/RB-02-deployment-rollback.md">RB-02</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-02-deploy-rollback
+release with a healthy candidate: PROMOTED (CANARY_PASSED)
+release with a failing candidate: ROLLED_BACK (CANARY_FAILED)
+release over the error budget: ROLLED_BACK (ERROR_BUDGET)
+release against a stale digest: refused (RELEASE_PREVIOUS_DIGEST_MISMATCH)</code></pre>
+<h4 id="g-ad-03-key-rotation">G-AD-03 Key rotation</h4>
+<p>Mirrors <a href="../runbook/RB-03-key-rotation.md">RB-03</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-03-key-rotation
+new key differs from old key: yes
+old key kept for verification: yes
+rotation period in days: 90
+key history events: rotated</code></pre>
+<h4 id="g-ad-04-crypto-erasure">G-AD-04 Crypto-erasure</h4>
+<p>Mirrors <a href="../runbook/RB-04-crypto-erasure.md">RB-04</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-04-crypto-erasure
+payload readable before erasure: yes
+payloads erased: 1
+payload after erasure: unreadable
+tenant marked erased: yes</code></pre>
+<h4 id="g-ad-05-restore">G-AD-05 Restore</h4>
+<p>Mirrors <a href="../runbook/RB-05-restore.md">RB-05</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-05-restore
+records in the backup: 5
+restored chain verifies offline: yes
+altered backup verifies: no (first broken record 3)</code></pre>
+<h4 id="g-ad-06-exit-to-a-second-host">G-AD-06 Exit to a second host</h4>
+<p>Mirrors <a href="../runbook/RB-06-exit-second-host.md">RB-06</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-06-exit
+export bundle records: 5
+second host verifies the bundle: yes
+altered bundle verifies: no</code></pre>
+<h4 id="g-ad-07-freeze-and-lift">G-AD-07 Freeze and lift</h4>
+<p>Mirrors <a href="../runbook/RB-07-freeze-lift.md">RB-07</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-07-freeze-lift
+command while frozen: refused (ctc.tenant.frozen)
+command after lift: accepted</code></pre>
+<h4 id="g-ad-08-canary-and-objectives">G-AD-08 Canary and objectives</h4>
+<p>Mirrors <a href="../runbook/RB-08-canary-objectives.md">RB-08</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-08-canary
+canary passed: yes
+canary decision: ABSTAIN
+canary label: SYNTHETIC
+canary interval in seconds: 300
+objective availability: met
+objective latency_p99: met
+objective canary_pass_rate: met</code></pre>
+<h4 id="g-ad-09-incident-checklist">G-AD-09 Incident checklist</h4>
+<p>Mirrors <a href="../runbook/RB-09-incident-checklist.md">RB-09</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-09-incident
+kill switch fired, commands refused: yes
+kill switch lifted, commands accepted: yes
+kill switch events recorded: 2</code></pre>
+<h4 id="g-ad-10-limits-and-budgets">G-AD-10 Limits and budgets</h4>
+<p>Mirrors <a href="../runbook/RB-10-limits-budgets.md">RB-10</a>.</p>
+<pre><code>$ python -m tools.docs.stack rb-10-limits-budgets
+default model calls per case: 20
+default tokens per case: 60000
+default wall time per case in seconds: 120
+default tool calls per case: 50
+default workflow steps per case: 200
+model calls allowed by the rehearsal budget: 3
+fourth model call: refused (max_model_calls)</code></pre>
+<h2 id="integrator-guide">Integrator guide</h2>
+<p>The integrator calls the API. Every request carries <code>Authorization: Bearer &lt;credential&gt;</code>; the examples list the request and the response fields that matter.</p>
+<h3 id="i-1-authentication-and-tenant-scoping">I-1 Authentication and tenant scoping</h3>
+<p>Request: <code>GET /api/v1/capabilities</code> without a credential, then <code>GET /api/v1/capabilities/K14/result?case_id=&lt;id&gt;</code> with a credential of another tenant. A foreign case and a missing case answer with the same status and body.</p>
+<h4 id="g-in-01-credential-and-tenant-scope">G-IN-01 Credential and tenant scope</h4>
+<pre><code>$ python -m tools.docs.stack g-in-01-auth
+request without credential: 401 AUTH_REQUIRED
+foreign tenant reads the case: 404
+foreign and missing case give the same body: yes</code></pre>
+<h3 id="i-2-the-uniform-case-route-and-the-tenant-scope-route">I-2 The uniform case route and the tenant-scope route</h3>
+<p>Request: <code>POST /api/v1/capabilities/K14/invoke</code> with body <code>{&quot;facts&quot;: {...}}</code>, then <code>GET /api/v1/capabilities/F01/status</code> and <code>GET /api/v1/capabilities/F01/result?case_id=&lt;id&gt;</code>.</p>
+<h4 id="g-in-02-invoke-and-read-a-capability">G-IN-02 Invoke and read a capability</h4>
+<pre><code>$ python -m tools.docs.stack g-in-02-uniform-route
+POST /api/v1/capabilities/K14/invoke: 200 PROVIDED
+GET /api/v1/capabilities/F01/status: 200
+GET /api/v1/capabilities/F01/result: 200 ALLOW</code></pre>
+<h3 id="i-3-idempotency-keys-and-retries">I-3 Idempotency keys and retries</h3>
+<p>Request: <code>POST /api/v1/cases</code> with body <code>{&quot;idempotency_key&quot;: &quot;SYN-IDEM-0013&quot;}</code>, sent twice. Retry with the same key after a timeout; never with a new key.</p>
+<h4 id="g-in-03-retry-with-an-idempotency-key">G-IN-03 Retry with an idempotency key</h4>
+<pre><code>$ python -m tools.docs.stack g-in-03-idempotency
+retry with the same key returns the same case: yes
+a new key creates a new case: yes</code></pre>
+<h3 id="i-4-pagination-and-filters">I-4 Pagination and filters</h3>
+<p>Request: <code>GET /api/v1/cases?page=1&amp;page_size=2</code>; the optional <code>status</code> parameter filters.</p>
+<h4 id="g-in-04-read-one-page">G-IN-04 Read one page</h4>
+<pre><code>$ python -m tools.docs.stack g-in-04-pagination
+page fields: items, page, page_size, tenant_id, total
+page 1, page size 2</code></pre>
+<h3 id="i-5-the-status-vocabulary">I-5 The status vocabulary</h3>
+<p>Decision capabilities return a Decision value. Advisory capabilities return a status; the example prints the statuses of the landed-cost capability L02.</p>
+<h4 id="g-in-05-decision-values-and-statuses">G-IN-05 Decision values and statuses</h4>
+<pre><code>$ python -m tools.docs.stack g-in-05-status-vocabulary
+Decision values: ALLOW, ABSTAIN, HOLD, ESCALATE
+advisory statuses of L02: PROVIDED, NEEDS_REVIEW, ABSTAINED</code></pre>
+<h3 id="i-6-error-documents-and-the-error-code-registry">I-6 Error documents and the error-code registry</h3>
+<p>Errors are problem details (<code>application/problem+json</code>). Codes are listed in <a href="../reference/error-codes.md">the error-code registry</a>.</p>
+<h4 id="g-in-06-read-a-problem-document">G-IN-06 Read a problem document</h4>
+<pre><code>$ python -m tools.docs.stack g-in-06-problem-details
+status: 404
+media type: application/problem+json
+problem fields: detail, status, title, type
+title: Resource Not Found</code></pre>
+<h3 id="i-7-tenant-feeds-and-the-feed-envelope">I-7 Tenant feeds and the feed envelope</h3>
+<p>A tenant feed is a table batch with an envelope (tenant, source, label, feed type, schema version, batch id, as-of time, validity window, record count, content hash, origin).</p>
+<h4 id="g-in-07-validate-feed-batches">G-IN-07 Validate feed batches</h4>
+<pre><code>$ python -m tools.docs.stack g-in-07-feeds
+current batch of the tenant: ACCEPTED
+batch older than the maximum age: STALE
+batch naming another tenant: NOT_VISIBLE</code></pre>
+<h3 id="i-8-contract-versioning-and-the-openapi-document">I-8 Contract versioning and the OpenAPI document</h3>
+<p>Request: <code>GET /api/v1/openapi.json</code>. The reference is in <a href="../reference/api.md">the API reference</a>.</p>
+<h4 id="g-in-08-read-the-openapi-document">G-IN-08 Read the OpenAPI document</h4>
+<pre><code>$ python -m tools.docs.stack g-in-08-openapi
+OpenAPI version: 3.1.0
+title: Customs &amp; Transit Control Tower
+operations documented: 26</code></pre>
+<h3 id="i-9-offline-verification-of-bundles">I-9 Offline verification of bundles</h3>
+<p>Verify an exported bundle with the standalone verifier: the record chain and the Merkle root.</p>
+<h4 id="g-in-09-verify-a-bundle-offline">G-IN-09 Verify a bundle offline</h4>
+<pre><code>$ python -m tools.docs.stack g-in-09-offline-bundle
+records verify offline: yes
+Merkle root equals the manifest root: yes
+root check with one record removed: no</code></pre>
+<h2 id="pack-author-guide">Pack author guide</h2>
+<p>The pack author writes rule packs with the Pack Authoring Kit (<code>python -m tools.packkit</code>). The examples use the SYNTHETIC pack SYN-PACK-0001.</p>
+<h3 id="w-1-what-a-pack-is-and-why-it-is-data">W-1 What a pack is and why it is data</h3>
+<p>A pack is a JSON document: manifest, sources, declared label and rules. It holds no code, so it can be validated, compared and versioned like data.</p>
+<h4 id="g-pa-01-validate-a-pack">G-PA-01 Validate a pack</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-01-pack-is-data
+pack SYN-PACK-0001 version 1.0.0 validates as data
+rules: 1
+declared label: SYNTHETIC</code></pre>
+<h3 id="w-2-choosing-sources-and-reading-their-labels">W-2 Choosing sources and reading their labels</h3>
+<p>A pack cannot declare a label stronger than the weakest label of its sources.</p>
+<h4 id="g-pa-02-declared-label-against-source-labels">G-PA-02 Declared label against source labels</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-02-sources-labels
+declared label OFFICIAL over a SYNTHETIC source: refused (PACK_LABEL_CEILING)
+declared label SYNTHETIC over a SYNTHETIC source: accepted</code></pre>
+<h3 id="w-3-writing-rules-with-citations-and-validity-windows">W-3 Writing rules with citations and validity windows</h3>
+<p>Each rule names its source (<code>citation_source_id</code>), a locator and its validity window.</p>
+<h4 id="g-pa-03-rules-without-citation-or-window">G-PA-03 Rules without citation or window</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-03-citations-windows
+rule without citation_source_id: refused (PACK_MISSING_FIELD)
+rule without valid_to: refused (PACK_MISSING_FIELD)</code></pre>
+<h3 id="w-4-fixtures-that-fire-and-do-not-fire-a-rule">W-4 Fixtures that fire and do not fire a rule</h3>
+<p>Each rule needs a fixture that fires it and one that does not; <code>pack check</code> names a rule that lacks one.</p>
+<h4 id="g-pa-04-check-fixtures">G-PA-04 Check fixtures</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-04-fixtures
+with a firing and a non-firing fixture:
+label ceiling: weakest source label (from 1 sources)
+pack check: PASS
+exit code: 0
+with the firing fixture only:
+rule &#x27;SYN-RULE-0001&#x27;: missing a non-firing fixture
+label ceiling: weakest source label (from 1 sources)
+pack check: PASS
+exit code: 0</code></pre>
+<h3 id="w-5-pack-check-pack-explain-and-the-under-tested-report">W-5 pack check, pack explain and the under-tested report</h3>
+<p><code>pack explain</code> shows the citation, label and window of one rule; the under-tested report is the list of missing fixtures that <code>pack check</code> prints (G-PA-04).</p>
+<h4 id="g-pa-05-explain-a-rule">G-PA-05 Explain a rule</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-05-check-explain
+Rule: SYN-RULE-0001
+  Citation: SYN-SRC-0001
+  Label: SYNTHETIC
+  Window: 2026-01-01T00:00:00Z to 2026-12-31T23:59:59Z
+exit code: 0</code></pre>
+<h3 id="w-6-pack-diff-versions-and-pack-simulate">W-6 pack diff, versions and pack simulate</h3>
+<p><code>pack diff</code> lists outcome changes between two versions; <code>pack simulate</code> runs the pack on SYNTHETIC cases without changing a case chain.</p>
+<h4 id="g-pa-06-diff-and-simulate">G-PA-06 Diff and simulate</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-06-diff-simulate
+No outcome changes.
+exit code: 0
+Simulating pack SYN-PACK-0001 (no case chain is modified)
+exit code: 0</code></pre>
+<h3 id="w-7-provenance-and-activation">W-7 Provenance and activation</h3>
+<p><code>pack provenance</code> writes <code>PROVENANCE.json</code> with the pack hash; activation uses the recorded hash.</p>
+<h4 id="g-pa-07-write-provenance">G-PA-07 Write provenance</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-07-provenance
+PROVENANCE.json written to &lt;work&gt;/SYN-PACK-0001/PROVENANCE.json
+PROVENANCE.json present: yes
+exit code: 0</code></pre>
+<h3 id="w-8-why-a-pack-cannot-rise-above-its-sources">W-8 Why a pack cannot rise above its sources</h3>
+<p>The label of a result is the weakest label of its inputs. To close a source the owner records its verification in the V register; the Pack Authoring Kit never raises a label.</p>
+<h4 id="g-pa-08-label-ceiling">G-PA-08 Label ceiling</h4>
+<pre><code>$ python -m tools.docs.stack g-pa-08-label-ceiling
+pack label over OFFICIAL and SYNTHETIC sources: SYNTHETIC
+pack label over OFFICIAL and DERIVED sources: DERIVED
+SYNTHETIC label can support an ALLOW: no
+OFFICIAL label can support an ALLOW: yes</code></pre>
+<h2 id="printed-form-and-rules-of-this-guide">Printed form and rules of this guide</h2>
+<p>The printed form <code>usage-guide.pdf</code> is produced from <code>usage-guide.html</code>, which is generated from this file by <code>python -m tools.docs.guide</code>; the HTML is printed to PDF by the browser test tool of the toolchain with tagged output enabled. <code>usage-guide.pdf.json</code> records the hash of the HTML it was printed from.</p>
+<p>Rules: every example runs against the demo stack and its stated output equals the real output; no example uses real names, companies or identifiers; the guide makes only claims from the claims register.</p>
+</body>
+</html>

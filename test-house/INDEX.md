@@ -567,21 +567,21 @@
 | T-DOCS-0143 | Every runbook procedure is documented in its runbook | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_each_procedure_documented_once |
 | T-DOCS-0144 | The objectives table equals the declared objectives | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_objectives_equal_data |
 | T-DOCS-0145 | Operations documents hold no placeholder and no exact date | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_no_placeholder_or_exact_date |
-| T-DOCS-0146 | Usage guide file exists in docs/guide/ | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_usage_guide_exists |
-| T-DOCS-0147 | Usage guide covers all five reader roles | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_five_reader_sections_present |
-| T-DOCS-0148 | Usage guide contains at least two SYNTHETIC worked examples | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_synthetic_examples_present |
-| T-DOCS-0149 | Usage guide mentions the four Decision outcomes | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0149_decision_outcomes_explained |
-| T-DOCS-0150 | Usage guide references the /api/v1 path | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0150_api_path_present |
-| T-DOCS-0151 | Usage guide references at least 10 capability IDs | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0151_capability_ids_in_guide |
-| T-DOCS-0152 | Customs officer section explains case creation | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0152_customs_section_case_creation |
-| T-DOCS-0153 | Compliance section mentions D-39 open decision | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0153_compliance_mentions_d39_limitation |
-| T-DOCS-0154 | Operations section lists the runbook index | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0154_operations_section_has_runbook_index |
-| T-DOCS-0155 | Developer section explains error handling | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0155_developer_section_error_handling |
-| T-DOCS-0156 | Finance section includes a worked SYNTHETIC demurrage example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0156_finance_section_demurrage_example |
-| T-DOCS-0157 | Usage guide does not contain TODO or FIXME | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0157_no_todo_in_guide |
-| T-DOCS-0158 | Usage guide mentions the SYNTHETIC label disclaimer | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_disclaimer_present |
-| T-DOCS-0159 | Usage guide file is non-empty and substantial | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_guide_is_substantial |
-| T-DOCS-0160 | Usage guide links to reference and architecture documents | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_guide_cross_references_docs |
+| T-DOCS-0146 | The guide has a part for each of the five readers | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_five_readers |
+| T-DOCS-0147 | Every outline item of the guide outline is present | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_outline_items |
+| T-DOCS-0148 | Every worked example id has its example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_worked_example_ids |
+| T-DOCS-0149 | Every example output equals the stated output | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0149_examples_equal_stated_output |
+| T-DOCS-0150 | An edited example output fails | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0150_edited_output_fails |
+| T-DOCS-0151 | The common front matter carries the fixed sentences | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0151_front_matter_sentences |
+| T-DOCS-0152 | The HTML form regenerates identically from the source | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0152_html_regenerates |
+| T-DOCS-0153 | The printed form is bound to its HTML source | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0153_pdf_bound_to_source |
+| T-DOCS-0154 | The printed form is tagged and carries no timestamp | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0154_pdf_tagged_no_timestamp |
+| T-DOCS-0155 | The printed form holds every reader part and example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0155_pdf_holds_guide_text |
+| T-DOCS-0156 | Every link of the guide resolves | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0156_links_resolve |
+| T-DOCS-0157 | A dead link fails | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0157_dead_link_fails |
+| T-DOCS-0158 | Examples use SYNTHETIC identifiers only | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_identifiers_only |
+| T-DOCS-0159 | Administrator examples mirror runbooks RB-01 to RB-10 | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_admin_examples_mirror_runbooks |
+| T-DOCS-0160 | The printed form records the browser tool and tagging | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_pdf_manifest_records_tool |
 | T-DOCS-0161 | NOTICE file exists in the repository root | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_notice_file_exists |
 | T-DOCS-0162 | NOTICE contains the copyright line | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_has_copyright |
 | T-DOCS-0163 | NOTICE mentions third-party dependencies | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_mentions_third_party |
