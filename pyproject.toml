@@ -77,7 +77,7 @@ python_version = "3.14"
 exclude = ["tools/gate/fixtures/", "\\.venv/", "build/", "tools/threat-matrix/", "kernel/rules/_generated/", "schemas/api/", "tools/verify-certificate/", "tools/verify-passport/"]
 
 [[tool.mypy.overrides]]
-module = ["yaml", "jcs", "rfc8785", "alembic", "asyncpg", "playwright.sync_api", "PIL"]
+module = ["yaml", "jcs", "rfc8785", "alembic", "asyncpg"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

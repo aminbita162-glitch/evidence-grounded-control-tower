@@ -4077,6 +4077,26 @@
 | T-LIB-0110 | Name all phases in a cycle | fast | lib/test_capgen.py | test_T_LIB_0110 |
 | T-LIB-0111 | Check the real dependency registries | fast | lib/test_capgen.py | test_T_LIB_0111 |
 | T-LIB-0112 | Reject tenant-scope Passport inputs | fast | lib/test_capgen.py | test_T_LIB_0112 |
+| T-MED-0001 | The animation is at most 5 MB | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0001_size_limit |
+| T-MED-0002 | The animation is at most 960 pixels wide | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0002_dimensions |
+| T-MED-0003 | The frame rate is at most 12 frames per second | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0003_frame_rate |
+| T-MED-0004 | The capture runs about thirty seconds | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0004_duration |
+| T-MED-0005 | The animation control chunk loops forever | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0005_animation_control_loops |
+| T-MED-0006 | The chunk reader finds every frame | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0006_every_frame_present |
+| T-MED-0007 | The animation is the encoding of the stored frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0007_animation_from_stored_frames |
+| T-MED-0008 | The encoder gives equal bytes for equal frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0008_equal_frames_equal_bytes |
+| T-MED-0009 | The encoder refuses more than 12 frames per second | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0009_rejects_fast_frames |
+| T-MED-0010 | The encoder refuses frames of different sizes | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0010_rejects_mixed_sizes |
+| T-MED-0011 | The poster is a static frame of the capture | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0011_static_poster |
+| T-MED-0012 | The timing file lists exactly the stored frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0012_timing_file_matches_frames |
+| T-MED-0013 | The capture carries the fixed alternative text | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0013_alternative_text |
+| T-MED-0014 | The captured page carries the SYNTHETIC label | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0014_on_screen_label |
+| T-MED-0015 | The capture script is repeatable from its seed | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0015_repeatable_from_seed |
+| T-MED-0016 | The capture runs one case from creation to its Passport | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0016_creation_to_passport |
+| T-MED-0017 | No personal data or real host name in the captured pages | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0017_no_personal_data_or_hosts |
+| T-MED-0018 | The content scan finds seeded personal data and host names | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0018_scan_detects_seeds |
+| T-MED-0019 | The media files carry no metadata | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0019_no_metadata_chunks |
+| T-MED-0020 | The capture uses a fixed seed, fixed timing and the loopback host | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0020_fixed_seed_and_loopback |
 | T-OBS-0001 | a metric with a tenant label is rejected | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0001_tenant_label_rejected |
 | T-OBS-0002 | a metric with a tenant_id label is rejected | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0002_tenant_id_label_rejected |
 | T-OBS-0003 | a metric without tenant labels is accepted | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0003_metric_without_tenant_ok |

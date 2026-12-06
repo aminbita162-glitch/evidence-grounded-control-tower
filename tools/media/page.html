@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Interactive API documentation</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;margin:0;background:#f4f7f9;color:#1b1f24}
+header{background:#0b3d5c;color:#fff;padding:10px 16px;display:flex;justify-content:space-between}
+.label{background:#fff;color:#0b3d5c;font-weight:bold;padding:2px 8px;border-radius:3px}
+main{padding:12px 16px}.ops{font-size:12px;columns:2;margin:0 0 8px 0;padding-left:18px}
+.step{background:#fff;border:1px solid #9fb6c6;border-radius:4px;padding:10px}
+.method{font-weight:bold;color:#fff;background:#0b3d5c;padding:1px 6px;border-radius:3px}
+pre{background:#eef3f6;padding:8px;font-size:11px;white-space:pre-wrap;max-height:300px;overflow:hidden}
+button{background:#0b3d5c;color:#fff;border:0;padding:4px 12px;border-radius:3px}
+.status{font-weight:bold}
+</style></head><body>
+<header><span id="title">Interactive API documentation</span><span class="label">{LABEL}</span></header>
+<main>
+<div id="intro"></div>
+<div class="step" id="step" hidden>
+<h3 id="step-title"></h3>
+<p><span class="method" id="method"></span> <code id="path"></code></p>
+<pre id="body"></pre>
+<p><button id="execute">Execute</button> <span class="status" id="status"></span></p>
+<pre id="response"></pre>
+</div>
+</main>
+<script>
+let steps = [], index = -1, caseId = "";
+const short = (v) => JSON.stringify(v, (k, x) => k === "content_base64" ? "<" + atob(x).length + " bytes, SYNTHETIC>" : x, 2);
+async function init() {
+  const {info, openapi, paths} = await (await fetch("/api/v1/openapi.json")).json();
+  steps = await (await fetch("/capture/steps")).json();
+  const ops = [];
+  for (const [p, item] of Object.entries(paths)) for (const m of Object.keys(item)) ops.push(m.toUpperCase() + " " + p);
+  document.getElementById("title").textContent = info.title + " — interactive API documentation";
+  document.getElementById("intro").innerHTML = "<p>" + ops.length + " operations in the live OpenAPI document " + openapi + ":</p><ul class='ops'>" + ops.slice(0, 14).map(o => "<li>" + o + "</li>").join("") + "</ul>";
+  document.body.dataset.ready = "1";
+}
+async function documents() {
+  return await (await fetch("/capture/documents?case_id=" + encodeURIComponent(caseId))).json();
+}
+function show(i) {
+  index = i; const s = steps[i];
+  document.getElementById("intro").hidden = true;
+  document.getElementById("step").hidden = false;
+  document.getElementById("step-title").textContent = (i + 1) + " / " + steps.length + "  " + s.title;
+  document.getElementById("method").textContent = s.method;
+  document.getElementById("path").textContent = s.path.replace("{case_id}", caseId);
+  document.getElementById("body").textContent = s.body === undefined ? "(no request body)" : (s.body === "documents" ? "documents of the case (SYNTHETIC)" : short(JSON.parse(JSON.stringify(s.body).replace("{case_id}", caseId))));
+  document.getElementById("status").textContent = "";
+  document.getElementById("response").textContent = "";
+}
+async function execute() {
+  const s = steps[index]; const path = s.path.replace("{case_id}", caseId);
+  let body = s.body;
+  if (body === "documents") { body = await documents(); document.getElementById("body").textContent = short(body); }
+  else if (body !== undefined) body = JSON.parse(JSON.stringify(body).replace("{case_id}", caseId));
+  const r = await fetch(path, {method: s.method, headers: {"content-type": "application/json"}, body: body === undefined ? undefined : JSON.stringify(body)});
+  const data = await r.json();
+  if (path === "/api/v1/cases") caseId = data.case_id;
+  document.getElementById("status").textContent = "Response " + r.status;
+  document.getElementById("response").textContent = short(data);
+  document.body.dataset.done = String(index);
+}
+document.getElementById("execute").addEventListener("click", execute);
+init();
+</script></body></html>

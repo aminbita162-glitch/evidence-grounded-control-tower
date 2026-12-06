@@ -3,6 +3,8 @@ This holds regardless of position, title or role.
 
 ## 1 Hero capture
 
+![Animated capture of a synthetic case moving from creation to its Passport in the interactive API documentation.](docs/media/hero.png)
+
 Animated capture of a synthetic case moving from creation to its Passport in the interactive API documentation.
 
 SYNTHETIC DATA

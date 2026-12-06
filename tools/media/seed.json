@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "idempotency_key": "SYN-IDEM-HERO-0042",
+  "viewport": [960, 600],
+  "hold_ms": {"intro": 3000, "request": 1500, "response": 2500}
+}
