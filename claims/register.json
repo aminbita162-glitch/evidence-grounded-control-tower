@@ -2,8 +2,7 @@
   "claims": [
     {
       "evidence": [
-        "T-ARC-0006",
-        "T-ARC-0014"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-01",
       "label": "DERIVED",
@@ -30,7 +29,7 @@
     {
       "evidence": [
         "T-ARC-0001",
-        "T-ARC-0007"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-03",
       "label": "DERIVED",
@@ -43,7 +42,7 @@
     },
     {
       "evidence": [
-        "T-ARC-0007",
+        "T-ARC-0006",
         "T-ARC-0020"
       ],
       "id": "CLM-A-04",
@@ -57,7 +56,7 @@
     },
     {
       "evidence": [
-        "T-ARC-0008"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-05",
       "label": "DERIVED",

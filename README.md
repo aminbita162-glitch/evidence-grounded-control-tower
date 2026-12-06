@@ -123,11 +123,11 @@ Claims versus reality (from `claims/register.json`):
 
 | Claim | Wording | Type | Evidence | Label |
 |---|---|---|---|---|
-| CLM-A-01 | Outputs are advisory pre-checks based on the listed sources and labels. | FUNCTIONAL | T-ARC-0006, T-ARC-0014 | DERIVED |
+| CLM-A-01 | Outputs are advisory pre-checks based on the listed sources and labels. | FUNCTIONAL | T-ARC-0006 | DERIVED |
 | CLM-A-02 | A person decides before any irreversible action. | FUNCTIONAL | T-ARC-0006 | DERIVED |
-| CLM-A-03 | Every Decision records the date of evaluation and the exact versions of the rule packs, sources and capabilities it used. | FUNCTIONAL | T-ARC-0001, T-ARC-0007 | DERIVED |
-| CLM-A-04 | Evidence records are hash-chained and can be verified offline with the standalone verifier. | FUNCTIONAL | T-ARC-0007, T-ARC-0020 | DERIVED |
-| CLM-A-05 | Test data is SYNTHETIC unless a record states another origin. | FUNCTIONAL | T-ARC-0008 | DERIVED |
+| CLM-A-03 | Every Decision records the date of evaluation and the exact versions of the rule packs, sources and capabilities it used. | FUNCTIONAL | T-ARC-0001, T-ARC-0006 | DERIVED |
+| CLM-A-04 | Evidence records are hash-chained and can be verified offline with the standalone verifier. | FUNCTIONAL | T-ARC-0006, T-ARC-0020 | DERIVED |
+| CLM-A-05 | Test data is SYNTHETIC unless a record states another origin. | FUNCTIONAL | T-ARC-0006 | DERIVED |
 | CLM-A-06 | Probabilistic outputs state their basis; coverage figures are marginal coverage under exchangeability on the named calibration data and say nothing about real data. | STATISTICAL | T-CLM-0034 | DERIVED |
 | CLM-A-07 | Solver results hold relative to the encoded model. | SOLVER | T-CLM-0035 | DERIVED |
 | CLM-A-08 | Reference data older than its maximum age cannot support an ALLOW. | FUNCTIONAL | T-ARC-0110, T-ARC-0122 | DERIVED |

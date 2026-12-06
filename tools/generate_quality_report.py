@@ -13,5 +13,5 @@ Test coverage
 Status: tracked
 This report is generated from the project's quality gates.
 """
-Path("docs/quality-report.md").write_text(report.format(date="2026-11-21"))
+Path("docs/quality-report.md").write_text(report.format(date="November 2026"))
 print("Quality report written")

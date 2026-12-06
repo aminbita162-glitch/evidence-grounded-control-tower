@@ -612,6 +612,16 @@
 | T-DOCS-0188 | A planned-work row with an unresolved register id fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0188_unresolved_register_id_fails |
 | T-DOCS-0189 | A planned-work row with marketing or comparative wording fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0189_marketing_wording_fails |
 | T-DOCS-0190 | README dates are month-level and its links resolve | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0190_month_dates_and_links |
+| T-DOCS-0191 | The section-order rule fails on a reordered README | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0191_section_order_rule |
+| T-DOCS-0192 | The required-lines rule fails on a missing fixed line | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0192_required_lines_rule |
+| T-DOCS-0193 | The code-block rule fails on indented and tilde blocks | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0193_code_block_rule |
+| T-DOCS-0194 | The marketing-adjective rule fails on promotional wording | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0194_marketing_rule |
+| T-DOCS-0195 | The month-level date rule fails on an exact date | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0195_month_date_rule |
+| T-DOCS-0196 | The English-only rule fails on another script | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0196_english_only_rule |
+| T-DOCS-0197 | The link and example rules fail on a dead link and a stale example | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0197_links_and_examples_rule |
+| T-DOCS-0198 | The generated-document and claim rules fail on drift | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0198_generated_and_claims_rule |
+| T-DOCS-0199 | The media rule fails on an oversize, fast or wide capture | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0199_media_rule |
+| T-DOCS-0200 | Clean clone within the documented time; docs, generated-files, hygiene pass | slow | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0200_clean_clone_and_gates |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
