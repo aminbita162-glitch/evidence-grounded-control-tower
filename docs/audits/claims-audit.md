@@ -2,7 +2,7 @@
 
 Every claim about the system is registered with passing evidence or is an allowed fixed sentence. Forbidden phrases fail outright.
 
-**Production tree hash:** `32eab9ad47822dfbcf6a1a3ee6905f71a2a40baee0581fa4b90360f28f96f5a0`
+**Production tree hash:** `418b8dd6489d56d1cd169afd729aa4ab82f009de788903662a6c0e4193efca06`
 
 ## Claims Register Summary
 
@@ -25,7 +25,7 @@ Total claims: 11
 ## Wording Scan Results
 
 - Forbidden phrase hits: 0
-- Unresolved lexicon hits: 511
+- Unresolved lexicon hits: 569
 - Allowed fixed sentence matches (skipped): 0
 
 ## Process Notes
