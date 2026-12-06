@@ -333,7 +333,7 @@ See G-AD-08 and [the operations document](../operations/README.md).
 
 The residual-risk report lists risks, controls and acceptance status; it makes no claim of compliance, certification or conformity.
 
-It is [the residual-risk report](../../risk-management/report/RESIDUAL.md). Read the
+It is [the residual-risk report](../../risk-management/reports/residual-risk.md). Read the
 scores as estimates made with the stated scales; risks at or above the register threshold
 list their owner acceptance or their open status.
 

@@ -592,12 +592,12 @@
 | T-DOCS-0168 | The security summary contains no claim absent from the registers | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_security_summary_supported |
 | T-DOCS-0169 | A security summary with an added claim fails | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_added_claim_fails |
 | T-DOCS-0170 | The security summary carries the fixed residual-risk statement | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_residual_statement_present |
-| T-DOCS-0171 | P31 residual risk report exists in docs/ledger/ | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_p31_residual_risk_exists |
-| T-DOCS-0172 | Residual risk report confirms no high or critical risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_no_high_or_critical_risks |
-| T-DOCS-0173 | P31 residual risk report covers documentation-specific risks | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_p31_covers_doc_risks |
-| T-DOCS-0174 | P31 residual risk report covers the D-39 open decision | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_p31_covers_d39 |
-| T-DOCS-0175 | P31 residual risk report includes a sign-off section | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_p31_has_signoff |
-| T-DOCS-0176 | P31 residual risk report contains no TODO or placeholder | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_no_todo_in_risk_report |
+| T-DOCS-0171 | The residual-risk report equals its regeneration from the register | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_report_regenerates |
+| T-DOCS-0172 | Every register risk appears with its residual score | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_every_risk_with_score |
+| T-DOCS-0173 | Every control appears with its lifecycle and tests | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_controls_with_tests |
+| T-DOCS-0174 | An accepted risk without a decision id fails | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_acceptance_without_decision_fails |
+| T-DOCS-0175 | The compliance-claim scan finds nothing | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_compliance_scan_clean |
+| T-DOCS-0176 | The report is linked from the README and the guide | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_report_linked |
 | T-DOCS-0177 | Hero capture script exists in tools/media/ | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0177_hero_capture_script_exists |
 | T-DOCS-0178 | Hero capture dry-run exits 3 | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0178_hero_capture_dry_run_exits_3 |
 | T-DOCS-0179 | Hero capture dry-run prints OK message | fast | media/test_T_DOCS_0177_to_0180.py | test_T_DOCS_0179_hero_capture_dry_run_prints_ok |

@@ -155,6 +155,7 @@ The product does not provide legal advice or customs advice.
 
 Data, labels and licences: [docs/data-and-license.md](docs/data-and-license.md).
 Security summary: [docs/security.md](docs/security.md).
+Residual-risk report: [risk-management/reports/residual-risk.md](risk-management/reports/residual-risk.md).
 
 Residual risks are listed in the register with their scores, controls and acceptance
 status. Scores are estimates made with the stated scales and are not measurements.
