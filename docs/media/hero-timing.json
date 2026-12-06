@@ -1,0 +1,89 @@
+{
+  "seed": 42,
+  "label": "SYNTHETIC DATA",
+  "viewport": [
+    960,
+    600
+  ],
+  "frames": [
+    {
+      "frame": "hero-frames/00-operations.png",
+      "delay_ms": 3000,
+      "sha256": "1c2820306f21c71aa34b427e87fbb96c532fb71925ddff199c894a0fec5bbddc"
+    },
+    {
+      "frame": "hero-frames/01a-request.png",
+      "delay_ms": 1500,
+      "sha256": "7955f028555a43af99daa4fbb328515e01b5f456d451a9f998ac8df7a0850afd"
+    },
+    {
+      "frame": "hero-frames/01b-response.png",
+      "delay_ms": 2500,
+      "sha256": "611d20540630a932f80f1e9450b6b5f998e3b048b4c61337bb27c8d793f5771a"
+    },
+    {
+      "frame": "hero-frames/02a-request.png",
+      "delay_ms": 1500,
+      "sha256": "97038daf6788f1ceed8af355b4fe268a4c082301c24ba719c5b9a3c780ba1e25"
+    },
+    {
+      "frame": "hero-frames/02b-response.png",
+      "delay_ms": 2500,
+      "sha256": "9a4b960d93c130b3620241b86a3eeac42cc9c4b7a6f87cee49e78a66cea2b54d"
+    },
+    {
+      "frame": "hero-frames/03a-request.png",
+      "delay_ms": 1500,
+      "sha256": "119e07fba3e71bb98b6af4b58d606391e97f418d9a40a33ebdc4b37af3501d1f"
+    },
+    {
+      "frame": "hero-frames/03b-response.png",
+      "delay_ms": 2500,
+      "sha256": "f7bbcf775c6c2172bc1a2c1ebff9aaa78e59d0162215a65de33c6e058437bf7d"
+    },
+    {
+      "frame": "hero-frames/04a-request.png",
+      "delay_ms": 1500,
+      "sha256": "e9eed57639aec710bf1ba3556e5cbaba16f85228ca11ad72e760f1add98b4799"
+    },
+    {
+      "frame": "hero-frames/04b-response.png",
+      "delay_ms": 2500,
+      "sha256": "4a031f84525bd87ef48ffc7b3979773025f3a01199ffde19d5f2f3033f203aef"
+    },
+    {
+      "frame": "hero-frames/05a-request.png",
+      "delay_ms": 1500,
+      "sha256": "1b57e47fa11c18b0a0405e7a410204c742a447170a5b9dfb7182da3e9919197b"
+    },
+    {
+      "frame": "hero-frames/05b-response.png",
+      "delay_ms": 2500,
+      "sha256": "ebb501ec047281a2d82a365779e5c7fe47b40158bb3c9e5a9d17f6174701007f"
+    },
+    {
+      "frame": "hero-frames/06a-request.png",
+      "delay_ms": 1500,
+      "sha256": "2bc4d880f7eb59b6996ec0c9acf1565f78cda917ad51efc3c725aa5a0ff54f30"
+    },
+    {
+      "frame": "hero-frames/06b-response.png",
+      "delay_ms": 2500,
+      "sha256": "f350e3bc7bdb7f971c02f12269a6210c364e963b3fdafa3c4bb61379efb3801a"
+    },
+    {
+      "frame": "hero-frames/07a-request.png",
+      "delay_ms": 1500,
+      "sha256": "7a99216c28b784901c9301d30ef8f222a5f537e3017c1f6079b14029dd439769"
+    },
+    {
+      "frame": "hero-frames/07b-response.png",
+      "delay_ms": 2500,
+      "sha256": "20856cd990d6f18a3d0bd9b2d359f465b46f324147f7202082159c1d96986df5"
+    }
+  ],
+  "duration_ms": 31000,
+  "animation": "hero.png",
+  "poster": "hero-poster.png",
+  "alt": "Animated capture of a synthetic case moving from creation to its Passport in the interactive API documentation."
+}

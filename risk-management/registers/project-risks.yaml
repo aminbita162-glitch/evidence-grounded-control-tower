@@ -297,3 +297,84 @@ records:
     status: open
     review_date: "2026-11"
     source: P7-RISK section 5
+
+  - id: RSK-J-13
+    title: Documentation claims more than the system shows
+    area: project
+    description: >-
+      A README line, guide passage, runbook or summary states a capability,
+      count or result that the repository does not demonstrate, or an example
+      that no longer runs. Mitigated by generating the README, the summaries,
+      NOTICE and the residual-risk report from the registers, by mapping every
+      registered claim to resolving evidence, and by executing every
+      documented example against the demo stack in the docs gate.
+    cause: >-
+      Hand-written figures that drift from the registers; examples that are
+      not executed; a planned item described as present.
+    consequence: >-
+      A reader relies on a capability that does not exist; trust in the
+      evidence model is lost.
+    inherent_likelihood: 3
+    inherent_severity: 3
+    residual_likelihood: 1
+    residual_severity: 3
+    treatment: reduce
+    controls: [CTL-DOC-01, CTL-DOC-02]
+    owner_area: core
+    accountable: OWNER
+    status: open
+    review_date: "2026-12"
+    source: P31-RISK
+
+  - id: RSK-J-14
+    title: Unsafe hero capture
+    area: project
+    description: >-
+      The published capture shows personal data, a real host name or data
+      that reads as real, or exceeds the media limits. Mitigated by capturing
+      only the SYNTHETIC demo stack on the loopback interface, by scanning the
+      page content before every screenshot, by the on-screen SYNTHETIC DATA
+      label, and by the media checks of the docs gate.
+    cause: >-
+      A capture taken against a non-demo stack; a page that shows an address
+      or host; metadata written into the image file.
+    consequence: >-
+      Personal or infrastructure data is published; a SYNTHETIC case is
+      taken for a real one.
+    inherent_likelihood: 2
+    inherent_severity: 3
+    residual_likelihood: 1
+    residual_severity: 3
+    treatment: reduce
+    controls: [CTL-DOC-03]
+    owner_area: core
+    accountable: OWNER
+    status: open
+    review_date: "2026-12"
+    source: P31-RISK
+
+  - id: RSK-J-15
+    title: Residual risks hidden from readers
+    area: project
+    description: >-
+      The documentation presents the system without its open residual risks
+      or with scores that differ from the register. Mitigated by the
+      residual-risk report generated from the registers, linked from the
+      README with the fixed residual statement, and checked for freshness by
+      the docs gate.
+    cause: >-
+      A report written by hand; a register change without regeneration; a
+      README that omits the link.
+    consequence: >-
+      A reader underestimates the remaining risk of using the system.
+    inherent_likelihood: 2
+    inherent_severity: 3
+    residual_likelihood: 1
+    residual_severity: 3
+    treatment: reduce
+    controls: [CTL-DOC-04]
+    owner_area: core
+    accountable: OWNER
+    status: open
+    review_date: "2026-12"
+    source: P31-RISK

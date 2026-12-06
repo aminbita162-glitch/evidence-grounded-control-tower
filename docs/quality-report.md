@@ -1,5 +1,5 @@
 # Code Quality Report
-Generated: 2026-11-21
+Generated: November 2026
 Lint (ruff)
 Status: clean
 Type check (mypy)

@@ -1,9 +1,142 @@
 A person's worth lies in their honesty.
 This holds regardless of position, title or role.
 
+## 1 Hero capture
+
+Animated capture of a synthetic case moving from creation to its Passport in the interactive API documentation.
+
+SYNTHETIC DATA
+
 # Evidence-Grounded Control Tower
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
+
+## 2 Level label
+
+Enterprise Production-Grade Tier 5
+
+Level labels describe an engineering target, not a present claim.
+
+## 3 Author
+
+AI Architect Amin Azimi - End to End System Development & Business Challenge
+Azimi Innovation Lab
+Project: Evidence-Grounded Control Tower
+Version 1, December 2026
+
+## 4 What it is and is not
+
+| Aspect | Description |
+|---|---|
+| Is | an advisory pre-check system for customs and transit cases with a verifiable evidence record. |
+| Is not | legal advice or customs advice; a filing or declaration system; a replacement for a person's decision. |
+| Does | reads case documents; records each fact with its source and label; applies rule packs from listed sources; returns one Decision per capability (ALLOW, ABSTAIN, HOLD, ESCALATE) with reason codes and cited facts; records every Decision in a hash-chained ledger. |
+| Does not | file anything with an authority; take an irreversible action without a human gate; use real data in tests. |
+
+The product does not provide legal advice or customs advice.
+
+## 5 Problem and outcome
+
+Customs and transit cases involve many rules, sources and labels, and a wrong advisory output can reach a reviewer or user. Each fact is recorded with its source and label, and each Decision cites the facts it used. The evidence record is hash-chained and can be verified offline.
+
+Outputs are advisory pre-checks based on the listed sources and labels.
+
+## 6 Architecture at a glance
+
+Details: architecture overview.
+
+## 7 Capabilities
+
+Build state is generated from the phase ledgers and the capability status map: DESIGN ONLY until the phase that completes the capability is merged, BUILT afterwards.
+Data stage: synthetic-data stage; the planned numbers of the usage guide are plans until measured.
+
+| ID | Name | Purpose | Build state |
+|---|---|---|---|
+| F01 | Consistency Graph | Graph of facts across documents; contradictions with citations. | BUILT (P14) |
+| F02 | Classification Judge | Judges declared tariff classification; calibrated candidate set or abstain. | BUILT (P15), view-pending |
+| F03 | Free-Time Clock & Cost Shield | Remaining free time and accruing charges per container; actions before charges start. | BUILT (P16), view-pending |
+| F04 | Regulation Shock Simulator | What-if and as-of evaluation under changed rules or dates. | BUILT (P18) |
+| F05 | Disruption Replan | Solver-verified alternative routes, modes and clearance paths. | BUILT (P22) |
+| F06 | Shipment Passport | Signed, offline-verifiable record of a case. | DESIGN ONLY |
+| F07 | Charge Control | Audits charges against tariffs and evidence; dispute dossiers. | BUILT (P16), view-pending |
+| F08 | Red Customs Officer | Adversarial review: tries to falsify Decisions. | BUILT (P26) |
+| K01 | Dual-Use & Sanctions Screening | Parties, goods and routes against registered sanction and dual-use lists. | BUILT (P17) |
+| K02 | Credential Sentinel | Licenses, permits, certificates and validity windows. | BUILT (P17) |
+| K03 | Pre-Audit Reconciliation | Reconciles declarations, documents and ledger. | DESIGN ONLY |
+| K04 | Voluntary Disclosure Navigator | Assembles evidence for a voluntary correction. | DESIGN ONLY |
+| K05 | Valuation Anomaly | Values inconsistent with documents and reference ranges. | BUILT (P15), view-pending |
+| K06 | FZ-Mainland Planner | Movements between FZ and mainland regimes with per-step documents. | BUILT (P21) |
+| K07 | Release and DO Orchestrator | Sequences steps and approvals for release and delivery orders. | BUILT (P21) |
+| K08 | Truck and Slot Coordinator | Trucks and slot windows against clocks and priorities. | BUILT (P23) |
+| K09 | Duplicate-Document Shield | Duplicate, reused or altered documents. | BUILT (P14) |
+| K10 | Regulation Change Radar | Rule changes and temporary measures and their effect on open cases. | BUILT (P18) |
+| K11 | Parallel Permit Scheduler | Concurrent permit steps to minimise elapsed time. | BUILT (P21) |
+| K12 | Essential-Goods Priority Advisor | Priority handling per recorded rules. | BUILT (P23) |
+| K13 | Bonded & Transit Checker | Conditions for bonded and transit movements. | BUILT (P17) |
+| K14 | Bilingual Intake | Arabic and English documents, normalised text and numerals. | BUILT (P14) |
+| K15 | Cost and Token Governor | Enforces and reports per-case budgets. | DESIGN ONLY |
+| K16 | Calibrated Confidence Report | Coverage-calibrated confidence with labelled basis. | BUILT (P26) |
+| K17 | Decision Replay Viewer | Replays any Decision from recorded evidence. | DESIGN ONLY |
+| K18 | Provable Compliance Certificate | Verifiable statement of checks passed. | DESIGN ONLY |
+| K19 | Governance Report Generator | Governance and control-mapping reports. | DESIGN ONLY |
+| K20 | Resilience Report | Exposure and options under disruption scenarios. | BUILT (P22) |
+| K21 | TBML Red-Flags | Trade-based money laundering indicators. | BUILT (P26) |
+| K22 | AEO Coach | Readiness against registered authorised-economic-operator criteria. | DESIGN ONLY |
+| L01 | Freight Invoice Audit | Invoices against quotes, tariffs and evidence. | BUILT (P16), view-pending |
+| L02 | Landed Cost Estimator | Landed cost from recorded components, labelled assumptions. | BUILT (P16), view-pending |
+| L03 | Incoterms Impact Checker | Which party bears which cost and risk under the declared Incoterms. | BUILT (P24) |
+| L04 | Insurance Coverage Gap | Exposure against recorded cover. | BUILT (P24) |
+| L05 | Cold-Chain Excursion Risk | Temperature-excursion risk vs route, timing and readings. | BUILT (P25) |
+| L06 | Duty Cash-Flow & Instalment Planner | Duty payments and permitted instalments vs cash constraints. | BUILT (P25) |
+| L07 | Stock-Cover vs ETA | Stock cover against arrival and clearance time. | BUILT (P24) |
+| L08 | Container Return Planner | Empty returns vs free time and charges. | BUILT (P23) |
+| L09 | Quote Normalizer | Carrier and forwarder quotes normalised to comparable terms. | BUILT (P24) |
+| L10 | Cost-to-Serve Ledger | Cost attributed to cases and customers with evidence. | BUILT (P25) |
+
+Reference: capability reference.
+
+## 8 Trust model
+
+Evidence or abstain: a Decision is produced only from verified facts with labels; otherwise the capability returns ABSTAIN, HOLD or ESCALATE.
+
+A person decides before any irreversible action.
+
+Label legend: label reference.
+
+| Label | Meaning |
+|---|---|
+| OFFICIAL | Taken from an official source with a recorded licence. |
+| DERIVED | Computed from OFFICIAL data under a declared rule. |
+| SECONDARY | From a secondary or unverified official source. |
+| SIMULATED_RULE | Result of a simulation overlay; never an ALLOW basis. |
+| SYNTHETIC | Generated for testing or demonstration; never real data. |
+| ASSUMPTION | Design parameter, not yet measured or confirmed. |
+| UNVERIFIED | Not yet verified against an official source. |
+
+Claims versus reality (from `claims/register.json`):
+
+| Claim | Wording | Type | Evidence | Label |
+|---|---|---|---|---|
+| CLM-A-01 | Outputs are advisory pre-checks based on the listed sources and labels. | FUNCTIONAL | T-ARC-0006 | DERIVED |
+| CLM-A-02 | A person decides before any irreversible action. | FUNCTIONAL | T-ARC-0006 | DERIVED |
+| CLM-A-03 | Every Decision records the date of evaluation and the exact versions of the rule packs, sources and capabilities it used. | FUNCTIONAL | T-ARC-0001, T-ARC-0006 | DERIVED |
+| CLM-A-04 | Evidence records are hash-chained and can be verified offline with the standalone verifier. | FUNCTIONAL | T-ARC-0006, T-ARC-0020 | DERIVED |
+| CLM-A-05 | Test data is SYNTHETIC unless a record states another origin. | FUNCTIONAL | T-ARC-0006 | DERIVED |
+| CLM-A-06 | Probabilistic outputs state their basis; coverage figures are marginal coverage under exchangeability on the named calibration data and say nothing about real data. | STATISTICAL | T-CLM-0034 | DERIVED |
+| CLM-A-07 | Solver results hold relative to the encoded model. | SOLVER | T-CLM-0035 | DERIVED |
+| CLM-A-08 | Reference data older than its maximum age cannot support an ALLOW. | FUNCTIONAL | T-ARC-0110, T-ARC-0122 | DERIVED |
+| CLM-A-09 | The product does not provide legal advice or customs advice. | FUNCTIONAL | T-ARC-0003 | DERIVED |
+| CLM-A-10 | The residual-risk report lists risks, controls and acceptance status; it makes no claim of compliance, certification or conformity. | FUNCTIONAL | T-CLM-0062 | DERIVED |
+| CLM-A-11 | Level labels describe an engineering target, not a present claim. | FUNCTIONAL | T-CLM-0046 | DERIVED |
+
+Known limits and planned work (from `docs/planned-work.toml`):
+
+| Id | Kind | Statement | Register id |
+|---|---|---|---|
+| PW-01 | PLANNED | Extended static analysis with additional development-time tools after a licence review. | RSK-J-12 |
+| PW-02 | PLANNED | Real rule packs written with the Pack Authoring Kit; the product ships SYNTHETIC packs. | D-41 |
+| PW-03 | PLANNED | Reading of scanned documents through an optional local engine subject to owner verification. | D-40 |
+| PW-04 | LIMIT | The dual-use control list source is not yet selected. | D-39 |
 
 ## 9 Build Progress
 
@@ -24,7 +157,7 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P13 | Capability support library | ☐ |
 | P14 | Intake | ☐ |
 | P15 | Valuation and classification | ☐ |
-| P16 | Clock, freight cost and charge control | ☐ |
+| P16 | Clocks, charges and landed cost | ☐ |
 | P17 | Screening, credentials and transit | ☐ |
 | P18 | Rule change and simulation | ☐ |
 | P19 | Evidence and governance | ☐ |
@@ -39,3 +172,104 @@ Evidence-grounded advisory pre-checks for customs and transit cases.
 | P28 | Full-system verification | ☐ |
 | P29 | Security and supply-chain audit | ☐ |
 | P30 | Architecture-conformance and claims audit | ☐ |
+| P31 | Documentation | ☐ |
+
+## 10 Quality gates
+
+45 gates are catalogued in `tools/gate/catalogue.toml`; each has a violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs on every change, P at every phase end. Tests: test-house index.
+
+| Gate | Cadence | Active from |
+|---|---|---|
+| a11y | P | P27 |
+| arch | QP | P03 |
+| audit | P | P29 |
+| chain | P | P00 |
+| chaos | P | P10 |
+| claims | P | P30 |
+| containment | P | P07 |
+| contract | P | P03 |
+| data | P | P02 |
+| deps | P | P00 |
+| differential | P | P06 |
+| directive | P | P00 |
+| docs | P | P00 |
+| e2e | P | P09 |
+| eval | P | P08 |
+| fixscope | P | P28 |
+| format | QP | P00 |
+| fuzz | P | P07 |
+| generated-files | P | P03 |
+| hygiene | P | P00 |
+| image | P | P12 |
+| index | P | P00 |
+| integration | P | P04 |
+| labels | P | P02 |
+| leakage | P | P11 |
+| license | P | P00 |
+| lint | QP | P00 |
+| metamorphic | P | P06 |
+| migration | P | P04 |
+| mutation | P | P03 |
+| perf | P | P06 |
+| property | P | P03 |
+| protect | P | P00 |
+| replay | P | P05 |
+| restore | P | P12 |
+| risk | P | P01 |
+| scope | P | P00 |
+| secrets | P | P00 |
+| security | P | P00 |
+| selftest | P | P00 |
+| soak | P | P28 |
+| state | P | P00 |
+| trace | P | P09 |
+| types | QP | P00 |
+| unit | QP | P00 |
+
+## 11 Requirements and standards conformance
+
+Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named in a test header, with the number of tests that name it and the first test ids.
+
+| Requirement or standard | Tests | First test ids |
+|---|---|---|
+| PR-01 | 47 | T-F01-0001, T-F01-0002, T-F01-0003 |
+| PR-02 | 105 | T-F01-0001, T-F01-0002, T-F01-0003 |
+| PR-03 | 88 | T-EVI-0001, T-EVI-0002, T-EVI-0003 |
+| PR-04 | 44 | T-EVI-0002, T-EVI-0003, T-EVI-0008 |
+| PR-05 | 14 | T-EVI-0012, T-F06-0001, T-F06-0006 |
+| PR-06 | 95 | T-EVI-0011, T-F06-0303, T-K15-0011 |
+| PR-07 | 17 | T-EVI-0004, T-K19-0001, T-K19-0002 |
+| PR-08 | 2 | T-K19-0001, T-K19-0003 |
+| PR-09 | 12 | T-BCH-0003, T-BCH-0006, T-BCH-0012 |
+| PR-10 | 0 | none named |
+| PR-11 | 50 | T-BCH-0007, T-BCH-0008, T-INT-0001 |
+| PR-12 | 4 | T-F06-0501, T-K15-0303, T-K18-0109 |
+| PR-13 | 28 | T-EVI-0005, T-EVI-0011, T-K14-0503 |
+| PR-14 | 0 | none named |
+| PR-15 | 5 | T-EVI-0010, T-K15-0001, T-K15-0003 |
+| PR-16 | 66 | T-EVI-0009, T-EVI-0012, T-F01-0001 |
+| PR-17 | 2 | T-SYS-0192, T-SYS-0193 |
+| Part 4 §4.12 | 20 | T-GATE-0015, T-GATE-0016, T-GATE-0017 |
+| Part 4 §4.13 | 26 | T-A11Y-0001, T-A11Y-0002, T-A11Y-0003 |
+| Part 4 §4.14 | 1 | T-RUL-0072 |
+| Part 4 §4.3 | 7 | T-GATE-0001, T-GATE-0002, T-GATE-0003 |
+| Part 4 §4.4 | 6 | T-KRN-0004, T-KRN-0005, T-KRN-0006 |
+| Part 4 §4.5 | 7 | T-DB-0045, T-DB-0074, T-DB-0075 |
+
+## 12 Data, security and licence
+
+Test data is SYNTHETIC unless a record states another origin.
+
+Data, labels and licences: docs/data-and-license.md.
+Security summary: docs/security.md.
+Residual-risk report: risk-management/reports/residual-risk.md.
+
+Residual risks are listed in the register with their scores, controls and acceptance status. Scores are estimates made with the stated scales and are not measurements. This statement makes no claim of compliance, certification or conformity with any standard or regulation.
+
+Licence: proprietary, all rights reserved. See LICENSE and NOTICE.
+
+## 13 Usage guide and version
+
+Usage guide: docs/guide/usage-guide.md (printed form: usage-guide.pdf).
+
+Version 1, December 2026.

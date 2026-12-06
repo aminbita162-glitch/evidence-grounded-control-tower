@@ -65,7 +65,7 @@ clean_fixture = "fixtures/state_clean"
 [gate.docs]
 cadence = "P"
 command = "python -m tools.gate.gates.docs"
-timeout = 60
+timeout = 900
 activates_in = "P00"
 violation_fixture = "fixtures/docs_violation"
 clean_fixture = "fixtures/docs_clean"

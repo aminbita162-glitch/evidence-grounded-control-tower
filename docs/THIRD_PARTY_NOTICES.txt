@@ -21,7 +21,7 @@ defusedxml 0.7.1 — PSF-2.0
 et-xmlfile 2.0.0 — MIT
 execnet 2.1.2 — MIT
 fastapi 0.162.2 — MIT
-filelock 4.2.9 — MIT
+filelock 4.3.3 — MIT
 graphql-core 3.3.2 — MIT
 greenlet 3.5.6 — MIT AND PSF-2.0
 grimp 3.20 — BSD-2-Clause
@@ -66,12 +66,14 @@ pip-api 0.0.35 — Apache-2.0
 pip-audit 2.10.1 — Apache-2.0
 pip-requirements-parser 32.0.1 — MIT
 platformdirs 4.14.5 — MIT
+playwright 1.64.1 — Apache-2.0
 pluggy 1.7.0 — MIT
 protobuf 6.33.6 — BSD-3-Clause
 py-serializable 2.2.0 — Apache-2.0
 pycparser 3.12 — BSD-3-Clause
 pydantic 2.14.3 — MIT
 pydantic-core 2.50.4 — MIT
+pyee 14.0.0 — MIT
 pygments 2.21.0 — BSD-2-Clause
 pynacl 1.6.2 — Apache-2.0
 pyparsing 3.3.3 — MIT

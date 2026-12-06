@@ -57,6 +57,7 @@ records:
       phases); claim wording scan.
     lifecycle_status: VERIFIED
     target_phase: P17
+    verifying_test_ids: [T-F02-0001, T-F02-0008, T-F02-0010, T-F02-0234]
     source: P7-RISK section 11
 
   - id: CTL-PROD-06
@@ -66,6 +67,7 @@ records:
       K01 scenarios and protective matching (P17); re-screening on list change.
     lifecycle_status: VERIFIED
     target_phase: P17
+    verifying_test_ids: [T-K01-0003, T-K01-0013, T-K01-0015, T-K01-0018]
     source: P7-RISK section 11
 
   - id: CTL-PROD-07
@@ -815,3 +817,39 @@ records:
     target_phase: P16
     verifying_test_ids: [T-L02-0006, T-L02-0212, T-L02-0507, T-FIN-0008]
     source: P16-RISK
+
+  - id: CTL-DOC-01
+    title: Documentation generated from the registers and claims mapped to evidence
+    type: preventive
+    mechanism: Generate the README, summaries and NOTICE from repository facts and fail the docs gate on stale output or a claim without resolving evidence.
+    lifecycle_status: VERIFIED
+    target_phase: P31
+    verifying_test_ids: [T-DOCS-0168, T-DOCS-0177, T-DOCS-0185, T-DOCS-0198]
+    source: P31-RISK
+
+  - id: CTL-DOC-02
+    title: Executed documentation examples
+    type: detective
+    mechanism: Run every documented command against the demo stack and compare its output; refuse commands outside the rehearsal set.
+    lifecycle_status: VERIFIED
+    target_phase: P31
+    verifying_test_ids: [T-DOCS-0134, T-DOCS-0135, T-DOCS-0149, T-DOCS-0197]
+    source: P31-RISK
+
+  - id: CTL-DOC-03
+    title: Safe hero capture
+    type: preventive
+    mechanism: Capture only the SYNTHETIC demo stack on loopback, scan page content before each screenshot and enforce the media limits.
+    lifecycle_status: VERIFIED
+    target_phase: P31
+    verifying_test_ids: [T-MED-0014, T-MED-0017, T-MED-0019, T-DOCS-0199]
+    source: P31-RISK
+
+  - id: CTL-DOC-04
+    title: Generated residual-risk report linked from the README
+    type: detective
+    mechanism: Generate the residual-risk report from the registers and fail the docs gate when it is stale or not linked with the fixed statement.
+    lifecycle_status: VERIFIED
+    target_phase: P31
+    verifying_test_ids: [T-DOCS-0170, T-DOCS-0171, T-DOCS-0172, T-DOCS-0176]
+    source: P31-RISK

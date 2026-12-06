@@ -522,6 +522,106 @@
 | T-DOCS-0004 | A broken local link makes the docs gate fail | fast | gate/test_docs.py | test_broken_link_fails |
 | T-DOCS-0005 | A hand-edited tick in Build Progress makes the docs gate fail | fast | gate/test_docs.py | test_hand_edited_tick_fails |
 | T-DOCS-0006 | A forbidden pattern in the README makes the docs gate fail | fast | gate/test_docs.py | test_forbidden_pattern_fails |
+| T-DOCS-0101 | Every expected reference file exists in docs/reference/ | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0101_reference_files_exist |
+| T-DOCS-0102 | capabilities.md lists exactly 40 capabilities | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0102_capabilities_count |
+| T-DOCS-0103 | capabilities.md contains Count 40 | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0103_capabilities_count_line |
+| T-DOCS-0104 | Re-running the generator produces byte-identical output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0104_regeneration_byte_identical |
+| T-DOCS-0105 | No reference file is empty | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0105_reference_files_non_empty |
+| T-DOCS-0106 | capabilities.md contains all 40 capability IDs | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0106_all_capability_ids_present |
+| T-DOCS-0107 | error-codes.md lists at least 5 error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0107_error_codes_present |
+| T-DOCS-0108 | labels.md contains all 7 label names | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0108_label_legend_complete |
+| T-DOCS-0109 | glossary.md contains key canonical terms | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0109_glossary_contains_canonical_terms |
+| T-DOCS-0110 | sources.md contains a source ID from the registry | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0110_sources_references_yaml |
+| T-DOCS-0111 | dependencies.md references at least one dependency | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0111_dependencies_non_empty |
+| T-DOCS-0112 | test-index.md contains Total tests with a positive number | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0112_test_index_count |
+| T-DOCS-0113 | gates.md lists at least 30 gates | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0113_gate_table_complete |
+| T-DOCS-0114 | No reference file contains TODO or placeholder | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0114_no_todo_in_reference |
+| T-DOCS-0115 | Generated reference files carry the Never edit notice | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0115_generated_notice |
+| T-DOCS-0116 | The generator module exits 0 on success | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0116_generator_exits_zero |
+| T-DOCS-0117 | A hand-edited generated file differs from regeneration output | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0117_hand_edit_detected |
+| T-DOCS-0118 | configuration.md documents max_model_calls | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0118_config_reference_complete |
+| T-DOCS-0119 | api.md mentions the /api/v1 prefix | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0119_api_reference_prefix |
+| T-DOCS-0120 | reason-codes.md and error-codes.md cover the same error codes | fast | docs/test_T_DOCS_0101_to_0120.py | test_T_DOCS_0120_reason_and_error_codes_consistent |
+| T-DOCS-0121 | All architecture document files exist | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0121_arch_files_exist |
+| T-DOCS-0122 | Diagram regenerates byte-identically | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0122_diagram_regenerates_identically |
+| T-DOCS-0123 | pipeline.txt contains all pipeline stages | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0123_pipeline_stages_present |
+| T-DOCS-0124 | pipeline.txt contains all six role IDs | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0124_pipeline_roles_present |
+| T-DOCS-0125 | invariants.md names all 14 invariants | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0125_all_invariants_documented |
+| T-DOCS-0126 | invariants.md references architecture test markers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0126_invariants_reference_arch_tests |
+| T-DOCS-0127 | isolation-matrix.md covers all 8 isolation layers | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0127_isolation_matrix_layers |
+| T-DOCS-0128 | evidence-model.md documents the hash domain tags | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0128_evidence_model_hash_tags |
+| T-DOCS-0129 | overview.md links to all architecture sub-documents | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0129_overview_links_to_subdocs |
+| T-DOCS-0130 | Architecture documents contain no TODO or placeholder | fast | docs/test_T_DOCS_0121_to_0130.py | test_T_DOCS_0130_no_todo_in_arch_docs |
+| T-DOCS-0131 | The ten runbooks of the risk section exist | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0131_ten_runbooks_present |
+| T-DOCS-0132 | Every runbook follows the template order | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0132_template_sections_in_order |
+| T-DOCS-0133 | Every runbook carries an executable rehearsal | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0133_each_runbook_has_rehearsal |
+| T-DOCS-0134 | Each documented procedure runs to its documented result | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0134_procedures_reach_documented_result |
+| T-DOCS-0135 | A stale command fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0135_stale_command_fails |
+| T-DOCS-0136 | A changed documented result fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0136_changed_output_fails |
+| T-DOCS-0137 | A command the gate cannot run fails | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0137_foreign_command_fails |
+| T-DOCS-0138 | The operations document indexes every runbook | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0138_operations_index_links |
+| T-DOCS-0139 | The incident checklist covers the four named cases | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0139_incident_cases_covered |
+| T-DOCS-0140 | The command line prints what the gate compares | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0140_cli_matches_in_process |
+| T-DOCS-0141 | An unknown procedure exits 2 | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0141_unknown_procedure_exit_two |
+| T-DOCS-0142 | Every runbook procedure is deterministic | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0142_procedures_deterministic |
+| T-DOCS-0143 | Every runbook procedure is documented in its runbook | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0143_each_procedure_documented_once |
+| T-DOCS-0144 | The objectives table equals the declared objectives | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0144_objectives_equal_data |
+| T-DOCS-0145 | Operations documents hold no placeholder and no exact date | fast | docs/test_T_DOCS_0131_to_0145.py | test_T_DOCS_0145_no_placeholder_or_exact_date |
+| T-DOCS-0146 | The guide has a part for each of the five readers | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0146_five_readers |
+| T-DOCS-0147 | Every outline item of the guide outline is present | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0147_outline_items |
+| T-DOCS-0148 | Every worked example id has its example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0148_worked_example_ids |
+| T-DOCS-0149 | Every example output equals the stated output | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0149_examples_equal_stated_output |
+| T-DOCS-0150 | An edited example output fails | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0150_edited_output_fails |
+| T-DOCS-0151 | The common front matter carries the fixed sentences | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0151_front_matter_sentences |
+| T-DOCS-0152 | The HTML form regenerates identically from the source | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0152_html_regenerates |
+| T-DOCS-0153 | The printed form is bound to its HTML source | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0153_pdf_bound_to_source |
+| T-DOCS-0154 | The printed form is tagged and carries no timestamp | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0154_pdf_tagged_no_timestamp |
+| T-DOCS-0155 | The printed form holds every reader part and example | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0155_pdf_holds_guide_text |
+| T-DOCS-0156 | Every link of the guide resolves | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0156_links_resolve |
+| T-DOCS-0157 | A dead link fails | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0157_dead_link_fails |
+| T-DOCS-0158 | Examples use SYNTHETIC identifiers only | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0158_synthetic_identifiers_only |
+| T-DOCS-0159 | Administrator examples mirror runbooks RB-01 to RB-10 | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0159_admin_examples_mirror_runbooks |
+| T-DOCS-0160 | The printed form records the browser tool and tagging | fast | docs/test_T_DOCS_0146_to_0160.py | test_T_DOCS_0160_pdf_manifest_records_tool |
+| T-DOCS-0161 | NOTICE and the two summaries regenerate identically | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0161_outputs_regenerate |
+| T-DOCS-0162 | The NOTICE components equal the runtime SBOM content | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0162_notice_equals_sbom_view |
+| T-DOCS-0163 | The NOTICE licences equal the licence manifest | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0163_notice_equals_licence_manifest |
+| T-DOCS-0164 | Every NOTICE licence is on the allowlist | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0164_notice_licence_allowlisted |
+| T-DOCS-0165 | The project licence is stated exactly as in LICENSE | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0165_project_licence_exact |
+| T-DOCS-0166 | The third-party notices file is committed and not ignored | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0166_notices_file_committed |
+| T-DOCS-0167 | The data summary lists every registered source | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0167_data_summary_counts_registry |
+| T-DOCS-0168 | The security summary contains no claim absent from the registers | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0168_security_summary_supported |
+| T-DOCS-0169 | A security summary with an added claim fails | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0169_added_claim_fails |
+| T-DOCS-0170 | The security summary carries the fixed residual-risk statement | fast | docs/test_T_DOCS_0161_to_0170.py | test_T_DOCS_0170_residual_statement_present |
+| T-DOCS-0171 | The residual-risk report equals its regeneration from the register | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0171_report_regenerates |
+| T-DOCS-0172 | Every register risk appears with its residual score | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0172_every_risk_with_score |
+| T-DOCS-0173 | Every control appears with its lifecycle and tests | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0173_controls_with_tests |
+| T-DOCS-0174 | An accepted risk without a decision id fails | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0174_acceptance_without_decision_fails |
+| T-DOCS-0175 | The compliance-claim scan finds nothing | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0175_compliance_scan_clean |
+| T-DOCS-0176 | The report is linked from the README and the guide | fast | docs/test_T_DOCS_0171_to_0176.py | test_T_DOCS_0176_report_linked |
+| T-DOCS-0177 | README and badges equal their regeneration from facts | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0177_readme_regenerates |
+| T-DOCS-0178 | README sections follow the fixed order and titles | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0178_section_order |
+| T-DOCS-0179 | README carries every required fixed line | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0179_required_lines |
+| T-DOCS-0180 | README holds no code block | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0180_no_code_blocks |
+| T-DOCS-0181 | README holds no forbidden or marketing pattern | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0181_no_forbidden_patterns |
+| T-DOCS-0182 | The capability index has 40 rows mapped to facts | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0182_capability_index_facts |
+| T-DOCS-0183 | Build Progress lists every phase with gate-set marks | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0183_build_progress_rows |
+| T-DOCS-0184 | The gate summary equals the gate catalogue | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0184_gate_table_facts |
+| T-DOCS-0185 | The claims-versus-reality table equals the claims register | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0185_claims_table_facts |
+| T-DOCS-0186 | Badges equal the facts they state | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0186_badges_equal_facts |
+| T-DOCS-0187 | The planned-work table equals docs/planned-work.toml | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0187_planned_work_table |
+| T-DOCS-0188 | A planned-work row with an unresolved register id fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0188_unresolved_register_id_fails |
+| T-DOCS-0189 | A planned-work row with marketing or comparative wording fails | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0189_marketing_wording_fails |
+| T-DOCS-0190 | README dates are month-level and its links resolve | fast | docs/test_T_DOCS_0177_to_0190.py | test_T_DOCS_0190_month_dates_and_links |
+| T-DOCS-0191 | The section-order rule fails on a reordered README | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0191_section_order_rule |
+| T-DOCS-0192 | The required-lines rule fails on a missing fixed line | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0192_required_lines_rule |
+| T-DOCS-0193 | The code-block rule fails on indented and tilde blocks | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0193_code_block_rule |
+| T-DOCS-0194 | The marketing-adjective rule fails on promotional wording | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0194_marketing_rule |
+| T-DOCS-0195 | The month-level date rule fails on an exact date | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0195_month_date_rule |
+| T-DOCS-0196 | The English-only rule fails on another script | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0196_english_only_rule |
+| T-DOCS-0197 | The link and example rules fail on a dead link and a stale example | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0197_links_and_examples_rule |
+| T-DOCS-0198 | The generated-document and claim rules fail on drift | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0198_generated_and_claims_rule |
+| T-DOCS-0199 | The media rule fails on an oversize, fast or wide capture | fast | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0199_media_rule |
+| T-DOCS-0200 | Clean clone within the documented time; docs, generated-files, hygiene pass | slow | docs/test_T_DOCS_0191_to_0200.py | test_T_DOCS_0200_clean_clone_and_gates |
 | T-DOCS-LINKS | check_links skips http, https and anchor links | fast | gate/test_docs.py | test_check_links_skips_external_and_anchor |
 | T-EVI-0001 | All P19 capabilities run as skeleton report steps | fast | pairs/test_evidence.py | test_T_EVI_0001_all_steps_run |
 | T-EVI-0002 | F06 passport hash is used by K18 | fast | pairs/test_evidence.py | test_T_EVI_0002_f06_k18_chain |
@@ -3987,6 +4087,26 @@
 | T-LIB-0110 | Name all phases in a cycle | fast | lib/test_capgen.py | test_T_LIB_0110 |
 | T-LIB-0111 | Check the real dependency registries | fast | lib/test_capgen.py | test_T_LIB_0111 |
 | T-LIB-0112 | Reject tenant-scope Passport inputs | fast | lib/test_capgen.py | test_T_LIB_0112 |
+| T-MED-0001 | The animation is at most 5 MB | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0001_size_limit |
+| T-MED-0002 | The animation is at most 960 pixels wide | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0002_dimensions |
+| T-MED-0003 | The frame rate is at most 12 frames per second | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0003_frame_rate |
+| T-MED-0004 | The capture runs about thirty seconds | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0004_duration |
+| T-MED-0005 | The animation control chunk loops forever | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0005_animation_control_loops |
+| T-MED-0006 | The chunk reader finds every frame | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0006_every_frame_present |
+| T-MED-0007 | The animation is the encoding of the stored frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0007_animation_from_stored_frames |
+| T-MED-0008 | The encoder gives equal bytes for equal frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0008_equal_frames_equal_bytes |
+| T-MED-0009 | The encoder refuses more than 12 frames per second | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0009_rejects_fast_frames |
+| T-MED-0010 | The encoder refuses frames of different sizes | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0010_rejects_mixed_sizes |
+| T-MED-0011 | The poster is a static frame of the capture | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0011_static_poster |
+| T-MED-0012 | The timing file lists exactly the stored frames | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0012_timing_file_matches_frames |
+| T-MED-0013 | The capture carries the fixed alternative text | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0013_alternative_text |
+| T-MED-0014 | The captured page carries the SYNTHETIC label | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0014_on_screen_label |
+| T-MED-0015 | The capture script is repeatable from its seed | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0015_repeatable_from_seed |
+| T-MED-0016 | The capture runs one case from creation to its Passport | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0016_creation_to_passport |
+| T-MED-0017 | No personal data or real host name in the captured pages | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0017_no_personal_data_or_hosts |
+| T-MED-0018 | The content scan finds seeded personal data and host names | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0018_scan_detects_seeds |
+| T-MED-0019 | The media files carry no metadata | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0019_no_metadata_chunks |
+| T-MED-0020 | The capture uses a fixed seed, fixed timing and the loopback host | fast | media/test_T_MED_0001_to_0020.py | test_T_MED_0020_fixed_seed_and_loopback |
 | T-OBS-0001 | a metric with a tenant label is rejected | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0001_tenant_label_rejected |
 | T-OBS-0002 | a metric with a tenant_id label is rejected | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0002_tenant_id_label_rejected |
 | T-OBS-0003 | a metric without tenant labels is accepted | fast | observability/test_T_OBS_0001_to_0012.py | test_T_OBS_0003_metric_without_tenant_ok |

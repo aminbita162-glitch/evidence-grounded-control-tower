@@ -1,0 +1,28 @@
+# Known limits and planned work (Part 8 section 8.3 item 12).
+# Each row: id PW-nn, kind LIMIT or PLANNED, one neutral sentence, and the id
+# of the decision, risk or verification register entry it maps to.
+# The README table in the Trust model section is generated from this file.
+
+[[row]]
+id = "PW-01"
+kind = "PLANNED"
+sentence = "Extended static analysis with additional development-time tools after a licence review."
+register_id = "RSK-J-12"
+
+[[row]]
+id = "PW-02"
+kind = "PLANNED"
+sentence = "Real rule packs written with the Pack Authoring Kit; the product ships SYNTHETIC packs."
+register_id = "D-41"
+
+[[row]]
+id = "PW-03"
+kind = "PLANNED"
+sentence = "Reading of scanned documents through an optional local engine subject to owner verification."
+register_id = "D-40"
+
+[[row]]
+id = "PW-04"
+kind = "LIMIT"
+sentence = "The dual-use control list source is not yet selected."
+register_id = "D-39"

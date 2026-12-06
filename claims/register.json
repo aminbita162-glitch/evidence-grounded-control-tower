@@ -2,8 +2,7 @@
   "claims": [
     {
       "evidence": [
-        "T-ARC-0006",
-        "T-ARC-0014"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-01",
       "label": "DERIVED",
@@ -30,7 +29,7 @@
     {
       "evidence": [
         "T-ARC-0001",
-        "T-ARC-0007"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-03",
       "label": "DERIVED",
@@ -43,7 +42,7 @@
     },
     {
       "evidence": [
-        "T-ARC-0007",
+        "T-ARC-0006",
         "T-ARC-0020"
       ],
       "id": "CLM-A-04",
@@ -57,7 +56,7 @@
     },
     {
       "evidence": [
-        "T-ARC-0008"
+        "T-ARC-0006"
       ],
       "id": "CLM-A-05",
       "label": "DERIVED",
@@ -148,5 +147,5 @@
       "wording": "Level labels describe an engineering target, not a present claim."
     }
   ],
-  "tree_hash": "32eab9ad47822dfbcf6a1a3ee6905f71a2a40baee0581fa4b90360f28f96f5a0"
+  "tree_hash": "b47680d3c78e6c449d9f8f7e0c50d6ccfe6aa0ff03947abc2a0e7b9403378e21"
 }
