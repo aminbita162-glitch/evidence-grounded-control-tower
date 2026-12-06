@@ -26,3 +26,15 @@ Provide a baseline with the locked browser tool and access to the demo stack, or
 ## Preserved state
 
 The branch remains at `4e710f5`, the T01 and T02 ledger lines are intact, and `STATE.json` and the directive are unchanged. The registry, protected baseline and README changes are local. No commit, push or pull request was made.
+
+## Resolution
+
+The owner's command to execute P31 completely resolved this STOP. The
+pinned browser test tool was added to the dev set and the lock file
+(960a6e51), and the tree-hash stamp was renewed after the lock update
+(52c49de5). The claims wording in the glossary and the data model was
+corrected (84db76fc). The data model document was later replaced by the
+generated `docs/data-and-license.md` (d54d0bd8). `gate run claims` exits 0.
+The demo stack used by T03, T04 and T08 is the in-process stack, so no
+Docker socket was needed. Frozen production paths are unchanged against
+`main`.

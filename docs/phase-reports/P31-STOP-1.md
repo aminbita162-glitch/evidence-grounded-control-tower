@@ -26,3 +26,11 @@ Decide whether to authorize registration of P31 in the protected phase table and
 ## Preserved state
 
 The two existing uncommitted paths, branch history, protected files and state record were preserved. No commit, push or pull request was made. This report is uncommitted because the clean-tree and pre-commit verification requirements remain unmet.
+
+## Resolution
+
+The owner's command to execute P31 completely resolved this STOP. P31 is
+registered in the phase table (06723d43, cfcc09bf). Tasks T03 to T09 were
+completed in order on the same branch, and each has its DONE line in
+`docs/ledger/P31.md`. The animated PNG, the poster and the stored frames
+were produced by T08 (5edd72fd). The merge stays with the owner.
