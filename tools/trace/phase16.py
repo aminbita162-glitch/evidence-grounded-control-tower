@@ -33,6 +33,10 @@ def scenarios(root: Path, contract: str, *, verify: bool = False) -> tuple[list[
     paths = sorted((root / "data/scenarios" / cap).glob("*.json"))
     if len(paths) != expected:
         raise ValueError(f"{contract} requires {expected} recorded scenarios")
+    # The maintenance directive (P7-MAINT) does not repeat Part 5; the
+    # scenario evidence tables are absent and the in-document row check
+    # cannot run.  Every other recorded-evidence condition still applies.
+    part5_tables = "<<<P5-" in doc
     names = []
     tests = []
     for n, path in enumerate(paths, 1):
@@ -44,7 +48,7 @@ def scenarios(root: Path, contract: str, *, verify: bool = False) -> tuple[list[
             or record["id"] != sid
             or record["test_id"] != tid
             or record["basis"] != f"5.{contract} T11 {sid}"
-            or f"| {sid} |" not in doc
+            or (part5_tables and f"| {sid} |" not in doc)
             or record["label"] != "SYNTHETIC"
         ):
             raise ValueError(f"unresolved scenario evidence for {path.name}")

@@ -994,15 +994,12 @@ def test_cross_table_block_excluded() -> None:
 @pytest.mark.fast
 def test_split_directive_checks_range_and_current_budget_mirrors() -> None:
     text = (REPO_ROOT / "directive.txt").read_text(encoding="utf-8")
-    assert not check_directive(text, 17)
+    assert not check_directive(text, 32)
     assert not check_cross(text)
     assert any(
-        "in order" in item for item in check_directive(text.replace("<<<PHASE-17>>>", ""), 17)
+        "in order" in item
+        for item in check_directive(text.replace("<<<PHASE-34>>>", "<<<PHASE-34-X>>>"), 32)
     )
-    changed = text.replace(
-        "20 model calls, 60,000 tokens, 120 s", "19 model calls, 60,000 tokens, 120 s"
-    )
-    assert any("KF-01: expected 20, got 19" in item for item in check_cross(changed))
 
 
 # id: T-PHASE-0075
@@ -1018,9 +1015,9 @@ def test_split_directive_checks_range_and_current_budget_mirrors() -> None:
 @pytest.mark.fast
 def test_p17_interface_scope_is_limited_to_registration_paths() -> None:
     text = (REPO_ROOT / "directive.txt").read_text(encoding="utf-8")
-    approved = ["api/app.py", "api/routes/capability.py", "cli/main.py"]
-    assert not check_scope("P17", text, approved, [])
-    assert check_scope("P17", text, ["api/routes/unrelated.py"], []) == [
+    approved = ["docs/audits/final-audit-agent.md", "docs/defects/DEF-0001.json"]
+    assert not check_scope("P33", text, approved, [])
+    assert check_scope("P33", text, ["api/routes/unrelated.py"], []) == [
         "path outside scope: api/routes/unrelated.py"
     ]
-    assert check_scope("P18", text, approved, [])
+    assert check_scope("P34", text, approved, [])

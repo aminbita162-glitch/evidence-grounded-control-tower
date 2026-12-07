@@ -81,6 +81,7 @@ class TraceMatrix:
     controls: set[str] = field(default_factory=set)
     broken: list[BrokenLink] = field(default_factory=list)
     shared_catalogue: tuple[CatalogueEntry, ...] = ()
+    shared_catalogue_present: bool = True
     module_paths: set[str] = field(default_factory=set)
     module_proofs: set[tuple[str, str]] = field(default_factory=set)
     check_shared: bool = False
@@ -170,7 +171,13 @@ def build_matrix(repo_root: Path) -> TraceMatrix:
     matrix.risks, matrix.controls = _scan_risks(repo_root / "risk-management" / "registers")
     directive = repo_root / "directive.txt"
     if directive.is_file():
-        matrix.shared_catalogue = read_catalogue(directive.read_text(encoding="utf-8"))
+        directive_text = directive.read_text(encoding="utf-8")
+        # The maintenance directive (P7-MAINT) does not repeat Part 6; the
+        # shared-module catalogue block is absent and the catalogue-to-
+        # requirements comparison cannot run.  The remaining shared-module
+        # checks (module existence, proof links) still apply.
+        matrix.shared_catalogue_present = "<<<P6-S10>>>" in directive_text
+        matrix.shared_catalogue = read_catalogue(directive_text)
     matrix.check_shared = (repo_root / "docs/ledger/P13.md").is_file()
     if matrix.check_shared:
         matrix.module_paths = {
@@ -259,10 +266,14 @@ def check_matrix(matrix: TraceMatrix) -> list[BrokenLink]:
 def _shared_links(matrix: TraceMatrix) -> list[BrokenLink]:
     from_table = {entry.name for entry in matrix.shared_catalogue if entry.phase == "P13"}
     from_requirements = {requirement.catalogue for requirement in REQUIREMENTS}
-    broken = [
-        BrokenLink("unmapped_shared_row", name, "shared-module catalogue and requirements differ")
-        for name in sorted(from_table ^ from_requirements)
-    ]
+    broken: list[BrokenLink] = []
+    if matrix.shared_catalogue_present:
+        broken.extend(
+            BrokenLink(
+                "unmapped_shared_row", name, "shared-module catalogue and requirements differ"
+            )
+            for name in sorted(from_table ^ from_requirements)
+        )
     for requirement in REQUIREMENTS:
         if requirement.module not in matrix.module_paths:
             broken.append(
