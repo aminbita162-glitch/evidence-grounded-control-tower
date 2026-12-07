@@ -4439,6 +4439,14 @@
 | T-REL-0046 | Every entry has a consequence and a safe default | fast | release/test_release_record.py | test_t_rel_0046_consequence_and_default |
 | T-REL-0047 | No entry recommends shipping or claims compliance | fast | release/test_release_record.py | test_t_rel_0047_no_recommendation |
 | T-REL-0048 | The owner-only authorizations are listed | fast | release/test_release_record.py | test_t_rel_0048_owner_authorizations |
+| T-REL-0049 | A stub commit that changes directive.txt only passes | fast | release/test_stub.py | test_t_rel_0049_stub_commit_passes |
+| T-REL-0050 | The stub bytes equal the protected stub and its recorded hash | fast | release/test_stub.py | test_t_rel_0050_stub_bytes |
+| T-REL-0051 | A run with the skip parameter changes nothing | fast | release/test_stub.py | test_t_rel_0051_skip_changes_nothing |
+| T-REL-0052 | A stub commit together with another path fails | fast | release/test_stub.py | test_t_rel_0052_other_path_fails |
+| T-REL-0053 | A stub commit before END2 fails | fast | release/test_stub.py | test_t_rel_0053_before_end2_fails |
+| T-REL-0054 | The parent commit holds the complete directive | fast | release/test_stub.py | test_t_rel_0054_parent_holds_directive |
+| T-REL-0055 | Stub bytes that differ from the recorded hash fail | fast | release/test_stub.py | test_t_rel_0055_changed_bytes_fail |
+| T-REL-0056 | Without the skip parameter the closing act replaces the file | fast | release/test_stub.py | test_t_rel_0056_replacement_due |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
