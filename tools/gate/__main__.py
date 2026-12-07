@@ -493,6 +493,10 @@ def main() -> int:
             from tools.gate.gates.audit import main as audit_main
 
             return audit_main()
+        if command == "hygiene":
+            from tools.gate.gates.hygiene import main as hygiene_main
+
+            return hygiene_main()
         if command == "release-build":
             from tools.gate.gates.release_build import main as release_build_main
 
