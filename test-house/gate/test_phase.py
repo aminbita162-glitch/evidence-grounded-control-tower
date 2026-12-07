@@ -903,22 +903,22 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 # T-PHASE-0027 — Phases table loads with 16 entries
 # ---------------------------------------------------------------------------
 # id: T-PHASE-0027
-# title: Phase table loads all registered phases through Phase 30
+# title: Phase table loads all registered phases through Phase 33
 # purpose: Verify the registered sequence and the architecture-claims audit phase.
 # level: fast
 # requirement: P00-T05, Part 6 §6.2
 # input: the real phases.toml file
-# expected: 30 phases, P01 through P30
+# expected: 33 phases, P01 through P33
 # risk: the phase table is incomplete or wrong
 # capability: phase-machinery
 
 
 @pytest.mark.fast
 def test_phases_table_loads() -> None:
-    """The phase registry covers P01 through P32 in order."""
+    """The phase registry covers P01 through P33 in order."""
     phases = load_phases(REPO_ROOT / "tools" / "gate" / "phases.toml")
-    assert len(phases) == 32
-    for i in range(1, 33):
+    assert len(phases) == 33
+    for i in range(1, 34):
         phase_id = f"P{i:02d}"
         assert phase_id in phases
     assert phases["P01"].name == "Risk management system"
@@ -981,6 +981,10 @@ def test_phases_table_loads() -> None:
     assert phases["P32"].name == "Release"
     assert phases["P32"].budget_class == "S"
     assert phases["P32"].depends_on == ("P31",)
+    assert phases["P33"].name == "Mechanical Consistency Closure"
+    assert phases["P33"].budget_class == "S"
+    assert phases["P33"].capabilities == ()
+    assert phases["P33"].depends_on == ("P32",)
 
 
 # ---------------------------------------------------------------------------

@@ -182,6 +182,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P30 | Architecture-conformance and claims audit | ✓ December 2026 |
 | P31 | Documentation | ✓ December 2026 |
 | P32 | Release | ✓ December 2026 |
+| P33 | Mechanical Consistency Closure | ☐ |
 
 ## 10 Quality gates
 

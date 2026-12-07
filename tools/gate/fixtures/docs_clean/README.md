@@ -174,6 +174,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P30 | Architecture-conformance and claims audit | ☐ |
 | P31 | Documentation | ☐ |
 | P32 | Release | ☐ |
+| P33 | Mechanical Consistency Closure | ☐ |
 
 ## 10 Quality gates
 

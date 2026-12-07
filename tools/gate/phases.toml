@@ -196,3 +196,9 @@ name = "Release"
 class = "S"
 capabilities = []
 depends_on = ["P31"]
+
+[phase.P33]
+name = "Mechanical Consistency Closure"
+class = "S"
+capabilities = []
+depends_on = ["P32"]
