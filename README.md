@@ -238,9 +238,9 @@ Known limits and planned work (from `docs/planned-work.toml`):
 
 ## 11 Requirements and standards conformance
 
-Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named in a test header, with the number of tests that name it and the first test ids.
+Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named in a test header, with the number of tests that name it and the earliest test ids.
 
-| Requirement or standard | Tests | First test ids |
+| Requirement or standard | Tests | Earliest test ids |
 |---|---|---|
 | PR-01 | 47 | T-F01-0001, T-F01-0002, T-F01-0003 |
 | PR-02 | 105 | T-F01-0001, T-F01-0002, T-F01-0003 |
