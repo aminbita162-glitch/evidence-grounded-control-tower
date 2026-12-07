@@ -68,3 +68,12 @@ Choose one of the following.
 ## Untouched
 
 No P32 task file was changed. `pyproject.toml`, `uv.lock`, `CHANGELOG.md`, `NOTICE`, `tools/audit/`, `docs/audits/`, `claims/` and `directive.txt` are unchanged. The owner's cleanup items (the P19 and P20 ticks, STATE.json for the highest completed phase, the day-date normalization, the CI note) were not started: they depend on a completed, green Phase 32. `docs/reference/test-index.md` on main is stale by one test (T-API-0073 of pull request 34); the unit gate regenerates it in every run, and the regenerated file was restored because it lies outside the P32 scope paths. Nothing was pushed, and no pull request was opened.
+
+## Resolution
+
+The owner decided option 1 and authorized the continuation of P32. The
+normalizer now matches the project name `amincustoms-control-tower`, with
+regression test T-SAU-0251 (0a654d3); the stamps of the six files were
+recomputed under the corrected definition on the unchanged production tree.
+After the version bump of P32-T01 the tree hash stayed equal to the stamps,
+and the binding check of P32-T04 holds. This STOP is closed.
