@@ -1,0 +1,372 @@
+{
+  "records": [
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-01",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "execution agent selection (decided by the calibration run against CR-1 to CR-10)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-02",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "hosting, repository host, API description format and containers"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-03",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "scanning in CI with open tooling"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-04",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "implementation language and web framework"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-05",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "database engine"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-06",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "model provider strategy behind the Model Gateway (record decision-d06)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-07",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "server-rendered user interface"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-09",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "no signature or attribution lines in project artifacts"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-10",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "branch deletion after merge (the agent deletes its own merged branch; hosting auto-delete off)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-11",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "timing of the legal review (findings in hand before P30 starts)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-12",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "numeric design parameters"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-13",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "phase grouping, count and phase machinery (P00 to P32)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-14",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "Git timestamps exception to month-level dates"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-15",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "start of the novelty study (starts before P14, complete before P29)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-16",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "commits unsigned (the agent holds no signing key)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-17",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "owner-held baseline hashes for protected files"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-18",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "agent rule policy values"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-19",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "architecture document version"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-20",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "self-review rule"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-21",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "README honesty lines and hero capture"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-22",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "dependency licence allowlist"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-23",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "tiered, impact-based testing"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-24",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "standards document version"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-25",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "scope document version and scenario floor"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-26",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "label scope and synthetic runs"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-27",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "capability design parameters (batches A to E)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-28",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "capability design parameters (batches A to E)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-29",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "capability design parameters (batches A to E)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-30",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "capability design parameters (batches A to E)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-31",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "capability design parameters (batches A to E)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-32",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "data, search, observability, security and deployment stack (record decision-d32)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-33",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "risk management folder"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-34",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "phase budget classes S, M, L"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-35",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "risk scales and register threshold"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-36",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "closing-phase rules (defect repair as the standing tasks P28-T11, P29-T11 and P30-T10; code freeze of P31 lifted only in a maintenance phase, M-1; tag authorization in the owner's P32 command; stub replacement by the owner after P32)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-37",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "extension of the dependency licence allowlist of D-22 by MIT-0, 0BSD, Zlib and CC0-1.0, admitted for two named transitive packages only (cffi under MIT-0, required by cryptography and pynacl; numpy under its compound permissive expression, required by ortools); the licence gate checks the whole transitive closure of the lock, `docs/THIRD_PARTY_NOTICES.txt` is generated and kept current, a changed version triggers a new licence check, and the licence of the work itself stays proprietary and is not affected"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-38",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "display names of the six product roles (Conductor, Reader, Verifier, Estimator, Planner, Sentinel) as in 3.9, chosen by the owner in revision v1.1 and replacing the first set of names"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-39",
+      "source_id": null,
+      "status": "OPEN",
+      "title": "publisher of the dual-use or strategic-goods control list (source SRC-DUAL-USE)"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-40",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "optional local scan reader (OCR) behind the Document Reader interface, with OCR-sourced facts held at PROPOSED until a reviewer confirms; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-41",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "Pack Authoring Kit (commands, label ceiling, no label promotion by tools) added to P06 as task T08 and to the guide of P31; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-42",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "per-tenant region profile (allowed storage and model-processing regions) enforced by policy as code, recorded in the model-call record and the Passport, with the first deployment's regions set by the owner in the run parameters; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-43",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "validation class of calibration artifacts: on real case data ALLOW needs VALIDATED_TENANT (tenant shadow validation, at least 300 labelled pairs as an ASSUMPTION, second-reviewer activation, lapse on change); extends D-26 without changing it; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-44",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "extraction budget: a separate meter per document page with starting values (ASSUMPTION until V-32): 2 model calls per document (primary and cross-check on the high-stakes fields), 4,000 tokens per page for Latin script and 6,000 for Arabic script, at most 40 pages and 200,000 tokens per case; exhaustion gives NEEDS_REVIEW with the unprocessed documents listed; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-45",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "run discipline lock (Part 1 sections 13 and 14): one command runs one phase alone, no subagents, no mid-phase questions, no waiting, no iteration-cap stops, leftover check at phase end, owner revision procedure; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-46",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "process health (Part 6 section 6.20), Core Viability Review after P08 (section 6.21) and measurement baseline (section 6.22): non-blocking, owner-read, computed from gate outputs; chosen by the owner"
+    },
+    {
+      "closed_before": null,
+      "closure_file": null,
+      "id": "D-47",
+      "source_id": null,
+      "status": "APPROVED",
+      "title": "data maturity path (Part 2 section 2.18), README build-state labels (DESIGN ONLY until built) and the project name Evidence-Grounded Control Tower; chosen by the owner"
+    }
+  ]
+}

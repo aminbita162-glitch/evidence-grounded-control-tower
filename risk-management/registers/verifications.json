@@ -1,0 +1,260 @@
+{
+  "records": [
+    {
+      "closed_before": "owner",
+      "closure_file": null,
+      "id": "V-01",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "external terms that apply to the intended use (owner item)"
+    },
+    {
+      "closed_before": "owner",
+      "closure_file": null,
+      "id": "V-02",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "external dates and deadlines (owner item)"
+    },
+    {
+      "closed_before": "owner",
+      "closure_file": null,
+      "id": "V-03",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "external rules on submissions and ownership (owner item)"
+    },
+    {
+      "closed_before": "P02",
+      "closure_file": null,
+      "id": "V-04",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "dataset licences and redistribution terms for each seeded source"
+    },
+    {
+      "closed_before": "P02",
+      "closure_file": null,
+      "id": "V-05",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "public-domain status of published list data"
+    },
+    {
+      "closed_before": "P02",
+      "closure_file": null,
+      "id": "V-06",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "working-week and holiday calendar of the jurisdiction"
+    },
+    {
+      "closed_before": "P02",
+      "closure_file": null,
+      "id": "V-07",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "official text and validity dates of customs measures, including payment-term and instalment rules"
+    },
+    {
+      "closed_before": "P20",
+      "closure_file": null,
+      "id": "V-08",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "secondary legal claims used by K03, K04, K22"
+    },
+    {
+      "closed_before": "P02",
+      "closure_file": null,
+      "id": "V-09",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "tariff code levels and digit counts"
+    },
+    {
+      "closed_before": "P14",
+      "closure_file": null,
+      "id": "V-10",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "standards editions; part a is the container check-digit procedure and its licence (closed before P14); part b is the control framework editions (labelled until closed)"
+    },
+    {
+      "closed_before": "P12",
+      "closure_file": null,
+      "id": "V-11",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "hosting plan limits and container-security options"
+    },
+    {
+      "closed_before": "P00",
+      "closure_file": null,
+      "id": "V-12",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "Actions limits, provenance and signing"
+    },
+    {
+      "closed_before": "P00",
+      "closure_file": null,
+      "id": "V-13",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "tool and library versions and licences, currency minor-unit table edition"
+    },
+    {
+      "closed_before": "P00",
+      "closure_file": null,
+      "id": "V-14",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "execution agent behaviour (calibration run)"
+    },
+    {
+      "closed_before": "first public exposure",
+      "closure_file": null,
+      "id": "V-15",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "copyright status of AI-assisted code"
+    },
+    {
+      "closed_before": "P17",
+      "closure_file": null,
+      "id": "V-16",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "privacy of public list data"
+    },
+    {
+      "closed_before": "first public exposure",
+      "closure_file": null,
+      "id": "V-17",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "facts about similar projects, only if a comparison is ever wanted (none is made in the product)"
+    },
+    {
+      "closed_before": "P00 (calibration run)",
+      "closure_file": null,
+      "id": "V-18",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "whether the agent platform appends attribution lines"
+    },
+    {
+      "closed_before": "P00 (calibration run)",
+      "closure_file": null,
+      "id": "V-19",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "whether the agent platform forces full-file reads"
+    },
+    {
+      "closed_before": "P03",
+      "closure_file": null,
+      "id": "V-20",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "libraries for canonical JSON, Merkle logs and problem details, and tracing conventions"
+    },
+    {
+      "closed_before": "P04",
+      "closure_file": null,
+      "id": "V-21",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "row-level security behaviour with the chosen driver and pooling"
+    },
+    {
+      "closed_before": "P19",
+      "closure_file": null,
+      "id": "V-22",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "availability and licence of an Ed25519 library for the standalone verifier"
+    },
+    {
+      "closed_before": "P08",
+      "closure_file": null,
+      "id": "V-23",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "prices, discounts, long-context and residency terms of candidate model providers"
+    },
+    {
+      "closed_before": "P08",
+      "closure_file": null,
+      "id": "V-24",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "provider terms on retention, training use, regional processing and availability"
+    },
+    {
+      "closed_before": "P08, then re-evaluated on a cadence",
+      "closure_file": null,
+      "id": "V-25",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "model lifecycle and deprecation schedules"
+    },
+    {
+      "closed_before": "P08",
+      "closure_file": null,
+      "id": "V-26",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "accuracy of candidate models on the project's document types"
+    },
+    {
+      "closed_before": "P12",
+      "closure_file": null,
+      "id": "V-27",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "database extensions, regions, backup and point-in-time recovery, plan limits at the chosen host"
+    },
+    {
+      "closed_before": "P01",
+      "closure_file": null,
+      "id": "V-28",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "edition of the model-specific threat list"
+    },
+    {
+      "closed_before": "P01",
+      "closure_file": null,
+      "id": "V-29",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "editions of the risk-management references used as process models"
+    },
+    {
+      "closed_before": "P29",
+      "closure_file": null,
+      "id": "V-30",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "editions of the application and web security checklists used by the security audit"
+    },
+    {
+      "closed_before": "before the scan reader is enabled (P14-T13)",
+      "closure_file": null,
+      "id": "V-31",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "acquisition route, exact version and SHA-256 digests of the OCR engine and its Arabic and English language data, and the owner-supplied SYNTHETIC Arabic scan fixtures"
+    },
+    {
+      "closed_before": "before real-data use (P08 and P14 run on recorded responses)",
+      "closure_file": null,
+      "id": "V-32",
+      "source_id": null,
+      "status": "UNVERIFIED",
+      "title": "measured model use per document page for Arabic and English documents on the chosen providers, by the owner with the SYNTHETIC sample set (the agent makes no live model call)"
+    }
+  ]
+}

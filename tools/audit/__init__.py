@@ -151,7 +151,7 @@ def _uv_lock_normalized(content: bytes) -> bytes:
     out: list[str] = []
     skip = False
     for line in lines:
-        if line.strip().startswith("name = ") and "evidence-grounded-control-tower" in line:
+        if line.strip().startswith("name = ") and "amincustoms-control-tower" in line:
             skip = True
             continue
         if skip and (line.strip() == "]" or line.strip().startswith("version =")):

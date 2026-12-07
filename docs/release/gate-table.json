@@ -1,0 +1,277 @@
+{
+  "all_exit_zero": true,
+  "gates": [
+    {
+      "activates_in": "P27",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "a11y"
+    },
+    {
+      "activates_in": "P03",
+      "cadence": "QP",
+      "exit_code": 0,
+      "gate": "arch"
+    },
+    {
+      "activates_in": "P29",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "audit"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "chain"
+    },
+    {
+      "activates_in": "P10",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "chaos"
+    },
+    {
+      "activates_in": "P30",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "claims"
+    },
+    {
+      "activates_in": "P07",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "containment"
+    },
+    {
+      "activates_in": "P03",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "contract"
+    },
+    {
+      "activates_in": "P02",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "data"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "deps"
+    },
+    {
+      "activates_in": "P06",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "differential"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "directive"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "docs"
+    },
+    {
+      "activates_in": "P09",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "e2e"
+    },
+    {
+      "activates_in": "P08",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "eval"
+    },
+    {
+      "activates_in": "P28",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "fixscope"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "QP",
+      "exit_code": 0,
+      "gate": "format"
+    },
+    {
+      "activates_in": "P07",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "fuzz"
+    },
+    {
+      "activates_in": "P03",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "generated-files"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "hygiene"
+    },
+    {
+      "activates_in": "P12",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "image"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "index"
+    },
+    {
+      "activates_in": "P04",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "integration"
+    },
+    {
+      "activates_in": "P02",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "labels"
+    },
+    {
+      "activates_in": "P11",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "leakage"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "license"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "QP",
+      "exit_code": 0,
+      "gate": "lint"
+    },
+    {
+      "activates_in": "P06",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "metamorphic"
+    },
+    {
+      "activates_in": "P04",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "migration"
+    },
+    {
+      "activates_in": "P03",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "mutation"
+    },
+    {
+      "activates_in": "P06",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "perf"
+    },
+    {
+      "activates_in": "P03",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "property"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "protect"
+    },
+    {
+      "activates_in": "P05",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "replay"
+    },
+    {
+      "activates_in": "P12",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "restore"
+    },
+    {
+      "activates_in": "P01",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "risk"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "scope"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "secrets"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "security"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "selftest"
+    },
+    {
+      "activates_in": "P28",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "soak"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "state"
+    },
+    {
+      "activates_in": "P09",
+      "cadence": "P",
+      "exit_code": 0,
+      "gate": "trace"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "QP",
+      "exit_code": 0,
+      "gate": "types"
+    },
+    {
+      "activates_in": "P00",
+      "cadence": "QP",
+      "exit_code": 0,
+      "gate": "unit"
+    }
+  ],
+  "phase": "P31",
+  "set": "release"
+}

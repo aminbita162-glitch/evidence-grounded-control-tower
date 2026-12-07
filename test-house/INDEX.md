@@ -4391,6 +4391,62 @@
 | T-PLN-0014 | K11 not parallel serialization | fast | pairs/test_planning.py | test_T_PLN_0014 |
 | T-PLN-0015 | K07 schedule STALE on blocker change | fast | pairs/test_planning.py | test_T_PLN_0015 |
 | T-PLN-0016 | K07 no bypass suggestion | fast | pairs/test_planning.py | test_T_PLN_0016 |
+| T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
+| T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
+| T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |
+| T-REL-0004 | No application source hard-codes the version | fast | release/test_version.py | test_t_rel_0004_no_hard_coded_version |
+| T-REL-0005 | The changelog validates | fast | release/test_version.py | test_t_rel_0005_changelog_validates |
+| T-REL-0006 | The changelog check rejects seeded defects | fast | release/test_version.py | test_t_rel_0006_changelog_rejects_defects |
+| T-REL-0007 | LICENSE equals its recorded hash | fast | release/test_version.py | test_t_rel_0007_license_hash |
+| T-REL-0008 | NOTICE equals its regeneration | fast | release/test_version.py | test_t_rel_0008_notice_regenerated |
+| T-REL-0009 | The release workflow passes the CI workflow rules | fast | release/test_release_build.py | test_t_rel_0009_workflow_passes_ci_rules |
+| T-REL-0010 | The release workflow runs only on a version tag | fast | release/test_release_build.py | test_t_rel_0010_tag_trigger_only |
+| T-REL-0011 | The release workflow has minimal permissions | fast | release/test_release_build.py | test_t_rel_0011_minimal_permissions |
+| T-REL-0012 | The workflow only calls gate release-build | fast | release/test_release_build.py | test_t_rel_0012_workflow_calls_gate_only |
+| T-REL-0013 | An SBOM equal to the lock file passes | fast | release/test_release_build.py | test_t_rel_0013_sbom_equals_lock |
+| T-REL-0014 | A locked package missing from the SBOM fails | fast | release/test_release_build.py | test_t_rel_0014_sbom_missing_package |
+| T-REL-0015 | An SBOM package outside the lock file fails | fast | release/test_release_build.py | test_t_rel_0015_sbom_extra_package |
+| T-REL-0016 | A project version mismatch in the SBOM fails | fast | release/test_release_build.py | test_t_rel_0016_sbom_project_version |
+| T-REL-0017 | Checksums are written and a tampered artifact is detected | fast | release/test_release_build.py | test_t_rel_0017_checksums |
+| T-REL-0018 | Base images must be pinned by digest | fast | release/test_release_build.py | test_t_rel_0018_base_image_digest |
+| T-REL-0019 | The local build produces image, SBOM, manifest and checksums | fast | release/test_release_build.py | test_t_rel_0019_build_produces_artifacts |
+| T-REL-0020 | The local build fails when the SBOM differs from the lock | fast | release/test_release_build.py | test_t_rel_0020_build_fails_on_sbom_difference |
+| T-REL-0021 | The drill record names the candidate and previous digests | fast | release/drills/test_release_drills.py | test_t_rel_0021_record_names_digests |
+| T-REL-0022 | The restore drill meets the recovery objectives | fast | release/drills/test_release_drills.py | test_t_rel_0022_restore_objectives |
+| T-REL-0023 | The exit drill passed on the candidate image | fast | release/drills/test_release_drills.py | test_t_rel_0023_exit_drill |
+| T-REL-0024 | The canary promoted the candidate | fast | release/drills/test_release_drills.py | test_t_rel_0024_canary_promotion |
+| T-REL-0025 | An exceeded error budget rolled back to the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0025_error_budget_rollback |
+| T-REL-0026 | A failing canary rolled back to the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0026_failing_canary_rollback |
+| T-REL-0027 | A failing canary rolls back on the deployment chain | fast | release/drills/test_release_drills.py | test_t_rel_0027_release_rolls_back |
+| T-REL-0028 | An unhealthy previous digest stops the rollback | fast | release/drills/test_release_drills.py | test_t_rel_0028_unhealthy_rollback |
+| T-REL-0029 | An exceeded error budget never probes the candidate | fast | release/drills/test_release_drills.py | test_t_rel_0029_budget_before_canary |
+| T-REL-0030 | The drill runner records every drill | fast | release/drills/test_release_drills.py | test_t_rel_0030_runner_records_all |
+| T-REL-0031 | A missed objective fails the drills | fast | release/drills/test_release_drills.py | test_t_rel_0031_missed_objective_fails |
+| T-REL-0032 | The candidate must differ from the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0032_candidate_differs |
+| T-REL-0033 | The release record is reproducible | fast | release/test_release_record.py | test_t_rel_0033_record_reproducible |
+| T-REL-0034 | The record names the version, month and artifact hashes | fast | release/test_release_record.py | test_t_rel_0034_version_month_artifacts |
+| T-REL-0035 | No exact date appears in the record or the packet | fast | release/test_release_record.py | test_t_rel_0035_no_exact_date |
+| T-REL-0036 | The gate table equals the gate results | fast | release/test_release_record.py | test_t_rel_0036_gate_table |
+| T-REL-0037 | The audit status equals the audit pass | fast | release/test_release_record.py | test_t_rel_0037_audit_status |
+| T-REL-0038 | The drill measurements are in the record | fast | release/test_release_record.py | test_t_rel_0038_drills_in_record |
+| T-REL-0039 | Known limits and parked phases come from their sources | fast | release/test_release_record.py | test_t_rel_0039_limits_and_parked |
+| T-REL-0040 | Every open verification item is in the record | fast | release/test_release_record.py | test_t_rel_0040_open_verifications_listed |
+| T-REL-0041 | The owner decision packet is reproducible | fast | release/test_release_record.py | test_t_rel_0041_packet_reproducible |
+| T-REL-0042 | The packet equals the registers | fast | release/test_release_record.py | test_t_rel_0042_packet_equals_registers |
+| T-REL-0043 | A missing open D-item fails the packet check | fast | release/test_release_record.py | test_t_rel_0043_missing_decision_fails |
+| T-REL-0044 | An unaccepted risk above the threshold is in the packet | fast | release/test_release_record.py | test_t_rel_0044_unaccepted_risk |
+| T-REL-0045 | Every unreviewed DEC capability is in the packet | fast | release/test_release_record.py | test_t_rel_0045_unreviewed_dec_listed |
+| T-REL-0046 | Every entry has a consequence and a safe default | fast | release/test_release_record.py | test_t_rel_0046_consequence_and_default |
+| T-REL-0047 | No entry recommends shipping or claims compliance | fast | release/test_release_record.py | test_t_rel_0047_no_recommendation |
+| T-REL-0048 | The owner-only authorizations are listed | fast | release/test_release_record.py | test_t_rel_0048_owner_authorizations |
+| T-REL-0049 | A stub commit that changes directive.txt only passes | fast | release/test_stub.py | test_t_rel_0049_stub_commit_passes |
+| T-REL-0050 | The stub bytes equal the protected stub and its recorded hash | fast | release/test_stub.py | test_t_rel_0050_stub_bytes |
+| T-REL-0051 | A run with the skip parameter changes nothing | fast | release/test_stub.py | test_t_rel_0051_skip_changes_nothing |
+| T-REL-0052 | A stub commit together with another path fails | fast | release/test_stub.py | test_t_rel_0052_other_path_fails |
+| T-REL-0053 | A stub commit before END2 fails | fast | release/test_stub.py | test_t_rel_0053_before_end2_fails |
+| T-REL-0054 | The parent commit holds the complete directive | fast | release/test_stub.py | test_t_rel_0054_parent_holds_directive |
+| T-REL-0055 | Stub bytes that differ from the recorded hash fail | fast | release/test_stub.py | test_t_rel_0055_changed_bytes_fail |
+| T-REL-0056 | Without the skip parameter the closing act replaces the file | fast | release/test_stub.py | test_t_rel_0056_replacement_due |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
@@ -4802,6 +4858,11 @@
 | T-SAU-0248 | no test principal in production | fast | audit/security/web/test_web.py | test_t_sau_0248 |
 | T-SAU-0249 | no demo mode in production | fast | audit/security/web/test_web.py | test_t_sau_0249 |
 | T-SAU-0250 | debug off in production | fast | audit/security/web/test_web.py | test_t_sau_0250 |
+| T-SAU-0251 | Root package version bump does not change the tree hash | fast | release/test_uv_lock_normalizer.py | test_t_sau_0251_root_version_ignored |
+| T-SAU-0252 | The candidate equals the audited tree | fast | release/test_audit_pass.py | test_t_sau_0252_candidate_bound_to_audit |
+| T-SAU-0253 | A changed production file fails the binding | slow | release/test_audit_pass.py | test_t_sau_0253_changed_file_fails_binding |
+| T-SAU-0254 | The audit rerun shows no difference in findings | fast | release/test_audit_pass.py | test_t_sau_0254_no_finding_difference |
+| T-SAU-0255 | A datum stale by the release month is listed and blocks ALLOW | fast | release/test_audit_pass.py | test_t_sau_0255_stale_datum_blocks_allow |
 | T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
 | T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
 | T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |

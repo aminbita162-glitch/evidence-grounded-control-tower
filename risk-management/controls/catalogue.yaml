@@ -206,8 +206,9 @@ records:
     mechanism: >-
       Freshness check (P30, P32); pack validity windows (P02, P06);
       maintenance rule M-4.
-    lifecycle_status: PLANNED
+    lifecycle_status: VERIFIED
     target_phase: P30
+    verifying_test_ids: [T-SAU-0255]
     source: P7-RISK section 11
 
   # Project risk controls (P01-T04).
@@ -300,8 +301,9 @@ records:
     type: detective
     mechanism: >-
       Tree-hash binding (P29-T01, P32-T04).
-    lifecycle_status: PLANNED
+    lifecycle_status: VERIFIED
     target_phase: P29
+    verifying_test_ids: [T-SAU-0251, T-SAU-0252, T-SAU-0253]
     source: P7-RISK section 11
 
   - id: CTL-PROJ-11

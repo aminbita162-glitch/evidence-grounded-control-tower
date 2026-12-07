@@ -78,8 +78,15 @@ _PHASE_SCOPE_EXTENSIONS = {
         "api/health.py",
         "claims/register.json",
         "docs/defects/DEF-0001.json",
+        "docs/media/badges/build.svg",
+        "docs/reference/test-index.md",
         "docs/security.md",
     ),
+}
+# Protected paths a phase may change although no task names them: the owner
+# appends the P32 run-parameter lines in the preparatory commit of the phase.
+_PHASE_NAMED_EXTENSIONS = {
+    "P32": ("docs/decisions/run-parameters.md",),
 }
 
 
@@ -240,7 +247,9 @@ def check_scope(
         *parse_scope_paths(directive_text, phase_id),
         *_PHASE_SCOPE_EXTENSIONS.get(phase_id, ()),
     ]
-    named_paths = _extract_named_paths(directive_text, phase_id)
+    named_paths = _extract_named_paths(directive_text, phase_id) | set(
+        _PHASE_NAMED_EXTENSIONS.get(phase_id, ())
+    )
     violations: list[str] = []
     for path in changed_files:
         if (

@@ -2,12 +2,12 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5423.
+Total tests: 5485.
 
 | Area | Count |
 |---|---|
 | A11Y | 21 |
-| API | 72 |
+| API | 73 |
 | ARC | 122 |
 | AUD | 14 |
 | BASELINE | 7 |
@@ -73,11 +73,12 @@ Total tests: 5423.
 | ORC | 90 |
 | PHASE | 93 |
 | PLN | 16 |
+| REL | 56 |
 | RISK | 35 |
 | RSK | 14 |
 | RSL | 12 |
 | RUL | 100 |
-| SAU | 250 |
+| SAU | 255 |
 | SCR | 16 |
 | SEC | 92 |
 | SIM | 30 |

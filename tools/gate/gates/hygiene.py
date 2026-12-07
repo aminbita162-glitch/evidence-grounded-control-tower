@@ -602,10 +602,47 @@ def run_hygiene(
     return HygieneResult(status="PASS")
 
 
+def check_text(text: str, env: dict[str, str]) -> HygieneResult:
+    """Check one text that is not yet committed (``gate hygiene --text <file>``).
+
+    Structural part, always run: no signature or attribution trailer and no
+    URL. Pattern part: both lists when present; outside CI with no list it is
+    ``NOT_RUN_LOCAL``; in CI a missing list fails, as in :func:`run_hygiene`.
+    """
+    structural = [
+        issue
+        for issue in check_commit_message(text)
+        if issue.startswith(("forbidden trailer", "URL"))
+    ]
+    if structural:
+        return HygieneResult(status="FAIL", violations=["text"], reason=structural[0])
+    always_forbidden = parse_patterns(env.get("HYGIENE_PATTERNS"))
+    vendor = parse_patterns(env.get("HYGIENE_PATTERNS_VENDOR"))
+    if env.get("CI") and (always_forbidden is None or vendor is None):
+        return HygieneResult(status="FAIL", reason="missing hygiene pattern lists in CI")
+    if always_forbidden is None and vendor is None:
+        return HygieneResult(status="NOT_RUN_LOCAL", reason="NOT_RUN_LOCAL")
+    for lst in (always_forbidden, vendor):
+        if lst is not None and len(lst) < MIN_ENTRIES:
+            return HygieneResult(status="FAIL", reason="pattern list below minimum entry count")
+    if _scan_messages([text], always_forbidden or [], vendor or []):
+        return HygieneResult(status="FAIL", violations=["text"])
+    return HygieneResult(status="PASS")
+
+
 def main() -> int:
     """Entry point for the hygiene gate."""
     root = Path.cwd()
-    result = run_hygiene(root, dict(os.environ))
+    args = sys.argv[1:]
+    if "--text" in args:
+        index = args.index("--text")
+        if index + 1 >= len(args):
+            print("usage: gate hygiene --text <file>", file=sys.stderr)
+            return 2
+        text = Path(args[index + 1]).read_text(encoding="utf-8")
+        result = check_text(text, dict(os.environ))
+    else:
+        result = run_hygiene(root, dict(os.environ))
     if result.status == "FAIL":
         for v in result.violations:
             print(f"hygiene: FAIL {v}")

@@ -915,10 +915,10 @@ def test_all_done_lines_pass(tmp_path: Path) -> None:
 
 @pytest.mark.fast
 def test_phases_table_loads() -> None:
-    """The phase registry covers P01 through P31 in order."""
+    """The phase registry covers P01 through P32 in order."""
     phases = load_phases(REPO_ROOT / "tools" / "gate" / "phases.toml")
-    assert len(phases) == 31
-    for i in range(1, 32):
+    assert len(phases) == 32
+    for i in range(1, 33):
         phase_id = f"P{i:02d}"
         assert phase_id in phases
     assert phases["P01"].name == "Risk management system"
@@ -978,6 +978,9 @@ def test_phases_table_loads() -> None:
     assert phases["P30"].budget_class == "M"
     assert phases["P30"].capabilities == ()
     assert phases["P30"].depends_on == ("P29",)
+    assert phases["P32"].name == "Release"
+    assert phases["P32"].budget_class == "S"
+    assert phases["P32"].depends_on == ("P31",)
 
 
 # ---------------------------------------------------------------------------
