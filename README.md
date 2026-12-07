@@ -13,7 +13,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P31: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P32: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
@@ -179,7 +179,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P29 | Security and supply-chain audit | ✓ December 2026 |
 | P30 | Architecture-conformance and claims audit | ✓ December 2026 |
 | P31 | Documentation | ✓ December 2026 |
-| P32 | Release | ☐ |
+| P32 | Release | ✓ December 2026 |
 
 ## 10 Quality gates
 

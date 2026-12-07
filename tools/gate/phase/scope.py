@@ -78,6 +78,7 @@ _PHASE_SCOPE_EXTENSIONS = {
         "api/health.py",
         "claims/register.json",
         "docs/defects/DEF-0001.json",
+        "docs/media/badges/build.svg",
         "docs/reference/test-index.md",
         "docs/security.md",
     ),
