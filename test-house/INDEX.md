@@ -95,6 +95,7 @@
 | T-API-0070 | search or aggregate endpoint mapped to test | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0070_search_aggregate_mapped |
 | T-API-0071 | gate run chaos exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0071_gate_run_chaos_exits_0 |
 | T-API-0072 | gate run contract exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0072_gate_run_contract_exits_0 |
+| T-API-0073 | OpenAPI and build-info versions come from package metadata | fast | release/test_T_API_0073.py | test_T_API_0073_version_from_package_metadata |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |

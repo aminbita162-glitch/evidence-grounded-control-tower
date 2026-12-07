@@ -1,0 +1,15 @@
+{
+  "id": "DEF-0001",
+  "found_by": "P32-T01",
+  "fix_paths": [
+    "api/app.py",
+    "api/health.py",
+    "Dockerfile"
+  ],
+  "regression_test_id": "T-API-0073",
+  "status": "closed",
+  "symptom": "The OpenAPI document and the /api/v1/build-info endpoint report a hard-coded placeholder version instead of the release version.",
+  "reproduction": "Install the package with a version other than the placeholder, then read info.version from /api/v1/openapi.json and version from /api/v1/build-info; both return the placeholder.",
+  "cause": "api/app.py passed a literal placeholder version to FastAPI and api/health.py hard-coded the same literal in BuildInfoResponse and the build-info handler; the Docker image did not install the project, so package metadata was absent at runtime.",
+  "schema_change": false
+}
