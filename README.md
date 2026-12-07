@@ -179,6 +179,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P29 | Security and supply-chain audit | ✓ December 2026 |
 | P30 | Architecture-conformance and claims audit | ✓ December 2026 |
 | P31 | Documentation | ✓ December 2026 |
+| P32 | Release | ☐ |
 
 ## 10 Quality gates
 

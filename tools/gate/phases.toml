@@ -190,3 +190,9 @@ name = "Documentation"
 class = "M"
 capabilities = []
 depends_on = ["P30"]
+
+[phase.P32]
+name = "Release"
+class = "S"
+capabilities = []
+depends_on = ["P31"]

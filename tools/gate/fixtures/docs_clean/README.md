@@ -173,6 +173,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P29 | Security and supply-chain audit | ☐ |
 | P30 | Architecture-conformance and claims audit | ☐ |
 | P31 | Documentation | ☐ |
+| P32 | Release | ☐ |
 
 ## 10 Quality gates
 

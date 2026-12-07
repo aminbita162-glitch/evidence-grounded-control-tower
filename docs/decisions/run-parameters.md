@@ -7,3 +7,8 @@ P14 token_budget: 2000000
 P15 token_budget: 2000000
 P16 token_budget: 2000000
 P20 token_budget: 2000000
+P32 token_budget: 2000000
+P32 stub: skip
+tag: not authorized
+release month: December 2026
+PARKED phases for this release: P19, P20
