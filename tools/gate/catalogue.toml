@@ -376,3 +376,11 @@ timeout = 180
 activates_in = "P30"
 violation_fixture = "fixtures/claims_violation"
 clean_fixture = "fixtures/claims_clean"
+
+[gate.isolation]
+cadence = "QP"
+command = "python -m tools.gate.gates.isolation"
+timeout = 60
+activates_in = "P34"
+violation_fixture = "fixtures/isolation_violation"
+clean_fixture = "fixtures/isolation_clean"

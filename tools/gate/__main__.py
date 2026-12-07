@@ -493,6 +493,10 @@ def main() -> int:
             from tools.gate.gates.audit import main as audit_main
 
             return audit_main()
+        if command == "isolation":
+            from tools.gate.gates.isolation import main as isolation_main
+
+            return isolation_main()
         if command == "hygiene":
             from tools.gate.gates.hygiene import main as hygiene_main
 

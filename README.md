@@ -187,7 +187,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 
 ## 10 Quality gates
 
-45 gates are catalogued in `tools/gate/catalogue.toml`; each has a violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs on every change, P at every phase end. Tests: [test-house index](test-house/INDEX.md).
+46 gates are catalogued in `tools/gate/catalogue.toml`; each has a violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs on every change, P at every phase end. Tests: [test-house index](test-house/INDEX.md).
 
 | Gate | Cadence | Active from |
 |---|---|---|
@@ -214,6 +214,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | image | P | P12 |
 | index | P | P00 |
 | integration | P | P04 |
+| isolation | QP | P34 |
 | labels | P | P02 |
 | leakage | P | P11 |
 | license | P | P00 |
