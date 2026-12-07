@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5461.
+Total tests: 5477.
 
 | Area | Count |
 |---|---|
@@ -73,7 +73,7 @@ Total tests: 5461.
 | ORC | 90 |
 | PHASE | 93 |
 | PLN | 16 |
-| REL | 32 |
+| REL | 48 |
 | RISK | 35 |
 | RSK | 14 |
 | RSL | 12 |

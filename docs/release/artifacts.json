@@ -1,0 +1,30 @@
+{
+  "base_image_python_packages": [
+    "pip 26.2.2"
+  ],
+  "base_images": [
+    "docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b"
+  ],
+  "checksums": [
+    {
+      "name": "image.tar",
+      "sha256": "de5ababaa0d51048a22cdb88651cd32e300ae37edd9413a66c1f675f8af32deb"
+    },
+    {
+      "name": "release-manifest.json",
+      "sha256": "4da19bf0b105337253b90d51c649f7d59dff645d9710addb188b5f6e6d6155d1"
+    },
+    {
+      "name": "sbom.cdx.json",
+      "sha256": "2c0584bb7a6f59c0d451baeef6e16a067b174c921489eb9eab0dab8e2101da99"
+    }
+  ],
+  "commit": "fc8af0e09cec6005e7fb5691f6f95929f1ef3200",
+  "image_id": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+  "platform": "linux/amd64",
+  "provenance": "not available in a local build; requested by the release workflow",
+  "runtime_packages": 45,
+  "sbom_equals_lock": true,
+  "signing": "not available in a local build; recorded in the release record (V-12)",
+  "version": "1.0.0"
+}

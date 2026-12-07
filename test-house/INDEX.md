@@ -4423,6 +4423,22 @@
 | T-REL-0030 | The drill runner records every drill | fast | release/drills/test_release_drills.py | test_t_rel_0030_runner_records_all |
 | T-REL-0031 | A missed objective fails the drills | fast | release/drills/test_release_drills.py | test_t_rel_0031_missed_objective_fails |
 | T-REL-0032 | The candidate must differ from the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0032_candidate_differs |
+| T-REL-0033 | The release record is reproducible | fast | release/test_release_record.py | test_t_rel_0033_record_reproducible |
+| T-REL-0034 | The record names the version, month and artifact hashes | fast | release/test_release_record.py | test_t_rel_0034_version_month_artifacts |
+| T-REL-0035 | No exact date appears in the record or the packet | fast | release/test_release_record.py | test_t_rel_0035_no_exact_date |
+| T-REL-0036 | The gate table equals the gate results | fast | release/test_release_record.py | test_t_rel_0036_gate_table |
+| T-REL-0037 | The audit status equals the audit pass | fast | release/test_release_record.py | test_t_rel_0037_audit_status |
+| T-REL-0038 | The drill measurements are in the record | fast | release/test_release_record.py | test_t_rel_0038_drills_in_record |
+| T-REL-0039 | Known limits and parked phases come from their sources | fast | release/test_release_record.py | test_t_rel_0039_limits_and_parked |
+| T-REL-0040 | Every open verification item is in the record | fast | release/test_release_record.py | test_t_rel_0040_open_verifications_listed |
+| T-REL-0041 | The owner decision packet is reproducible | fast | release/test_release_record.py | test_t_rel_0041_packet_reproducible |
+| T-REL-0042 | The packet equals the registers | fast | release/test_release_record.py | test_t_rel_0042_packet_equals_registers |
+| T-REL-0043 | A missing open D-item fails the packet check | fast | release/test_release_record.py | test_t_rel_0043_missing_decision_fails |
+| T-REL-0044 | An unaccepted risk above the threshold is in the packet | fast | release/test_release_record.py | test_t_rel_0044_unaccepted_risk |
+| T-REL-0045 | Every unreviewed DEC capability is in the packet | fast | release/test_release_record.py | test_t_rel_0045_unreviewed_dec_listed |
+| T-REL-0046 | Every entry has a consequence and a safe default | fast | release/test_release_record.py | test_t_rel_0046_consequence_and_default |
+| T-REL-0047 | No entry recommends shipping or claims compliance | fast | release/test_release_record.py | test_t_rel_0047_no_recommendation |
+| T-REL-0048 | The owner-only authorizations are listed | fast | release/test_release_record.py | test_t_rel_0048_owner_authorizations |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
