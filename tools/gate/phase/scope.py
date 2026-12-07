@@ -87,7 +87,7 @@ _PHASE_SCOPE_EXTENSIONS = {
     # maintenance block fences docs/audits/, docs/defects/, README.md and
     # docs/reference/, but the phase ledger and the phase report it must
     # write are outside that fence.
-    "P33": ("docs/ledger/P33.md", "docs/phase-reports/P33.md"),
+    "P33": ("docs/ledger/P33.md", "docs/phase-reports/P33.md", "docs/media/badges/build.svg"),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
