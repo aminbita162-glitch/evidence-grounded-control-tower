@@ -124,7 +124,7 @@ Register threshold: a residual score of 10 or more, or a residual severity of 5,
 | CTL-PROD-14 | Data origin stamp | PLANNED | P03 | none recorded |
 | CTL-PROD-15 | Advisory footer and fixed explanation templates | PLANNED | P27 | none recorded |
 | CTL-PROD-16 | Signer isolation and rotation | IMPLEMENTED | P05 | T-SEC-0022, T-SEC-0034 |
-| CTL-PROD-17 | Freshness check for reference data | PLANNED | P30 | none recorded |
+| CTL-PROD-17 | Freshness check for reference data | VERIFIED | P30 | T-SAU-0255 |
 | CTL-PROJ-01 | Phase gates, scope check and directive lint | VERIFIED |  | T-GATE-0005, T-GATE-0025, T-GATE-0028 |
 | CTL-PROJ-02 | Protected paths and owner-held baseline hashes | VERIFIED |  | T-GATE-0025, T-GATE-0028 |
 | CTL-PROJ-03 | Budget classes and cost telemetry | PLANNED | P10 | none recorded |
@@ -134,7 +134,7 @@ Register threshold: a residual score of 10 or more, or a residual severity of 5,
 | CTL-PROJ-07 | Directive hash check and lint | VERIFIED |  | T-GATE-0005 |
 | CTL-PROJ-08 | Runbooks and decision records | PLANNED | P31 | none recorded |
 | CTL-PROJ-09 | Repository backup and exit drill | PLANNED | P28 | none recorded |
-| CTL-PROJ-10 | Tree-hash binding for release integrity | PLANNED | P29 | none recorded |
+| CTL-PROJ-10 | Tree-hash binding for release integrity | VERIFIED | P29 | T-SAU-0251, T-SAU-0252, T-SAU-0253 |
 | CTL-PROJ-11 | Audit edition record and V-30 | PLANNED | P29 | none recorded |
 | CTL-PROJ-12 | Compensating security and architecture audits | PLANNED | P29 | none recorded |
 | CTL-RISK-01 | Risk validator | VERIFIED |  | T-RISK-0001, T-RISK-0003, T-RISK-0011, T-RISK-0012 |
