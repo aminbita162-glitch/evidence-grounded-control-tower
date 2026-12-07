@@ -4391,6 +4391,14 @@
 | T-PLN-0014 | K11 not parallel serialization | fast | pairs/test_planning.py | test_T_PLN_0014 |
 | T-PLN-0015 | K07 schedule STALE on blocker change | fast | pairs/test_planning.py | test_T_PLN_0015 |
 | T-PLN-0016 | K07 no bypass suggestion | fast | pairs/test_planning.py | test_T_PLN_0016 |
+| T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
+| T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
+| T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |
+| T-REL-0004 | No application source hard-codes the version | fast | release/test_version.py | test_t_rel_0004_no_hard_coded_version |
+| T-REL-0005 | The changelog validates | fast | release/test_version.py | test_t_rel_0005_changelog_validates |
+| T-REL-0006 | The changelog check rejects seeded defects | fast | release/test_version.py | test_t_rel_0006_changelog_rejects_defects |
+| T-REL-0007 | LICENSE equals its recorded hash | fast | release/test_version.py | test_t_rel_0007_license_hash |
+| T-REL-0008 | NOTICE equals its regeneration | fast | release/test_version.py | test_t_rel_0008_notice_regenerated |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
