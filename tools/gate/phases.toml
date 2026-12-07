@@ -202,3 +202,9 @@ name = "Mechanical Consistency Closure"
 class = "S"
 capabilities = []
 depends_on = ["P32"]
+
+[phase.P34]
+name = "Root-Level Verification Systems"
+class = "S"
+capabilities = []
+depends_on = ["P33"]

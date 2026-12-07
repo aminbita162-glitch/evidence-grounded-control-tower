@@ -175,6 +175,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P31 | Documentation | ☐ |
 | P32 | Release | ☐ |
 | P33 | Mechanical Consistency Closure | ☐ |
+| P34 | Root-Level Verification Systems | ☐ |
 
 ## 10 Quality gates
 
