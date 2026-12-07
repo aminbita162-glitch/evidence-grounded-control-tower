@@ -15,7 +15,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P32: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P33: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
@@ -182,7 +182,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P30 | Architecture-conformance and claims audit | ✓ December 2026 |
 | P31 | Documentation | ✓ December 2026 |
 | P32 | Release | ✓ December 2026 |
-| P33 | Mechanical Consistency Closure | ☐ |
+| P33 | Mechanical Consistency Closure | ✓ December 2026 |
 
 ## 10 Quality gates
 
@@ -238,9 +238,9 @@ Known limits and planned work (from `docs/planned-work.toml`):
 
 ## 11 Requirements and standards conformance
 
-Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named in a test header, with the number of tests that name it and the first test ids.
+Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named in a test header, with the number of tests that name it and the earliest test ids.
 
-| Requirement or standard | Tests | First test ids |
+| Requirement or standard | Tests | Earliest test ids |
 |---|---|---|
 | PR-01 | 47 | T-F01-0001, T-F01-0002, T-F01-0003 |
 | PR-02 | 105 | T-F01-0001, T-F01-0002, T-F01-0003 |

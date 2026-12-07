@@ -8,7 +8,7 @@
     "id": {
       "type": "string",
       "pattern": "^DEF-[0-9]{4}$",
-      "description": "Unique defect identifier"
+      "description": "Distinct defect identifier"
     },
     "found_by": {
       "type": "string",

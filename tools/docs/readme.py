@@ -436,9 +436,9 @@ def render_readme(root: Path) -> str:
         f"## {SECTION_TITLES[10]}",
         "",
         "Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named "
-        "in a test header, with the number of tests that name it and the first test ids.",
+        "in a test header, with the number of tests that name it and the earliest test ids.",
         "",
-        "| Requirement or standard | Tests | First test ids |",
+        "| Requirement or standard | Tests | Earliest test ids |",
         "|---|---|---|",
         *(
             f"| {k} | {n} | {', '.join(t) if t else 'none named'} |"

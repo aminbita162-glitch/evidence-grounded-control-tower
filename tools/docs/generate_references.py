@@ -475,7 +475,7 @@ def generate_label_legend(output_dir: Path, root: Path) -> None:
         "",
         "Generated from `schemas/labels.json`. Never edit this file.",
         "",
-        "Every datum in the system carries a provenance label (Part 3 §3.8).",
+        "Each datum in the system carries a provenance label (Part 3 §3.8).",
         "",
         "| Label | Strength rank | ALLOW-eligible | Meaning |",
         "|---|---|---|---|",
