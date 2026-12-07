@@ -4823,6 +4823,10 @@
 | T-SAU-0249 | no demo mode in production | fast | audit/security/web/test_web.py | test_t_sau_0249 |
 | T-SAU-0250 | debug off in production | fast | audit/security/web/test_web.py | test_t_sau_0250 |
 | T-SAU-0251 | Root package version bump does not change the tree hash | fast | release/test_uv_lock_normalizer.py | test_t_sau_0251_root_version_ignored |
+| T-SAU-0252 | The candidate equals the audited tree | fast | release/test_audit_pass.py | test_t_sau_0252_candidate_bound_to_audit |
+| T-SAU-0253 | A changed production file fails the binding | slow | release/test_audit_pass.py | test_t_sau_0253_changed_file_fails_binding |
+| T-SAU-0254 | The audit rerun shows no difference in findings | fast | release/test_audit_pass.py | test_t_sau_0254_no_finding_difference |
+| T-SAU-0255 | A datum stale by the release month is listed and blocks ALLOW | fast | release/test_audit_pass.py | test_t_sau_0255_stale_datum_blocks_allow |
 | T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
 | T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
 | T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |

@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5445.
+Total tests: 5449.
 
 | Area | Count |
 |---|---|
@@ -78,7 +78,7 @@ Total tests: 5445.
 | RSK | 14 |
 | RSL | 12 |
 | RUL | 100 |
-| SAU | 251 |
+| SAU | 255 |
 | SCR | 16 |
 | SEC | 92 |
 | SIM | 30 |

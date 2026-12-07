@@ -1,0 +1,17 @@
+{
+  "binding_errors": [],
+  "binding_ok": true,
+  "comparison_errors": [],
+  "comparison_ok": true,
+  "conformance_items": 44,
+  "release_month": "December 2026",
+  "security_findings": 0,
+  "sources_checked": 57,
+  "stale_data": [],
+  "stamps": {
+    "docs/audits/architecture-conformance.md": "6b78ab9bd1dd5ebf8bbf8f1e62cb12c7ae036a60113d04cb323650685e5bb549",
+    "docs/audits/security-audit-register.json": "6b78ab9bd1dd5ebf8bbf8f1e62cb12c7ae036a60113d04cb323650685e5bb549",
+    "docs/audits/security-audit.md": "6b78ab9bd1dd5ebf8bbf8f1e62cb12c7ae036a60113d04cb323650685e5bb549"
+  },
+  "tree_hash": "6b78ab9bd1dd5ebf8bbf8f1e62cb12c7ae036a60113d04cb323650685e5bb549"
+}
