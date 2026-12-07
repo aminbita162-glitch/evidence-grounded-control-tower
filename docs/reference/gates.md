@@ -35,6 +35,7 @@ Generated from `tools/gate/catalogue.toml`. Never edit this file.
 | `metamorphic` | P | P06 | `python -m tools.gate.gates.metamorphic` |
 | `migration` | P | P04 | `python -m tools.gate.gates.migration` |
 | `mutation` | P | P03 | `python -m tools.gate.gates.mutation` |
+| `packverify` | QP | P34 | `python -m tools.gate.gates.packverify` |
 | `perf` | P | P06 | `python -m tools.gate.gates.perf` |
 | `property` | P | P03 | `python -m tools.gate.gates.property` |
 | `protect` | P | P00 | `python -m tools.gate.gates.protect` |
@@ -51,4 +52,4 @@ Generated from `tools/gate/catalogue.toml`. Never edit this file.
 | `types` | QP | P00 | `mypy .` |
 | `unit` | QP | P00 | `pytest -m fast -n0 -o addopts='--cov --cov-branch'` |
 
-Count: 46. Source: `tools/gate/catalogue.toml`.
+Count: 47. Source: `tools/gate/catalogue.toml`.

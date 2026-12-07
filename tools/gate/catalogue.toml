@@ -384,3 +384,11 @@ timeout = 60
 activates_in = "P34"
 violation_fixture = "fixtures/isolation_violation"
 clean_fixture = "fixtures/isolation_clean"
+
+[gate.packverify]
+cadence = "QP"
+command = "python -m tools.gate.gates.packverify"
+timeout = 120
+activates_in = "P34"
+violation_fixture = "fixtures/packverify_violation"
+clean_fixture = "fixtures/packverify_clean"

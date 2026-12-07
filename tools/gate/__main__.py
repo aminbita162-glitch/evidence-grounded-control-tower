@@ -497,6 +497,10 @@ def main() -> int:
             from tools.gate.gates.isolation import main as isolation_main
 
             return isolation_main()
+        if command == "packverify":
+            from tools.gate.gates.packverify import main as packverify_main
+
+            return packverify_main()
         if command == "hygiene":
             from tools.gate.gates.hygiene import main as hygiene_main
 
