@@ -63,6 +63,7 @@ HERO_ALT = (
     "interactive API documentation."
 )
 HERO_IMAGE = "docs/media/hero.png"
+EMBLEM_VIDEO = "docs/assets/dubai-emblem.mp4"
 RESIDUAL_STATEMENT = (
     "Residual risks are listed in the register with their scores, controls and acceptance "
     "status. Scores are estimates made with the stated scales and are not measurements. This "
@@ -305,7 +306,10 @@ def render_readme(root: Path) -> str:
     month = _month(root)
     facts = badge_facts(root)
     marks = _progress_marks(root)
-    lines: list[str] = [*HONESTY_LINES, "", f"## {SECTION_TITLES[0]}", ""]
+    lines: list[str] = [*HONESTY_LINES, ""]
+    if (root / EMBLEM_VIDEO).is_file():
+        lines += [f'<video src="{EMBLEM_VIDEO}" controls autoplay muted loop></video>', ""]
+    lines += [f"## {SECTION_TITLES[0]}", ""]
     if (root / HERO_IMAGE).is_file():
         lines += [f"![{HERO_ALT}]({HERO_IMAGE})", ""]
     lines += [
