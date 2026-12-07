@@ -261,6 +261,7 @@ Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4
 | Part 4 §4.3 | 7 | T-GATE-0001, T-GATE-0002, T-GATE-0003 |
 | Part 4 §4.4 | 6 | T-KRN-0004, T-KRN-0005, T-KRN-0006 |
 | Part 4 §4.5 | 7 | T-DB-0045, T-DB-0074, T-DB-0075 |
+| Part 4 §4.6 | 1 | T-API-0073 |
 
 ## 12 Data, security and licence
 

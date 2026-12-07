@@ -16,7 +16,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from api.app import API_PREFIX
+from api.app import API_PREFIX, package_version
 from kernel.config import CaseBudgetConfig
 
 __all__ = [
@@ -44,7 +44,7 @@ class ReadinessResponse(BaseModel):
 class BuildInfoResponse(BaseModel):
     """Build info response."""
 
-    version: str = Field(default="0.0.0")
+    version: str = Field(default_factory=package_version)
     config_hash: str = Field(default="")
     label: str = Field(default="SYNTHETIC")
 
@@ -116,7 +116,7 @@ def create_health_router() -> APIRouter:
         """Return build information including the configuration hash."""
         config = CaseBudgetConfig()
         return BuildInfoResponse(
-            version="0.0.0",
+            version=package_version(),
             config_hash=config.config_hash(),
             label="SYNTHETIC",
         )

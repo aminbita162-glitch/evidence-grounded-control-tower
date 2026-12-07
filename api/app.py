@@ -12,6 +12,7 @@ Spec: Part 3 §3.17, §3.24; P10-T01.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from importlib.metadata import version as distribution_version
 from typing import TYPE_CHECKING
 
 from fastapi import FastAPI
@@ -30,11 +31,19 @@ __all__ = [
     "API_VERSION",
     "API_PREFIX",
     "AppPorts",
+    "PACKAGE_NAME",
     "create_app",
+    "package_version",
 ]
 
 API_VERSION = "v1"
 API_PREFIX = f"/api/{API_VERSION}"
+PACKAGE_NAME = "amincustoms-control-tower"
+
+
+def package_version() -> str:
+    """Return the release version from the installed package metadata."""
+    return distribution_version(PACKAGE_NAME)
 
 
 class AppPorts:
@@ -89,7 +98,7 @@ def create_app(ports: AppPorts | None = None, *, production: bool = False) -> Fa
 
     app = FastAPI(
         title="Customs & Transit Control Tower",
-        version="0.0.0",
+        version=package_version(),
         docs_url=f"{API_PREFIX}/docs",
         openapi_url=f"{API_PREFIX}/openapi.json",
     )
