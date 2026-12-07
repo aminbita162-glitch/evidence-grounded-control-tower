@@ -3976,6 +3976,12 @@
 | T-LED-0084 | Signature misuse threat items have tests | fast | ledger/test_T_LED_0059_to_0086.py | test_T_LED_0084_threat_signature_misuse |
 | T-LED-0085 | Verifier divergence threat items have tests | fast | ledger/test_T_LED_0059_to_0086.py | test_T_LED_0085_threat_verifier_divergence |
 | T-LED-0086 | Salt loss threat items have tests | fast | ledger/test_T_LED_0059_to_0086.py | test_T_LED_0086_threat_salt_loss |
+| T-LED-0087 | Compressed proof verifies for a Decision record | fast | ledger/test_compression.py | test_t_led_0087_compressed_proof_verifies_decision |
+| T-LED-0088 | Compression is smaller than the JSON encoding | fast | ledger/test_compression.py | test_t_led_0088_compression_shrinks_proof |
+| T-LED-0089 | Decompress round-trips the proof path | fast | ledger/test_compression.py | test_t_led_0089_decompress_round_trips |
+| T-LED-0090 | Tampered digest fails verification | fast | ledger/test_compression.py | test_t_led_0090_tampered_digest_fails |
+| T-LED-0091 | Malformed blobs are rejected | fast | ledger/test_compression.py | test_t_led_0091_malformed_blobs_rejected |
+| T-LED-0092 | Wrong root fails verification | fast | ledger/test_compression.py | test_t_led_0092_wrong_root_fails |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |

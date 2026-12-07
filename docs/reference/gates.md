@@ -27,6 +27,7 @@ Generated from `tools/gate/catalogue.toml`. Never edit this file.
 | `image` | P | P12 | `python -m tools.gate.gates.image` |
 | `index` | P | P00 | `python -m tools.gate.gates.index` |
 | `integration` | P | P04 | `python -m tools.gate.gates.integration` |
+| `isolation` | QP | P34 | `python -m tools.gate.gates.isolation` |
 | `labels` | P | P02 | `python -m tools.gate.gates.labels` |
 | `leakage` | P | P11 | `python -m tools.gate.gates.leakage` |
 | `license` | P | P00 | `python -m tools.gate.gates.license` |
@@ -34,6 +35,7 @@ Generated from `tools/gate/catalogue.toml`. Never edit this file.
 | `metamorphic` | P | P06 | `python -m tools.gate.gates.metamorphic` |
 | `migration` | P | P04 | `python -m tools.gate.gates.migration` |
 | `mutation` | P | P03 | `python -m tools.gate.gates.mutation` |
+| `packverify` | QP | P34 | `python -m tools.gate.gates.packverify` |
 | `perf` | P | P06 | `python -m tools.gate.gates.perf` |
 | `property` | P | P03 | `python -m tools.gate.gates.property` |
 | `protect` | P | P00 | `python -m tools.gate.gates.protect` |
@@ -50,4 +52,4 @@ Generated from `tools/gate/catalogue.toml`. Never edit this file.
 | `types` | QP | P00 | `mypy .` |
 | `unit` | QP | P00 | `pytest -m fast -n0 -o addopts='--cov --cov-branch'` |
 
-Count: 45. Source: `tools/gate/catalogue.toml`.
+Count: 47. Source: `tools/gate/catalogue.toml`.

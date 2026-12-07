@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0002",
+  "found_by": "P34-T03",
+  "fix_paths": [
+    "kernel/ledger/compression.py"
+  ],
+  "regression_test_id": "T-LED-0087",
+  "status": "closed",
+  "symptom": "The ledger has no compact offline encoding of a Merkle inclusion proof; a Decision's proof travels as a verbose structure of hex hashes, booleans and field names, so offline verification of a Decision against a checkpoint root needs the full encoding.",
+  "reproduction": "Request a compressed inclusion proof for a Decision record before P34-T03; kernel/ledger/ has no compression module and test T-LED-0087 cannot run.",
+  "cause": "P05-T03 defined the inclusion proof as an in-memory object graph with no binary wire format; the maintenance directive P34-T03 ordered a compressed offline format without new dependencies.",
+  "schema_change": false
+}

@@ -15,7 +15,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P33: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P34: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
@@ -183,11 +183,11 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P31 | Documentation | ✓ December 2026 |
 | P32 | Release | ✓ December 2026 |
 | P33 | Mechanical Consistency Closure | ✓ December 2026 |
-| P34 | Root-Level Verification Systems | ☐ |
+| P34 | Root-Level Verification Systems | ✓ December 2026 |
 
 ## 10 Quality gates
 
-45 gates are catalogued in `tools/gate/catalogue.toml`; each has a violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs on every change, P at every phase end. Tests: [test-house index](test-house/INDEX.md).
+47 gates are catalogued in `tools/gate/catalogue.toml`; each has a violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs on every change, P at every phase end. Tests: [test-house index](test-house/INDEX.md).
 
 | Gate | Cadence | Active from |
 |---|---|---|
@@ -214,6 +214,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | image | P | P12 |
 | index | P | P00 |
 | integration | P | P04 |
+| isolation | QP | P34 |
 | labels | P | P02 |
 | leakage | P | P11 |
 | license | P | P00 |
@@ -221,6 +222,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | metamorphic | P | P06 |
 | migration | P | P04 |
 | mutation | P | P03 |
+| packverify | QP | P34 |
 | perf | P | P06 |
 | property | P | P03 |
 | protect | P | P00 |

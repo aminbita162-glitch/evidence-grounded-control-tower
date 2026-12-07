@@ -88,6 +88,30 @@ _PHASE_SCOPE_EXTENSIONS = {
     # docs/reference/, but the phase ledger and the phase report it must
     # write are outside that fence.
     "P33": ("docs/ledger/P33.md", "docs/phase-reports/P33.md", "docs/media/badges/build.svg"),
+    # Maintenance phase P34 (root-level verification systems): the fence
+    # covers docs/architecture/, tools/gate/, packs/ and the state files,
+    # but the generated gate tables (README.md, docs/reference/gates.md,
+    # docs/reference/test-index.md), the new kernel compression module,
+    # the phase ledger, the phase report and the regenerated build badge
+    # are outside it.
+    "P34": (
+        "README.md",
+        "docs/reference/gates.md",
+        "docs/reference/test-index.md",
+        "kernel/ledger/compression.py",
+        "docs/ledger/P34.md",
+        "docs/phase-reports/P34.md",
+        "docs/media/badges/build.svg",
+        "claims/register.json",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/audits/architecture-conformance.md",
+        "docs/release/audit-pass.json",
+        "docs/security.md",
+        "docs/release/RELEASE-1.0.0.md",
+        "docs/defects/DEF-0002.json",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
