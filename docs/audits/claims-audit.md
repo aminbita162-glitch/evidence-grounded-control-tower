@@ -25,7 +25,7 @@ Total claims: 11
 ## Wording Scan Results
 
 - Forbidden phrase hits: 0
-- Unresolved lexicon hits: 746
+- Unresolved lexicon hits: 970
 - Allowed fixed sentence matches (skipped): 0
 
 ## Process Notes
