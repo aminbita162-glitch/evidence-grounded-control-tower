@@ -1,0 +1,59 @@
+{
+  "canary": {
+    "canary_rollback": {
+      "active": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+      "candidate": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+      "decision": "ROLLED_BACK",
+      "previous": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+      "reason": "CANARY_FAILED",
+      "record_hash": "59a28f00857217b885f3da2d4b8a2f7162ecb4b2fe73c5ee15d4851658e34f8d",
+      "seq": 1
+    },
+    "error_budget_rollback": {
+      "active": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+      "candidate": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+      "decision": "ROLLED_BACK",
+      "previous": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+      "reason": "ERROR_BUDGET",
+      "record_hash": "2a6c61aac9e5ff7a5d9244e9ef719d61d7edc6752e99e04976c6b74635db8680",
+      "seq": 1
+    },
+    "promotion": {
+      "active": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+      "candidate": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+      "decision": "PROMOTED",
+      "previous": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+      "reason": "CANARY_PASSED",
+      "record_hash": "ab271324232206e33001c87f20d2a56dc7491799ece2ea16b5def96187e4c933",
+      "seq": 1
+    }
+  },
+  "candidate": "sha256:3565027b02c418a4fc60c599e47e8189a6dd02d9a1b44652e313ee7949aa048a",
+  "candidate_commit": "fc8af0e09cec6005e7fb5691f6f95929f1ef3200",
+  "deployment": "none; local bundle only",
+  "exit": {
+    "bundle_hash": "ce32baa13c8c648b3d7929e612705c4672a08e702a167d704a7d8ad5220ef75a",
+    "case_id": "SYN-CASE-0001",
+    "configuration_hash": "34252c3590098901324b68c9b8e712de76776b67d45131938ef3b2588a6e14b0",
+    "elapsed_seconds": 13.463,
+    "label": "SYNTHETIC",
+    "startup_seconds": 11.872
+  },
+  "label": "SYNTHETIC",
+  "objectives": {
+    "api_error_budget": 0.001,
+    "exit_elapsed_seconds": 3600.0,
+    "recovery_point_seconds": 900.0,
+    "recovery_time_seconds": 3600.0
+  },
+  "previous": "sha256:a122bb33f5e5259048370c7ef2af06e0468398358fa1c7d3fd2044e8f3fb98d5",
+  "previous_commit": "e8013f8f60f3832b8d33bcf4a10a5ea8257d4974",
+  "restore": {
+    "label": "SYNTHETIC",
+    "records": 6,
+    "recovery_point_seconds": 0,
+    "recovery_time_seconds": 0.959,
+    "region": "oregon"
+  },
+  "version": "1.0.0"
+}

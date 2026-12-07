@@ -4411,6 +4411,18 @@
 | T-REL-0018 | Base images must be pinned by digest | fast | release/test_release_build.py | test_t_rel_0018_base_image_digest |
 | T-REL-0019 | The local build produces image, SBOM, manifest and checksums | fast | release/test_release_build.py | test_t_rel_0019_build_produces_artifacts |
 | T-REL-0020 | The local build fails when the SBOM differs from the lock | fast | release/test_release_build.py | test_t_rel_0020_build_fails_on_sbom_difference |
+| T-REL-0021 | The drill record names the candidate and previous digests | fast | release/drills/test_release_drills.py | test_t_rel_0021_record_names_digests |
+| T-REL-0022 | The restore drill meets the recovery objectives | fast | release/drills/test_release_drills.py | test_t_rel_0022_restore_objectives |
+| T-REL-0023 | The exit drill passed on the candidate image | fast | release/drills/test_release_drills.py | test_t_rel_0023_exit_drill |
+| T-REL-0024 | The canary promoted the candidate | fast | release/drills/test_release_drills.py | test_t_rel_0024_canary_promotion |
+| T-REL-0025 | An exceeded error budget rolled back to the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0025_error_budget_rollback |
+| T-REL-0026 | A failing canary rolled back to the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0026_failing_canary_rollback |
+| T-REL-0027 | A failing canary rolls back on the deployment chain | fast | release/drills/test_release_drills.py | test_t_rel_0027_release_rolls_back |
+| T-REL-0028 | An unhealthy previous digest stops the rollback | fast | release/drills/test_release_drills.py | test_t_rel_0028_unhealthy_rollback |
+| T-REL-0029 | An exceeded error budget never probes the candidate | fast | release/drills/test_release_drills.py | test_t_rel_0029_budget_before_canary |
+| T-REL-0030 | The drill runner records every drill | fast | release/drills/test_release_drills.py | test_t_rel_0030_runner_records_all |
+| T-REL-0031 | A missed objective fails the drills | fast | release/drills/test_release_drills.py | test_t_rel_0031_missed_objective_fails |
+| T-REL-0032 | The candidate must differ from the previous digest | fast | release/drills/test_release_drills.py | test_t_rel_0032_candidate_differs |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
