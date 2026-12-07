@@ -1,7 +1,7 @@
 A person's worth lies in their honesty.
 This holds regardless of position, title or role.
 
-<video src="docs/assets/dubai-emblem.mp4" controls autoplay muted loop></video>
+![Dubai emblem](docs/assets/dubai-emblem.gif)
 
 ## 1 Hero capture
 
