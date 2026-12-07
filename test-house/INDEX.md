@@ -4802,6 +4802,7 @@
 | T-SAU-0248 | no test principal in production | fast | audit/security/web/test_web.py | test_t_sau_0248 |
 | T-SAU-0249 | no demo mode in production | fast | audit/security/web/test_web.py | test_t_sau_0249 |
 | T-SAU-0250 | debug off in production | fast | audit/security/web/test_web.py | test_t_sau_0250 |
+| T-SAU-0251 | Root package version bump does not change the tree hash | fast | release/test_uv_lock_normalizer.py | test_t_sau_0251_root_version_ignored |
 | T-SCR-0001 | Screening uses verified canonical names | fast | pairs/test_compliance.py | test_t_scr_0001 |
 | T-SCR-0002 | Proposed names excluded | fast | pairs/test_compliance.py | test_t_scr_0002 |
 | T-SCR-0003 | List activation updates the Board | fast | pairs/test_compliance.py | test_t_scr_0003 |
