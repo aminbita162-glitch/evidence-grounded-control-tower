@@ -4399,6 +4399,18 @@
 | T-REL-0006 | The changelog check rejects seeded defects | fast | release/test_version.py | test_t_rel_0006_changelog_rejects_defects |
 | T-REL-0007 | LICENSE equals its recorded hash | fast | release/test_version.py | test_t_rel_0007_license_hash |
 | T-REL-0008 | NOTICE equals its regeneration | fast | release/test_version.py | test_t_rel_0008_notice_regenerated |
+| T-REL-0009 | The release workflow passes the CI workflow rules | fast | release/test_release_build.py | test_t_rel_0009_workflow_passes_ci_rules |
+| T-REL-0010 | The release workflow runs only on a version tag | fast | release/test_release_build.py | test_t_rel_0010_tag_trigger_only |
+| T-REL-0011 | The release workflow has minimal permissions | fast | release/test_release_build.py | test_t_rel_0011_minimal_permissions |
+| T-REL-0012 | The workflow only calls gate release-build | fast | release/test_release_build.py | test_t_rel_0012_workflow_calls_gate_only |
+| T-REL-0013 | An SBOM equal to the lock file passes | fast | release/test_release_build.py | test_t_rel_0013_sbom_equals_lock |
+| T-REL-0014 | A locked package missing from the SBOM fails | fast | release/test_release_build.py | test_t_rel_0014_sbom_missing_package |
+| T-REL-0015 | An SBOM package outside the lock file fails | fast | release/test_release_build.py | test_t_rel_0015_sbom_extra_package |
+| T-REL-0016 | A project version mismatch in the SBOM fails | fast | release/test_release_build.py | test_t_rel_0016_sbom_project_version |
+| T-REL-0017 | Checksums are written and a tampered artifact is detected | fast | release/test_release_build.py | test_t_rel_0017_checksums |
+| T-REL-0018 | Base images must be pinned by digest | fast | release/test_release_build.py | test_t_rel_0018_base_image_digest |
+| T-REL-0019 | The local build produces image, SBOM, manifest and checksums | fast | release/test_release_build.py | test_t_rel_0019_build_produces_artifacts |
+| T-REL-0020 | The local build fails when the SBOM differs from the lock | fast | release/test_release_build.py | test_t_rel_0020_build_fails_on_sbom_difference |
 | T-RISK-0001 | risk validate scales exits 0 on valid SCALES.yaml | fast | risk/test_scales.py | test_validate_scales_passes |
 | T-RISK-0002 | RISK-POLICY.md contains no compliance-claim phrases | fast | risk/test_policy.py | test_policy_has_no_forbidden_phrases |
 | T-RISK-0003 | risk record validates against risk schema | fast | risk/test_validator.py | test_risk_schema_valid |
