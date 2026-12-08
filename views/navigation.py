@@ -24,6 +24,7 @@ NAV_ITEMS: list[tuple[str, str]] = [
     ("/simulation", "Simulation"),
     ("/autonomy", "Autonomy"),
     ("/capabilities", "Capabilities"),
+    ("/api-docs", "API Docs"),
 ]
 
 

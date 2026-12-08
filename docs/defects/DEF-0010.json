@@ -1,0 +1,16 @@
+{
+  "id": "DEF-0010",
+  "found_by": "P38-T05",
+  "fix_paths": [
+    "views/apidocs.py",
+    "views/app.py",
+    "views/catalogue.py",
+    "views/navigation.py"
+  ],
+  "regression_test_id": "T-VIW-0288",
+  "status": "closed",
+  "symptom": "The view app rendered its operational pages, but a reader had no rendered page listing the runtime routes with their documentation, and no navigation entry pointing at the interactive OpenAPI documentation of the API app.",
+  "reproduction": "Request /api-docs before P38-T05; views has no api-docs route and test T-VIW-0288 cannot run.",
+  "cause": "P27-T02 defined the view pages without a route catalogue; the final directive P38-T05 ordered completing the OpenAPI annotations and an interactive rendering of every runtime route, without new dependencies.",
+  "schema_change": false
+}

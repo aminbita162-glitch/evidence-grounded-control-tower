@@ -104,6 +104,10 @@
 | T-API-0079 | stream rejects a negative cursor | fast | api/test_stream.py | test_T_API_0066_stream_negative_cursor_rejected |
 | T-API-0080 | stream rejects a foreign case with 404 | fast | api/test_stream.py | test_T_API_0067_stream_cross_tenant_rejected |
 | T-API-0081 | stream content is deterministic and marked SYNTHETIC | fast | api/test_stream.py | test_T_API_0068_stream_deterministic |
+| T-API-0082 | every live runtime route appears in the OpenAPI document | fast | api/test_openapi_live.py | test_T_API_0082_live_routes_in_openapi |
+| T-API-0083 | every OpenAPI operation carries an operationId and a summary | fast | api/test_openapi_live.py | test_T_API_0083_operations_annotated |
+| T-API-0084 | the evidence stream route is documented with its error responses | fast | api/test_openapi_live.py | test_T_API_0084_stream_route_documented |
+| T-API-0085 | interactive documentation and raw OpenAPI document are served | fast | api/test_openapi_live.py | test_T_API_0085_docs_served |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |
@@ -5546,6 +5550,10 @@
 | T-VIW-0284 | test_T_VIW_0284_missing_event_detected | fast | views/test_observatory.py | test_T_VIW_0284_missing_event_detected |
 | T-VIW-0285 | test_T_VIW_0285_wrong_root_detected | fast | views/test_observatory.py | test_T_VIW_0285_wrong_root_detected |
 | T-VIW-0286 | test_T_VIW_0286_empty_trace_fails_replay | fast | views/test_observatory.py | test_T_VIW_0286_empty_trace_fails_replay |
+| T-VIW-0287 | catalogue renders plain route data | fast | views/test_apidocs.py | test_T_VIW_0287_catalogue_renders_routes |
+| T-VIW-0288 | the api-docs page lists every live view route | fast | views/test_apidocs.py | test_T_VIW_0288_page_lists_live_routes |
+| T-VIW-0289 | the api-docs page links to the interactive OpenAPI documentation | fast | views/test_apidocs.py | test_T_VIW_0289_page_links_interactive_docs |
+| T-VIW-0290 | the catalogue view imports no kernel or api module | fast | views/test_apidocs.py | test_T_VIW_0290_catalogue_layering_clean |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

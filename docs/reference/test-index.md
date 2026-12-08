@@ -2,12 +2,12 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5558.
+Total tests: 5566.
 
 | Area | Count |
 |---|---|
 | A11Y | 21 |
-| API | 81 |
+| API | 85 |
 | ARC | 122 |
 | AUD | 14 |
 | BASELINE | 7 |
@@ -92,7 +92,7 @@ Total tests: 5558.
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |
-| VIW | 210 |
+| VIW | 214 |
 | YRD | 14 |
 
 Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).
