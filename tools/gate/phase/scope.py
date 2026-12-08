@@ -224,6 +224,28 @@ _PHASE_SCOPE_EXTENSIONS = {
         "README.md",
         "docs/media/badges/build.svg",
     ),
+    # Dashboard phase P39 (operational dashboard, demo kit and
+    # documentation elevation): the exact directive allowlist is repeated
+    # below, and the companion files each task must carry are added — the
+    # phase ledger, the phase report, the defect record for the one
+    # production addition, the eight restamped audit/release files, the
+    # generated test index, the README generator source and the
+    # regenerated build badge.
+    "P39": (
+        "docs/ledger/P39.md",
+        "docs/phase-reports/P39.md",
+        "docs/defects/DEF-0011.json",
+        "claims/register.json",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/audits/architecture-conformance.md",
+        "docs/release/audit-pass.json",
+        "docs/security.md",
+        "docs/release/RELEASE-1.0.0.md",
+        "docs/reference/test-index.md",
+        "docs/media/badges/build.svg",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
