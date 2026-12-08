@@ -226,3 +226,9 @@ name = "Live Interfaces and Core Exceptional Features"
 class = "S"
 capabilities = []
 depends_on = ["P36"]
+
+[phase.P38]
+name = "Applied Capabilities and Integration"
+class = "S"
+capabilities = []
+depends_on = ["P37"]
