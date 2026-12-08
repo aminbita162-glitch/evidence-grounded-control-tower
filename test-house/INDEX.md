@@ -3994,6 +3994,11 @@
 | T-LED-0096 | Proof checked against a different Decision fails | fast | ledger/test_disclosure.py | test_T_LED_0096_wrong_record_fails |
 | T-LED-0097 | Unknown fact name raises ValueError | fast | ledger/test_disclosure.py | test_T_LED_0097_unknown_fact_raises |
 | T-LED-0098 | Non-Decision record is rejected | fast | ledger/test_disclosure.py | test_T_LED_0098_non_decision_record_rejected |
+| T-LED-0099 | test_T_LED_0099_discloses_named_fields | fast | ledger/test_selective_disclosure.py | test_T_LED_0099_discloses_named_fields |
+| T-LED-0100 | test_T_LED_0100_extra_field_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0100_extra_field_rejected |
+| T-LED-0101 | test_T_LED_0101_tampered_value_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0101_tampered_value_fails |
+| T-LED-0102 | test_T_LED_0102_wrong_evidence_id_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0102_wrong_evidence_id_fails |
+| T-LED-0103 | test_T_LED_0103_malformed_proof_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0103_malformed_proof_fails |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |

@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0007",
+  "found_by": "P37-T02",
+  "fix_paths": [
+    "kernel/ledger/passport.py"
+  ],
+  "regression_test_id": "T-LED-0099",
+  "status": "closed",
+  "symptom": "A Decision record could be disclosed as a single fact via the P35 proof format, but a third party needing several facts of the same Decision had no one proof naming the decision and revealing those facts together while keeping the remaining values committed.",
+  "reproduction": "Request a multi-field disclosure proof for a Decision before P37-T02; kernel/ledger/ has no passport module and test T-LED-0099 cannot run.",
+  "cause": "P35-T04 defined a one-fact disclosure format without a decision-naming multi-field passport; the final directive P37-T02 ordered a selective-disclosure decision passport with a deterministic offline check, without new dependencies.",
+  "schema_change": false
+}
