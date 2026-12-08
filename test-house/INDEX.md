@@ -3988,6 +3988,12 @@
 | T-LED-0090 | Tampered digest fails verification | fast | ledger/test_compression.py | test_t_led_0090_tampered_digest_fails |
 | T-LED-0091 | Malformed blobs are rejected | fast | ledger/test_compression.py | test_t_led_0091_malformed_blobs_rejected |
 | T-LED-0092 | Wrong root fails verification | fast | ledger/test_compression.py | test_t_led_0092_wrong_root_fails |
+| T-LED-0093 | Disclosure proof for one Decision fact verifies | fast | ledger/test_disclosure.py | test_T_LED_0093_disclosure_proof_verifies |
+| T-LED-0094 | Proof reveals the named fact and no other | fast | ledger/test_disclosure.py | test_T_LED_0094_proof_reveals_named_fact |
+| T-LED-0095 | Tampered record digest fails verification | fast | ledger/test_disclosure.py | test_T_LED_0095_tampered_digest_fails |
+| T-LED-0096 | Proof checked against a different Decision fails | fast | ledger/test_disclosure.py | test_T_LED_0096_wrong_record_fails |
+| T-LED-0097 | Unknown fact name raises ValueError | fast | ledger/test_disclosure.py | test_T_LED_0097_unknown_fact_raises |
+| T-LED-0098 | Non-Decision record is rejected | fast | ledger/test_disclosure.py | test_T_LED_0098_non_decision_record_rejected |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
