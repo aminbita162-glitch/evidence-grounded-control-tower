@@ -464,6 +464,10 @@ def render_readme(root: Path) -> str:
         "(printed form: [usage-guide.pdf](docs/guide/usage-guide.pdf)).",
         "",
         f"Version 1, {month}.",
+        "Live Demo (Candidate)",
+        "Service: https://evidence-grounded-control-tower.onrender.com",
+        "Health: https://evidence-grounded-control-tower.onrender.com/api/v1/health",
+        "API Docs (ReDoc): https://evidence-grounded-control-tower.onrender.com/redoc",
         "",
     ]
     return "\n".join(lines)
