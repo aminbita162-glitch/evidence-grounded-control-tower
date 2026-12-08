@@ -291,3 +291,7 @@ Licence: proprietary, all rights reserved. See [LICENSE](LICENSE) and [NOTICE](N
 Usage guide: [docs/guide/usage-guide.md](docs/guide/usage-guide.md) (printed form: [usage-guide.pdf](docs/guide/usage-guide.pdf)).
 
 Version 1, December 2026.
+Live Demo (Candidate)
+Service: https://evidence-grounded-control-tower.onrender.com
+Health: https://evidence-grounded-control-tower.onrender.com/api/v1/health
+API Docs (ReDoc): https://evidence-grounded-control-tower.onrender.com/redoc
