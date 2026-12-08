@@ -96,6 +96,14 @@
 | T-API-0071 | gate run chaos exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0071_gate_run_chaos_exits_0 |
 | T-API-0072 | gate run contract exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0072_gate_run_contract_exits_0 |
 | T-API-0073 | OpenAPI and build-info versions come from package metadata | fast | release/test_T_API_0073.py | test_T_API_0073_version_from_package_metadata |
+| T-API-0074 | stream is hash-chained evidence | fast | api/test_stream.py | test_T_API_0061_stream_is_hash_chained |
+| T-API-0075 | stream proofs verify against the Merkle root | fast | api/test_stream.py | test_T_API_0062_stream_proofs_verify |
+| T-API-0076 | stream resumes from the cursor | fast | api/test_stream.py | test_T_API_0063_stream_resume_cursor |
+| T-API-0077 | stream cursor at end yields the done event | fast | api/test_stream.py | test_T_API_0064_stream_cursor_at_end |
+| T-API-0078 | stream rejects a cursor beyond the chain | fast | api/test_stream.py | test_T_API_0065_stream_invalid_cursor_rejected |
+| T-API-0079 | stream rejects a negative cursor | fast | api/test_stream.py | test_T_API_0066_stream_negative_cursor_rejected |
+| T-API-0080 | stream rejects a foreign case with 404 | fast | api/test_stream.py | test_T_API_0067_stream_cross_tenant_rejected |
+| T-API-0081 | stream content is deterministic and marked SYNTHETIC | fast | api/test_stream.py | test_T_API_0068_stream_deterministic |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |

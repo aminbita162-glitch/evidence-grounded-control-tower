@@ -2,7 +2,7 @@
 
 Every claim about the system is registered with passing evidence or is an allowed fixed sentence. Forbidden phrases fail outright.
 
-**Production tree hash:** `78782a7ab5eed0707ac2dc8fa17cd86253c70a1caa6249c10d3022355dd25ab2`
+**Production tree hash:** `8c0d295fddde091efceef736f33824675de402bd6adb09ee8bb8363c959e2d75`
 
 ## Claims Register Summary
 
