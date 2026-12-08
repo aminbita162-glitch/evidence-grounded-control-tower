@@ -183,6 +183,47 @@ _PHASE_SCOPE_EXTENSIONS = {
         "README.md",
         "docs/media/badges/build.svg",
     ),
+    # Applied capabilities phase P38 (streaming, replay, harness, export,
+    # swagger and rendering): the exact directive allowlist is repeated
+    # below, and the companion files each task must carry are added — the
+    # phase ledger, the phase report, the defect records for the three
+    # production additions, the eight restamped audit/release files, the
+    # generated test index, the test files outside the fence, the README
+    # Build Progress tick and the regenerated build badge.
+    "P38": (
+        "api/stream.py",
+        "kernel/ledger/replay.py",
+        "test-house/redteam/harness.py",
+        "tools/export/compliance.py",
+        "test-house/api/test_stream.py",
+        "test-house/export/test_compliance.py",
+        "views/apidocs.py",
+        "views/app.py",
+        "views/catalogue.py",
+        "views/navigation.py",
+        "test-house/redteam/test_harness.py",
+        "test-house/api/test_openapi_live.py",
+        "test-house/views/test_apidocs.py",
+        "test-house/ledger/test_replay_decision.py",
+        "docs/phase-reports/P38.md",
+        "docs/state/protected-hashes.json",
+        "tools/gate/phase/scope.py",
+        "docs/ledger/P38.md",
+        "docs/defects/DEF-0008.json",
+        "docs/defects/DEF-0009.json",
+        "docs/defects/DEF-0010.json",
+        "claims/register.json",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/audits/architecture-conformance.md",
+        "docs/release/audit-pass.json",
+        "docs/security.md",
+        "docs/release/RELEASE-1.0.0.md",
+        "docs/reference/test-index.md",
+        "README.md",
+        "docs/media/badges/build.svg",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
