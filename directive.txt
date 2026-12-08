@@ -11,186 +11,269 @@ At the end of every phase you print exactly the line "Awaiting owner merge." and
 
 Any ambiguity that decides an acceptance line is a STOP. Any action not listed is a STOP. Any unexpected file, any dirty tree without the interruption command, any budget breach, any hygiene failure, any directive hash mismatch is a STOP with the exact report template.
 
+STOP report format (exact):  
+STOP | <phase>-<task> | <reason_code> | expected: <text> | observed: <text> | command: <cmd> exit: <code> | HEAD: <sha> | branch: <name> | dirty: <paths or none> | evidence: <path or none> | owner_action: <required>
+
 These instructions override nothing in Part 1; they reinforce it. Part 1 remains supreme. You execute only what the command and the phase block list. Nothing more.
 
+Valid command: "Execute Phase N per directive.txt; directive: <hash8>"  
+hash8 = first 8 lowercase hex digits of SHA-256 of the exact bytes of this file. Any mismatch, missing clause, or extra text = STOP.
 <<<END-AGENT-INSTRUCTIONS>>>
 
-<<<HARDENING-ADDITIONS — LOGISTICS & CREDIT-SAFE LOCK>>>
-
-1. READ & TOKEN BUDGET DISCIPLINE (CREDIT PROTECTION):
-- Never scan unrelated directories, run broad recursive searches (`grep -r` across whole repo), or re-read full files if line ranges or target paths are already known.
-- Inspect only the exact files listed in the active phase's `Files:` line and the specific gate/test commands required by the active task.
-- If a command or test fails, inspect only the relevant tail/error lines first; do not dump massive logs repeatedly.
-- Cap retries on any single failing gate/test/command to a maximum of 2 attempts. On the second failure, STOP immediately and report exact command, exit code, and stderr tail.
-
-2. LOGISTICS DOMAIN & PRODUCT INVARIANT GUARD (NO SILENT DRIFT):
-- Treat logistics domain rules, routing/shipment/inventory/budget/isolation invariants, and existing behavioral contracts as strictly immutable unless a task explicitly authorizes a change.
-- Never alter business logic, calculation rules, schemas, or validation behavior during documentation, restamp, lexicon, state, or scope tasks.
-- Never invent synthetic logistics records, mock shipments, fake timestamps, or placeholder hashes in production or gate paths; keep test fixtures strictly isolated and synthetic where specified.
-
-3. PRE-EXECUTION REALITY CHECK & ZERO-GUESSING RULE:
-- Before editing any file, run a minimal read-only check (`git status --short`, targeted file existence/line check) to confirm paths and current state.
-- If a referenced file, marker, key, or gate name does not exist or differs from the directive, do NOT guess or create substitute paths/files—STOP immediately and report the mismatch.
-- Never modify files outside the active task/phase scope, and never leave untracked temporary files or unrequested edits behind.
-
-4. ATOMIC COMMIT & STOP DISCIPLINE:
-- Make exactly one clean commit per task with the exact required commit message; do not bundle multiple tasks into one commit or amend prior commits unless explicitly instructed.
-- Before committing, verify `git status` shows only expected changes for that task.
-- On ANY ambiguity, unexpected diff, gate failure after retry cap, or missing prerequisite, STOP immediately using the exact STOP report format and wait for owner instruction.
-
-<<<END-HARDENING-ADDITIONS>>>
-
 <<<DIRECTIVE>>>
-BUILD DIRECTIVE — Maintenance Phases P33 to P36
-Status: Final Completion and Release Readiness.
-This file contains only the maintenance phases P33 to P36. Parts 1 to 8 of the original directive remain in force and are not repeated here. Part 1 outranks every other part.
-The owner has written this maintenance directive. The first command that uses it must carry the clause "; directive: <hash8>".
+BUILD DIRECTIVE — Final Completion Phases P37 to P40
+Status: Candidate-Ready Delivery.
+This file contains only the final phases P37 to P40. Parts 1 to 8 of the original directive remain in force and are not repeated here. Part 1 outranks every other part.
+The owner has written this final directive. Every command must carry "; directive: <hash8>".
 
-<<<PHASE-33>>>
-PHASE 33 — Mechanical Consistency Closure
+All work is complete, deterministic, fully tested with SYNTHETIC data only, integrated with the existing Evidence Ledger, and free of placeholders or overclaims. Every task has an explicit allowlist, contract, positive/negative/boundary tests, STOP conditions, and single commit. Preflight (clean tree, previous phase merged, CI green), full local suite + gates, and remote CI green on the exact final SHA are mandatory before phase end.
 
-Goal: Close every mechanical inconsistency, stale stamp, date format and lexicon hit that can be closed without changing product behaviour.
+<<<PHASE-37>>>
+PHASE 37 — Live Interfaces and Core Exceptional Features
 
-Context Pack: Part 1, Part 4 §4.6, Part 6 §6.15b, this phase block.
-
-Files: docs/audits/, docs/defects/, README.md, docs/reference/, tools/gate/phase/scope.py, docs/state/protected-hashes.json, docs/state/STATE.json.
-
-Tasks:
-
-P33-T01: Date normalization.
-Before any test, search every file under README.md and docs/ for day-specific dates that are not synthetic examples. Rewrite each to month+year only. Run the docs gate. It must exit 0. Commit once with message docs(dates): normalize remaining day-specific dates [P33-T01].
-
-P33-T02: Stamp and hash restamp.
-Before any test, run the audit and claims gates. For every stamp that differs from the current production tree hash, update only the stamp line using the gate’s own restamp path. Run both gates again. Both must exit 0. Commit once with message chore(stamps): restamp production tree hash [P33-T02].
-
-P33-T03: Lexicon hit closure.
-Before any test, run the claims gate and capture the unresolved lexicon count. For every hit that is a mechanical wording issue, correct only the wording in the generated file and regenerate. The claims gate must exit 0. Commit once with message docs(claims): close mechanical lexicon hits [P33-T03].
-
-P33-T04: Defect record update.
-Before any test, open every file under docs/defects/. Mark closed any defect that was closed by T01–T03. Write the exact commit hash that closed it. Commit once with message docs(defects): close mechanical defects [P33-T04].
-
-P33-T05: Scope and protected-hash hygiene.
-Add a P33 exemption line in tools/gate/phase/scope.py that covers only the files touched in this phase. Refresh its protected hash. Run the scope and protect gates. Both must exit 0. Commit once with message chore(scope): add P33 exemption [P33-T05].
-
-P33-RISK: List any residual mechanical inconsistency that could not be closed. Name the file and the exact reason.
-
-P33-END1: Write the phase report. It must contain every command run in T01–T05 and its exit code.
-
-P33-END2: Update STATE.json and the README Build Progress entry for P33 to ✓ December 2026 via the gate script. The state and docs gates must exit 0.
-
-Phase-end sequence of Part 1 §10 applies. Stub replacement is skipped.
-
-<<<END-PHASE-33>>>
-
-<<<PHASE-34>>>
-PHASE 34 — Root-Level Verification Systems
-
-Goal: Implement four root-level verification systems that strengthen existing invariants without new dependencies.
+Goal: Deliver production-depth live observatory with cryptographic trace continuity, selective-disclosure passport, reproducible resilience index, and evidence-bound formal registry. All SYNTHETIC.
 
 Context Pack: Part 1, Part 3 §3.17, Part 4 §4.6, this phase block.
 
-Files: docs/architecture/, tools/gate/, packs/, docs/state/protected-hashes.json, tools/gate/phase/scope.py.
+Files (exact allowlist):  
+kernel/ledger/passport.py  
+kernel/ledger/replay.py  
+views/observatory.py  
+tools/eval/resilience.py  
+tools/formal/bind.py  
+test-house/views/test_observatory.py  
+test-house/ledger/test_selective_disclosure.py  
+test-house/eval/test_resilience.py  
+test-house/formal/test_registry.py  
+docs/phase-reports/P37.md  
+docs/state/protected-hashes.json  
+tools/gate/phase/scope.py
 
 Tasks:
 
-P34-T01: Formal isolation model.
-Before any test, write a TLA+ or Alloy specification under docs/architecture/isolation.tla that models the existing tenancy isolation invariants. Add a gate that checks the specification is present and syntactically valid. The new gate must exit 0. Commit once with message feat(arch): add formal isolation model [P34-T01].
+P37-T01: Cryptographically Traceable Live Agent Observatory.  
+Implement views/observatory.py that consumes a synthetic event stream, renders steps with hash-chained trace, and produces Merkle inclusion proofs bound to the ledger root. Replay must verify sequence continuity, root binding and proof.  
+Test-house/views/test_observatory.py must cover: valid path, single tamper, reorder, missing event, wrong root, empty trace.  
+If any test fails or proof does not verify offline → STOP.  
+Commit once: feat(views): add live agent observatory [P37-T01]  
+Acceptance: all tests exit 0; proofs verify against ledger root.
 
-P34-T02: Pack formal verification pipeline.
-Before any test, add a Z3-based check under tools/gate/gates/packverify.py that runs on every pack under packs/. The check must exit 0 on the existing synthetic packs. Commit once with message feat(gate): add pack formal verification [P34-T02].
+P37-T02: Selective-Disclosure Decision Passport.  
+Extend kernel/ledger/passport.py with selective_disclose(decision_id, field_list) returning a proof that reveals only the named fields and is bound to an Evidence record. Include deterministic offline verifier.  
+test-house/ledger/test_selective_disclosure.py must cover: correct fields only, extra field rejection, tampered value, wrong evidence id, malformed proof.  
+If leakage or verification fails → STOP.  
+Commit once: feat(ledger): add selective disclosure passport [P37-T02]  
+Acceptance: tests exit 0; verifier is fail-closed.
 
-P34-T03: Offline passport compression.
-Before any test, add a Merkle-proof compression function under kernel/ledger/ that produces a compressed proof for an existing Decision. Add a test that verifies the compressed proof. The test must pass. Commit once with message feat(ledger): add compressed merkle proof [P34-T03].
+P37-T03: Quantitative Adversarial Resilience Index foundation.  
+Implement tools/eval/resilience.py that computes a reproducible integer 0-100 from a versioned red-team corpus (hash recorded). Store result + corpus hash + formula version as Evidence.  
+test-house/eval/test_resilience.py must cover boundaries, empty corpus (must not score 100), reproducibility and Evidence write.  
+If out-of-range or Evidence fails → STOP.  
+Commit once: feat(eval): add resilience index [P37-T03]  
+Acceptance: tests exit 0; score is Evidence-bound.
 
-P34-T04: Source registry verification daemon.
-Before any test, add a script under tools/ that reads the source registry and lists every UNVERIFIED entry with its last-checked date. The script must exit 0. Commit once with message feat(tools): add source verification lister [P34-T04].
+P37-T04: Evidence-Bound Formal Assurance Registry foundation.  
+Implement tools/formal/bind.py that registers existing TLA+ / Z3 artifacts with model hash, tool version and check result into Evidence.  
+test-house/formal/test_registry.py must cover successful bind, hash mismatch and missing artifact.  
+If bind fails → STOP.  
+Commit once: feat(formal): add assurance registry [P37-T04]  
+Acceptance: tests exit 0.
 
-P34-T05: Scope and protected-hash hygiene.
-Add a P34 exemption line in tools/gate/phase/scope.py that covers only the files touched in this phase. Refresh its protected hash. Run the scope and protect gates. Both must exit 0. Commit once with message chore(scope): add P34 exemption [P34-T05].
+P37-T05: Scope and protected-hash hygiene.  
+Insert the exact allowlist above into tools/gate/phase/scope.py.  
+Run: gate protect --update && gate scope P37 && gate protect  
+All three must exit 0 or STOP.  
+Commit once: chore(scope): add P37 exemption [P37-T05]
 
-P34-RISK: Record any residual risk that the new verification systems could be mistaken for production controls. State that they are verification aids only.
+P37-RISK: Record that all demonstrations and scores use only SYNTHETIC data and do not constitute production certification.
 
-P34-END1: Write the phase report. It must contain every command run in T01–T05 and its exit code.
+P37-END1: Write docs/phase-reports/P37.md listing every command and its exit code.
 
-P34-END2: Update STATE.json and the README Build Progress entry for P34 to ✓ December 2026 via the gate script. The state and docs gates must exit 0.
+P37-END2: Update STATE.json and README Build Progress via the official gate scripts. Both gates exit 0 or STOP.
 
-Phase-end sequence of Part 1 §10 applies. Stub replacement is skipped.
+Phase-end sequence of Part 1 §10 applies. Full pytest + all gates must be green on the final commit before push. Remote CI must be green on that exact SHA.
+<<<END-PHASE-37>>>
 
-<<<END-PHASE-34>>>
+<<<PHASE-38>>>
+PHASE 38 — Applied Capabilities and Integration
 
-<<<PHASE-35>>>
-PHASE 35 — Applied Hardening Modules
+Goal: Deliver the five applied capabilities at full depth and complete Swagger + rendering integration. All SYNTHETIC.
 
-Goal: Implement four applied hardening modules that raise operational readiness without new dependencies.
+Context Pack: Part 1, Part 3, Part 4, this phase block.
 
-Context Pack: Part 1, Part 3 §3.17, Part 4 §4.6, this phase block.
-
-Files: kernel/extract/, kernel/budget/, test-house/redteam/, docs/state/protected-hashes.json, tools/gate/phase/scope.py.
+Files (exact allowlist):  
+api/stream.py  
+kernel/ledger/replay.py  
+test-house/redteam/harness.py  
+tools/export/compliance.py  
+test-house/api/test_stream.py  
+test-house/export/test_compliance.py  
+views/ (rendering updates only)  
+docs/state/protected-hashes.json  
+tools/gate/phase/scope.py
 
 Tasks:
 
-P35-T01: Prompt-injection sandbox.
-Before any test, add a containment wrapper under kernel/extract/ that rejects any document containing known injection patterns. Add a test with a synthetic adversarial document. The test must pass and the wrapper must reject the document. Commit once with message feat(extract): add injection sandbox [P35-T01].
+P38-T01: Real-time Evidence Streaming API.  
+Implement api/stream.py as SSE endpoint streaming hash-chained Evidence + Merkle proofs for a synthetic case. Support resume cursor.  
+test-house/api/test_stream.py must cover valid stream, reconnect, invalid cursor, cross-tenant rejection.  
+If any fails → STOP.  
+Commit once: feat(api): add evidence streaming [P38-T01]  
+Acceptance: tests exit 0.
 
-P35-T02: Predictive budget governor.
-Before any test, add a forecast function under kernel/budget/ that estimates token use before a model call and returns ABSTAIN if the forecast exceeds the remaining budget. Add a test that forces the forecast over the limit. The test must pass. Commit once with message feat(budget): add predictive governor [P35-T02].
+P38-T02: Offline-verifiable Decision Replay Engine.  
+Finalize kernel/ledger/replay.py as pure, side-effect-free verifier of historical decisions and proofs.  
+Add tests for tamper, missing record, wrong version.  
+If fails → STOP.  
+Commit once: feat(ledger): add decision replay engine [P38-T02]  
+Acceptance: tests exit 0.
 
-P35-T03: Bilingual adversarial red-team pack.
-Before any test, add a synthetic bilingual adversarial document generator under test-house/redteam/. Add a test that runs the generator and asserts the extract stage returns HOLD or ABSTAIN. The test must pass. Commit once with message test(redteam): add bilingual adversarial pack [P35-T03].
+P38-T03: Tenant-isolated Adversarial Test Harness.  
+Implement test-house/redteam/harness.py with strict tenant isolation (storage, cache, logs) and scoring.  
+Add concurrent and cross-tenant negative tests.  
+If isolation breached → STOP.  
+Commit once: feat(test): add adversarial harness [P38-T03]  
+Acceptance: tests exit 0.
 
-P35-T04: Zero-knowledge selective disclosure stub.
-Before any test, add a function under kernel/ledger/ that produces a selective disclosure proof for a single fact of an existing Decision. Add a test that verifies the proof reveals only the named fact. The test must pass. Commit once with message feat(ledger): add selective disclosure proof [P35-T04].
+P38-T04: Automated Compliance Evidence Exporter.  
+Implement tools/export/compliance.py producing a deterministic, self-contained audit package (manifest + proofs + synthetic flag).  
+test-house/export/test_compliance.py must cover completeness, tamper detection and offline verify.  
+If package incomplete → STOP.  
+Commit once: feat(export): add compliance exporter [P38-T04]  
+Acceptance: tests exit 0.
 
-P35-T05: Scope and protected-hash hygiene.
-Add a P35 exemption line in tools/gate/phase/scope.py that covers only the files touched in this phase. Refresh its protected hash. Run the scope and protect gates. Both must exit 0. Commit once with message chore(scope): add P35 exemption [P35-T05].
+P38-T05: Swagger and rendering integration.  
+Complete OpenAPI 3 annotations and interactive rendering so every runtime route is documented and rendered.  
+Add verification that OpenAPI matches live routes.  
+If mismatch → STOP.  
+Commit once: feat(api): complete swagger and rendering [P38-T05]  
+Acceptance: verification exits 0.
 
-P35-RISK: Record any residual risk that the new modules could be used with real data. State that all tests use only SYNTHETIC data.
+P38-T06: Scope and protected-hash hygiene.  
+Add exact allowlist. Run protect/scope/protect. All exit 0 or STOP.  
+Commit once: chore(scope): add P38 exemption [P38-T06]
 
-P35-END1: Write the phase report. It must contain every command run in T01–T05 and its exit code.
+P38-RISK: Record residual risks for streaming authorization, isolation boundary and export completeness. SYNTHETIC only.
 
-P35-END2: Update STATE.json and the README Build Progress entry for P35 to ✓ December 2026 via the gate script. The state and docs gates must exit 0.
+P38-END1: Write phase report with every command and exit code.
 
-Phase-end sequence of Part 1 §10 applies. Stub replacement is skipped.
+P38-END2: Update STATE and README. Gates exit 0 or STOP.
 
-<<<END-PHASE-35>>>
+Phase-end sequence of Part 1 §10 applies. Full verification + CI green on final SHA required.
+<<<END-PHASE-38>>>
 
-<<<PHASE-36>>>
-PHASE 36 — Final Triple Audit and Release Lock
+<<<PHASE-39>>>
+PHASE 39 — Dashboard, Demo Kit and Documentation Elevation
 
-Goal: Perform three independent full-repository audits, lock every artefact and declare the project complete.
+Goal: Deliver operational dashboard, complete Candidate-Ready Demo Kit, Tier-5-accurate documentation and operational runbook.
 
 Context Pack: Part 1, Part 4, Part 6, this phase block.
 
-Files: docs/audits/, docs/release/, README.md, tools/gate/phase/scope.py, docs/state/protected-hashes.json, docs/state/STATE.json.
+Files (exact allowlist):  
+views/dashboard.py  
+docs/demo/  
+docs/runbook.md  
+README.md  
+test-house/views/test_dashboard.py  
+docs/state/protected-hashes.json  
+tools/gate/phase/scope.py
 
 Tasks:
 
-P36-T01: First audit (agent).
-Before any test, run every gate listed in tools/gate/catalogue.toml. Record the command and exit code of each in docs/audits/final-audit-agent.md. All gates must exit 0. Commit once with message docs(audit): record agent final audit [P36-T01].
+P39-T01: Operational Dashboard with Live Metrics.  
+Implement views/dashboard.py sourcing agent status, resilience index, budget and Evidence from authoritative stores. Display Candidate / SYNTHETIC labels.  
+test-house/views/test_dashboard.py must cover correct values, stale data, error and empty states.  
+If fails → STOP.  
+Commit once: feat(views): add operational dashboard [P39-T01]  
+Acceptance: tests exit 0.
 
-P36-T02: Second audit (owner checklist).
-Write docs/audits/final-audit-owner.md containing only the checklist items the owner will verify by hand. Commit once with message docs(audit): record owner checklist [P36-T02].
+P39-T02: Candidate-Ready Demo Kit.  
+Create docs/demo/ containing executable scripts, pinned synthetic scenarios, expected outputs, cleanup steps and presentation checklist. All explicitly labeled Candidate.  
+Smoke-test the primary script on a clean tree.  
+Commit once: docs(demo): add candidate demo kit [P39-T02]  
+Acceptance: smoke test exits 0.
 
-P36-T03: Third audit (evaluation team).
-Re-run every gate from T01. Record the command and exit code of each in docs/audits/final-audit-eval.md. All gates must exit 0. Commit once with message docs(audit): record evaluation audit [P36-T03].
+P39-T03: Documentation and README elevation.  
+Update README.md and relevant docs so every claim maps to implemented evidence or is labeled Candidate / planned. Resolve remaining lexicon and consistency issues.  
+If any overclaim remains → STOP.  
+Commit once: docs: elevate documentation to tier 5 [P39-T03]
 
-P36-T04: Release artefact lock.
-Regenerate docs/release/RELEASE-1.0.0.md. Its tree-hash stamp must match the current production tree. The release-build gate must exit 0. Commit once with message docs(release): lock release artefact [P36-T04].
+P39-T04: Operational Runbook.  
+Write docs/runbook.md covering startup, health checks, common recovery, limits and escalation.  
+Commit once: docs: add operational runbook [P39-T04]
 
-P36-T05: Final state lock.
-Update STATE.json so last_completed_phase is P36 and previous_merge_hash is the merge commit of this phase. The state gate must exit 0. Commit once with message chore(state): lock final state [P36-T05].
+P39-T05: Scope and protected-hash hygiene.  
+Add allowlist. Gates exit 0 or STOP.  
+Commit once: chore(scope): add P39 exemption [P39-T05]
 
-P36-T06: Scope and protected-hash final hygiene.
-Add a P36 exemption line in tools/gate/phase/scope.py that covers only the files touched in this phase. Refresh its protected hash. Run the scope and protect gates. Both must exit 0. Commit once with message chore(scope): add P36 exemption [P36-T06].
+P39-RISK: Record residual risks around metric freshness and demo fidelity.
 
-P36-RISK: Record any residual risk that remains after the three audits. Name the file and the exact reason it was accepted.
+P39-END1: Write phase report.
 
-P36-END1: Write the phase report. It must contain every command run in T01–T06 and its exit code.
+P39-END2: Update STATE and README. Gates exit 0 or STOP.
 
-P36-END2: Update STATE.json and the README Build Progress entry for P36 to ✓ December 2026 via the gate script. The state and docs gates must exit 0. Print the line “PROJECT COMPLETE. Ready for owner presentation.”
+Phase-end sequence of Part 1 §10 applies.
+<<<END-PHASE-39>>>
 
-Phase-end sequence of Part 1 §10 applies. Stub replacement is skipped.
+<<<PHASE-40>>>
+PHASE 40 — Final Comprehensive Audit, Defect Closure and Release Lock
 
-<<<END-PHASE-36>>>
+Goal: Perform final audit, close every in-scope defect, re-verify the entire system, produce release artifacts and lock the project as Candidate-ready.
+
+Context Pack: Part 1, Part 4, Part 6, this phase block.
+
+Files (exact allowlist):  
+docs/audits/final-audit.md  
+docs/release/  
+README.md  
+docs/state/  
+tools/gate/phase/scope.py  
+docs/state/protected-hashes.json
+
+Tasks:
+
+P40-T01: Full repository audit.  
+Execute every gate in catalogue.toml plus manual consistency, claim-evidence and cryptographic checks. Record each result as PASS / FAIL / NOT VERIFIED in docs/audits/final-audit.md.  
+If any mandatory gate fails → STOP.  
+Commit once: docs(audit): record final comprehensive audit [P40-T01]
+
+P40-T02: Defect and inconsistency closure.  
+Close every open defect, lexicon hit and documentation gap identified in T01 that lies inside the allowlist. Add regression tests.  
+If any in-scope item remains open → STOP.  
+Commit once: fix: close all remaining defects [P40-T02]
+
+P40-T03: Full re-test and verification.  
+Re-run the complete test suite and all gates on the final tree. All must exit 0.  
+Record summary.  
+Commit once: test: final full verification [P40-T03]
+
+P40-T04: Release packaging and lock.  
+Finalize docs/release/ notes, stamps, artifact manifest and Candidate label.  
+Commit once: chore(release): final candidate lock [P40-T04]
+
+P40-T05: Scope and protected-hash hygiene.  
+Add allowlist. All gates exit 0 or STOP.  
+Commit once: chore(scope): add P40 exemption [P40-T05]
+
+P40-T06: Final full synchronization.  
+Update README.md, all relevant documentation, and any generated artifacts so that every capability, feature, and change introduced in phases P37, P38 and P39 is accurately reflected with Candidate label and claim-evidence consistency. Resolve any remaining gaps.  
+If any inconsistency remains → STOP.  
+Commit once: docs: final synchronization of all phase 37-39 work [P40-T06]
+
+P40-T07: Clear directive for future use.  
+Replace the entire content of directive.txt with exactly these two lines and nothing else:  
+# Development directive archive  
+# This file previously contained the active development phases. The project remains at Candidate level. Future development content will replace these lines.  
+Commit once: chore(directive): archive development content [P40-T07]
+
+P40-RISK: Record any accepted residual risks with explicit justification and reference.
+
+P40-END1: Write phase report containing every command, exit code and remote CI reference for the final SHA.
+
+P40-END2: Update STATE.json and README.  
+Print exactly: PROJECT COMPLETE. Candidate-ready for delivery.
+
+Phase-end sequence of Part 1 §10 applies. The completion line may be printed only after local full verification and remote CI are green on the final SHA.
+<<<END-PHASE-40>>>
 
 <<<END-DIRECTIVE>>>
