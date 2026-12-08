@@ -648,6 +648,12 @@
 | T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
 | T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
 | T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
+| T-EXP-0001 | package is complete and self-contained | fast | export/test_compliance.py | test_T_EXP_0001_package_complete |
+| T-EXP-0002 | package serialization is deterministic | fast | export/test_compliance.py | test_T_EXP_0002_package_deterministic |
+| T-EXP-0003 | tampered record fails offline verification | fast | export/test_compliance.py | test_T_EXP_0003_tampered_record_detected |
+| T-EXP-0004 | tampered package hash fails offline verification | fast | export/test_compliance.py | test_T_EXP_0004_tampered_package_hash_detected |
+| T-EXP-0005 | untampered package verifies offline | fast | export/test_compliance.py | test_T_EXP_0005_offline_verify_clean |
+| T-EXP-0006 | package without the SYNTHETIC flag is refused | fast | export/test_compliance.py | test_T_EXP_0006_synthetic_flag_required |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
