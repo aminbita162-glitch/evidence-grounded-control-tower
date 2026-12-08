@@ -30,6 +30,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from api.app import API_PREFIX
 from api.authentication import tenant_principal
+from api.openapi_docs import PROBLEM_SCHEMA, STREAM_SSE_EXAMPLE
 from kernel.auth.roles import Principal
 from kernel.ledger.proofs import InclusionProof, create_inclusion_proof
 from kernel.ledger.records import (
@@ -216,9 +217,40 @@ def register_stream_routes(app: FastAPI) -> None:
         operation_id="stream_case_evidence",
         response_model=None,
         responses={
-            200: {"description": "SSE stream of hash-chained evidence with Merkle proofs"},
-            400: {"description": "Cursor out of range"},
-            404: {"description": "Case not found for this tenant"},
+            200: {
+                "description": "SSE stream of hash-chained evidence with Merkle proofs",
+                "content": {
+                    "text/event-stream": {"example": STREAM_SSE_EXAMPLE},
+                },
+            },
+            400: {
+                "description": "Cursor out of range",
+                "content": {
+                    "application/problem+json": {
+                        "schema": PROBLEM_SCHEMA,
+                        "example": {
+                            "type": "about:blank",
+                            "title": "Invalid Cursor",
+                            "status": 400,
+                            "detail": "cursor is beyond the chain",
+                        },
+                    }
+                },
+            },
+            404: {
+                "description": "Case not found for this tenant",
+                "content": {
+                    "application/problem+json": {
+                        "schema": PROBLEM_SCHEMA,
+                        "example": {
+                            "type": "about:blank",
+                            "title": "Resource Not Found",
+                            "status": 404,
+                            "detail": "Resource not found",
+                        },
+                    }
+                },
+            },
         },
     )
     async def stream_case_evidence(

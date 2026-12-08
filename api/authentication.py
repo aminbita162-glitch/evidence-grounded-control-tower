@@ -7,11 +7,15 @@ from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from api.app import AppPorts
+from api.openapi_docs import BEARER_ROLES_DESCRIPTION
 from kernel.auth.roles import Principal, RoleError, enforce_role_boundary
 from kernel.auth.sessions import COOKIE_NAME, SessionError, verify_session_cookie
 from kernel.auth.tokens import TokenError
 
-_bearer = HTTPBearer(auto_error=False)
+#: The HTTPBearer security scheme of the OpenAPI contract documents the
+#: expected roles (operator, reviewer, auditor, system); it changes no
+#: authentication or authorization behaviour.
+_bearer = HTTPBearer(auto_error=False, description=BEARER_ROLES_DESCRIPTION)
 
 
 async def tenant_principal(

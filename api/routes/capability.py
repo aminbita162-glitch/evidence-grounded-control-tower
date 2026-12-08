@@ -29,10 +29,19 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal, Protocol
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
 from fastapi import Path as PathParam
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from pydantic_core import to_jsonable_python
 
 from api.authentication import operator_principal, reviewer_principal, tenant_principal
+from api.openapi_docs import (
+    CAPABILITY_RESPONSE_EXAMPLE,
+    EVALUATION_CREATED_EXAMPLE,
+    EVALUATION_FETCHED_EXAMPLE,
+    EVIDENCE_RESPONSE_EXAMPLE,
+    RESULT_RESPONSE_EXAMPLE,
+    STATUS_RESPONSE_EXAMPLE,
+    error_responses,
+)
 from api.problems import not_found_response, problem_response
 from capabilities.f02.registration import register as evaluate_classification
 from capabilities.k01 import registration as k01
@@ -94,6 +103,7 @@ _API_PREFIX = "/api/v1"
 _INTAKE_IDS = {"K14", "F01", "K09"}
 _MAX_DOCUMENT_BYTES = 16 * 1024 * 1024
 _MAX_DOCUMENTS = 6
+_EVALUATION_ID_EXAMPLE = "1f2e3d4c5b6a79887766554433221100ffeeddccbbaa99887766554433221100"
 
 
 class InvokeRequest(BaseModel):
@@ -108,6 +118,8 @@ class InvokeRequest(BaseModel):
 class CapabilityResponse(BaseModel):
     """Generic response for a capability operation."""
 
+    model_config = ConfigDict(json_schema_extra={"examples": [CAPABILITY_RESPONSE_EXAMPLE]})
+
     capability_id: str = Field(description="The capability identifier.")
     case_id: str = Field(default="", description="The case identifier, if assigned.")
     status: str = Field(default="PENDING", description="The invocation status.")
@@ -120,6 +132,8 @@ type CapabilityInvocation = Callable[[Principal, InvokeRequest], Awaitable[Capab
 class StatusResponse(BaseModel):
     """Response for the status operation."""
 
+    model_config = ConfigDict(json_schema_extra={"examples": [STATUS_RESPONSE_EXAMPLE]})
+
     capability_id: str = Field(description="The capability identifier.")
     case_id: str = Field(default="", description="The case identifier, if assigned.")
     state: str = Field(default="CREATED", description="The case state.")
@@ -128,6 +142,8 @@ class StatusResponse(BaseModel):
 
 class ResultResponse(BaseModel):
     """Response for the result operation."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [RESULT_RESPONSE_EXAMPLE]})
 
     capability_id: str = Field(description="The capability identifier.")
     case_id: str = Field(default="", description="The case identifier, if assigned.")
@@ -141,6 +157,8 @@ class ResultResponse(BaseModel):
 
 class EvidenceResponse(BaseModel):
     """Response for the evidence operation."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [EVIDENCE_RESPONSE_EXAMPLE]})
 
     capability_id: str = Field(description="The capability identifier.")
     case_id: str = Field(default="", description="The case identifier, if assigned.")
@@ -257,6 +275,7 @@ def create_capability_router(
         response_model=CapabilityResponse,
         summary="Invoke a capability",
         operation_id="invoke_capability",
+        responses=error_responses(429, 503),
     )
     async def invoke_capability(
         principal: Annotated[Principal, Depends(operator_principal)],
@@ -366,7 +385,10 @@ def create_capability_router(
         bound = intake
 
         @router.post(
-            "/capabilities/K09/relations", status_code=204, operation_id="declare_document_relation"
+            "/capabilities/K09/relations",
+            status_code=204,
+            operation_id="declare_document_relation",
+            responses=error_responses(409, 429, 503),
         )
         async def declare_relation(
             principal: Annotated[Principal, Depends(reviewer_principal)],
@@ -1122,6 +1144,19 @@ def _add_case_evaluations(
     @router.get(
         "/cases/{case_id}/capabilities/K01/evaluations/{evaluation_id}/match-details",
         operation_id="get_screening_match_details",
+        responses={
+            "200": {
+                "description": "The reviewer panel view of one screening evaluation.",
+                "content": {
+                    "application/json": {
+                        "example": {
+                            "evaluation_id": _EVALUATION_ID_EXAMPLE,
+                            "view": "Screening panel: 1 new hit, 2 prior alerts (SYNTHETIC).",
+                        }
+                    }
+                },
+            }
+        },
     )
     async def match_details(
         principal: Annotated[Principal, Depends(reviewer_principal)],
@@ -1137,7 +1172,24 @@ def _add_case_evaluations(
             raise FinanceProblem(status_code=404, detail="Resource not found")
         return {"evaluation_id": evaluation_id, "view": detail}
 
-    @router.get("/cases/{case_id}/screening-board", operation_id="get_screening_board")
+    @router.get(
+        "/cases/{case_id}/screening-board",
+        operation_id="get_screening_board",
+        responses={
+            "200": {
+                "description": "The current screening board entry of the case.",
+                "content": {
+                    "application/json": {
+                        "example": {
+                            "evaluation_id": _EVALUATION_ID_EXAMPLE,
+                            "status": "HOLD",
+                            "new_hit": True,
+                        }
+                    }
+                },
+            }
+        },
+    )
     async def screening_board(
         principal: Annotated[Principal, Depends(tenant_principal)],
         case_id: Annotated[str, PathParam(min_length=1, max_length=128)],
@@ -1158,6 +1210,13 @@ def _add_case_evaluations(
         "/capabilities/K02/evaluations",
         operation_id="create_credential_watch",
         status_code=201,
+        responses={
+            "201": {
+                "description": "Credential watch run created.",
+                "content": {"application/json": {"example": EVALUATION_CREATED_EXAMPLE}},
+            },
+            **error_responses(409, 429, 503),
+        },
     )
     async def create_watch(
         principal: Annotated[Principal, Depends(operator_principal)],
@@ -1174,6 +1233,12 @@ def _add_case_evaluations(
     @router.get(
         "/capabilities/K02/evaluations/{evaluation_id}",
         operation_id="get_credential_watch",
+        responses={
+            "200": {
+                "description": "The recorded credential watch run with its report.",
+                "content": {"application/json": {"example": EVALUATION_FETCHED_EXAMPLE}},
+            }
+        },
     )
     async def get_watch(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -1201,6 +1266,13 @@ def _add_case_evaluations(
         "/cases/{case_id}/capabilities/{capability_id}/evaluations",
         operation_id="create_case_capability_evaluation",
         status_code=201,
+        responses={
+            "201": {
+                "description": "Evaluation created (or replayed for a known idempotency key).",
+                "content": {"application/json": {"example": EVALUATION_CREATED_EXAMPLE}},
+            },
+            **error_responses(409, 429, 503),
+        },
     )
     async def create_evaluation(
         principal: Annotated[Principal, Depends(operator_principal)],
@@ -1304,6 +1376,12 @@ def _add_case_evaluations(
     @router.get(
         "/cases/{case_id}/capabilities/{capability_id}/evaluations/{evaluation_id}",
         operation_id="get_case_capability_evaluation",
+        responses={
+            "200": {
+                "description": "The recorded evaluation with its status, report and evidence.",
+                "content": {"application/json": {"example": EVALUATION_FETCHED_EXAMPLE}},
+            }
+        },
     )
     async def get_evaluation(
         principal: Annotated[Principal, Depends(tenant_principal)],

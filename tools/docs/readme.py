@@ -360,11 +360,54 @@ def render_readme(root: Path) -> str:
         "and each Decision cites the facts it used. The evidence record is hash-chained and can "
         "be verified offline.",
         "",
+        "Project overview: the system reads a case's source documents, records every fact with "
+        "its provenance and label, applies versioned rule packs from listed sources at an "
+        "explicit evaluation time, and returns one advisory Decision per capability with reason "
+        "codes and cited facts. Every step appends to the hash-chained evidence ledger, a "
+        "reviewer works the Human Gate before any irreversible action, and the signed case "
+        "Passport can be verified offline. 40 capabilities cover intake, pre-arrival checks, "
+        "arrival and clocks, clearance and release, cost control, disruption and change, and "
+        "assurance and audit.",
+        "",
         A_SENTENCES["A-01"],
         "",
         f"## {SECTION_TITLES[5]}",
         "",
+        "The kernel pipeline has eight ordered stages: Intake, Extract, Facts, Rules, Decision, "
+        "Evidence, Human Gate and Passport. The pipeline is deterministic from verified facts "
+        "onward; extraction is replayed from recorded outputs and replay never re-calls a model. "
+        "One deterministic Manager agent orchestrates five worker agents over typed ports; "
+        "workers cannot choose their own goal, next step, tools, destinations or autonomy level.",
+        "",
         "![Pipeline of eight stages and the six roles](docs/architecture/pipeline.svg)",
+        "",
+        "Agents and their roles:",
+        "",
+        "| Agent | Name | Role |",
+        "|---|---|---|",
+        "| ROLE-MANAGER | Conductor | Executes the DAG of capability invocations; enforces "
+        "budgets, timeouts, retries and idempotency. No model. |",
+        "| ROLE-INTAKE | Reader | Document intake and fact extraction; the only model-backed "
+        "stage, tool-less and secret-less. |",
+        "| ROLE-COMPLIANCE | Verifier | Rule evaluation and Decisions: screening, credentials "
+        "and transit conditions. |",
+        "| ROLE-LOGISTICS | Estimator | Cost, time and exposure computations; solver-backed "
+        "estimates. |",
+        "| ROLE-PLANNER | Planner | Plan candidates verified by a solver; multi-step sequencing. |",
+        "| ROLE-RISK | Sentinel | Adversarial review, counter-scenarios and TBML indicators. |",
+        "",
+        "Core workflows:",
+        "",
+        "| Workflow | Path through the system | Output |",
+        "|---|---|---|",
+        "| Case intake | Documents are ingested, facts extracted with locators, consistency "
+        "checked across documents | Typed facts with provenance and labels |",
+        "| Advisory evaluation | A capability is invoked on the recorded facts of a case | One "
+        "Decision (ALLOW, ABSTAIN, HOLD, ESCALATE) with reason codes and cited facts |",
+        "| Review | Human Gate queue, screening match details, approvals with justification | "
+        "Recorded approval in the evidence ledger |",
+        "| Verification | Offline bundle verifier, decision replay, evidence streaming | "
+        "Replayable, offline-verifiable case record |",
         "",
         "Details: [architecture overview](docs/architecture/overview.md).",
         "",
@@ -449,6 +492,20 @@ def render_readme(root: Path) -> str:
         "",
         A_SENTENCES["A-05"],
         "",
+        "Security and isolation model: every tenant-scoped request presents an opaque bearer "
+        "credential (or a signed session cookie). The tenant and the role are derived from the "
+        "verified credential only, never from a request field, header or path parameter, and "
+        "role boundaries are enforced server-side. A foreign resource and a missing resource "
+        "answer with the same status, body and timing class, and every error is an RFC 9457 "
+        "problem-details object. Cross-tenant isolation is verified by the isolation gate.",
+        "",
+        "Operational constraints: extraction is the only model-backed stage and runs tool-less "
+        "and secret-less; evaluation is deterministic over recorded facts at an explicit "
+        "evaluation time; reference data older than its maximum age cannot support an ALLOW; "
+        "per-case budgets and autonomy limits are enforced by the Budget Governor, and the "
+        "deployment freeze stops tenant mutations while set. See the runbook: "
+        "[docs/runbook.md](docs/runbook.md).",
+        "",
         "Data, labels and licences: [docs/data-and-license.md](docs/data-and-license.md).",
         "Security summary: [docs/security.md](docs/security.md).",
         "Residual-risk report: [risk-management/reports/residual-risk.md]"
@@ -462,6 +519,18 @@ def render_readme(root: Path) -> str:
         "",
         "Usage guide: [docs/guide/usage-guide.md](docs/guide/usage-guide.md) "
         "(printed form: [usage-guide.pdf](docs/guide/usage-guide.pdf)).",
+        "",
+        "Quick start: with Git, the `uv` package manager and Python 3.14, install from the lock "
+        "file with `uv sync --frozen --extra dev`, start the demo stack with `uv run python -m "
+        "tools.docs.stack rb-01-start-stop`, run the canary case with `uv run python -m "
+        "tools.docs.stack rb-08-canary`, and verify a case bundle with `uv run python -m "
+        "tools.docs.stack rb-06-exit`. Steps, expected lines and the time budget: "
+        "[quickstart](docs/guide/quickstart.md).",
+        "",
+        "Candidate status: this release is a Candidate. The live demo, the demo kit and the "
+        "operational dashboard run on SYNTHETIC demonstration data with per-metric freshness "
+        "flags; the level label describes an engineering target, not a present claim; the "
+        "product does not provide legal advice or customs advice.",
         "",
         f"Version 1, {month}.",
         "Live Demo (Candidate)",

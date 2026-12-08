@@ -96,9 +96,12 @@ def create_app(ports: AppPorts | None = None, *, production: bool = False) -> Fa
     if production and ports.tokens is None:
         raise ValueError("AUTH_PROVIDER_REQUIRED")
 
+    from api.openapi_docs import INFO_DESCRIPTION
+
     app = FastAPI(
         title="Customs & Transit Control Tower",
         version=package_version(),
+        description=INFO_DESCRIPTION,
         docs_url=f"{API_PREFIX}/docs",
         openapi_url=f"{API_PREFIX}/openapi.json",
     )

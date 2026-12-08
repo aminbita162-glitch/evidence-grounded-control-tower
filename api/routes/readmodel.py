@@ -30,6 +30,7 @@ from fastapi.responses import JSONResponse
 
 from api.app import API_PREFIX
 from api.authentication import tenant_principal
+from api.openapi_docs import PAGE_CASE_EXAMPLE
 from api.pagination import PageParams, paginate
 from kernel.auth.roles import Principal
 
@@ -39,6 +40,21 @@ __all__ = [
 ]
 
 _API_PREFIX = API_PREFIX
+
+#: Example identifiers reused by the documented response examples.
+_SYN_CASE = "SYN-CASE-0001"
+_SYN_TEN = "SYN-TEN-0001"
+_SYN_EVAL = "1f2e3d4c5b6a79887766554433221100ffeeddccbbaa99887766554433221100"
+
+
+def _documented(example: dict[str, Any]) -> dict[int | str, dict[str, Any]]:
+    """Return an OpenAPI responses fragment documenting a 200 example."""
+    return {
+        "200": {
+            "description": "Successful response (SYNTHETIC demonstration data).",
+            "content": {"application/json": {"example": example}},
+        }
+    }
 
 
 def _not_found() -> Response:
@@ -208,6 +224,12 @@ def create_readmodel_router() -> APIRouter:
         "/cases",
         summary="List cases (board)",
         operation_id="list_cases",
+        responses={
+            "200": {
+                "description": "Tenant-scoped, paginated board listing.",
+                "content": {"application/json": {"example": PAGE_CASE_EXAMPLE}},
+            }
+        },
     )
     async def list_cases(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -235,6 +257,23 @@ def create_readmodel_router() -> APIRouter:
         "/cases/{case_id}/timeline",
         summary="Case timeline",
         operation_id="get_case_timeline",
+        responses=_documented(
+            {
+                "case_id": _SYN_CASE,
+                "tenant_id": _SYN_TEN,
+                "records": [
+                    {
+                        "case_id": _SYN_CASE,
+                        "stage": "Intake",
+                        "actor": {"kind": "ROLE", "id": "ROLE-MANAGER"},
+                        "record_type": "document",
+                        "hash_prefix": "00000000",
+                        "sequence": 1,
+                        "timestamp": "2026-01-15T10:30:00Z",
+                    }
+                ],
+            }
+        ),
     )
     async def get_case_timeline(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -255,6 +294,31 @@ def create_readmodel_router() -> APIRouter:
         "/cases/{case_id}/evidence",
         summary="Case evidence",
         operation_id="get_case_evidence",
+        responses=_documented(
+            {
+                "case_id": _SYN_CASE,
+                "tenant_id": _SYN_TEN,
+                "documents": [
+                    {
+                        "document_id": "SYN-DOC-0001",
+                        "kind": "COMMERCIAL_INVOICE",
+                        "sha256": "9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a",
+                        "label": "SYNTHETIC",
+                    }
+                ],
+                "facts": [
+                    {
+                        "fact_id": "SYN-FACT-0001",
+                        "key": "shipment.invoice_total",
+                        "value": "24800.00",
+                        "status": "VERIFIED",
+                        "label": "SYNTHETIC",
+                    }
+                ],
+                "rule_results": [],
+                "model_call_records": [],
+            }
+        ),
     )
     async def get_case_evidence(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -275,6 +339,21 @@ def create_readmodel_router() -> APIRouter:
         "/gate/queue",
         summary="Human Gate queue",
         operation_id="get_gate_queue",
+        responses=_documented(
+            {
+                "tenant_id": _SYN_TEN,
+                "queue": [
+                    {
+                        "case_id": _SYN_CASE,
+                        "evaluation_id": _SYN_EVAL,
+                        "urgency": "HIGH",
+                        "severity": "MEDIUM",
+                        "age_hours": 3,
+                    }
+                ],
+                "order": ["urgency", "severity", "age"],
+            }
+        ),
     )
     async def get_gate_queue(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -294,6 +373,17 @@ def create_readmodel_router() -> APIRouter:
         "/gate/workload",
         summary="Review workload report",
         operation_id="get_gate_workload",
+        responses=_documented(
+            {
+                "tenant_id": _SYN_TEN,
+                "pending": 2,
+                "approved": 14,
+                "rejected": 1,
+                "overridden": 0,
+                "targets": {"daily": 20},
+                "alerts": [],
+            }
+        ),
     )
     async def get_gate_workload(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -312,6 +402,20 @@ def create_readmodel_router() -> APIRouter:
         "/cases/{case_id}/memory",
         summary="Memory inspection",
         operation_id="get_case_memory",
+        responses=_documented(
+            {
+                "case_id": _SYN_CASE,
+                "tenant_id": _SYN_TEN,
+                "entries": [
+                    {
+                        "key": "shipment.consignee_name",
+                        "operation": "READ",
+                        "reason": "K01 screening",
+                    }
+                ],
+                "expired": [],
+            }
+        ),
     )
     async def get_case_memory(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -332,6 +436,20 @@ def create_readmodel_router() -> APIRouter:
         "/cases/{case_id}/simulations",
         summary="Case simulations",
         operation_id="get_case_simulations",
+        responses=_documented(
+            {
+                "case_id": _SYN_CASE,
+                "tenant_id": _SYN_TEN,
+                "simulations": [
+                    {
+                        "simulation_id": "SYN-SIM-0001",
+                        "label": "SIMULATED_RULE",
+                        "input_hash": "7a8b9c0d1e2f3455667788990a1b2c3d4e5f6a7b8c9d0e1f2a3b4",
+                        "result_hash": "6a7b8c9d0e1f2a3b4c5d6e7f809a1b2c3d4e5f6a7b8c9d0e1f2a3",
+                    }
+                ],
+            }
+        ),
     )
     async def get_case_simulations(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -352,6 +470,15 @@ def create_readmodel_router() -> APIRouter:
         "/autonomy",
         summary="Autonomy state",
         operation_id="get_autonomy_state",
+        responses=_documented(
+            {
+                "tenant_id": _SYN_TEN,
+                "levels": {"K01": "ASSISTED"},
+                "quarantine_list": [],
+                "frozen_tenants": [],
+                "deployment_frozen": False,
+            }
+        ),
     )
     async def get_autonomy_state(
         principal: Annotated[Principal, Depends(tenant_principal)],
@@ -370,6 +497,21 @@ def create_readmodel_router() -> APIRouter:
         "/capabilities",
         summary="Capability registry",
         operation_id="list_capabilities_registry",
+        responses=_documented(
+            {
+                "capabilities": [
+                    {
+                        "capability_id": "K01",
+                        "name": "Goods screening",
+                        "class": "K",
+                        "output_kind": "decision",
+                        "status": "ACTIVE",
+                        "view_stub": "standard",
+                    }
+                ],
+                "count": 40,
+            }
+        ),
     )
     async def list_capabilities_registry(
         principal: Annotated[Principal, Depends(tenant_principal)],

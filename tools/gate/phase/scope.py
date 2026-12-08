@@ -246,6 +246,25 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/reference/test-index.md",
         "docs/media/badges/build.svg",
     ),
+    # Documentation hardening on the release-lock branch (OpenAPI response
+    # examples, 409/429/503 error responses, bearer roles, workflow
+    # example, regenerated OpenAPI snapshots, the defect record that covers
+    # the production paths, and the contracts.lock hashes of the snapshots).
+    # The phase is not registered; the entry only widens the scope fence.
+    "P40": (
+        "api/**",
+        "schemas/api/**",
+        "contracts.lock",
+        "docs/defects/DEF-0012.json",
+        # Restamped audit and release files that the production change
+        # rebinds to the new tree hash.
+        "claims/register.json",
+        "docs/audits/architecture-conformance.md",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/security.md",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
