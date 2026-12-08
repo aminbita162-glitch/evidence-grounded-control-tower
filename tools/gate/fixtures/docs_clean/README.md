@@ -178,6 +178,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P34 | Root-Level Verification Systems | ☐ |
 | P35 | Applied Hardening Modules | ☐ |
 | P36 | Final Triple Audit and Release Lock | ☐ |
+| P37 | Live Interfaces and Core Exceptional Features | ☐ |
 
 ## 10 Quality gates
 

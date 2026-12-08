@@ -186,6 +186,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P34 | Root-Level Verification Systems | ✓ December 2026 |
 | P35 | Applied Hardening Modules | ✓ December 2026 |
 | P36 | Final Triple Audit and Release Lock | ✓ December 2026 |
+| P37 | Live Interfaces and Core Exceptional Features | ☐ |
 
 ## 10 Quality gates
 
