@@ -5499,6 +5499,12 @@
 | T-VIW-0269 | Exceeded target alert | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0269_workload_exceeded_alert |
 | T-VIW-0270 | Seed load no effect | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0270_workload_seed_no_effect |
 | T-VIW-0271 | Workload additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0271_to_0280_combined |
+| T-VIW-0281 | test_T_VIW_0281_valid_path_builds_renders_replays | fast | views/test_observatory.py | test_T_VIW_0281_valid_path_builds_renders_replays |
+| T-VIW-0282 | test_T_VIW_0282_single_tamper_detected | fast | views/test_observatory.py | test_T_VIW_0282_single_tamper_detected |
+| T-VIW-0283 | test_T_VIW_0283_reorder_detected | fast | views/test_observatory.py | test_T_VIW_0283_reorder_detected |
+| T-VIW-0284 | test_T_VIW_0284_missing_event_detected | fast | views/test_observatory.py | test_T_VIW_0284_missing_event_detected |
+| T-VIW-0285 | test_T_VIW_0285_wrong_root_detected | fast | views/test_observatory.py | test_T_VIW_0285_wrong_root_detected |
+| T-VIW-0286 | test_T_VIW_0286_empty_trace_fails_replay | fast | views/test_observatory.py | test_T_VIW_0286_empty_trace_fails_replay |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

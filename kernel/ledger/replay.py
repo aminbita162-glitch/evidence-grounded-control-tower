@@ -16,13 +16,21 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from kernel.ledger.bundle import export_bundle
+from kernel.ledger.proofs import InclusionProof, create_inclusion_proof, verify_inclusion
 from kernel.ledger.records import LedgerRecord, compute_payload_hash
+from kernel.ledger.tree import ZERO_HASH, MerkleTree
 
 __all__ = [
     "CaseExport",
     "ReplayResult",
+    "ObservatoryStep",
+    "ObservatoryTrace",
+    "ObservatoryReplay",
     "compute_passport_hash",
+    "observatory_payload",
+    "build_observatory_trace",
     "replay",
+    "replay_observatory",
 ]
 
 
@@ -177,3 +185,197 @@ def replay(export: CaseExport) -> ReplayResult:
         mismatches.append("missing pack versions")
 
     return ReplayResult(ok=len(mismatches) == 0, mismatches=mismatches)
+
+
+# ---------------------------------------------------------------------------
+# Live agent observatory trace (P37-T01)
+# ---------------------------------------------------------------------------
+
+#: Domain tag for observatory step hashes.
+_OBS_TAG = "ctc/obs/v1"
+
+
+@dataclass(frozen=True)
+class ObservatoryStep:
+    """One step of an observatory trace.
+
+    Attributes:
+        seq: Position in the stream (starts at 1, gap-free).
+        step: The step name.
+        actor: The acting component or role id.
+        detail: A short SYNTHETIC description of what the step did.
+        prev_hash: Hash of the previous step (ZERO_HASH for seq 1).
+        record_hash: This step's hash: H(tag || prev || step || actor || detail).
+    """
+
+    seq: int
+    step: str
+    actor: str
+    detail: str
+    prev_hash: str
+    record_hash: str
+
+
+@dataclass(frozen=True)
+class ObservatoryTrace:
+    """A built observatory trace: steps, Merkle root and proofs.
+
+    Attributes:
+        steps: The ordered steps.
+        root: The Merkle root over the step record hashes.
+        proofs: One inclusion proof per step, in step order.
+    """
+
+    steps: tuple[ObservatoryStep, ...]
+    root: str
+    proofs: tuple[InclusionProof, ...]
+
+
+@dataclass(frozen=True)
+class ObservatoryReplay:
+    """The result of an offline observatory replay.
+
+    Attributes:
+        ok: True when the sequence continuity, the root and each
+            inclusion proof check out on a non-empty trace.
+        failures: A list naming each failed check.
+    """
+
+    ok: bool
+    failures: list[str]
+
+
+def _step_hash(prev_hash: str, step: str, actor: str, detail: str) -> str:
+    """Compute a step record hash chained to the previous step."""
+    data = (
+        _OBS_TAG.encode("utf-8")
+        + prev_hash.encode("utf-8")
+        + step.encode("utf-8")
+        + actor.encode("utf-8")
+        + detail.encode("utf-8")
+    )
+    return hashlib.sha256(data).hexdigest()
+
+
+def build_observatory_trace(events: Sequence[Mapping[str, object]]) -> ObservatoryTrace:
+    """Build an observatory trace from a synthetic agent event stream.
+
+    Args:
+        events: Event mappings with string ``step``, ``actor`` and
+            ``detail`` values, in stream order.
+
+    Returns:
+        A trace whose steps are hash-chained in stream order, with the
+        Merkle root over the step record hashes and one inclusion proof
+        per step.
+
+    Raises:
+        ValueError: When an event lacks a string step, actor or detail.
+    """
+
+    steps: list[ObservatoryStep] = []
+    prev = ZERO_HASH
+    for i, event in enumerate(events, start=1):
+        step = event.get("step")
+        actor = event.get("actor")
+        detail = event.get("detail")
+        if not isinstance(step, str) or not isinstance(actor, str) or not isinstance(detail, str):
+            raise ValueError(f"event {i} needs string step, actor and detail")
+        record_hash = _step_hash(prev, step, actor, detail)
+        steps.append(
+            ObservatoryStep(
+                seq=i,
+                step=step,
+                actor=actor,
+                detail=detail,
+                prev_hash=prev,
+                record_hash=record_hash,
+            )
+        )
+        prev = record_hash
+
+    record_hashes = [s.record_hash for s in steps]
+    tree = MerkleTree(record_hashes)
+    proofs = tuple(
+        create_inclusion_proof(tree, record_hashes, idx) for idx in range(len(record_hashes))
+    )
+    return ObservatoryTrace(steps=tuple(steps), root=tree.root, proofs=proofs)
+
+
+def observatory_payload(trace: ObservatoryTrace) -> dict[str, object]:
+    """Serialize a trace to plain data for the observatory view.
+
+    The view layer renders this payload without importing the kernel.
+    """
+
+    steps = [
+        {
+            "seq": step.seq,
+            "step": step.step,
+            "actor": step.actor,
+            "detail": step.detail,
+            "prev_hash": step.prev_hash,
+            "record_hash": step.record_hash,
+        }
+        for step in trace.steps
+    ]
+    proofs = [
+        {
+            "index": proof.index,
+            "tree_size": proof.tree_size,
+            "path": [[sibling, is_left] for sibling, is_left in proof.path],
+        }
+        for proof in trace.proofs
+    ]
+    return {"steps": steps, "root": trace.root, "proofs": proofs}
+
+
+def replay_observatory(trace: ObservatoryTrace) -> ObservatoryReplay:
+    """Replay a trace offline and check continuity, root and proofs.
+
+    Checks, in order: the trace is non-empty; sequence numbers are
+    gap-free from 1; each step's ``prev_hash`` matches the previous
+    step's ``record_hash``; the recorded root equals the Merkle root
+    recomputed from the step record hashes; and each recorded inclusion
+    proof reconstructs the root from its step's record hash.
+
+    Returns:
+        An :class:`ObservatoryReplay` with ``ok`` True when each check
+        passes on a non-empty trace, and a ``failures`` entry naming
+        each check that did not pass.
+    """
+
+    failures: list[str] = []
+    steps = list(trace.steps)
+
+    if not steps:
+        return ObservatoryReplay(ok=False, failures=["empty trace"])
+
+    for i, step in enumerate(steps, start=1):
+        if step.seq != i:
+            failures.append(f"sequence gap at position {i}")
+    prev = ZERO_HASH
+    for step in steps:
+        if step.prev_hash != prev:
+            failures.append(f"chain break at step {step.seq}")
+        prev = step.record_hash
+
+    record_hashes = [s.record_hash for s in steps]
+    recomputed_root = MerkleTree(record_hashes).root
+    if trace.root != recomputed_root:
+        failures.append("root mismatch")
+
+    for proof in trace.proofs:
+        if not 0 <= proof.index < len(steps):
+            failures.append(f"proof index out of range: {proof.index}")
+            continue
+        if not verify_inclusion(
+            record_hashes[proof.index],
+            proof.index,
+            len(record_hashes),
+            proof.path,
+            recomputed_root,
+        ):
+            failures.append(f"proof does not reconstruct root at index {proof.index}")
+
+    return ObservatoryReplay(ok=not failures, failures=failures)

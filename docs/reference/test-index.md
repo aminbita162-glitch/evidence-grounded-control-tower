@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5511.
+Total tests: 5517.
 
 | Area | Count |
 |---|---|
@@ -89,7 +89,7 @@ Total tests: 5511.
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |
-| VIW | 204 |
+| VIW | 210 |
 | YRD | 14 |
 
 Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).
