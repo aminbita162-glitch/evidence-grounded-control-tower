@@ -188,6 +188,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P36 | Final Triple Audit and Release Lock | ✓ December 2026 |
 | P37 | Live Interfaces and Core Exceptional Features | ✓ December 2026 |
 | P38 | Applied Capabilities and Integration | ✓ December 2026 |
+| P39 | Dashboard, Demo Kit and Documentation Elevation | ☐ |
 
 ## 10 Quality gates
 

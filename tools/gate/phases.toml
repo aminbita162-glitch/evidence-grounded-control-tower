@@ -232,3 +232,9 @@ name = "Applied Capabilities and Integration"
 class = "S"
 capabilities = []
 depends_on = ["P37"]
+
+[phase.P39]
+name = "Dashboard, Demo Kit and Documentation Elevation"
+class = "S"
+capabilities = []
+depends_on = ["P38"]

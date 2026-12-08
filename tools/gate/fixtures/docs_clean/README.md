@@ -180,6 +180,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P36 | Final Triple Audit and Release Lock | ☐ |
 | P37 | Live Interfaces and Core Exceptional Features | ☐ |
 | P38 | Applied Capabilities and Integration | ☐ |
+| P39 | Dashboard, Demo Kit and Documentation Elevation | ☐ |
 
 ## 10 Quality gates
 
