@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5526.
+Total tests: 5529.
 
 | Area | Count |
 |---|---|
@@ -30,6 +30,7 @@ Total tests: 5526.
 | F08 | 79 |
 | FCL | 14 |
 | FIN | 17 |
+| FRM | 3 |
 | GATE | 63 |
 | GWY | 96 |
 | INT | 19 |

@@ -1250,6 +1250,9 @@
 | T-FIN-0015 | Local financial workflow budget | fast | pairs/test_finance.py | test_T_FIN_0015_local_financial_workflow_budget |
 | T-FIN-0016 | Mutated input scopes remain bound | fast | pairs/test_finance.py | test_T_FIN_0016_mutated_input_scopes_remain_bound |
 | T-FIN-0017 | Main keeps the final phase scope | fast | gate/test_final_phase_scope.py | test_T_FIN_0017_scope_on_main |
+| T-FRM-0001 | test_T_FRM_0001_successful_bind_and_evidence_write | fast | formal/test_registry.py | test_T_FRM_0001_successful_bind_and_evidence_write |
+| T-FRM-0002 | test_T_FRM_0002_hash_mismatch_rejected | fast | formal/test_registry.py | test_T_FRM_0002_hash_mismatch_rejected |
+| T-FRM-0003 | test_T_FRM_0003_missing_artifact_rejected | fast | formal/test_registry.py | test_T_FRM_0003_missing_artifact_rejected |
 | T-GATE-0001 | Exit-code semantics (pass / fail / misconfiguration) | fast | gate/test_runner.py | test_exit_code_pass |
 | T-GATE-0002 | Gate timeout records reason TIMEOUT | slow | gate/test_runner.py | test_timeout_reason |
 | T-GATE-0003 | JSON result has the required schema | fast | gate/test_runner.py | test_json_result_schema |
