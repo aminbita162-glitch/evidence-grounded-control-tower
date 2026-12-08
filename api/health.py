@@ -14,9 +14,14 @@ from typing import Any
 
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.app import API_PREFIX, package_version
+from api.openapi_docs import (
+    BUILD_INFO_RESPONSE_EXAMPLE,
+    HEALTH_RESPONSE_EXAMPLE,
+    READINESS_RESPONSE_EXAMPLE,
+)
 from kernel.config import CaseBudgetConfig
 
 __all__ = [
@@ -31,11 +36,15 @@ __all__ = [
 class HealthResponse(BaseModel):
     """Health check response."""
 
+    model_config = ConfigDict(json_schema_extra={"examples": [HEALTH_RESPONSE_EXAMPLE]})
+
     status: str = Field(default="ok")
 
 
 class ReadinessResponse(BaseModel):
     """Readiness check response."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [READINESS_RESPONSE_EXAMPLE]})
 
     ready: bool = Field(default=True)
     checks: dict[str, str] = Field(default_factory=dict)
@@ -43,6 +52,8 @@ class ReadinessResponse(BaseModel):
 
 class BuildInfoResponse(BaseModel):
     """Build info response."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [BUILD_INFO_RESPONSE_EXAMPLE]})
 
     version: str = Field(default_factory=package_version)
     config_hash: str = Field(default="")

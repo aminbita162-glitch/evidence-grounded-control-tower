@@ -13,7 +13,7 @@ from hashlib import sha256
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from api.app import API_PREFIX
 from api.authentication import operator_principal, reviewer_principal
@@ -22,6 +22,7 @@ from api.idempotency import (
     IdempotencyMiddleware,
     InMemoryIdempotencyStore,
 )
+from api.openapi_docs import APPROVAL_RESPONSE_EXAMPLE, CASE_RESPONSE_EXAMPLE
 from kernel.auth.roles import Principal
 
 __all__ = [
@@ -45,6 +46,8 @@ class CaseCreateRequest(BaseModel):
 
 class CaseResponse(BaseModel):
     """Response for case operations."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [CASE_RESPONSE_EXAMPLE]})
 
     case_id: str = Field(default="")
     tenant_id: str = Field(default="")
@@ -71,6 +74,8 @@ class ApprovalRequest(BaseModel):
 
 class ApprovalResponse(BaseModel):
     """Response for approval operations."""
+
+    model_config = ConfigDict(json_schema_extra={"examples": [APPROVAL_RESPONSE_EXAMPLE]})
 
     outcome: str = Field(default="APPROVE")
     case_id: str = Field(default="")
