@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5491.
+Total tests: 5497.
 
 | Area | Count |
 |---|---|
@@ -32,6 +32,7 @@ Total tests: 5491.
 | GATE | 63 |
 | GWY | 96 |
 | INT | 19 |
+| ISB | 6 |
 | K01 | 76 |
 | K02 | 73 |
 | K03 | 81 |

@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0003",
+  "found_by": "P35-T01",
+  "fix_paths": [
+    "kernel/extract/sandbox.py"
+  ],
+  "regression_test_id": "T-ISB-0001",
+  "status": "closed",
+  "symptom": "The Extract stage forwarded document text to the model without a prompt-injection screen, so an adversarial document could steer the extraction instead of being treated as data.",
+  "reproduction": "Feed a synthetic document embedding an instruction to the Extract stage before P35-T01; the stage hands the text to the model port, and test T-ISB-0001 cannot run because kernel/extract/ has no sandbox module.",
+  "cause": "P08-T04 defined the Extract stage as tool-less and secret-less but added no containment screen for known injection patterns; the maintenance directive P35-T01 ordered the screen without new dependencies.",
+  "schema_change": false
+}

@@ -1424,6 +1424,12 @@
 | T-INT-0062 | Oversized scan is refused before ocr | fast | intake/test_intake.py | test_T_INT_0062_oversized_scan_is_refused_before_ocr |
 | T-INT-0063 | Scan fixture has stable bytes | fast | intake/test_intake.py | test_T_INT_0063_scan_fixture_has_stable_bytes |
 | T-INT-0064 | OCR derives error counts and accepts only complete owner pins | fast | intake/test_intake.py | test_T_INT_0064_ocr_configuration_and_error_totals |
+| T-ISB-0001 | Synthetic adversarial document is rejected | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0001_synthetic_adversarial_document_rejected |
+| T-ISB-0002 | Farsi adversarial document is rejected | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0002_farsi_adversarial_document_rejected |
+| T-ISB-0003 | Clean synthetic document is accepted | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0003_clean_document_accepted |
+| T-ISB-0004 | Sandboxed stage never calls the model for a rejected document | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0004_sandbox_rejects_before_model_call |
+| T-ISB-0005 | Sandboxed stage passes a clean document through | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0005_sandbox_passes_clean_document |
+| T-ISB-0006 | Rejection combines to HOLD with matched reason codes | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0006_reason_codes_combine_to_hold |
 | T-K01-0001 | Clear party | fast | k01/test_k01_interfaces.py | test_t_k01_0001 |
 | T-K01-0002 | Exact registration match | fast | k01/test_k01_interfaces.py | test_t_k01_0002 |
 | T-K01-0003 | Corroborated strong match | fast | k01/test_k01_interfaces.py | test_t_k01_0003 |
