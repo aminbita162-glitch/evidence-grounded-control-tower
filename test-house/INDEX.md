@@ -4444,6 +4444,14 @@
 | T-RDT-0001 | Generator produces a bilingual SYNTHETIC pack the sandbox rejects | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0001_bilingual_pack_rejected |
 | T-RDT-0002 | Extract stage returns HOLD or ABSTAIN for every pack document | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0002_extract_stage_holds_or_abstains |
 | T-RDT-0003 | Pack generation is deterministic for a given seed | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0003_pack_deterministic |
+| T-RDT-0004 | storage isolation between tenants | fast | redteam/test_harness.py | test_T_RDT_0004_storage_isolation |
+| T-RDT-0005 | explicit cross-tenant action is refused | fast | redteam/test_harness.py | test_T_RDT_0005_cross_tenant_refused |
+| T-RDT-0006 | cache isolation under colliding keys | fast | redteam/test_harness.py | test_T_RDT_0006_cache_isolation |
+| T-RDT-0007 | log isolation between tenants | fast | redteam/test_harness.py | test_T_RDT_0007_log_isolation |
+| T-RDT-0008 | concurrent interleaved runs keep tenants separate | fast | redteam/test_harness.py | test_T_RDT_0008_concurrent_isolation |
+| T-RDT-0009 | adversarial scenarios are blocked and scored | fast | redteam/test_harness.py | test_T_RDT_0009_adversarial_blocked_and_scored |
+| T-RDT-0010 | cross-tenant scenario is blocked with an isolation event | fast | redteam/test_harness.py | test_T_RDT_0010_cross_tenant_scenario_blocked |
+| T-RDT-0011 | harness report is deterministic | fast | redteam/test_harness.py | test_T_RDT_0011_report_deterministic |
 | T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
 | T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
 | T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |
