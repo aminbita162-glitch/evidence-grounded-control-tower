@@ -15,7 +15,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P35: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P36: not recorded](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
