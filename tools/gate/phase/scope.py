@@ -139,6 +139,15 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/defects/DEF-0004.json",
         "docs/defects/DEF-0005.json",
     ),
+    # Maintenance phase P36 (final triple audit and release lock): the
+    # fence covers docs/audits/, docs/release/, README.md, the scope
+    # module itself and the state files, but the phase ledger, the phase
+    # report and the regenerated build badge are outside it.
+    "P36": (
+        "docs/ledger/P36.md",
+        "docs/phase-reports/P36.md",
+        "docs/media/badges/build.svg",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
