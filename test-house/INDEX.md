@@ -5554,6 +5554,12 @@
 | T-VIW-0288 | the api-docs page lists every live view route | fast | views/test_apidocs.py | test_T_VIW_0288_page_lists_live_routes |
 | T-VIW-0289 | the api-docs page links to the interactive OpenAPI documentation | fast | views/test_apidocs.py | test_T_VIW_0289_page_links_interactive_docs |
 | T-VIW-0290 | the catalogue view imports no kernel or api module | fast | views/test_apidocs.py | test_T_VIW_0290_catalogue_layering_clean |
+| T-VIW-0291 | test_t_viw_0291_dashboard_correct_values | fast | views/test_dashboard.py | test_t_viw_0291_dashboard_correct_values |
+| T-VIW-0292 | test_t_viw_0292_dashboard_stale_data_flagged | fast | views/test_dashboard.py | test_t_viw_0292_dashboard_stale_data_flagged |
+| T-VIW-0293 | test_t_viw_0293_dashboard_missing_timestamp_counts_stale | fast | views/test_dashboard.py | test_t_viw_0293_dashboard_missing_timestamp_counts_stale |
+| T-VIW-0294 | test_t_viw_0294_dashboard_empty_states | fast | views/test_dashboard.py | test_t_viw_0294_dashboard_empty_states |
+| T-VIW-0295 | test_t_viw_0295_dashboard_partial_empty_sections | fast | views/test_dashboard.py | test_t_viw_0295_dashboard_partial_empty_sections |
+| T-VIW-0296 | test_t_viw_0296_dashboard_error_state | fast | views/test_dashboard.py | test_t_viw_0296_dashboard_error_state |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0011",
+  "found_by": "P39-T01",
+  "fix_paths": [
+    "views/dashboard.py"
+  ],
+  "regression_test_id": "T-VIW-0291",
+  "status": "closed",
+  "symptom": "The views app exposed operational pages, but an operator had no dashboard rendering agent status, resilience index, budget envelope and Evidence ledger summary with per-metric freshness flags.",
+  "reproduction": "Render the operational dashboard before P39-T01; views has no dashboard module and test T-VIW-0291 cannot run.",
+  "cause": "P27-T02 defined the view pages without an operational dashboard; the maintenance directive P39-T01 ordered a dashboard view over the authoritative stores, labeled Candidate, without new dependencies.",
+  "schema_change": false
+}
