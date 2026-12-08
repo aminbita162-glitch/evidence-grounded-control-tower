@@ -1,0 +1,36 @@
+Demo tour (seed=42, clock=2026-01-15T00:00:00Z)
+
+1. ALLOW (SYNTHETIC-stamped)
+   Case: SYN-CASE-0042
+   Decision: ALLOW
+   Label: SYNTHETIC
+
+2. HOLD
+   Case: SYN-CASE-0043
+   Decision: HOLD
+   Reason: R-STUB-001.EMPTY_CONSIGNEE
+
+3. ESCALATE (second-reviewer override)
+   Case: SYN-CASE-0044
+   Decision: ESCALATE
+   Override: APPROVED (second reviewer)
+
+4. ABSTAIN
+   Case: SYN-CASE-0045
+   Decision: ABSTAIN
+   Reason: SECONDARY_LABEL
+
+5. Quarantine
+   Case: SYN-CASE-0046
+   Status: QUARANTINED
+
+6. Tenant-scope report
+   Tenant: SYN-TEN-0001
+   Report: K03 scope run
+
+7. Passport (verified offline)
+   Case: SYN-CASE-0042
+   Passport hash: verified
+   Bundle hash: verified
+
+Tour complete.
