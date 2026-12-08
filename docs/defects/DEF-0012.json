@@ -1,0 +1,15 @@
+{
+  "id": "DEF-0012",
+  "found_by": "P39-T03",
+  "fix_paths": [
+    "api/**",
+    "schemas/api/**",
+    "contracts.lock"
+  ],
+  "regression_test_id": "T-API-0083",
+  "status": "closed",
+  "symptom": "The published OpenAPI contract rendered by Swagger UI and ReDoc showed no response examples, no documented 409, 429 or 503 error responses, no bearer-role description and no end-to-end workflow example, so every operation displayed only structural schemas with placeholder-free but example-free responses.",
+  "reproduction": "Open /api/v1/docs or /redoc of the running service and inspect any capability operation: the response bodies carry no example, the idempotent creation operations document no 409, 429 or 503, and the HTTPBearer scheme lists no roles.",
+  "cause": "The FastAPI route and model definitions that generate the OpenAPI document carried only structural schemas; no documentation data was attached to the response models, the mutating operations or the security scheme, and the regenerated snapshots inherited the same gap.",
+  "schema_change": true
+}
