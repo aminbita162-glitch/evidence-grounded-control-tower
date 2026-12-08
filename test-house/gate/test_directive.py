@@ -998,7 +998,7 @@ def test_split_directive_checks_range_and_current_budget_mirrors() -> None:
     assert not check_cross(text)
     assert any(
         "in order" in item
-        for item in check_directive(text.replace("<<<PHASE-34>>>", "<<<PHASE-34-X>>>"), 32)
+        for item in check_directive(text.replace("<<<PHASE-38>>>", "<<<PHASE-38-X>>>"), 32)
     )
 
 
@@ -1015,9 +1015,9 @@ def test_split_directive_checks_range_and_current_budget_mirrors() -> None:
 @pytest.mark.fast
 def test_p17_interface_scope_is_limited_to_registration_paths() -> None:
     text = (REPO_ROOT / "directive.txt").read_text(encoding="utf-8")
-    approved = ["docs/audits/final-audit-agent.md", "docs/defects/DEF-0001.json"]
-    assert not check_scope("P33", text, approved, [])
-    assert check_scope("P33", text, ["api/routes/unrelated.py"], []) == [
+    approved = ["kernel/ledger/passport.py", "views/observatory.py"]
+    assert not check_scope("P37", text, approved, [])
+    assert check_scope("P37", text, ["api/routes/unrelated.py"], []) == [
         "path outside scope: api/routes/unrelated.py"
     ]
-    assert check_scope("P34", text, approved, [])
+    assert check_scope("P38", text, approved, [])

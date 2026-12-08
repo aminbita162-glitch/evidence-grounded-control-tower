@@ -69,6 +69,7 @@ _PHASE_START_RE = re.compile(r"^<<<PHASE-(\d+)>>>")
 _PHASE_END_RE = re.compile(r"^<<<END-PHASE-(\d+)>>>")
 _SCOPE_PATHS_RE = re.compile(r"Scope paths:\s*(.*)")
 _MAINT_FILES_RE = re.compile(r"Files:\s*(.*)")
+_MAINT_FILES_ALLOWLIST_RE = re.compile(r"^Files \(exact allowlist\):\s*$")
 _QUOTED_RE = re.compile(r"`([^`]+)`")
 _PHASE_SCOPE_EXTENSIONS = {
     "P17": ("api/app.py", "api/routes/capability.py", "cli/main.py"),
@@ -161,38 +162,56 @@ def parse_scope_paths(directive_text: str, phase_id: str) -> list[str]:
 
     Maintenance phase blocks (P7-MAINT) carry the scope fence on their
     ``Files:`` line instead of a ``Scope paths:`` line; it is used as the
-    fallback.  A bare directory path is widened to a ``dir/**`` glob so every
-    file under it stays in scope.
+    fallback.  The final-completion directive instead declares a
+    ``Files (exact allowlist):`` header whose paths follow one per line,
+    until the ``Tasks:`` line.  A bare directory path is widened to a
+    ``dir/**`` glob so every file under it stays in scope.
     """
     lines = directive_text.splitlines()
     in_block = False
     scope_raw: str | None = None
     files_raw: str | None = None
+    allowlist: list[str] = []
+    in_allowlist = False
     for _i, line in enumerate(lines):
-        m = _PHASE_START_RE.match(line.strip())
+        stripped = line.strip()
+        m = _PHASE_START_RE.match(stripped)
         if m and f"P{int(m.group(1)):02d}" == phase_id:
             in_block = True
             continue
         if in_block:
-            em = _PHASE_END_RE.match(line.strip())
+            em = _PHASE_END_RE.match(stripped)
             if em:
                 break
+            if in_allowlist:
+                if not stripped or stripped.startswith("Tasks:"):
+                    in_allowlist = False
+                else:
+                    allowlist.append(stripped)
+                    continue
+            if _MAINT_FILES_ALLOWLIST_RE.match(stripped):
+                in_allowlist = True
+                continue
             sm = _SCOPE_PATHS_RE.search(line)
             if sm:
                 scope_raw = sm.group(1).strip()
             fm = _MAINT_FILES_RE.search(line)
             if fm:
                 files_raw = fm.group(1).strip()
-    raw = scope_raw if scope_raw is not None else files_raw
+    raw = scope_raw if scope_raw is not None else (", ".join(allowlist) if allowlist else files_raw)
     if raw is None:
         raise ScopeError(f"phase {phase_id} not found or missing 'Scope paths:' line")
     if raw.endswith("."):
         raw = raw[:-1]
-    return [
-        f"{p.strip()}**" if p.strip().endswith("/") else p.strip()
-        for p in raw.split(",")
-        if p.strip()
-    ]
+    paths: list[str] = []
+    for p in raw.split(","):
+        entry = p.strip()
+        if not entry:
+            continue
+        # Drop freeform annotations: ``views/ (rendering updates only)``.
+        entry = entry.split(" (")[0].strip()
+        paths.append(f"{entry}**" if entry.endswith("/") else entry)
+    return paths
 
 
 # ---------------------------------------------------------------------------

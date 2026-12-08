@@ -289,9 +289,10 @@ def test_t_rel_0042_packet_equals_registers() -> None:
     if "<<<P8-REGISTERS>>>" in directive:
         for path, text in render_registers(directive).items():
             assert (ROOT / path).read_text(encoding="utf-8") == text
-    elif "Maintenance Phases P" not in directive:
-        # Neither the full directive nor the owner's maintenance directive:
-        # the only other permitted content is the P32 stub.
+    elif "Maintenance Phases P" not in directive and "Final Completion Phases P" not in directive:
+        # Neither the full directive, the owner's maintenance directive, nor
+        # the final-completion directive: the only other permitted content is
+        # the P32 stub.
         assert (ROOT / "directive.txt").read_bytes() == (ROOT / "tools/gate/stub.txt").read_bytes()
 
 

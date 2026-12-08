@@ -172,11 +172,13 @@ _SPLIT_HEADER_RE = re.compile(
     r"^Status: Active Development\. Split version 2: Phases P(\d+) to P(\d+)\.",
     re.MULTILINE,
 )
-# Maintenance directive (P7-MAINT): only the P33+ phase blocks are carried in
-# the file; Parts 1 to 8 of the original directive remain in force and are
-# not repeated.  The header names the maintenance phase range.
+# Maintenance-style directive (P7-MAINT): only the P33+ phase blocks are
+# carried in the file; Parts 1 to 8 of the original directive remain in
+# force and are not repeated.  The header names the phase range — the
+# owner's later replacement uses the "Final Completion Phases" variant of
+# the same freeform maintenance structure.
 _MAINT_HEADER_RE = re.compile(
-    r"^BUILD DIRECTIVE — Maintenance Phases P(\d+) to P(\d+)",
+    r"^BUILD DIRECTIVE — (?:Maintenance|Final Completion) Phases P(\d+) to P(\d+)",
     re.MULTILINE,
 )
 
@@ -405,12 +407,13 @@ def check_maintenance_files_present(blocks: list[PhaseBlock]) -> list[str]:
 
     Maintenance phase blocks (P7-MAINT) use the owner's freeform maintenance
     format: the eleven numbered fields of §6.4 and the ``Scope paths:`` line
-    do not apply, and the ``Files:`` line carries the scope fence that the
-    scope gate reads.
+    do not apply, and the ``Files:`` line (or the ``Files (exact allowlist):``
+    header of the final-completion directive) carries the scope fence that
+    the scope gate reads.
     """
     violations: list[str] = []
     for block in blocks:
-        if not any("Files:" in line for line in block.lines):
+        if not any("Files:" in line or "Files (exact allowlist):" in line for line in block.lines):
             violations.append(f"phase block {block.id} missing 'Files:' line")
     return violations
 
