@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0006",
+  "found_by": "P37-T01",
+  "fix_paths": [
+    "views/observatory.py",
+    "kernel/ledger/replay.py"
+  ],
+  "regression_test_id": "T-VIW-0281",
+  "status": "closed",
+  "symptom": "A synthetic agent event stream could be shown as a page of steps, but a reader of the page had no way to check that the shown steps form one ordered chain and no inclusion evidence tying each step to the root over the step record hashes.",
+  "reproduction": "Request an observatory render before P37-T01; views/ has no observatory module and test T-VIW-0281 cannot run.",
+  "cause": "P27-T04 defined per-case pages with static timelines; the final directive P37-T01 ordered a live observatory with a hash-chained step trace, Merkle root and inclusion proofs, without new dependencies.",
+  "schema_change": false
+}

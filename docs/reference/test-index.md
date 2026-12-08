@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5511.
+Total tests: 5529.
 
 | Area | Count |
 |---|---|
@@ -19,6 +19,7 @@ Total tests: 5511.
 | DMO | 21 |
 | DOCS | 107 |
 | EVI | 12 |
+| EVL | 4 |
 | F01 | 23 |
 | F02 | 44 |
 | F03 | 111 |
@@ -29,6 +30,7 @@ Total tests: 5511.
 | F08 | 79 |
 | FCL | 14 |
 | FIN | 17 |
+| FRM | 3 |
 | GATE | 63 |
 | GWY | 96 |
 | INT | 19 |
@@ -66,7 +68,7 @@ Total tests: 5511.
 | L08 | 93 |
 | L09 | 102 |
 | L10 | 92 |
-| LED | 98 |
+| LED | 103 |
 | LIB | 112 |
 | MED | 20 |
 | OBS | 32 |
@@ -89,7 +91,7 @@ Total tests: 5511.
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |
-| VIW | 204 |
+| VIW | 210 |
 | YRD | 14 |
 
 Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).

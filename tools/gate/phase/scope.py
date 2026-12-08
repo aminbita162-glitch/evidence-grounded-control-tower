@@ -142,11 +142,45 @@ _PHASE_SCOPE_EXTENSIONS = {
     ),
     # Maintenance phase P36 (final triple audit and release lock): the
     # fence covers docs/audits/, docs/release/, README.md, the scope
-    # module itself and the state files, but the phase ledger, the phase
-    # report and the regenerated build badge are outside it.
+    # module itself and the state files, but the phase ledger, the
+    # phase report and the regenerated build badge are outside it.
     "P36": (
         "docs/ledger/P36.md",
         "docs/phase-reports/P36.md",
+        "docs/media/badges/build.svg",
+    ),
+    # Final completion phase P37 (live interfaces and core exceptional
+    # features): the exact directive allowlist is repeated below, and the
+    # companion files each task must carry are added — the phase ledger,
+    # the defect records for the two production additions, the eight
+    # restamped audit/release files, the generated test index, the
+    # README Build Progress tick and the regenerated build badge.
+    "P37": (
+        "kernel/ledger/passport.py",
+        "kernel/ledger/replay.py",
+        "views/observatory.py",
+        "tools/eval/resilience.py",
+        "tools/formal/bind.py",
+        "test-house/views/test_observatory.py",
+        "test-house/ledger/test_selective_disclosure.py",
+        "test-house/eval/test_resilience.py",
+        "test-house/formal/test_registry.py",
+        "docs/phase-reports/P37.md",
+        "docs/state/protected-hashes.json",
+        "tools/gate/phase/scope.py",
+        "docs/ledger/P37.md",
+        "docs/defects/DEF-0006.json",
+        "docs/defects/DEF-0007.json",
+        "claims/register.json",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/audits/architecture-conformance.md",
+        "docs/release/audit-pass.json",
+        "docs/security.md",
+        "docs/release/RELEASE-1.0.0.md",
+        "docs/reference/test-index.md",
+        "README.md",
         "docs/media/badges/build.svg",
     ),
 }

@@ -636,6 +636,10 @@
 | T-EVI-0010 | K15 safety check not lowered | fast | pairs/test_evidence.py | test_T_EVI_0010_k15_safety_check_not_lowered |
 | T-EVI-0011 | K19 platform-wide tenant isolation | fast | pairs/test_evidence.py | test_T_EVI_0011_k19_tenant_isolation |
 | T-EVI-0012 | K18 claims boundary no forbidden words | fast | pairs/test_evidence.py | test_T_EVI_0012_k18_claims_boundary |
+| T-EVL-0001 | test_T_EVL_0001_score_boundaries | fast | eval/test_resilience.py | test_T_EVL_0001_score_boundaries |
+| T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
+| T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
+| T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
@@ -1246,6 +1250,9 @@
 | T-FIN-0015 | Local financial workflow budget | fast | pairs/test_finance.py | test_T_FIN_0015_local_financial_workflow_budget |
 | T-FIN-0016 | Mutated input scopes remain bound | fast | pairs/test_finance.py | test_T_FIN_0016_mutated_input_scopes_remain_bound |
 | T-FIN-0017 | Main keeps the final phase scope | fast | gate/test_final_phase_scope.py | test_T_FIN_0017_scope_on_main |
+| T-FRM-0001 | test_T_FRM_0001_successful_bind_and_evidence_write | fast | formal/test_registry.py | test_T_FRM_0001_successful_bind_and_evidence_write |
+| T-FRM-0002 | test_T_FRM_0002_hash_mismatch_rejected | fast | formal/test_registry.py | test_T_FRM_0002_hash_mismatch_rejected |
+| T-FRM-0003 | test_T_FRM_0003_missing_artifact_rejected | fast | formal/test_registry.py | test_T_FRM_0003_missing_artifact_rejected |
 | T-GATE-0001 | Exit-code semantics (pass / fail / misconfiguration) | fast | gate/test_runner.py | test_exit_code_pass |
 | T-GATE-0002 | Gate timeout records reason TIMEOUT | slow | gate/test_runner.py | test_timeout_reason |
 | T-GATE-0003 | JSON result has the required schema | fast | gate/test_runner.py | test_json_result_schema |
@@ -3994,6 +4001,11 @@
 | T-LED-0096 | Proof checked against a different Decision fails | fast | ledger/test_disclosure.py | test_T_LED_0096_wrong_record_fails |
 | T-LED-0097 | Unknown fact name raises ValueError | fast | ledger/test_disclosure.py | test_T_LED_0097_unknown_fact_raises |
 | T-LED-0098 | Non-Decision record is rejected | fast | ledger/test_disclosure.py | test_T_LED_0098_non_decision_record_rejected |
+| T-LED-0099 | test_T_LED_0099_discloses_named_fields | fast | ledger/test_selective_disclosure.py | test_T_LED_0099_discloses_named_fields |
+| T-LED-0100 | test_T_LED_0100_extra_field_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0100_extra_field_rejected |
+| T-LED-0101 | test_T_LED_0101_tampered_value_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0101_tampered_value_fails |
+| T-LED-0102 | test_T_LED_0102_wrong_evidence_id_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0102_wrong_evidence_id_fails |
+| T-LED-0103 | test_T_LED_0103_malformed_proof_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0103_malformed_proof_fails |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
@@ -5499,6 +5511,12 @@
 | T-VIW-0269 | Exceeded target alert | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0269_workload_exceeded_alert |
 | T-VIW-0270 | Seed load no effect | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0270_workload_seed_no_effect |
 | T-VIW-0271 | Workload additional tests | fast | views/test_T_VIW_0121_to_0280.py | test_T_VIW_0271_to_0280_combined |
+| T-VIW-0281 | test_T_VIW_0281_valid_path_builds_renders_replays | fast | views/test_observatory.py | test_T_VIW_0281_valid_path_builds_renders_replays |
+| T-VIW-0282 | test_T_VIW_0282_single_tamper_detected | fast | views/test_observatory.py | test_T_VIW_0282_single_tamper_detected |
+| T-VIW-0283 | test_T_VIW_0283_reorder_detected | fast | views/test_observatory.py | test_T_VIW_0283_reorder_detected |
+| T-VIW-0284 | test_T_VIW_0284_missing_event_detected | fast | views/test_observatory.py | test_T_VIW_0284_missing_event_detected |
+| T-VIW-0285 | test_T_VIW_0285_wrong_root_detected | fast | views/test_observatory.py | test_T_VIW_0285_wrong_root_detected |
+| T-VIW-0286 | test_T_VIW_0286_empty_trace_fails_replay | fast | views/test_observatory.py | test_T_VIW_0286_empty_trace_fails_replay |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
