@@ -393,8 +393,7 @@ def render_readme(root: Path) -> str:
         "and transit conditions. |",
         "| ROLE-LOGISTICS | Estimator | Cost, time and exposure computations; solver-backed "
         "estimates. |",
-        "| ROLE-PLANNER | Planner | Plan candidates verified by a solver; multi-step "
-        "sequencing. |",
+        "| ROLE-PLANNER | Planner | Plan candidates verified by a solver; multi-step sequencing. |",
         "| ROLE-RISK | Sentinel | Adversarial review, counter-scenarios and TBML indicators. |",
         "",
         "Core workflows:",
