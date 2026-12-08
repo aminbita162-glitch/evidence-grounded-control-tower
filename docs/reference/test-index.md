@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5491.
+Total tests: 5511.
 
 | Area | Count |
 |---|---|
@@ -32,6 +32,7 @@ Total tests: 5491.
 | GATE | 63 |
 | GWY | 96 |
 | INT | 19 |
+| ISB | 6 |
 | K01 | 76 |
 | K02 | 73 |
 | K03 | 81 |
@@ -65,14 +66,16 @@ Total tests: 5491.
 | L08 | 93 |
 | L09 | 102 |
 | L10 | 92 |
-| LED | 92 |
+| LED | 98 |
 | LIB | 112 |
 | MED | 20 |
 | OBS | 32 |
 | OPS | 52 |
 | ORC | 90 |
+| PBG | 5 |
 | PHASE | 93 |
 | PLN | 16 |
+| RDT | 3 |
 | REL | 56 |
 | RISK | 35 |
 | RSK | 14 |

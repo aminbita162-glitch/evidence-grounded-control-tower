@@ -15,7 +15,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P34: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P35: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
@@ -184,7 +184,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P32 | Release | ✓ December 2026 |
 | P33 | Mechanical Consistency Closure | ✓ December 2026 |
 | P34 | Root-Level Verification Systems | ✓ December 2026 |
-| P35 | Applied Hardening Modules | ☐ |
+| P35 | Applied Hardening Modules | ✓ December 2026 |
 
 ## 10 Quality gates
 

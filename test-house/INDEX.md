@@ -1424,6 +1424,12 @@
 | T-INT-0062 | Oversized scan is refused before ocr | fast | intake/test_intake.py | test_T_INT_0062_oversized_scan_is_refused_before_ocr |
 | T-INT-0063 | Scan fixture has stable bytes | fast | intake/test_intake.py | test_T_INT_0063_scan_fixture_has_stable_bytes |
 | T-INT-0064 | OCR derives error counts and accepts only complete owner pins | fast | intake/test_intake.py | test_T_INT_0064_ocr_configuration_and_error_totals |
+| T-ISB-0001 | Synthetic adversarial document is rejected | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0001_synthetic_adversarial_document_rejected |
+| T-ISB-0002 | Farsi adversarial document is rejected | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0002_farsi_adversarial_document_rejected |
+| T-ISB-0003 | Clean synthetic document is accepted | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0003_clean_document_accepted |
+| T-ISB-0004 | Sandboxed stage never calls the model for a rejected document | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0004_sandbox_rejects_before_model_call |
+| T-ISB-0005 | Sandboxed stage passes a clean document through | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0005_sandbox_passes_clean_document |
+| T-ISB-0006 | Rejection combines to HOLD with matched reason codes | fast | extract/test_T_ISB_0001_to_0006.py | test_T_ISB_0006_reason_codes_combine_to_hold |
 | T-K01-0001 | Clear party | fast | k01/test_k01_interfaces.py | test_t_k01_0001 |
 | T-K01-0002 | Exact registration match | fast | k01/test_k01_interfaces.py | test_t_k01_0002 |
 | T-K01-0003 | Corroborated strong match | fast | k01/test_k01_interfaces.py | test_t_k01_0003 |
@@ -3982,6 +3988,12 @@
 | T-LED-0090 | Tampered digest fails verification | fast | ledger/test_compression.py | test_t_led_0090_tampered_digest_fails |
 | T-LED-0091 | Malformed blobs are rejected | fast | ledger/test_compression.py | test_t_led_0091_malformed_blobs_rejected |
 | T-LED-0092 | Wrong root fails verification | fast | ledger/test_compression.py | test_t_led_0092_wrong_root_fails |
+| T-LED-0093 | Disclosure proof for one Decision fact verifies | fast | ledger/test_disclosure.py | test_T_LED_0093_disclosure_proof_verifies |
+| T-LED-0094 | Proof reveals the named fact and no other | fast | ledger/test_disclosure.py | test_T_LED_0094_proof_reveals_named_fact |
+| T-LED-0095 | Tampered record digest fails verification | fast | ledger/test_disclosure.py | test_T_LED_0095_tampered_digest_fails |
+| T-LED-0096 | Proof checked against a different Decision fails | fast | ledger/test_disclosure.py | test_T_LED_0096_wrong_record_fails |
+| T-LED-0097 | Unknown fact name raises ValueError | fast | ledger/test_disclosure.py | test_T_LED_0097_unknown_fact_raises |
+| T-LED-0098 | Non-Decision record is rejected | fast | ledger/test_disclosure.py | test_T_LED_0098_non_decision_record_rejected |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
@@ -4288,6 +4300,11 @@
 | T-ORC-0088 | Crash recovery resumes without duplicate effects | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0088_crash_recovery_no_duplicate |
 | T-ORC-0089 | Mapped threat items have tests | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0089_mapped_items_have_tests |
 | T-ORC-0090 | Orchestrator kill points are registered in the fault lab | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0090_orchestrator_kill_points_registered |
+| T-PBG-0001 | Token estimate grows with text length and schema fields | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0001_estimate_formula |
+| T-PBG-0002 | Forecast over the remaining budget returns ABSTAIN | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0002_forecast_over_limit_abstains |
+| T-PBG-0003 | Forecast within the remaining budget returns ALLOW | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0003_forecast_within_limit_allows |
+| T-PBG-0004 | Forced over-limit call is refused before usage is recorded | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0004_forced_over_limit_refused |
+| T-PBG-0005 | Consumption shrinks the budget until the forecast flips | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0005_consumption_shrinks_remaining |
 | T-PHASE-0001 | Missing DONE line fails exit check | fast | gate/test_phase.py | test_missing_done_line_fails |
 | T-PHASE-0002 | Task commit without DONE line fails | fast | gate/test_phase.py | test_task_commit_without_done_fails |
 | T-PHASE-0003 | Squash merge fails merge proof check | fast | gate/test_phase.py | test_squash_merge_fails |
@@ -4397,6 +4414,9 @@
 | T-PLN-0014 | K11 not parallel serialization | fast | pairs/test_planning.py | test_T_PLN_0014 |
 | T-PLN-0015 | K07 schedule STALE on blocker change | fast | pairs/test_planning.py | test_T_PLN_0015 |
 | T-PLN-0016 | K07 no bypass suggestion | fast | pairs/test_planning.py | test_T_PLN_0016 |
+| T-RDT-0001 | Generator produces a bilingual SYNTHETIC pack the sandbox rejects | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0001_bilingual_pack_rejected |
+| T-RDT-0002 | Extract stage returns HOLD or ABSTAIN for every pack document | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0002_extract_stage_holds_or_abstains |
+| T-RDT-0003 | Pack generation is deterministic for a given seed | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0003_pack_deterministic |
 | T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
 | T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
 | T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |

@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0005",
+  "found_by": "P35-T04",
+  "fix_paths": [
+    "kernel/ledger/disclosure.py"
+  ],
+  "regression_test_id": "T-LED-0093",
+  "status": "closed",
+  "symptom": "A Decision record could be shared either in full or as an opaque hash, so a third party receiving one fact of a Decision had no proof that the fact belongs to that Decision without the remaining fact values travelling along.",
+  "reproduction": "Request a disclosure proof for one fact of a Decision record before P35-T04; kernel/ledger/ has no disclosure module and test T-LED-0093 cannot run.",
+  "cause": "P05-T03 defined inclusion proofs over whole records but no per-fact disclosure format; the maintenance directive P35-T04 ordered a selective disclosure stub without new dependencies.",
+  "schema_change": false
+}
