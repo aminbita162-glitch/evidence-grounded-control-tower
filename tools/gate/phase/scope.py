@@ -112,6 +112,33 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/release/RELEASE-1.0.0.md",
         "docs/defects/DEF-0002.json",
     ),
+    # Maintenance phase P35 (applied hardening modules): the fence
+    # covers kernel/extract/, kernel/budget/, test-house/redteam/ and
+    # the state files, but the sandbox test file, the ledger disclosure
+    # module and its test, the phase ledger, the phase report, the
+    # regenerated build badge, the restamped audit/release files and
+    # the three defect records are outside it.
+    "P35": (
+        "README.md",
+        "docs/reference/test-index.md",
+        "kernel/ledger/disclosure.py",
+        "test-house/extract/test_T_ISB_0001_to_0006.py",
+        "test-house/budget/test_T_PBG_0001_to_0005.py",
+        "docs/ledger/P35.md",
+        "docs/phase-reports/P35.md",
+        "docs/media/badges/build.svg",
+        "claims/register.json",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/audits/architecture-conformance.md",
+        "docs/release/audit-pass.json",
+        "docs/security.md",
+        "docs/release/RELEASE-1.0.0.md",
+        "docs/defects/DEF-0003.json",
+        "docs/defects/DEF-0004.json",
+        "docs/defects/DEF-0005.json",
+    ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
