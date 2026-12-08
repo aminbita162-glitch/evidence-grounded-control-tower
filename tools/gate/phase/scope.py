@@ -256,6 +256,14 @@ _PHASE_SCOPE_EXTENSIONS = {
         "schemas/api/**",
         "contracts.lock",
         "docs/defects/DEF-0012.json",
+        # Restamped audit and release files that the production change
+        # rebinds to the new tree hash.
+        "claims/register.json",
+        "docs/audits/architecture-conformance.md",
+        "docs/audits/claims-audit.md",
+        "docs/audits/security-audit-register.json",
+        "docs/audits/security-audit.md",
+        "docs/security.md",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner

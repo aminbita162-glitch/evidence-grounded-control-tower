@@ -116,11 +116,19 @@ READINESS_RESPONSE_EXAMPLE: dict[str, Any] = {
     },
 }
 
-BUILD_INFO_RESPONSE_EXAMPLE: dict[str, Any] = {
-    "version": "1.0.0",
-    "config_hash": "9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a",
-    "label": "SYNTHETIC",
-}
+
+def _build_info_example() -> dict[str, Any]:
+    """Return the build-info example; the version is read from package metadata."""
+    from api.app import package_version
+
+    return {
+        "version": package_version(),
+        "config_hash": "9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1a",
+        "label": "SYNTHETIC",
+    }
+
+
+BUILD_INFO_RESPONSE_EXAMPLE: dict[str, Any] = _build_info_example()
 
 PAGE_CASE_EXAMPLE: dict[str, Any] = {
     "items": [
