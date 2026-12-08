@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5502.
+Total tests: 5505.
 
 | Area | Count |
 |---|---|
@@ -75,6 +75,7 @@ Total tests: 5502.
 | PBG | 5 |
 | PHASE | 93 |
 | PLN | 16 |
+| RDT | 3 |
 | REL | 56 |
 | RISK | 35 |
 | RSK | 14 |

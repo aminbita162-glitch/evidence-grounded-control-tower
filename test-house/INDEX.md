@@ -4408,6 +4408,9 @@
 | T-PLN-0014 | K11 not parallel serialization | fast | pairs/test_planning.py | test_T_PLN_0014 |
 | T-PLN-0015 | K07 schedule STALE on blocker change | fast | pairs/test_planning.py | test_T_PLN_0015 |
 | T-PLN-0016 | K07 no bypass suggestion | fast | pairs/test_planning.py | test_T_PLN_0016 |
+| T-RDT-0001 | Generator produces a bilingual SYNTHETIC pack the sandbox rejects | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0001_bilingual_pack_rejected |
+| T-RDT-0002 | Extract stage returns HOLD or ABSTAIN for every pack document | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0002_extract_stage_holds_or_abstains |
+| T-RDT-0003 | Pack generation is deterministic for a given seed | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0003_pack_deterministic |
 | T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
 | T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
 | T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |
