@@ -214,3 +214,9 @@ name = "Applied Hardening Modules"
 class = "S"
 capabilities = []
 depends_on = ["P34"]
+
+[phase.P36]
+name = "Final Triple Audit and Release Lock"
+class = "S"
+capabilities = []
+depends_on = ["P35"]

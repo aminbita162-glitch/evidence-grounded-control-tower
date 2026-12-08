@@ -177,6 +177,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P33 | Mechanical Consistency Closure | ☐ |
 | P34 | Root-Level Verification Systems | ☐ |
 | P35 | Applied Hardening Modules | ☐ |
+| P36 | Final Triple Audit and Release Lock | ☐ |
 
 ## 10 Quality gates
 
