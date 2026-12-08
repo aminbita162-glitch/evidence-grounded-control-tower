@@ -636,6 +636,10 @@
 | T-EVI-0010 | K15 safety check not lowered | fast | pairs/test_evidence.py | test_T_EVI_0010_k15_safety_check_not_lowered |
 | T-EVI-0011 | K19 platform-wide tenant isolation | fast | pairs/test_evidence.py | test_T_EVI_0011_k19_tenant_isolation |
 | T-EVI-0012 | K18 claims boundary no forbidden words | fast | pairs/test_evidence.py | test_T_EVI_0012_k18_claims_boundary |
+| T-EVL-0001 | test_T_EVL_0001_score_boundaries | fast | eval/test_resilience.py | test_T_EVL_0001_score_boundaries |
+| T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
+| T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
+| T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
