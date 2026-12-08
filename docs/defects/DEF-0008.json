@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0008",
+  "found_by": "P38-T01",
+  "fix_paths": [
+    "api/stream.py"
+  ],
+  "regression_test_id": "T-API-0074",
+  "status": "closed",
+  "symptom": "A reviewer could read the evidence of a SYNTHETIC case as a page of records, but had no way to receive the evidence of a case as a live, ordered stream, and no way to resume a stream after a disconnect without replaying the whole chain.",
+  "reproduction": "Request a case evidence stream before P38-T01; the api package has no stream module and test T-API-0074 cannot run.",
+  "cause": "P27-T01 defined paginated evidence reads without a streaming interface; the final directive P38-T01 ordered a Server-Sent-Events endpoint streaming hash-chained evidence records with Merkle inclusion proofs and a resume cursor, without new dependencies.",
+  "schema_change": false
+}

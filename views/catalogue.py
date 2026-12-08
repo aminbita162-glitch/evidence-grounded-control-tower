@@ -54,6 +54,7 @@ TEXTS: dict[str, str] = {
     "nav.simulation": "Simulation",
     "nav.autonomy": "Autonomy",
     "nav.capabilities": "Capabilities",
+    "nav.api-docs": "API Docs",
     "state.empty": "No data available",
     "state.loading": "Loading...",
     "state.error": "An error occurred",

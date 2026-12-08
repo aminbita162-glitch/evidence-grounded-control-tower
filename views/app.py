@@ -151,4 +151,31 @@ def create_view_app(*, is_synthetic: bool = True) -> FastAPI:
         body = render_case(case_id, is_synthetic=is_synthetic)
         return render_page(f"Case {case_id}", body, is_synthetic=is_synthetic, active_nav="/")
 
+    @app.get("/api-docs", response_class=HTMLResponse)
+    async def api_docs_page(request: Request) -> HTMLResponse:
+        """Runtime route catalogue with OpenAPI annotations."""
+        from fastapi.routing import APIRoute
+
+        from views.apidocs import render_api_catalogue
+
+        routes: list[dict[str, str]] = []
+        for route in app.routes:
+            if not isinstance(route, APIRoute):
+                continue
+            for method in route.methods or ():
+                if method == "HEAD":
+                    continue
+                routes.append(
+                    {
+                        "method": method,
+                        "path": route.path,
+                        "operation_id": route.name,
+                        "summary": (route.summary or route.name),
+                    }
+                )
+        body = render_api_catalogue(routes)
+        return render_page(
+            "API Documentation", body, is_synthetic=is_synthetic, active_nav="/api-docs"
+        )
+
     return app

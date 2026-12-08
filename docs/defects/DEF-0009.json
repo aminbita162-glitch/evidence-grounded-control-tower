@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0009",
+  "found_by": "P38-T02",
+  "fix_paths": [
+    "kernel/ledger/replay.py"
+  ],
+  "regression_test_id": "T-LED-0104",
+  "status": "closed",
+  "symptom": "A third party holding the exported records of a historical decision could check the record chain by hand, but had no packaged offline verifier naming the decision, checking the chain, the root and each inclusion proof together, and no fail-closed answer for a tampered record, a missing decision record or a record of an unsupported schema version.",
+  "reproduction": "Replay a historical decision before P38-T02; kernel/ledger/replay.py has no decision replay engine and test T-LED-0104 cannot run.",
+  "cause": "P05-T05 defined stage replay for recorded inputs and P37-T01 added the observatory trace; the final directive P38-T02 ordered a pure, side-effect-free offline verifier of historical decisions and their proofs, without new dependencies.",
+  "schema_change": false
+}

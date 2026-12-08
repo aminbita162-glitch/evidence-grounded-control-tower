@@ -2,12 +2,12 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5529.
+Total tests: 5566.
 
 | Area | Count |
 |---|---|
 | A11Y | 21 |
-| API | 73 |
+| API | 85 |
 | ARC | 122 |
 | AUD | 14 |
 | BASELINE | 7 |
@@ -20,6 +20,7 @@ Total tests: 5529.
 | DOCS | 107 |
 | EVI | 12 |
 | EVL | 4 |
+| EXP | 6 |
 | F01 | 23 |
 | F02 | 44 |
 | F03 | 111 |
@@ -68,7 +69,7 @@ Total tests: 5529.
 | L08 | 93 |
 | L09 | 102 |
 | L10 | 92 |
-| LED | 103 |
+| LED | 110 |
 | LIB | 112 |
 | MED | 20 |
 | OBS | 32 |
@@ -77,7 +78,7 @@ Total tests: 5529.
 | PBG | 5 |
 | PHASE | 93 |
 | PLN | 16 |
-| RDT | 3 |
+| RDT | 11 |
 | REL | 56 |
 | RISK | 35 |
 | RSK | 14 |
@@ -91,7 +92,7 @@ Total tests: 5529.
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |
-| VIW | 210 |
+| VIW | 214 |
 | YRD | 14 |
 
 Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).

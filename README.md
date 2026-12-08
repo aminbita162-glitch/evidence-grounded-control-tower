@@ -15,7 +15,7 @@ SYNTHETIC DATA
 
 Evidence-grounded advisory pre-checks for customs and transit cases.
 
-![phase-end gates P37: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
+![phase-end gates P38: passed](docs/media/badges/build.svg) ![version: 1](docs/media/badges/version.svg) ![licence: proprietary, all rights reserved](docs/media/badges/licence.svg) ![level label (target): Enterprise Production-Grade Tier 5](docs/media/badges/level.svg)
 
 ## 2 Level label
 
@@ -187,7 +187,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P35 | Applied Hardening Modules | ✓ December 2026 |
 | P36 | Final Triple Audit and Release Lock | ✓ December 2026 |
 | P37 | Live Interfaces and Core Exceptional Features | ✓ December 2026 |
-| P38 | Applied Capabilities and Integration | ☐ |
+| P38 | Applied Capabilities and Integration | ✓ December 2026 |
 
 ## 10 Quality gates
 

@@ -96,6 +96,18 @@
 | T-API-0071 | gate run chaos exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0071_gate_run_chaos_exits_0 |
 | T-API-0072 | gate run contract exits 0 | fast | api/chaos/test_T_API_0061_to_0072.py | test_T_API_0072_gate_run_contract_exits_0 |
 | T-API-0073 | OpenAPI and build-info versions come from package metadata | fast | release/test_T_API_0073.py | test_T_API_0073_version_from_package_metadata |
+| T-API-0074 | stream is hash-chained evidence | fast | api/test_stream.py | test_T_API_0061_stream_is_hash_chained |
+| T-API-0075 | stream proofs verify against the Merkle root | fast | api/test_stream.py | test_T_API_0062_stream_proofs_verify |
+| T-API-0076 | stream resumes from the cursor | fast | api/test_stream.py | test_T_API_0063_stream_resume_cursor |
+| T-API-0077 | stream cursor at end yields the done event | fast | api/test_stream.py | test_T_API_0064_stream_cursor_at_end |
+| T-API-0078 | stream rejects a cursor beyond the chain | fast | api/test_stream.py | test_T_API_0065_stream_invalid_cursor_rejected |
+| T-API-0079 | stream rejects a negative cursor | fast | api/test_stream.py | test_T_API_0066_stream_negative_cursor_rejected |
+| T-API-0080 | stream rejects a foreign case with 404 | fast | api/test_stream.py | test_T_API_0067_stream_cross_tenant_rejected |
+| T-API-0081 | stream content is deterministic and marked SYNTHETIC | fast | api/test_stream.py | test_T_API_0068_stream_deterministic |
+| T-API-0082 | every live runtime route appears in the OpenAPI document | fast | api/test_openapi_live.py | test_T_API_0082_live_routes_in_openapi |
+| T-API-0083 | every OpenAPI operation carries an operationId and a summary | fast | api/test_openapi_live.py | test_T_API_0083_operations_annotated |
+| T-API-0084 | the evidence stream route is documented with its error responses | fast | api/test_openapi_live.py | test_T_API_0084_stream_route_documented |
+| T-API-0085 | interactive documentation and raw OpenAPI document are served | fast | api/test_openapi_live.py | test_T_API_0085_docs_served |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |
@@ -640,6 +652,12 @@
 | T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
 | T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
 | T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
+| T-EXP-0001 | package is complete and self-contained | fast | export/test_compliance.py | test_T_EXP_0001_package_complete |
+| T-EXP-0002 | package serialization is deterministic | fast | export/test_compliance.py | test_T_EXP_0002_package_deterministic |
+| T-EXP-0003 | tampered record fails offline verification | fast | export/test_compliance.py | test_T_EXP_0003_tampered_record_detected |
+| T-EXP-0004 | tampered package hash fails offline verification | fast | export/test_compliance.py | test_T_EXP_0004_tampered_package_hash_detected |
+| T-EXP-0005 | untampered package verifies offline | fast | export/test_compliance.py | test_T_EXP_0005_offline_verify_clean |
+| T-EXP-0006 | package without the SYNTHETIC flag is refused | fast | export/test_compliance.py | test_T_EXP_0006_synthetic_flag_required |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
@@ -4006,6 +4024,13 @@
 | T-LED-0101 | test_T_LED_0101_tampered_value_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0101_tampered_value_fails |
 | T-LED-0102 | test_T_LED_0102_wrong_evidence_id_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0102_wrong_evidence_id_fails |
 | T-LED-0103 | test_T_LED_0103_malformed_proof_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0103_malformed_proof_fails |
+| T-LED-0104 | valid decision pack replays clean | fast | ledger/test_replay_decision.py | test_T_LED_0104_valid_pack_replays_clean |
+| T-LED-0105 | tampered decision record fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0105_tampered_record_fails |
+| T-LED-0106 | missing decision record fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0106_missing_record_fails |
+| T-LED-0107 | wrong record schema version fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0107_wrong_version_fails |
+| T-LED-0108 | tampered Merkle root fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0108_tampered_root_fails |
+| T-LED-0109 | tampered inclusion proof fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0109_tampered_proof_fails |
+| T-LED-0110 | empty record set fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0110_empty_record_set_fails |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
@@ -4429,6 +4454,14 @@
 | T-RDT-0001 | Generator produces a bilingual SYNTHETIC pack the sandbox rejects | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0001_bilingual_pack_rejected |
 | T-RDT-0002 | Extract stage returns HOLD or ABSTAIN for every pack document | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0002_extract_stage_holds_or_abstains |
 | T-RDT-0003 | Pack generation is deterministic for a given seed | fast | redteam/test_T_RDT_0001_to_0003.py | test_T_RDT_0003_pack_deterministic |
+| T-RDT-0004 | storage isolation between tenants | fast | redteam/test_harness.py | test_T_RDT_0004_storage_isolation |
+| T-RDT-0005 | explicit cross-tenant action is refused | fast | redteam/test_harness.py | test_T_RDT_0005_cross_tenant_refused |
+| T-RDT-0006 | cache isolation under colliding keys | fast | redteam/test_harness.py | test_T_RDT_0006_cache_isolation |
+| T-RDT-0007 | log isolation between tenants | fast | redteam/test_harness.py | test_T_RDT_0007_log_isolation |
+| T-RDT-0008 | concurrent interleaved runs keep tenants separate | fast | redteam/test_harness.py | test_T_RDT_0008_concurrent_isolation |
+| T-RDT-0009 | adversarial scenarios are blocked and scored | fast | redteam/test_harness.py | test_T_RDT_0009_adversarial_blocked_and_scored |
+| T-RDT-0010 | cross-tenant scenario is blocked with an isolation event | fast | redteam/test_harness.py | test_T_RDT_0010_cross_tenant_scenario_blocked |
+| T-RDT-0011 | harness report is deterministic | fast | redteam/test_harness.py | test_T_RDT_0011_report_deterministic |
 | T-REL-0001 | Package metadata version equals pyproject version | fast | release/test_version.py | test_t_rel_0001_metadata_equals_pyproject |
 | T-REL-0002 | Build-info reports the package version | fast | release/test_version.py | test_t_rel_0002_build_info_version |
 | T-REL-0003 | OpenAPI document reports the package version | fast | release/test_version.py | test_t_rel_0003_openapi_version |
@@ -5517,6 +5550,10 @@
 | T-VIW-0284 | test_T_VIW_0284_missing_event_detected | fast | views/test_observatory.py | test_T_VIW_0284_missing_event_detected |
 | T-VIW-0285 | test_T_VIW_0285_wrong_root_detected | fast | views/test_observatory.py | test_T_VIW_0285_wrong_root_detected |
 | T-VIW-0286 | test_T_VIW_0286_empty_trace_fails_replay | fast | views/test_observatory.py | test_T_VIW_0286_empty_trace_fails_replay |
+| T-VIW-0287 | catalogue renders plain route data | fast | views/test_apidocs.py | test_T_VIW_0287_catalogue_renders_routes |
+| T-VIW-0288 | the api-docs page lists every live view route | fast | views/test_apidocs.py | test_T_VIW_0288_page_lists_live_routes |
+| T-VIW-0289 | the api-docs page links to the interactive OpenAPI documentation | fast | views/test_apidocs.py | test_T_VIW_0289_page_links_interactive_docs |
+| T-VIW-0290 | the catalogue view imports no kernel or api module | fast | views/test_apidocs.py | test_T_VIW_0290_catalogue_layering_clean |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
