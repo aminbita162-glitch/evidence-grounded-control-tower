@@ -69,7 +69,7 @@ Set `release`: 45 of 45 gates exited 0.
 
 ## Audit status
 
-Production tree hash `8c0d295fddde091efceef736f33824675de402bd6adb09ee8bb8363c959e2d75`; binding to the P29 and P30 audit stamps: holds. Rerun of the audit tools: no difference in findings (0 security findings, 44 conformance items).
+Production tree hash `d22006ce3270e5751176995e57efa5d95775d877ac999ce50a7b6d67e9a53024`; binding to the P29 and P30 audit stamps: holds. Rerun of the audit tools: no difference in findings (0 security findings, 44 conformance items).
 
 Freshness against December 2026: 57 sources checked, 0 past their maximum age.
 

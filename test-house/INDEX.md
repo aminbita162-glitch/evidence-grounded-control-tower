@@ -4014,6 +4014,13 @@
 | T-LED-0101 | test_T_LED_0101_tampered_value_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0101_tampered_value_fails |
 | T-LED-0102 | test_T_LED_0102_wrong_evidence_id_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0102_wrong_evidence_id_fails |
 | T-LED-0103 | test_T_LED_0103_malformed_proof_fails | fast | ledger/test_selective_disclosure.py | test_T_LED_0103_malformed_proof_fails |
+| T-LED-0104 | valid decision pack replays clean | fast | ledger/test_replay_decision.py | test_T_LED_0104_valid_pack_replays_clean |
+| T-LED-0105 | tampered decision record fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0105_tampered_record_fails |
+| T-LED-0106 | missing decision record fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0106_missing_record_fails |
+| T-LED-0107 | wrong record schema version fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0107_wrong_version_fails |
+| T-LED-0108 | tampered Merkle root fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0108_tampered_root_fails |
+| T-LED-0109 | tampered inclusion proof fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0109_tampered_proof_fails |
+| T-LED-0110 | empty record set fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0110_empty_record_set_fails |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |

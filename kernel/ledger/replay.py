@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 from kernel.ledger.bundle import export_bundle
 from kernel.ledger.proofs import InclusionProof, create_inclusion_proof, verify_inclusion
-from kernel.ledger.records import LedgerRecord, compute_payload_hash
+from kernel.ledger.records import LedgerRecord, compute_payload_hash, compute_record_hash
 from kernel.ledger.tree import ZERO_HASH, MerkleTree
 
 __all__ = [
@@ -26,11 +26,16 @@ __all__ = [
     "ObservatoryStep",
     "ObservatoryTrace",
     "ObservatoryReplay",
+    "DecisionProofPack",
+    "DecisionReplay",
+    "DECISION_REPLAY_SCHEMA_VERSION",
     "compute_passport_hash",
     "observatory_payload",
     "build_observatory_trace",
+    "build_decision_pack",
     "replay",
     "replay_observatory",
+    "replay_decision",
 ]
 
 
@@ -379,3 +384,123 @@ def replay_observatory(trace: ObservatoryTrace) -> ObservatoryReplay:
             failures.append(f"proof does not reconstruct root at index {proof.index}")
 
     return ObservatoryReplay(ok=not failures, failures=failures)
+
+
+# ---------------------------------------------------------------------------
+# Offline-verifiable decision replay engine (P38-T02)
+# ---------------------------------------------------------------------------
+
+#: The record schema version an offline decision replay accepts.
+DECISION_REPLAY_SCHEMA_VERSION = 1
+
+
+@dataclass(frozen=True)
+class DecisionProofPack:
+    """Offline decision evidence: records, root and inclusion proofs.
+
+    Attributes:
+        records: The ordered case records covering the decision.
+        decision_record_id: The record id of the historical decision.
+        root: The recorded Merkle root over the record hashes.
+        proofs: One inclusion proof per record, in record order.
+    """
+
+    records: tuple[LedgerRecord, ...]
+    decision_record_id: str
+    root: str
+    proofs: tuple[InclusionProof, ...]
+
+
+@dataclass(frozen=True)
+class DecisionReplay:
+    """The result of an offline decision replay.
+
+    Attributes:
+        ok: True when every structural and cryptographic check passed.
+        failures: A list naming each failed check.
+    """
+
+    ok: bool
+    failures: list[str]
+
+
+def build_decision_pack(
+    records: Sequence[LedgerRecord],
+    *,
+    decision_record_id: str,
+) -> DecisionProofPack:
+    """Build a decision proof pack from *records*.
+
+    The pack carries the recomputed Merkle root and one inclusion proof
+    per record, so a third party can verify the decision offline without
+    access to the ledger.  Pure: no storage write, no network.
+    """
+    record_hashes = [r.record_hash for r in records]
+    tree = MerkleTree(record_hashes)
+    proofs = tuple(
+        create_inclusion_proof(tree, record_hashes, idx) for idx in range(len(record_hashes))
+    )
+    return DecisionProofPack(
+        records=tuple(records),
+        decision_record_id=decision_record_id,
+        root=tree.root,
+        proofs=proofs,
+    )
+
+
+def replay_decision(pack: DecisionProofPack) -> DecisionReplay:
+    """Verify a historical decision and its proofs offline.
+
+    Checks, in order: the record set is non-empty; the named decision
+    record is present; sequence numbers are gap-free from 1; every
+    ``record_hash`` recomputes from the record content chained over
+    ``prev_hash`` (hash-chain tamper detection); the recorded root equals
+    the Merkle root recomputed from the record hashes; every record uses
+    the supported schema version; and each recorded inclusion proof
+    reconstructs the root from its record hash.
+
+    The verifier is pure and side-effect free: it reads the pack, touches
+    no storage, needs no network, and mutates nothing.
+    """
+    failures: list[str] = []
+    records = list(pack.records)
+
+    if not records:
+        return DecisionReplay(ok=False, failures=["empty record set"])
+
+    if not any(r.record_id == pack.decision_record_id for r in records):
+        failures.append(f"decision record missing: {pack.decision_record_id}")
+
+    prev = ZERO_HASH
+    for position, record in enumerate(records, start=1):
+        if record.seq != position:
+            failures.append(f"sequence gap at position {position}")
+        if record.prev_hash != prev:
+            failures.append(f"chain break at record {record.seq}")
+        if record.record_hash != compute_record_hash(record.to_hash_dict(), record.prev_hash):
+            failures.append(f"record hash mismatch at record {record.seq}")
+        if record.schema_version != DECISION_REPLAY_SCHEMA_VERSION:
+            failures.append(f"unsupported record schema version at record {record.seq}")
+        prev = record.record_hash
+
+    record_hashes = [r.record_hash for r in records]
+    recomputed_root = MerkleTree(record_hashes).root
+    if pack.root != recomputed_root:
+        failures.append("root mismatch")
+
+    if len(pack.proofs) != len(records):
+        failures.append("proof count mismatch")
+    for proof in pack.proofs:
+        if not 0 <= proof.index < len(records):
+            failures.append(f"proof index out of range: {proof.index}")
+            continue
+        if not verify_inclusion(
+            record_hashes[proof.index],
+            proof.index,
+            len(record_hashes),
+            proof.path,
+            recomputed_root,
+        ):
+            failures.append(f"proof does not reconstruct root at index {proof.index}")
+
+    return DecisionReplay(ok=not failures, failures=failures)
