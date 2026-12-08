@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0004",
+  "found_by": "P35-T02",
+  "fix_paths": [
+    "kernel/budget/forecast.py"
+  ],
+  "regression_test_id": "T-PBG-0002",
+  "status": "closed",
+  "symptom": "The Budget Governor metered calls that had already consumed tokens, so a call large enough to breach the remaining case budget was placed up front and refused after the fact.",
+  "reproduction": "Create a governor with a 100-token limit and forecast a synthetic document of several thousand characters before P35-T02; no forecast exists, the call is placed, and test T-PBG-0002 cannot run because kernel/budget/ has no forecast module.",
+  "cause": "P10-T08 defined the governor as a meter of recorded usage with no pre-call estimate; the maintenance directive P35-T02 ordered a predictive forecast that returns ABSTAIN before the call is placed.",
+  "schema_change": false
+}

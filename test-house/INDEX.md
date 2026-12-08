@@ -4294,6 +4294,11 @@
 | T-ORC-0088 | Crash recovery resumes without duplicate effects | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0088_crash_recovery_no_duplicate |
 | T-ORC-0089 | Mapped threat items have tests | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0089_mapped_items_have_tests |
 | T-ORC-0090 | Orchestrator kill points are registered in the fault lab | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0090_orchestrator_kill_points_registered |
+| T-PBG-0001 | Token estimate grows with text length and schema fields | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0001_estimate_formula |
+| T-PBG-0002 | Forecast over the remaining budget returns ABSTAIN | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0002_forecast_over_limit_abstains |
+| T-PBG-0003 | Forecast within the remaining budget returns ALLOW | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0003_forecast_within_limit_allows |
+| T-PBG-0004 | Forced over-limit call is refused before usage is recorded | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0004_forced_over_limit_refused |
+| T-PBG-0005 | Consumption shrinks the budget until the forecast flips | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0005_consumption_shrinks_remaining |
 | T-PHASE-0001 | Missing DONE line fails exit check | fast | gate/test_phase.py | test_missing_done_line_fails |
 | T-PHASE-0002 | Task commit without DONE line fails | fast | gate/test_phase.py | test_task_commit_without_done_fails |
 | T-PHASE-0003 | Squash merge fails merge proof check | fast | gate/test_phase.py | test_squash_merge_fails |
