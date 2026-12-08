@@ -244,13 +244,13 @@ _ERROR_DESCRIPTIONS: dict[int, str] = {
 }
 
 
-def error_responses(*codes: int) -> dict[str, dict[str, object]]:
+def error_responses(*codes: int) -> dict[int | str, dict[str, Any]]:
     """Return the OpenAPI ``responses`` fragment for the given status codes.
 
     Each entry documents the RFC 9457 problem-details schema and carries a
     concrete SYNTHETIC example. Documentation only; no runtime behaviour.
     """
-    fragment: dict[str, dict[str, object]] = {}
+    fragment: dict[int | str, dict[str, Any]] = {}
     for code in codes:
         fragment[str(code)] = {
             "description": _ERROR_DESCRIPTIONS[code],

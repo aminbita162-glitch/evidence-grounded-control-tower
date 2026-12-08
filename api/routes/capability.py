@@ -40,6 +40,7 @@ from api.openapi_docs import (
     EVIDENCE_RESPONSE_EXAMPLE,
     RESULT_RESPONSE_EXAMPLE,
     STATUS_RESPONSE_EXAMPLE,
+    error_responses,
 )
 from api.problems import not_found_response, problem_response
 from capabilities.f02.registration import register as evaluate_classification
@@ -274,6 +275,7 @@ def create_capability_router(
         response_model=CapabilityResponse,
         summary="Invoke a capability",
         operation_id="invoke_capability",
+        responses=error_responses(429, 503),
     )
     async def invoke_capability(
         principal: Annotated[Principal, Depends(operator_principal)],
@@ -383,7 +385,10 @@ def create_capability_router(
         bound = intake
 
         @router.post(
-            "/capabilities/K09/relations", status_code=204, operation_id="declare_document_relation"
+            "/capabilities/K09/relations",
+            status_code=204,
+            operation_id="declare_document_relation",
+            responses=error_responses(409, 429, 503),
         )
         async def declare_relation(
             principal: Annotated[Principal, Depends(reviewer_principal)],
@@ -1209,7 +1214,8 @@ def _add_case_evaluations(
             "201": {
                 "description": "Credential watch run created.",
                 "content": {"application/json": {"example": EVALUATION_CREATED_EXAMPLE}},
-            }
+            },
+            **error_responses(409, 429, 503),
         },
     )
     async def create_watch(
@@ -1264,7 +1270,8 @@ def _add_case_evaluations(
             "201": {
                 "description": "Evaluation created (or replayed for a known idempotency key).",
                 "content": {"application/json": {"example": EVALUATION_CREATED_EXAMPLE}},
-            }
+            },
+            **error_responses(409, 429, 503),
         },
     )
     async def create_evaluation(

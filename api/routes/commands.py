@@ -22,7 +22,11 @@ from api.idempotency import (
     IdempotencyMiddleware,
     InMemoryIdempotencyStore,
 )
-from api.openapi_docs import APPROVAL_RESPONSE_EXAMPLE, CASE_RESPONSE_EXAMPLE
+from api.openapi_docs import (
+    APPROVAL_RESPONSE_EXAMPLE,
+    CASE_RESPONSE_EXAMPLE,
+    error_responses,
+)
 from kernel.auth.roles import Principal
 
 __all__ = [
@@ -93,6 +97,7 @@ def create_command_router() -> APIRouter:
         response_model=CaseResponse,
         summary="Create a case",
         operation_id="create_case",
+        responses=error_responses(429, 503),
     )
     async def create_case(
         request: CaseCreateRequest, principal: Annotated[Principal, Depends(operator_principal)]
@@ -125,6 +130,7 @@ def create_command_router() -> APIRouter:
         response_model=CaseResponse,
         summary="Ingest a document",
         operation_id="ingest_document",
+        responses=error_responses(429, 503),
     )
     async def ingest_document(
         request: DocumentIngestRequest,
@@ -156,6 +162,7 @@ def create_command_router() -> APIRouter:
         response_model=ApprovalResponse,
         summary="Approve a proposal",
         operation_id="approve_proposal",
+        responses=error_responses(429, 503),
     )
     async def approve_proposal(
         request: ApprovalRequest, principal: Annotated[Principal, Depends(reviewer_principal)]
