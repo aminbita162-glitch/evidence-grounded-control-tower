@@ -468,6 +468,10 @@ def render_readme(root: Path) -> str:
         "Service: https://evidence-grounded-control-tower.onrender.com",
         "Health: https://evidence-grounded-control-tower.onrender.com/api/v1/health",
         "API Docs (ReDoc): https://evidence-grounded-control-tower.onrender.com/redoc",
+        "Demo Kit (Candidate): [docs/demo/README.md](docs/demo/README.md) — pinned "
+        "SYNTHETIC tour, expected output and presentation checklist.",
+        "Operational dashboard view: views/dashboard.py (Candidate; SYNTHETIC "
+        "demonstration data with per-metric freshness flags).",
         "",
     ]
     return "\n".join(lines)
