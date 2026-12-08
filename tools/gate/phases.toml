@@ -208,3 +208,9 @@ name = "Root-Level Verification Systems"
 class = "S"
 capabilities = []
 depends_on = ["P33"]
+
+[phase.P35]
+name = "Applied Hardening Modules"
+class = "S"
+capabilities = []
+depends_on = ["P34"]

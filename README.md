@@ -184,6 +184,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P32 | Release | ✓ December 2026 |
 | P33 | Mechanical Consistency Closure | ✓ December 2026 |
 | P34 | Root-Level Verification Systems | ✓ December 2026 |
+| P35 | Applied Hardening Modules | ☐ |
 
 ## 10 Quality gates
 
