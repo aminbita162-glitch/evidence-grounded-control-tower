@@ -278,19 +278,30 @@ def create_capability_router(
         responses=error_responses(429, 503),
     )
     async def invoke_capability(
+        http_request: Request,
         principal: Annotated[Principal, Depends(operator_principal)],
         capability_id: str = _cap_path,
         request: InvokeRequest | None = None,
     ) -> CapabilityResponse:
         """Invoke a capability by its registration entry."""
         if capability_id in handlers:
-            return await handlers[capability_id](principal, request or InvokeRequest())
-        return CapabilityResponse(
-            capability_id=capability_id,
-            case_id="",
-            status="PENDING",
-            label="SYNTHETIC",
+            response = await handlers[capability_id](principal, request or InvokeRequest())
+        else:
+            response = CapabilityResponse(
+                capability_id=capability_id,
+                case_id="",
+                status="PENDING",
+                label="SYNTHETIC",
+            )
+        from views.observatory import record_operation
+
+        record_operation(
+            http_request.app,
+            f"invoke {capability_id}",
+            f"ROLE-{principal.role.upper()}",
+            f"status {response.status}, label {response.label}",
         )
+        return response
 
     @router.get(
         "/capabilities/{capability_id}/status",

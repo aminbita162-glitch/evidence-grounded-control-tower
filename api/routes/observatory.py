@@ -18,15 +18,19 @@ Spec: Part 3 §3.17; views/observatory.py.
 
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 
 from views.app import render_page
-from views.observatory import render_observatory, synthetic_events
+from views.observatory import recent_operations, render_observatory, synthetic_events
 
 __all__ = [
     "register_observatory_routes",
 ]
+
+#: Origin notes rendered under the Steps heading.
+_LIVE_ORIGIN = "Recent SYNTHETIC capability invocations served by the live API."
+_FALLBACK_ORIGIN = "Fixed SYNTHETIC demonstration event stream (no invocation recorded yet)."
 
 
 def register_observatory_routes(app: FastAPI) -> None:
@@ -43,13 +47,20 @@ def register_observatory_routes(app: FastAPI) -> None:
         description=(
             "Server-rendered observatory page: the agent step timeline, the "
             "Merkle root and one inclusion proof entry per step, replayed "
-            "from a fixed SYNTHETIC demonstration event stream."
+            "from the recent SYNTHETIC capability invocations served by "
+            "the live API, with the fixed SYNTHETIC demonstration event "
+            "stream as the fallback."
         ),
     )
-    async def observatory_page() -> HTMLResponse:
-        """Render the observatory page from the SYNTHETIC event stream."""
+    async def observatory_page(request: Request) -> HTMLResponse:
+        """Render the observatory page from recorded SYNTHETIC operations."""
         from kernel.ledger.replay import build_observatory_trace, observatory_payload
 
-        trace = build_observatory_trace(synthetic_events())
-        body = render_observatory(observatory_payload(trace))
+        events = recent_operations(request.app)
+        origin = _LIVE_ORIGIN
+        if not events:
+            events = synthetic_events()
+            origin = _FALLBACK_ORIGIN
+        trace = build_observatory_trace(events)
+        body = render_observatory(observatory_payload(trace), origin=origin)
         return render_page("Agent Observatory (Candidate)", body, is_synthetic=True)
