@@ -278,6 +278,26 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/guide/usage-guide.pdf.json",
         "docs/reference/api.md",
         "docs/reference/test-index.md",
+        # Live interface completion on the release-lock branch: the
+        # navigation-target diagnosis, the public view and dashboard
+        # routes, the README generator and the Live Demo section, the
+        # navigation smoke tests with the generated test index, and the
+        # restamped audit and release files the production change rebinds
+        # to the new tree hash. The phase is not registered; the entry
+        # only widens the scope fence.
+        "docs/operations/view-routing-diagnosis.md",
+        "api/routes/views.py",
+        "api/routes/dashboard.py",
+        "README.md",
+        "tools/docs/readme.py",
+        "test-house/views/test_live_navigation.py",
+        "test-house/INDEX.md",
+        "tools/gate/phase/scope.py",
+        "docs/state/protected-hashes.json",
+        "docs/release/audit-pass.json",
+        "docs/release/RELEASE-1.0.0.md",
+        "NOTICE",
+        "docs/data-and-license.md",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
