@@ -298,6 +298,12 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/release/RELEASE-1.0.0.md",
         "NOTICE",
         "docs/data-and-license.md",
+        # Operational Surface wording change on the release-lock branch: the
+        # runbook section reference the README Live Demo paragraph held, and
+        # the section-count purpose line of the README structure test. The
+        # phase is not registered; the entry only widens the scope fence.
+        "docs/runbook.md",
+        "test-house/docs/test_T_DOCS_0177_to_0190.py",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
