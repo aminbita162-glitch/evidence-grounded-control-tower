@@ -18,7 +18,27 @@ from views.components import advisory_footer, escape
 
 __all__ = [
     "render_observatory",
+    "synthetic_events",
 ]
+
+
+def synthetic_events() -> list[dict[str, str]]:
+    """Return the SYNTHETIC demonstration agent event stream.
+
+    The live observatory route renders this fixed stream; no runtime
+    case, ledger or tenant data ever reaches the page.
+
+    Returns:
+        A list of four synthetic agent events with step, actor and
+        detail fields, the shape accepted by
+        ``kernel.ledger.replay.build_observatory_trace``.
+    """
+    return [
+        {"step": "intake", "actor": "ROLE-INTAKE", "detail": "read document"},
+        {"step": "extract", "actor": "ROLE-INTAKE", "detail": "extracted fields"},
+        {"step": "rules", "actor": "ROLE-MANAGER", "detail": "rule results"},
+        {"step": "decision", "actor": "ROLE-MANAGER", "detail": "decision issued"},
+    ]
 
 
 def _step_str(step: Mapping[str, object], key: str) -> str:
