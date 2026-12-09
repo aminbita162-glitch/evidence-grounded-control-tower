@@ -29,7 +29,16 @@ def register_observatory_routes(app: FastAPI) -> None:
         app: The main FastAPI application.
     """
 
-    @app.get("/observatory", response_class=HTMLResponse, include_in_schema=False)
+    @app.get(
+        "/observatory",
+        response_class=HTMLResponse,
+        summary="Agent Observatory page (Candidate; SYNTHETIC data)",
+        description=(
+            "Server-rendered observatory page: the agent step timeline, the "
+            "Merkle root and one inclusion proof entry per step, replayed "
+            "from a fixed SYNTHETIC demonstration event stream."
+        ),
+    )
     async def observatory_page() -> HTMLResponse:
         """Render the observatory page from the SYNTHETIC event stream."""
         from kernel.ledger.replay import build_observatory_trace, observatory_payload
