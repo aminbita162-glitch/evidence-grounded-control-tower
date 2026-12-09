@@ -5560,6 +5560,8 @@
 | T-VIW-0294 | test_t_viw_0294_dashboard_empty_states | fast | views/test_dashboard.py | test_t_viw_0294_dashboard_empty_states |
 | T-VIW-0295 | test_t_viw_0295_dashboard_partial_empty_sections | fast | views/test_dashboard.py | test_t_viw_0295_dashboard_partial_empty_sections |
 | T-VIW-0296 | test_t_viw_0296_dashboard_error_state | fast | views/test_dashboard.py | test_t_viw_0296_dashboard_error_state |
+| T-VIW-0297 | test_T_VIW_0287_live_route_serves_candidate_page | fast | views/test_observatory.py | test_T_VIW_0287_live_route_serves_candidate_page |
+| T-VIW-0298 | test_T_VIW_0288_route_uses_only_synthetic_events | fast | views/test_observatory.py | test_T_VIW_0288_route_uses_only_synthetic_events |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

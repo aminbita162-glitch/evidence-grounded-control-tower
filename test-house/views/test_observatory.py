@@ -1,8 +1,8 @@
 """Live agent observatory tests (P37-T01).
 
-Test IDs: T-VIW-0281 to T-VIW-0286.
+Test IDs: T-VIW-0281 to T-VIW-0286 and T-VIW-0297 to T-VIW-0298.
 Covers: valid path builds, renders and replays; single tamper; reorder;
-missing event; wrong root; empty trace.
+missing event; wrong root; empty trace; live route smoke check.
 
 Spec: Part 3 §3.17, §3.5; P37-T01.
 """
@@ -12,6 +12,7 @@ from __future__ import annotations
 import dataclasses
 
 import pytest
+from fastapi.testclient import TestClient
 
 from kernel.ledger.replay import (
     ObservatoryStep,
@@ -20,7 +21,7 @@ from kernel.ledger.replay import (
     observatory_payload,
     replay_observatory,
 )
-from views.observatory import render_observatory
+from views.observatory import render_observatory, synthetic_events
 
 
 def _events() -> list[dict[str, str]]:
@@ -184,3 +185,60 @@ def test_T_VIW_0286_empty_trace_fails_replay() -> None:
     replay = replay_observatory(trace)
     assert not replay.ok
     assert replay.failures == ["empty trace"]
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0297
+# ---------------------------------------------------------------------------
+# id: T-VIW-0297
+# title: test_T_VIW_0287_live_route_serves_candidate_page
+# purpose: the public observatory route serves the page with labels and data
+# level: fast
+# requirement: P37-T01, Part 3 §3.17
+# input: GET request to the /observatory route of the main application
+# expected: 200 HTML response with the Candidate title, the SYNTHETIC banner,
+#           the advisory footer and the timeline steps with the root
+# risk: the live route serves a page without the synthetic-data labels
+# capability: views
+@pytest.mark.fast
+def test_T_VIW_0287_live_route_serves_candidate_page() -> None:
+    """T-VIW-0297: the live route serves the labeled Candidate page."""
+    from api.app import AppPorts, create_app
+
+    with TestClient(create_app(AppPorts())) as client:
+        response = client.get("/observatory")
+    assert response.status_code == 200
+    page = response.text
+    assert "Agent Observatory (Candidate)" in page
+    assert "SYNTHETIC" in page
+    assert "advisory pre-checks" in page
+    assert "intake" in page
+    assert "decision" in page
+    assert "Inclusion proofs" in page
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0298
+# ---------------------------------------------------------------------------
+# id: T-VIW-0298
+# title: test_T_VIW_0288_route_uses_only_synthetic_events
+# purpose: the live route renders the fixed synthetic demonstration stream
+# level: fast
+# requirement: P37-T01, Part 3 §3.17
+# input: the synthetic demonstration event stream
+# expected: the rendered page matches the replay of the synthetic trace and
+#           its Merkle root appears on the page
+# risk: the live route renders anything other than the synthetic stream
+# capability: views
+@pytest.mark.fast
+def test_T_VIW_0288_route_uses_only_synthetic_events() -> None:
+    """T-VIW-0298: the route renders only the synthetic demonstration stream."""
+    from api.app import AppPorts, create_app
+
+    trace = build_observatory_trace(synthetic_events())
+    replay = replay_observatory(trace)
+    assert replay.ok, replay.failures
+    with TestClient(create_app(AppPorts())) as client:
+        response = client.get("/observatory")
+    assert response.status_code == 200
+    assert trace.root in response.text

@@ -23,6 +23,7 @@ COPY packs/ ./packs/
 COPY policies/ ./policies/
 COPY schemas/ ./schemas/
 COPY tools/ ./tools/
+COPY views/ ./views/
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

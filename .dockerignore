@@ -32,6 +32,8 @@ deploy/**
 !policies/**
 !schemas
 !schemas/**
+!views
+!views/**
 !tools
 tools/**
 !tools/migrate

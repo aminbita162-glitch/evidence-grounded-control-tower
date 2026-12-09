@@ -150,6 +150,10 @@ def _register_routes(app: FastAPI, ports: AppPorts) -> None:
     )
     register_command_routes(app)
 
+    from api.routes.observatory import register_observatory_routes
+
+    register_observatory_routes(app)
+
     from api.health import register_health_routes
 
     register_health_routes(app)
