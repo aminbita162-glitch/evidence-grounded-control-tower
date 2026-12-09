@@ -539,14 +539,30 @@ def render_readme(root: Path) -> str:
         "API Docs (ReDoc): https://evidence-grounded-control-tower.onrender.com/redoc",
         "Demo Kit (Candidate): [docs/demo/README.md](docs/demo/README.md) — pinned "
         "SYNTHETIC tour, expected output and presentation checklist.",
-        "Operational dashboard view: views/dashboard.py (Candidate; SYNTHETIC "
-        "demonstration data with per-metric freshness flags).",
         "Agent Observatory (Candidate): "
         "https://evidence-grounded-control-tower.onrender.com/observatory — "
         "live agent step timeline, Merkle root and inclusion proofs over "
         "recent SYNTHETIC capability invocations served by the live API, "
         "with the fixed SYNTHETIC demonstration event stream as the "
         "fallback when no invocation has been recorded.",
+        "Operational Dashboard (Candidate): "
+        "https://evidence-grounded-control-tower.onrender.com/dashboard — "
+        "agent status entries, resilience index, budget envelope and "
+        "Evidence ledger summary from the fixed SYNTHETIC demonstration "
+        "payload, with per-metric freshness flags.",
+        "Observatory navigation targets (Candidate; SYNTHETIC data only): "
+        "Board at https://evidence-grounded-control-tower.onrender.com/, "
+        "Human Gate at https://evidence-grounded-control-tower.onrender.com/gate, "
+        "Workload at https://evidence-grounded-control-tower.onrender.com/workload, "
+        "Passport at https://evidence-grounded-control-tower.onrender.com/passport, "
+        "Memory at https://evidence-grounded-control-tower.onrender.com/memory, "
+        "Simulation at https://evidence-grounded-control-tower.onrender.com/simulation, "
+        "Autonomy at https://evidence-grounded-control-tower.onrender.com/autonomy, "
+        "Capabilities at https://evidence-grounded-control-tower.onrender.com/capabilities "
+        "and API Docs at https://evidence-grounded-control-tower.onrender.com/api-docs. "
+        "Routing diagnosis: "
+        "[docs/operations/view-routing-diagnosis.md]"
+        "(docs/operations/view-routing-diagnosis.md).",
         "",
     ]
     return "\n".join(lines)
