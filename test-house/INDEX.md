@@ -5563,6 +5563,18 @@
 | T-VIW-0297 | test_T_VIW_0287_live_route_serves_candidate_page | fast | views/test_observatory.py | test_T_VIW_0287_live_route_serves_candidate_page |
 | T-VIW-0298 | test_T_VIW_0288_route_uses_only_synthetic_events | fast | views/test_observatory.py | test_T_VIW_0288_route_uses_only_synthetic_events |
 | T-VIW-0299 | test_T_VIW_0299_reflects_recent_synthetic_invocation | fast | views/test_observatory.py | test_T_VIW_0299_reflects_recent_synthetic_invocation |
+| T-VIW-0300 | test_T_VIW_0300_board_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0300_board_route_serves_candidate_page |
+| T-VIW-0301 | test_T_VIW_0301_gate_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0301_gate_route_serves_candidate_page |
+| T-VIW-0302 | test_T_VIW_0302_workload_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0302_workload_route_serves_candidate_page |
+| T-VIW-0303 | test_T_VIW_0303_passport_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0303_passport_route_serves_candidate_page |
+| T-VIW-0304 | test_T_VIW_0304_memory_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0304_memory_route_serves_candidate_page |
+| T-VIW-0305 | test_T_VIW_0305_simulation_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0305_simulation_route_serves_candidate_page |
+| T-VIW-0306 | test_T_VIW_0306_autonomy_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0306_autonomy_route_serves_candidate_page |
+| T-VIW-0307 | test_T_VIW_0307_capabilities_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0307_capabilities_route_serves_candidate_page |
+| T-VIW-0308 | test_T_VIW_0308_api_docs_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0308_api_docs_route_serves_candidate_page |
+| T-VIW-0309 | test_T_VIW_0309_observatory_renders_navigation_links | fast | views/test_live_navigation.py | test_T_VIW_0309_observatory_renders_navigation_links |
+| T-VIW-0310 | test_T_VIW_0310_dashboard_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0310_dashboard_route_serves_candidate_page |
+| T-VIW-0311 | test_T_VIW_0311_dashboard_uses_only_synthetic_payload | fast | views/test_live_navigation.py | test_T_VIW_0311_dashboard_uses_only_synthetic_payload |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
