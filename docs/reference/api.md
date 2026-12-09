@@ -9,6 +9,7 @@ Every route uses the prefix `/api/v1`.
 
 - `capability` — `api/routes/capability.py`
 - `commands` — `api/routes/commands.py`
+- `observatory` — `api/routes/observatory.py`
 - `readmodel` — `api/routes/readmodel.py`
 
 For the full interactive API documentation, start the demo stack and open `/api/v1/docs`.
