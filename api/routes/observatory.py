@@ -36,4 +36,4 @@ def register_observatory_routes(app: FastAPI) -> None:
 
         trace = build_observatory_trace(synthetic_events())
         body = render_observatory(observatory_payload(trace))
-        return render_page("Agent Observatory", body)
+        return render_page("Agent Observatory (Candidate)", body, is_synthetic=True)
