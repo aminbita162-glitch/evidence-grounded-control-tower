@@ -7,11 +7,19 @@ over the step record hashes, and one inclusion proof entry per step.
 The view imports no kernel module; the trace, the root and the proofs
 are replayed and checked by the ledger layer.
 
+Diagnosis of the static-stream limitation: the live route builds its
+trace from the fixed list returned by ``synthetic_events`` and no
+runtime path connects recorded operations to the page, so capability
+invocations made through the live API do not appear as steps. A
+per-application event journal is the connection point that closes the
+gap for SYNTHETIC-labeled operations.
+
 Spec: Part 3 §3.17; P37-T01.
 """
 
 from __future__ import annotations
 
+from collections import deque
 from collections.abc import Mapping, Sequence
 
 from views.components import advisory_footer, escape
@@ -19,7 +27,70 @@ from views.components import advisory_footer, escape
 __all__ = [
     "render_observatory",
     "synthetic_events",
+    "operation_journal",
+    "record_operation",
+    "recent_operations",
 ]
+
+#: Name of the per-application journal attribute on ``app.state``.
+_JOURNAL_ATTR = "observatory_events"
+
+#: Upper bound of remembered SYNTHETIC operation steps per application.
+_MAX_RECENT_OPERATIONS = 64
+
+#: Steps shown on the page from the journal.
+_RECENT_STEP_LIMIT = 16
+
+
+def operation_journal(app: object) -> deque[dict[str, str]]:
+    """Return the per-application journal of SYNTHETIC operation steps.
+
+    The journal is created on demand and lives on ``app.state`` so each
+    application instance remembers its own invocations.
+
+    Args:
+        app: The FastAPI application object.
+
+    Returns:
+        The bounded journal of recorded operation steps.
+    """
+    state = getattr(app, "state", None)
+    journal = getattr(state, _JOURNAL_ATTR, None) if state is not None else None
+    if journal is None:
+        journal = deque(maxlen=_MAX_RECENT_OPERATIONS)
+        if state is not None:
+            setattr(state, _JOURNAL_ATTR, journal)
+    return journal
+
+
+def record_operation(app: object, step: str, actor: str, detail: str) -> None:
+    """Append one SYNTHETIC operation step to the application journal.
+
+    Args:
+        app: The FastAPI application that served the invocation.
+        step: The step name, e.g. ``invoke F01``.
+        actor: The acting role id, e.g. ``ROLE-OPERATOR``.
+        detail: A short SYNTHETIC description of what the step did.
+    """
+    if not isinstance(step, str) or not isinstance(actor, str) or not isinstance(detail, str):
+        return
+    operation_journal(app).append({"step": step, "actor": actor, "detail": detail})
+
+
+def recent_operations(app: object, limit: int = _RECENT_STEP_LIMIT) -> list[dict[str, str]]:
+    """Return the most recent journal steps in stream order.
+
+    Args:
+        app: The FastAPI application that served the invocations.
+        limit: The maximum number of steps to return.
+
+    Returns:
+        The recorded steps, oldest to newest, in the shape accepted by
+        ``kernel.ledger.replay.build_observatory_trace``.
+    """
+    if limit <= 0:
+        return []
+    return list(operation_journal(app))[-limit:]
 
 
 def synthetic_events() -> list[dict[str, str]]:
@@ -53,7 +124,7 @@ def _step_int(step: Mapping[str, object], key: str) -> int:
     return value if isinstance(value, int) else 0
 
 
-def render_observatory(payload: Mapping[str, object]) -> str:
+def render_observatory(payload: Mapping[str, object], *, origin: str = "") -> str:
     """Render the observatory page from a trace payload.
 
     Args:
@@ -61,6 +132,8 @@ def render_observatory(payload: Mapping[str, object]) -> str:
             ``kernel.ledger.replay.observatory_payload`` with the
             ``steps`` list, the ``root`` string and the ``proofs``
             list.
+        origin: An optional short note naming where the steps came
+            from, rendered under the Steps heading.
 
     Returns:
         The observatory page HTML: a step timeline with hash prefixes,
@@ -79,8 +152,10 @@ def render_observatory(payload: Mapping[str, object]) -> str:
         "<h1>Agent Observatory</h1>",
         '<section class="timeline" aria-label="Agent steps">',
         "<h2>Steps</h2>",
-        '<ol class="timeline-list">',
     ]
+    if origin:
+        parts.append(f'<p class="timeline-origin">{escape(origin)}</p>')
+    parts.append('<ol class="timeline-list">')
     for step in steps:
         if not isinstance(step, Mapping):
             continue

@@ -543,8 +543,10 @@ def render_readme(root: Path) -> str:
         "demonstration data with per-metric freshness flags).",
         "Agent Observatory (Candidate): "
         "https://evidence-grounded-control-tower.onrender.com/observatory — "
-        "live agent step timeline, Merkle root and inclusion proofs over a "
-        "SYNTHETIC demonstration event stream.",
+        "live agent step timeline, Merkle root and inclusion proofs over "
+        "recent SYNTHETIC capability invocations served by the live API, "
+        "with the fixed SYNTHETIC demonstration event stream as the "
+        "fallback when no invocation has been recorded.",
         "",
     ]
     return "\n".join(lines)

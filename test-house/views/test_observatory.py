@@ -1,19 +1,24 @@
 """Live agent observatory tests (P37-T01).
 
-Test IDs: T-VIW-0281 to T-VIW-0286 and T-VIW-0297 to T-VIW-0298.
+Test IDs: T-VIW-0281 to T-VIW-0286, T-VIW-0297 to T-VIW-0298 and
+T-VIW-0299.
 Covers: valid path builds, renders and replays; single tamper; reorder;
-missing event; wrong root; empty trace; live route smoke check.
+missing event; wrong root; empty trace; live route smoke check; live
+reflection of a recent synthetic invocation.
 
 Spec: Part 3 §3.17, §3.5; P37-T01.
 """
 
 from __future__ import annotations
 
+import asyncio
 import dataclasses
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 
+from kernel.auth.tokens import InMemoryTokenStore, TokenService
 from kernel.ledger.replay import (
     ObservatoryStep,
     ObservatoryTrace,
@@ -242,3 +247,59 @@ def test_T_VIW_0288_route_uses_only_synthetic_events() -> None:
         response = client.get("/observatory")
     assert response.status_code == 200
     assert trace.root in response.text
+
+
+# ---------------------------------------------------------------------------
+# T-VIW-0299
+# ---------------------------------------------------------------------------
+# id: T-VIW-0299
+# title: test_T_VIW_0299_reflects_recent_synthetic_invocation
+# purpose: the observatory shows the steps of a recent synthetic live invocation
+# level: fast
+# requirement: P37-T01, Part 3 §3.17
+# input: POST /api/v1/capabilities/F01/invoke through the live API, then
+#        GET /observatory on the same application
+# expected: 200 HTML page with the Candidate title, the SYNTHETIC labels,
+#           the recorded invoke step of the invocation and the advisory footer
+# risk: the observatory ignores operations the live API has served
+# capability: views
+@pytest.mark.fast
+def test_T_VIW_0299_reflects_recent_synthetic_invocation() -> None:
+    """T-VIW-0299: the page reflects a recent synthetic invocation."""
+    from api.app import AppPorts, create_app
+
+    store = InMemoryTokenStore()
+    tokens = TokenService(store)
+    expires = (datetime.now(UTC) + timedelta(hours=1)).isoformat(timespec="seconds")
+    token, record = tokens.create_token(
+        principal_id="SYN-OPERATOR-001",
+        role="operator",
+        tenant_id="SYN-TEN-0001",
+        expires_at=expires.replace("+00:00", "Z"),
+    )
+    asyncio.run(store.store(record))
+    app = create_app(AppPorts(tokens=tokens), production=True)
+    with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
+        invoke = client.post("/api/v1/capabilities/F01/invoke", json={})
+        assert invoke.status_code == 200
+        assert invoke.json()["label"] == "SYNTHETIC"
+        page = client.get("/observatory")
+    assert page.status_code == 200
+    text = page.text
+    assert "Agent Observatory (Candidate)" in text
+    assert "SYNTHETIC" in text
+    assert "advisory pre-checks" in text
+    assert "invoke F01" in text
+    assert "ROLE-OPERATOR" in text
+    assert "Recent SYNTHETIC capability invocations" in text
+    assert "Inclusion proofs" in text
+    trace = build_observatory_trace(
+        [
+            {
+                "step": "invoke F01",
+                "actor": "ROLE-OPERATOR",
+                "detail": f"status {invoke.json()['status']}, label SYNTHETIC",
+            }
+        ]
+    )
+    assert trace.root in text
