@@ -270,6 +270,7 @@ SECTION_TITLES: tuple[str, ...] = (
     "11 Requirements and standards conformance",
     "12 Data, security and licence",
     "13 Usage guide and version",
+    "14 Operational Surface (Candidate)",
 )
 
 REQUIRED_README_LINES: tuple[str, ...] = (

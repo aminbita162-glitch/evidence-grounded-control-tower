@@ -57,6 +57,7 @@ SECTION_TITLES = (
     "11 Requirements and standards conformance",
     "12 Data, security and licence",
     "13 Usage guide and version",
+    "14 Operational Surface (Candidate)",
 )
 HERO_ALT = (
     "Animated capture of a synthetic case moving from creation to its Passport in the "
@@ -533,36 +534,68 @@ def render_readme(root: Path) -> str:
         "product does not provide legal advice or customs advice.",
         "",
         f"Version 1, {month}.",
-        "Live Demo (Candidate)",
-        "Service: https://evidence-grounded-control-tower.onrender.com",
-        "Health: https://evidence-grounded-control-tower.onrender.com/api/v1/health",
-        "API Docs (ReDoc): https://evidence-grounded-control-tower.onrender.com/redoc",
-        "Demo Kit (Candidate): [docs/demo/README.md](docs/demo/README.md) — pinned "
-        "SYNTHETIC tour, expected output and presentation checklist.",
-        "Agent Observatory (Candidate): "
-        "https://evidence-grounded-control-tower.onrender.com/observatory — "
-        "live agent step timeline, Merkle root and inclusion proofs over "
-        "recent SYNTHETIC capability invocations served by the live API, "
-        "with the fixed SYNTHETIC demonstration event stream as the "
-        "fallback when no invocation has been recorded.",
-        "Operational Dashboard (Candidate): "
-        "https://evidence-grounded-control-tower.onrender.com/dashboard — "
-        "agent status entries, resilience index, budget envelope and "
-        "Evidence ledger summary from the fixed SYNTHETIC demonstration "
-        "payload, with per-metric freshness flags.",
-        "Observatory navigation targets (Candidate; SYNTHETIC data only): "
-        "Board at https://evidence-grounded-control-tower.onrender.com/, "
-        "Human Gate at https://evidence-grounded-control-tower.onrender.com/gate, "
-        "Workload at https://evidence-grounded-control-tower.onrender.com/workload, "
-        "Passport at https://evidence-grounded-control-tower.onrender.com/passport, "
-        "Memory at https://evidence-grounded-control-tower.onrender.com/memory, "
-        "Simulation at https://evidence-grounded-control-tower.onrender.com/simulation, "
-        "Autonomy at https://evidence-grounded-control-tower.onrender.com/autonomy, "
-        "Capabilities at https://evidence-grounded-control-tower.onrender.com/capabilities "
-        "and API Docs at https://evidence-grounded-control-tower.onrender.com/api-docs. "
-        "Routing diagnosis: "
+        f"## {SECTION_TITLES[13]}",
+        "",
+        "All interfaces listed below are live and run exclusively on SYNTHETIC "
+        "demonstration data. No production claim is made. Freshness flags are "
+        "present on every metric.",
+        "",
+        "### Primary Control Surfaces",
+        "",
+        '<div align="center">',
+        "",
+        "| Interface | Status | Direct Access | Scope | Data Mode |",
+        "|-----------|--------|---------------|-------|-----------|",
+        "| **Agent Observatory** | Live | [Launch Observatory]"
+        "(https://evidence-grounded-control-tower.onrender.com/observatory) | "
+        "Step timeline · Merkle root · Inclusion proofs · Live + fallback stream | "
+        "SYNTHETIC |",
+        "| **Operational Dashboard** | Live | [Launch Dashboard]"
+        "(https://evidence-grounded-control-tower.onrender.com/dashboard) | "
+        "Agent status · Resilience Index · Budget envelope · Evidence ledger "
+        "summary | SYNTHETIC |",
+        "",
+        "</div>",
+        "",
+        "### Navigation Targets",
+        "",
+        "| View | Route | Purpose | Data Mode |",
+        "|------|-------|---------|-----------|",
+        "| Board | [/](https://evidence-grounded-control-tower.onrender.com/) "
+        "| Primary operational board | SYNTHETIC |",
+        "| Human Gate | [/gate](https://evidence-grounded-control-tower.onrender.com/gate) "
+        "| Human review and decision gate | SYNTHETIC |",
+        "| Workload | [/workload](https://evidence-grounded-control-tower.onrender.com/workload) "
+        "| Current and projected workload | SYNTHETIC |",
+        "| Passport | [/passport](https://evidence-grounded-control-tower.onrender.com/passport) "
+        "| Identity, credentials and clearance | SYNTHETIC |",
+        "| Memory | [/memory](https://evidence-grounded-control-tower.onrender.com/memory) "
+        "| Agent and system memory state | SYNTHETIC |",
+        "| Simulation | [/simulation]"
+        "(https://evidence-grounded-control-tower.onrender.com/simulation) "
+        "| Controlled simulation environment | SYNTHETIC |",
+        "| Autonomy | [/autonomy]"
+        "(https://evidence-grounded-control-tower.onrender.com/autonomy) "
+        "| Autonomy mode and constraints | SYNTHETIC |",
+        "| Capabilities | [/capabilities]"
+        "(https://evidence-grounded-control-tower.onrender.com/capabilities) "
+        "| Registered capabilities inventory | SYNTHETIC |",
+        "| API Documentation | [/api-docs]"
+        "(https://evidence-grounded-control-tower.onrender.com/api-docs) "
+        "| Interactive OpenAPI surface | SYNTHETIC |",
+        "",
+        "### Supporting Artifacts",
+        "",
+        "- Demo Kit (pinned SYNTHETIC tour): [docs/demo/README.md](docs/demo/README.md)",
+        "- Routing diagnosis: "
         "[docs/operations/view-routing-diagnosis.md]"
-        "(docs/operations/view-routing-diagnosis.md).",
+        "(docs/operations/view-routing-diagnosis.md)",
+        "- Health endpoint: [`/api/v1/health`]"
+        "(https://evidence-grounded-control-tower.onrender.com/api/v1/health)",
+        "",
+        "> All links are Candidate. They remain under continuous verification. "
+        "Any future video or external recording will be added to this section "
+        "under a dedicated **Recorded Demonstrations** subsection.",
         "",
     ]
     return "\n".join(lines)

@@ -62,7 +62,7 @@ def test_T_DOCS_0177_readme_regenerates() -> None:
 # ---------------------------------------------------------------------------
 # id: T-DOCS-0178
 # title: README sections follow the fixed order and titles
-# purpose: Honesty lines are lines 1 and 2; the thirteen section titles appear exactly and in order.
+# purpose: Honesty lines are lines 1 and 2; the fourteen section titles appear exactly and in order.
 # level: fast
 # requirement: P31-T07
 # input: README.md
