@@ -541,6 +541,10 @@ def render_readme(root: Path) -> str:
         "SYNTHETIC tour, expected output and presentation checklist.",
         "Operational dashboard view: views/dashboard.py (Candidate; SYNTHETIC "
         "demonstration data with per-metric freshness flags).",
+        "Agent Observatory (Candidate): "
+        "https://evidence-grounded-control-tower.onrender.com/observatory — "
+        "live agent step timeline, Merkle root and inclusion proofs over a "
+        "SYNTHETIC demonstration event stream.",
         "",
     ]
     return "\n".join(lines)
