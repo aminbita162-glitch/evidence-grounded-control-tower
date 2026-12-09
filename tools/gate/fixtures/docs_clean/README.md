@@ -281,3 +281,5 @@ Licence: proprietary, all rights reserved. See LICENSE and NOTICE.
 Usage guide: docs/guide/usage-guide.md (printed form: usage-guide.pdf).
 
 Version 1, December 2026.
+
+## 14 Operational Surface (Candidate)

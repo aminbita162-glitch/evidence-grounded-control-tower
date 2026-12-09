@@ -25,6 +25,7 @@ ALLOWED_HOSTS: frozenset[str] = frozenset(
         "objects.githubusercontent.com",
         "codeload.github.com",
         "ghcr.io",
+        "evidence-grounded-control-tower.onrender.com",
     }
 )
 

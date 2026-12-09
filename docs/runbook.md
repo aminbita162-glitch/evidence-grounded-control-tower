@@ -16,8 +16,8 @@ Local development tree:
    placeholder service).
 
 Hosted placeholder (Render): the service runs the minimal static
-build described in `render.yaml`; the Live Demo links in README section
-13 point at it. No production workload runs there.
+build described in `render.yaml`; the live links in the README Operational
+Surface section point at it. No production workload runs there.
 
 ## Health checks
 
