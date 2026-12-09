@@ -264,6 +264,18 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/audits/security-audit-register.json",
         "docs/audits/security-audit.md",
         "docs/security.md",
+        # Live agent observatory activation on the release-lock branch: the
+        # synthetic event stream helper, the smoke tests, and the regenerated
+        # guide and reference pages that document the new operation.
+        # The phase is not registered; the entry only widens the scope fence.
+        "views/observatory.py",
+        "test-house/views/test_observatory.py",
+        "docs/guide/usage-guide.md",
+        "docs/guide/usage-guide.html",
+        "docs/guide/usage-guide.pdf",
+        "docs/guide/usage-guide.pdf.json",
+        "docs/reference/api.md",
+        "docs/reference/test-index.md",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
