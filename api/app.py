@@ -158,6 +158,10 @@ def _register_routes(app: FastAPI, ports: AppPorts) -> None:
 
     register_view_routes(app)
 
+    from api.routes.dashboard import register_dashboard_routes
+
+    register_dashboard_routes(app)
+
     from api.health import register_health_routes
 
     register_health_routes(app)
