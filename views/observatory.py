@@ -7,6 +7,13 @@ over the step record hashes, and one inclusion proof entry per step.
 The view imports no kernel module; the trace, the root and the proofs
 are replayed and checked by the ledger layer.
 
+Diagnosis of the static-stream limitation: the live route builds its
+trace from the fixed list returned by ``synthetic_events`` and no
+runtime path connects recorded operations to the page, so capability
+invocations made through the live API do not appear as steps. A
+per-application event journal is the connection point that closes the
+gap for SYNTHETIC-labeled operations.
+
 Spec: Part 3 §3.17; P37-T01.
 """
 

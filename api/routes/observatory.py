@@ -1,10 +1,17 @@
 """Live agent observatory route (public).
 
 Serves the observatory page at ``GET /observatory`` on the main
-application.  The page is rendered from the SYNTHETIC demonstration
-event stream only: no runtime case, ledger or tenant data reaches it.
-The operation is excluded from the OpenAPI document because it serves
-an HTML view, not an API operation.
+application.  The page is rendered from SYNTHETIC-labeled data: steps
+of recent capability invocations made through the live API, with the
+fixed SYNTHETIC demonstration event stream as the fallback when no
+invocation has been recorded.  No runtime case, ledger or tenant data
+reaches it.  The operation is excluded from the OpenAPI document
+because it serves an HTML view, not an API operation.
+
+Diagnosis of the static-stream limitation: the previous handler built
+its trace from the hard-coded ``synthetic_events`` list at import time,
+so the page showed the same four demonstration steps on request and
+ignored what the live API actually served.
 
 Spec: Part 3 §3.17; views/observatory.py.
 """
