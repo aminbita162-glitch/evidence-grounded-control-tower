@@ -301,9 +301,8 @@ def test_T_VIW_0310_dashboard_route_serves_candidate_page() -> None:
 @pytest.mark.fast
 def test_T_VIW_0311_dashboard_uses_only_synthetic_payload() -> None:
     """T-VIW-0311: the dashboard renders only the SYNTHETIC payload."""
-    from views.dashboard import render_dashboard
-
     from api.routes.dashboard import synthetic_dashboard_payload
+    from views.dashboard import render_dashboard
 
     now = 1_700_000_000.0
     body = render_dashboard(synthetic_dashboard_payload(now), now=now)

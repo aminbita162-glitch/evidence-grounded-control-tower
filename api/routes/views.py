@@ -82,8 +82,7 @@ def register_view_routes(app: FastAPI) -> None:
         response_class=HTMLResponse,
         summary="Workload report page (Candidate; SYNTHETIC data)",
         description=(
-            "Server-rendered workload report page over the SYNTHETIC "
-            "demonstration workload."
+            "Server-rendered workload report page over the SYNTHETIC demonstration workload."
         ),
     )
     async def workload_page(request: Request) -> HTMLResponse:
@@ -124,8 +123,7 @@ def register_view_routes(app: FastAPI) -> None:
         response_class=HTMLResponse,
         summary="Memory inspector page (Candidate; SYNTHETIC data)",
         description=(
-            "Server-rendered memory inspector page over the SYNTHETIC "
-            "demonstration memory records."
+            "Server-rendered memory inspector page over the SYNTHETIC demonstration memory records."
         ),
     )
     async def memory_page(request: Request) -> HTMLResponse:
@@ -184,8 +182,7 @@ def register_view_routes(app: FastAPI) -> None:
         response_class=HTMLResponse,
         summary="Capability registry page (Candidate; SYNTHETIC data)",
         description=(
-            "Server-rendered capability registry page over the SYNTHETIC "
-            "demonstration registry."
+            "Server-rendered capability registry page over the SYNTHETIC demonstration registry."
         ),
     )
     async def capabilities_page(request: Request) -> HTMLResponse:
