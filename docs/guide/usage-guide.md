@@ -571,7 +571,7 @@ Request: `GET /api/v1/openapi.json`. The reference is in [the API reference](../
 $ python -m tools.docs.stack g-in-08-openapi
 OpenAPI version: 3.1.0
 title: Customs & Transit Control Tower
-operations documented: 27
+operations documented: 37
 ```
 
 ### I-9 Offline verification of bundles

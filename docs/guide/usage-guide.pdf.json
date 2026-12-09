@@ -1,9 +1,9 @@
 {
   "source": "docs/guide/usage-guide.html",
-  "source_sha256": "f46e3068191bf3510ea2798623cfbe88ab2619d8252bfedebef6b0a9556480e1",
+  "source_sha256": "f4075e8df8af822daeee8479abbb3a44e7fde07b02beb668efcfcf0a8885f531",
   "pdf": "docs/guide/usage-guide.pdf",
-  "pdf_sha256": "91311346a7ff32d246d575d1e08c419b40d9081adabf6bdaa956666af14dbcc7",
+  "pdf_sha256": "e0bf20a481c4f85f54bcf6e022819c9d04e47b97f386c28d8a86eed2f7a29bae",
   "tagged": true,
-  "browser": "Chromium 149.0.7827.55",
+  "browser": "Chromium 156.0.8078.80",
   "tool": "playwright"
 }
