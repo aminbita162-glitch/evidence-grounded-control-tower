@@ -270,6 +270,8 @@ _PHASE_SCOPE_EXTENSIONS = {
         # The phase is not registered; the entry only widens the scope fence.
         "views/observatory.py",
         "test-house/views/test_observatory.py",
+        "Dockerfile",
+        ".dockerignore",
         "docs/guide/usage-guide.md",
         "docs/guide/usage-guide.html",
         "docs/guide/usage-guide.pdf",
