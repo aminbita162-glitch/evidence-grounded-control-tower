@@ -108,6 +108,11 @@
 | T-API-0083 | every OpenAPI operation carries an operationId and a summary | fast | api/test_openapi_live.py | test_T_API_0083_operations_annotated |
 | T-API-0084 | the evidence stream route is documented with its error responses | fast | api/test_openapi_live.py | test_T_API_0084_stream_route_documented |
 | T-API-0085 | interactive documentation and raw OpenAPI document are served | fast | api/test_openapi_live.py | test_T_API_0085_docs_served |
+| T-API-0086 | SYNTHETIC operator token issuance | fast | api/test_T_API_0086_to_0090.py | test_T_API_0086_issue_synthetic_operator_token |
+| T-API-0087 | issued SYNTHETIC token used on a protected route | fast | api/test_T_API_0086_to_0090.py | test_T_API_0087_issued_token_used_on_operator_route |
+| T-API-0088 | identity derived server-side from the credential | fast | api/test_T_API_0086_to_0090.py | test_T_API_0088_identity_from_credential_server_side |
+| T-API-0089 | tampered SYNTHETIC token rejected | fast | api/test_T_API_0086_to_0090.py | test_T_API_0089_tampered_token_rejected |
+| T-API-0090 | missing SYNTHETIC token rejected | fast | api/test_T_API_0086_to_0090.py | test_T_API_0090_missing_token_rejected |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |
