@@ -4065,6 +4065,14 @@
 | T-LED-0130 | test_T_LED_0130_standalone_verifier_accepts_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0130_standalone_verifier_accepts_certificate |
 | T-LED-0131 | test_T_LED_0131_standalone_verifier_rejects_tampering | fast | ledger/test_replay_certificate.py | test_T_LED_0131_standalone_verifier_rejects_tampering |
 | T-LED-0132 | test_T_LED_0132_standalone_cli_exit_codes | fast | ledger/test_replay_certificate.py | test_T_LED_0132_standalone_cli_exit_codes |
+| T-LED-0133 | test_T_LED_0133_graph_materializes_hash_chained_edges | fast | ledger/test_provenance.py | test_T_LED_0133_graph_materializes_hash_chained_edges |
+| T-LED-0134 | test_T_LED_0134_supporting_facts_carry_proofs | fast | ledger/test_provenance.py | test_T_LED_0134_supporting_facts_carry_proofs |
+| T-LED-0135 | test_T_LED_0135_minimal_cut_returns_supporting_set | fast | ledger/test_provenance.py | test_T_LED_0135_minimal_cut_returns_supporting_set |
+| T-LED-0136 | test_T_LED_0136_missing_decision_fails_closed | fast | ledger/test_provenance.py | test_T_LED_0136_missing_decision_fails_closed |
+| T-LED-0137 | test_T_LED_0137_decision_without_facts_yields_empty_support | fast | ledger/test_provenance.py | test_T_LED_0137_decision_without_facts_yields_empty_support |
+| T-LED-0138 | test_T_LED_0138_tampered_record_fails_proof_check | fast | ledger/test_provenance.py | test_T_LED_0138_tampered_record_fails_proof_check |
+| T-LED-0139 | test_T_LED_0139_payload_serializes_for_the_view | fast | ledger/test_provenance.py | test_T_LED_0139_payload_serializes_for_the_view |
+| T-LED-0140 | test_T_LED_0140_second_decision_cites_preceding_facts | fast | ledger/test_provenance.py | test_T_LED_0140_second_decision_cites_preceding_facts |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
@@ -5617,6 +5625,11 @@
 | T-VIW-0309 | test_T_VIW_0309_observatory_renders_navigation_links | fast | views/test_live_navigation.py | test_T_VIW_0309_observatory_renders_navigation_links |
 | T-VIW-0310 | test_T_VIW_0310_dashboard_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0310_dashboard_route_serves_candidate_page |
 | T-VIW-0311 | test_T_VIW_0311_dashboard_uses_only_synthetic_payload | fast | views/test_live_navigation.py | test_T_VIW_0311_dashboard_uses_only_synthetic_payload |
+| T-VIW-0312 | test_T_VIW_0312_renders_provenance_subgraph | fast | views/test_observatory_provenance.py | test_T_VIW_0312_renders_provenance_subgraph |
+| T-VIW-0313 | test_T_VIW_0313_synthetic_label_is_shown | fast | views/test_observatory_provenance.py | test_T_VIW_0313_synthetic_label_is_shown |
+| T-VIW-0314 | test_T_VIW_0314_empty_payload_renders_empty_states | fast | views/test_observatory_provenance.py | test_T_VIW_0314_empty_payload_renders_empty_states |
+| T-VIW-0315 | test_T_VIW_0315_hostile_strings_are_escaped | fast | views/test_observatory_provenance.py | test_T_VIW_0315_hostile_strings_are_escaped |
+| T-VIW-0316 | test_T_VIW_0316_malformed_entries_render_safely | fast | views/test_observatory_provenance.py | test_T_VIW_0316_malformed_entries_render_safely |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |
