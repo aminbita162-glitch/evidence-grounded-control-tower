@@ -26,6 +26,7 @@ from views.components import advisory_footer, escape
 
 __all__ = [
     "render_observatory",
+    "render_provenance",
     "synthetic_events",
     "operation_journal",
     "record_operation",
@@ -194,6 +195,136 @@ def render_observatory(payload: Mapping[str, object], *, origin: str = "") -> st
         )
     if not proofs:
         parts.append('<p class="proof-empty">No proofs.</p>')
+    parts.append("</section>")
+    parts.append(advisory_footer())
+    return "".join(parts)
+
+
+def _mapping_list(payload: Mapping[str, object], key: str) -> Sequence[Mapping[str, object]]:
+    """Return a payload field as a list of mappings."""
+    value = payload.get(key)
+    return value if isinstance(value, list) else []
+
+
+def render_provenance(payload: Mapping[str, object]) -> str:
+    """Render the provenance subgraph of a SYNTHETIC case.
+
+    The page renders the plain-data payload built by
+    ``kernel.ledger.provenance.provenance_payload``: the cited nodes,
+    the hash-chained citation edges, the ledger root, the facts
+    supporting the Decision with their inclusion-proof entries, and
+    the minimal cut that would change the Decision.  The view imports
+    no kernel module; the graph and the proofs are materialized and
+    checked by the ledger layer.
+
+    Args:
+        payload: The provenance payload with the ``nodes`` list, the
+            ``edges`` list, the ``ledger_root`` string, and the
+            ``citation`` and ``cut`` query objects.
+
+    Returns:
+        The provenance page HTML with the advisory footer.
+    """
+    nodes = _mapping_list(payload, "nodes")
+    edges = _mapping_list(payload, "edges")
+    citation_raw = payload.get("citation")
+    cut_raw = payload.get("cut")
+    citation = citation_raw if isinstance(citation_raw, Mapping) else {}
+    cut = cut_raw if isinstance(cut_raw, Mapping) else {}
+    root_raw = payload.get("ledger_root")
+    root = root_raw if isinstance(root_raw, str) else ""
+
+    parts = [
+        "<h1>Provenance</h1>",
+        '<p class="provenance-label">SYNTHETIC</p>',
+        '<section class="provenance-nodes" aria-label="Cited records">',
+        "<h2>Cited records</h2>",
+        '<ol class="provenance-node-list">',
+    ]
+    for node in nodes:
+        if not isinstance(node, Mapping):
+            continue
+        seq = node.get("seq")
+        record_type = node.get("record_type")
+        record_hash = node.get("record_hash")
+        shown_seq = seq if isinstance(seq, int) else 0
+        shown_hash = record_hash if isinstance(record_hash, str) else ""
+        shown_type = record_type if isinstance(record_type, str) else ""
+        parts.append(
+            '<li class="provenance-node">'
+            f'<span class="seq">{shown_seq}</span> — '
+            f'<span class="record-type">{escape(shown_type)}</span> — '
+            f'<span class="hash-prefix">{escape(shown_hash[:8])}</span>'
+            "</li>"
+        )
+    if not nodes:
+        parts.append('<li class="provenance-empty">No cited records.</li>')
+    parts.append("</ol>")
+    parts.append("</section>")
+
+    parts.append('<section class="provenance-edges" aria-label="Citation edges">')
+    parts.append("<h2>Citations</h2>")
+    parts.append('<ul class="provenance-edge-list">')
+    for edge in edges:
+        if not isinstance(edge, Mapping):
+            continue
+        source = edge.get("source_seq")
+        target = edge.get("target_seq")
+        edge_hash = edge.get("edge_hash")
+        shown_source = source if isinstance(source, int) else 0
+        shown_target = target if isinstance(target, int) else 0
+        shown_hash = edge_hash if isinstance(edge_hash, str) else ""
+        parts.append(
+            '<li class="provenance-edge">'
+            f"fact {shown_source} → decision {shown_target} — "
+            f'<span class="hash-prefix">{escape(shown_hash[:8])}</span>'
+            "</li>"
+        )
+    if not edges:
+        parts.append('<li class="provenance-empty">No citations.</li>')
+    parts.append("</ul>")
+    parts.append("</section>")
+
+    parts.append('<section class="provenance-root" aria-label="Ledger root">')
+    parts.append("<h2>Ledger root</h2>")
+    parts.append(f'<p class="root-hash">{escape(root)}</p>')
+    parts.append("</section>")
+
+    decision_raw = citation.get("decision_seq")
+    decision_seq = decision_raw if isinstance(decision_raw, int) else 0
+    facts = _mapping_list(citation, "facts")
+    citation_proofs = _mapping_list(citation, "proofs")
+    parts.append('<section class="provenance-citation" aria-label="Supporting facts">')
+    parts.append("<h2>Facts supporting the Decision</h2>")
+    parts.append(f'<p class="citation-decision">decision seq {decision_seq}</p>')
+    parts.append('<ol class="citation-fact-list">')
+    for fact in facts:
+        if not isinstance(fact, Mapping):
+            continue
+        seq = fact.get("seq")
+        shown_seq = seq if isinstance(seq, int) else 0
+        parts.append(f'<li class="citation-fact">fact seq {shown_seq}</li>')
+    if not facts:
+        parts.append('<li class="provenance-empty">No supporting facts.</li>')
+    parts.append("</ol>")
+    parts.append(f'<p class="citation-proof-count">{len(citation_proofs)} inclusion proofs</p>')
+    parts.append("</section>")
+
+    cut_members = _mapping_list(cut, "members")
+    cut_proofs = _mapping_list(cut, "proofs")
+    parts.append('<section class="provenance-cut" aria-label="Minimal cut">')
+    parts.append("<h2>Minimal cut that would change the Decision</h2>")
+    parts.append('<ol class="cut-member-list">')
+    for member in cut_members:
+        if not isinstance(member, Mapping):
+            continue
+        seq = member.get("seq")
+        shown_seq = seq if isinstance(seq, int) else 0
+        parts.append(f'<li class="cut-member">fact seq {shown_seq}</li>')
+    if not cut_members:
+        parts.append('<li class="provenance-empty">Empty cut.</li>')
+    parts.append("</ol>")
+    parts.append(f'<p class="cut-proof-count">{len(cut_proofs)} inclusion proofs</p>')
     parts.append("</section>")
     parts.append(advisory_footer())
     return "".join(parts)

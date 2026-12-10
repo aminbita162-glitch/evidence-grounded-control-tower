@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0014",
+  "found_by": "ELEV-12-I09",
+  "fix_paths": [
+    "kernel/orchestrator/shadow.py",
+    "kernel/orchestrator/__init__.py"
+  ],
+  "regression_test_id": "T-ORC-0093",
+  "status": "closed",
+  "symptom": "A completed workflow step whose recorded status, identity or post-step case state diverged from the declared workflow contract had no second, independent check and no ledger evidence of the divergence.",
+  "reproduction": "Before ELEV-12 Item 9, observe a step result with status FAILED through the Manager execution path; no shadow contract fires and test T-ORC-0093 cannot run.",
+  "cause": "The Manager executed steps with a single in-process check and no passive shadow path; the ELEV-12 Item 9 directive ordered a shadow monitor re-checking critical steps against simple invariants, writing divergence evidence and forcing ABSTAIN.",
+  "schema_change": false
+}

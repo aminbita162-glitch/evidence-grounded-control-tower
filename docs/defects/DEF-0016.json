@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0016",
+  "found_by": "ELEV-12-I04",
+  "fix_paths": [
+    "kernel/ledger/provenance.py"
+  ],
+  "regression_test_id": "T-LED-0134",
+  "status": "closed",
+  "symptom": "The fact-to-decision citations of a case chain existed as an implicit ordering, with no materialized graph a third party could query for the facts supporting a Decision or the cut that would change it, and no inclusion proofs tying the cited records to the ledger root.",
+  "reproduction": "Before ELEV-12 Item 4, query a historical decision for its supporting facts; no citation graph exists and test T-LED-0134 cannot run.",
+  "cause": "The ledger checked records and roots but materialized no citation structure; the ELEV-12 Item 4 directive ordered a hash-chained provenance graph with two proof-carrying queries and an observatory rendering for the SYNTHETIC case.",
+  "schema_change": false
+}

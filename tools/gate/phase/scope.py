@@ -304,6 +304,46 @@ _PHASE_SCOPE_EXTENSIONS = {
         # phase is not registered; the entry only widens the scope fence.
         "docs/runbook.md",
         "test-house/docs/test_T_DOCS_0177_to_0190.py",
+        # Elevation phase ELEV-12 (high-assurance items, Item 1 dropped by
+        # the owner): the elevation allowlist paths, the committed Item 1
+        # stop report, the elevation phase report and the defect records
+        # for the new production modules sit outside the P40 fence. The
+        # phase is not registered; the entry widens the scope fence.
+        "docs/phase-reports/ELEV-12-STOP-1.md",
+        "docs/phase-reports/ELEV-12.md",
+        "kernel/ledger/monitors.py",
+        "kernel/ledger/temporal.py",
+        "kernel/ledger/chain.py",
+        "kernel/ledger/replay_certificate.py",
+        "kernel/ledger/replay.py",
+        "kernel/ledger/provenance.py",
+        "kernel/ledger/passport.py",
+        "kernel/ledger/disclosure.py",
+        "kernel/ledger/threshold.py",
+        "kernel/crypto/threshold.py",
+        "kernel/orchestrator/shadow.py",
+        "kernel/orchestrator/resilience_hook.py",
+        "kernel/humangate/formal.py",
+        "reference_impl/__init__.py",
+        "reference_impl/k01_core.py",
+        "test-house/orchestration/test_shadow.py",
+        "test-house/formal/test_capability_contracts.py",
+        "test-house/views/test_observatory_provenance.py",
+        "test-house/faultlab/test_evidence_campaign.py",
+        "test-house/humangate/test_formal_gate.py",
+        "test-house/export/test_audit_pack.py",
+        "test-house/eval/test_resilience.py",
+        "test-house/eval/test_differential.py",
+        "test-house/k01/**",
+        "test-house/k02/**",
+        "test-house/l01/**",
+        "docs/defects/DEF-0013.json",
+        "docs/defects/DEF-0014.json",
+        "docs/defects/DEF-0015.json",
+        "docs/defects/DEF-0016.json",
+        "docs/defects/DEF-0017.json",
+        "docs/defects/DEF-0018.json",
+        "docs/defects/DEF-0019.json",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner

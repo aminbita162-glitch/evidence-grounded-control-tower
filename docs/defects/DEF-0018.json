@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0018",
+  "found_by": "ELEV-12-I08",
+  "fix_paths": [
+    "kernel/orchestrator/resilience_hook.py",
+    "tools/eval/resilience.py"
+  ],
+  "regression_test_id": "T-EVL-0005",
+  "status": "closed",
+  "symptom": "The resilience index was a batch measurement with no continuous runtime use: a running orchestrator had no way to score against the current corpus version, track the score movement between evaluations, or record the runtime score, delta and formula version as Evidence.",
+  "reproduction": "Before ELEV-12 Item 8, observe a versioned corpus twice at runtime; no continuous series or delta exists and test T-EVL-0005 cannot run.",
+  "cause": "The evaluation suite computed the index as a one-off batch artifact; the ELEV-12 Item 8 directive ordered a runtime resilience hook with continuous scoring against the versioned corpus and Evidence-bound scores.",
+  "schema_change": false
+}

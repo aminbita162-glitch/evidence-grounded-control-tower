@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0017",
+  "found_by": "ELEV-12-I06",
+  "fix_paths": [
+    "kernel/ledger/threshold.py",
+    "kernel/crypto/threshold.py"
+  ],
+  "regression_test_id": "T-THR-0004",
+  "status": "closed",
+  "symptom": "A high-risk Decision could be recorded without multi-party witnessing: no k-of-n witness policy, no co-signature collection, and no attestation Evidence a third party could check offline.",
+  "reproduction": "Before ELEV-12 Item 6, witness a recorded high-risk decision with two SYNTHETIC co-signers; no attestation record appears and test T-THR-0004 cannot run.",
+  "cause": "The ledger had no witnessing layer and the crypto module had no witness primitives; the ELEV-12 Item 6 directive ordered k-of-n threshold co-signing over the Decision record hash with the policy, public keys and aggregated signature stored as Evidence and an offline verifier.",
+  "schema_change": false
+}

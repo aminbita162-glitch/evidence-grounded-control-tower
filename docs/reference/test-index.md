@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5587.
+Total tests: 5702.
 
 | Area | Count |
 |---|---|
@@ -19,8 +19,8 @@ Total tests: 5587.
 | DMO | 21 |
 | DOCS | 107 |
 | EVI | 12 |
-| EVL | 4 |
-| EXP | 6 |
+| EVL | 20 |
+| EXP | 13 |
 | F01 | 23 |
 | F02 | 44 |
 | F03 | 111 |
@@ -31,13 +31,15 @@ Total tests: 5587.
 | F08 | 79 |
 | FCL | 14 |
 | FIN | 17 |
-| FRM | 3 |
+| FLB | 10 |
+| FRM | 10 |
 | GATE | 63 |
 | GWY | 96 |
+| HGT | 9 |
 | INT | 19 |
 | ISB | 6 |
-| K01 | 76 |
-| K02 | 73 |
+| K01 | 78 |
+| K02 | 74 |
 | K03 | 81 |
 | K04 | 70 |
 | K05 | 56 |
@@ -59,7 +61,7 @@ Total tests: 5587.
 | K21 | 94 |
 | K22 | 72 |
 | KRN | 74 |
-| L01 | 133 |
+| L01 | 135 |
 | L02 | 117 |
 | L03 | 73 |
 | L04 | 91 |
@@ -69,12 +71,12 @@ Total tests: 5587.
 | L08 | 93 |
 | L09 | 102 |
 | L10 | 92 |
-| LED | 110 |
+| LED | 146 |
 | LIB | 112 |
 | MED | 20 |
 | OBS | 32 |
 | OPS | 52 |
-| ORC | 90 |
+| ORC | 98 |
 | PBG | 5 |
 | PHASE | 93 |
 | PLN | 16 |
@@ -89,10 +91,11 @@ Total tests: 5587.
 | SEC | 92 |
 | SIM | 30 |
 | SYS | 230 |
+| THR | 12 |
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |
-| VIW | 235 |
+| VIW | 240 |
 | YRD | 14 |
 
 Full index: [`test-house/INDEX.md`](../../test-house/INDEX.md).

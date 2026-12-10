@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from kernel.ledger.bundle import export_bundle
 from kernel.ledger.proofs import InclusionProof, create_inclusion_proof, verify_inclusion
 from kernel.ledger.records import LedgerRecord, compute_payload_hash, compute_record_hash
+from kernel.ledger.replay_certificate import ReplayCertificate, build_replay_certificate
 from kernel.ledger.tree import ZERO_HASH, MerkleTree
 
 __all__ = [
@@ -65,10 +66,13 @@ class ReplayResult:
     Attributes:
         ok: True if replay reproduced every result exactly.
         mismatches: List of mismatch descriptions.
+        certificate: The deterministic replay certificate emitted on a
+            successful full replay (None otherwise).
     """
 
     ok: bool
     mismatches: list[str]
+    certificate: ReplayCertificate | None = None
 
 
 def compute_passport_hash(
@@ -189,7 +193,15 @@ def replay(export: CaseExport) -> ReplayResult:
     if not export.pack_versions:
         mismatches.append("missing pack versions")
 
-    return ReplayResult(ok=len(mismatches) == 0, mismatches=mismatches)
+    certificate: ReplayCertificate | None = None
+    if not mismatches and export.records:
+        certificate = build_replay_certificate(list(export.records))
+
+    return ReplayResult(
+        ok=len(mismatches) == 0,
+        mismatches=mismatches,
+        certificate=certificate,
+    )
 
 
 # ---------------------------------------------------------------------------

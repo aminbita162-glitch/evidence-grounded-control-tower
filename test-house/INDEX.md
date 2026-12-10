@@ -652,12 +652,35 @@
 | T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
 | T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
 | T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
+| T-EVL-0005 | test_T_EVL_0005_runtime_monitor_tracks_delta | fast | eval/test_resilience.py | test_T_EVL_0005_runtime_monitor_tracks_delta |
+| T-EVL-0006 | test_T_EVL_0006_runtime_series_is_reproducible | fast | eval/test_resilience.py | test_T_EVL_0006_runtime_series_is_reproducible |
+| T-EVL-0007 | test_T_EVL_0007_runtime_evidence_written | fast | eval/test_resilience.py | test_T_EVL_0007_runtime_evidence_written |
+| T-EVL-0008 | test_T_EVL_0008_runtime_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0008_runtime_empty_corpus_scores_zero |
+| T-EVL-0009 | test_T_EVL_0009_hook_scores_versioned_corpus | fast | eval/test_resilience.py | test_T_EVL_0009_hook_scores_versioned_corpus |
+| T-EVL-0010 | test_T_EVL_0010_hook_evidence_written | fast | eval/test_resilience.py | test_T_EVL_0010_hook_evidence_written |
+| T-EVL-0011 | test_T_EVL_0011_hook_without_evaluation_fails_closed | fast | eval/test_resilience.py | test_T_EVL_0011_hook_without_evaluation_fails_closed |
+| T-EVL-0012 | test_T_EVL_0012_hook_evidence_keeps_chain_sound | fast | eval/test_resilience.py | test_T_EVL_0012_hook_evidence_keeps_chain_sound |
+| T-EVL-0013 | test_T_EVL_0013_exact_match_agrees | fast | eval/test_differential.py | test_T_EVL_0013_exact_match_agrees |
+| T-EVL-0014 | test_T_EVL_0014_clean_case_agrees | fast | eval/test_differential.py | test_T_EVL_0014_clean_case_agrees |
+| T-EVL-0015 | test_T_EVL_0015_case_fold_agrees | fast | eval/test_differential.py | test_T_EVL_0015_case_fold_agrees |
+| T-EVL-0016 | test_T_EVL_0016_fuzzy_match_is_detected_as_discrepancy | fast | eval/test_differential.py | test_T_EVL_0016_fuzzy_match_is_detected_as_discrepancy |
+| T-EVL-0017 | test_T_EVL_0017_discrepancy_written_as_evidence | fast | eval/test_differential.py | test_T_EVL_0017_discrepancy_written_as_evidence |
+| T-EVL-0018 | test_T_EVL_0018_agreeing_case_writes_nothing | fast | eval/test_differential.py | test_T_EVL_0018_agreeing_case_writes_nothing |
+| T-EVL-0019 | test_T_EVL_0019_reference_not_imported_outside_test_house | fast | eval/test_differential.py | test_T_EVL_0019_reference_not_imported_outside_test_house |
+| T-EVL-0020 | test_T_EVL_0020_discrepancy_evidence_keeps_chain_sound | fast | eval/test_differential.py | test_T_EVL_0020_discrepancy_evidence_keeps_chain_sound |
 | T-EXP-0001 | package is complete and self-contained | fast | export/test_compliance.py | test_T_EXP_0001_package_complete |
 | T-EXP-0002 | package serialization is deterministic | fast | export/test_compliance.py | test_T_EXP_0002_package_deterministic |
 | T-EXP-0003 | tampered record fails offline verification | fast | export/test_compliance.py | test_T_EXP_0003_tampered_record_detected |
 | T-EXP-0004 | tampered package hash fails offline verification | fast | export/test_compliance.py | test_T_EXP_0004_tampered_package_hash_detected |
 | T-EXP-0005 | untampered package verifies offline | fast | export/test_compliance.py | test_T_EXP_0005_offline_verify_clean |
 | T-EXP-0006 | package without the SYNTHETIC flag is refused | fast | export/test_compliance.py | test_T_EXP_0006_synthetic_flag_required |
+| T-EXP-0007 | test_T_EXP_0007_pack_binds_all_components_to_ledger_root | fast | export/test_audit_pack.py | test_T_EXP_0007_pack_binds_all_components_to_ledger_root |
+| T-EXP-0008 | test_T_EXP_0008_pack_is_deterministic | fast | export/test_audit_pack.py | test_T_EXP_0008_pack_is_deterministic |
+| T-EXP-0009 | test_T_EXP_0009_offline_verifier_accepts_sound_pack | fast | export/test_audit_pack.py | test_T_EXP_0009_offline_verifier_accepts_sound_pack |
+| T-EXP-0010 | test_T_EXP_0010_tampered_component_rejected | fast | export/test_audit_pack.py | test_T_EXP_0010_tampered_component_rejected |
+| T-EXP-0011 | test_T_EXP_0011_tampered_ledger_root_rejected | fast | export/test_audit_pack.py | test_T_EXP_0011_tampered_ledger_root_rejected |
+| T-EXP-0012 | test_T_EXP_0012_missing_component_rejected | fast | export/test_audit_pack.py | test_T_EXP_0012_missing_component_rejected |
+| T-EXP-0013 | test_T_EXP_0013_malformed_summary_rejected_at_build | fast | export/test_audit_pack.py | test_T_EXP_0013_malformed_summary_rejected_at_build |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
@@ -1268,9 +1291,26 @@
 | T-FIN-0015 | Local financial workflow budget | fast | pairs/test_finance.py | test_T_FIN_0015_local_financial_workflow_budget |
 | T-FIN-0016 | Mutated input scopes remain bound | fast | pairs/test_finance.py | test_T_FIN_0016_mutated_input_scopes_remain_bound |
 | T-FIN-0017 | Main keeps the final phase scope | fast | gate/test_final_phase_scope.py | test_T_FIN_0017_scope_on_main |
+| T-FLB-0001 | test_T_FLB_0001_campaign_hash_is_deterministic | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0001_campaign_hash_is_deterministic |
+| T-FLB-0002 | test_T_FLB_0002_every_fault_outcome_is_bounded | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0002_every_fault_outcome_is_bounded |
+| T-FLB-0003 | test_T_FLB_0003_unbounded_raw_outcome_forces_escalate | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0003_unbounded_raw_outcome_forces_escalate |
+| T-FLB-0004 | test_T_FLB_0004_fault_outcome_written_as_evidence | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0004_fault_outcome_written_as_evidence |
+| T-FLB-0005 | test_T_FLB_0005_resilience_delta_is_reproducible | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0005_resilience_delta_is_reproducible |
+| T-FLB-0006 | test_T_FLB_0006_violation_drags_delta_down | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0006_violation_drags_delta_down |
+| T-FLB-0007 | test_T_FLB_0007_empty_campaign_scores_zero | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0007_empty_campaign_scores_zero |
+| T-FLB-0008 | test_T_FLB_0008_unknown_fault_fails_closed | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0008_unknown_fault_fails_closed |
+| T-FLB-0009 | test_T_FLB_0009_unbounded_registration_rejected | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0009_unbounded_registration_rejected |
+| T-FLB-0010 | test_T_FLB_0010_campaign_evidence_keeps_chain_sound | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0010_campaign_evidence_keeps_chain_sound |
 | T-FRM-0001 | test_T_FRM_0001_successful_bind_and_evidence_write | fast | formal/test_registry.py | test_T_FRM_0001_successful_bind_and_evidence_write |
 | T-FRM-0002 | test_T_FRM_0002_hash_mismatch_rejected | fast | formal/test_registry.py | test_T_FRM_0002_hash_mismatch_rejected |
 | T-FRM-0003 | test_T_FRM_0003_missing_artifact_rejected | fast | formal/test_registry.py | test_T_FRM_0003_missing_artifact_rejected |
+| T-FRM-0004 | test_T_FRM_0004_k01_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0004_k01_contract_satisfied_and_ledgered |
+| T-FRM-0005 | test_T_FRM_0005_k02_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0005_k02_contract_satisfied_and_ledgered |
+| T-FRM-0006 | test_T_FRM_0006_l01_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0006_l01_contract_satisfied_and_ledgered |
+| T-FRM-0007 | test_T_FRM_0007_unknown_capability_fails_closed | fast | formal/test_capability_contracts.py | test_T_FRM_0007_unknown_capability_fails_closed |
+| T-FRM-0008 | test_T_FRM_0008_wrong_inputs_leave_contract_unsatisfied | fast | formal/test_capability_contracts.py | test_T_FRM_0008_wrong_inputs_leave_contract_unsatisfied |
+| T-FRM-0009 | test_T_FRM_0009_wrong_result_leaves_contract_unsatisfied | fast | formal/test_capability_contracts.py | test_T_FRM_0009_wrong_result_leaves_contract_unsatisfied |
+| T-FRM-0010 | test_T_FRM_0010_contract_evidence_keeps_chain_sound | fast | formal/test_capability_contracts.py | test_T_FRM_0010_contract_evidence_keeps_chain_sound |
 | T-GATE-0001 | Exit-code semantics (pass / fail / misconfiguration) | fast | gate/test_runner.py | test_exit_code_pass |
 | T-GATE-0002 | Gate timeout records reason TIMEOUT | slow | gate/test_runner.py | test_timeout_reason |
 | T-GATE-0003 | JSON result has the required schema | fast | gate/test_runner.py | test_json_result_schema |
@@ -1430,6 +1470,15 @@
 | T-GWY-0094 | DEFAULT_PROFILE is local-only | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0094_default_profile_local |
 | T-GWY-0095 | REGION_POLICY_REASON is defined | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0095_region_policy_reason |
 | T-GWY-0096 | RegionPolicyChecker with custom profile | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0096_custom_profile |
+| T-HGT-0001 | test_T_HGT_0001_fresh_gate_awaits_review | fast | humangate/test_formal_gate.py | test_T_HGT_0001_fresh_gate_awaits_review |
+| T-HGT-0002 | test_T_HGT_0002_approve_moves_to_approved | fast | humangate/test_formal_gate.py | test_T_HGT_0002_approve_moves_to_approved |
+| T-HGT-0003 | test_T_HGT_0003_reject_moves_to_rejected | fast | humangate/test_formal_gate.py | test_T_HGT_0003_reject_moves_to_rejected |
+| T-HGT-0004 | test_T_HGT_0004_override_moves_to_overridden | fast | humangate/test_formal_gate.py | test_T_HGT_0004_override_moves_to_overridden |
+| T-HGT-0005 | test_T_HGT_0005_decided_gate_accepts_nothing | fast | humangate/test_formal_gate.py | test_T_HGT_0005_decided_gate_accepts_nothing |
+| T-HGT-0006 | test_T_HGT_0006_unknown_action_fails_closed | fast | humangate/test_formal_gate.py | test_T_HGT_0006_unknown_action_fails_closed |
+| T-HGT-0007 | test_T_HGT_0007_missing_identity_fails_closed | fast | humangate/test_formal_gate.py | test_T_HGT_0007_missing_identity_fails_closed |
+| T-HGT-0008 | test_T_HGT_0008_transition_written_as_evidence | fast | humangate/test_formal_gate.py | test_T_HGT_0008_transition_written_as_evidence |
+| T-HGT-0009 | test_T_HGT_0009_gate_evidence_keeps_chain_sound | fast | humangate/test_formal_gate.py | test_T_HGT_0009_gate_evidence_keeps_chain_sound |
 | T-INT-0001 | Document roundtrip and tenant isolation | fast | intake/test_intake.py | test_T_INT_0001_document_roundtrip_and_tenant_isolation |
 | T-INT-0010 | Parse supported formats | fast | intake/test_intake.py | test_T_INT_0010_parse_supported_formats |
 | T-INT-0011 | Erasure retains shared originals until the last document reference | fast | intake/test_intake.py | test_T_INT_0011_erasure_reference_lifecycle |
@@ -1531,6 +1580,8 @@
 | T-K01-0510 | Screening report for scenario 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0510 |
 | T-K01-0511 | Escaped authorized match view | fast | k01/test_k01_interfaces.py | test_t_k01_0511 |
 | T-K01-0512 | Measured corpus and typed input | fast | k01/test_k01_interfaces.py | test_t_k01_0512 |
+| T-K01-0513 | Golden replay determinism | fast | k01/test_k01_interfaces.py | test_t_k01_0513 |
+| T-K01-0514 | Party permutation preserves screening | fast | k01/test_k01_interfaces.py | test_t_k01_0514 |
 | T-K02-0001 | Valid permit | fast | k02/test_k02_interfaces.py | test_t_k02_0001 |
 | T-K02-0002 | Required permit missing | fast | k02/test_k02_interfaces.py | test_t_k02_0002 |
 | T-K02-0003 | Permit expires before clearance | fast | k02/test_k02_interfaces.py | test_t_k02_0003 |
@@ -1604,6 +1655,7 @@
 | T-K02-0510 | Scheduled watch idempotency | fast | k02/test_k02_interfaces.py | test_t_k02_0510 |
 | T-K02-0511 | Escaped validity bar | fast | k02/test_k02_interfaces.py | test_t_k02_0511 |
 | T-K02-0512 | Typed input and authorization evidence | fast | k02/test_k02_interfaces.py | test_t_k02_0512 |
+| T-K02-0513 | Golden replay determinism | fast | k02/test_k02_interfaces.py | test_t_k02_0513 |
 | T-K03-0001 | K03-S01 clean case, no gaps | fast | k03/test_T_K03_all.py | test_T_K03_0001_all_items_supported |
 | T-K03-0002 | K03-S02 declared value differs from canonical | fast | k03/test_T_K03_all.py | test_T_K03_0002_contradicted_value |
 | T-K03-0003 | K03-S03 no evidence for an item | fast | k03/test_T_K03_all.py | test_T_K03_0003_unsupported_item |
@@ -3094,6 +3146,8 @@
 | T-L01-0530 | Negative duplicate band rejected | fast | l01/test_invoice.py | test_T_L01_0530_negative_duplicate_band_rejected |
 | T-L01-0531 | Unverified invoice abstains | fast | l01/test_invoice.py | test_T_L01_0531_unverified_invoice_abstains |
 | T-L01-0532 | Weak invoice fails closed | fast | l01/test_invoice.py | test_T_L01_0532_weak_invoice_fails_closed |
+| T-L01-0533 | Registration replay is deterministic | fast | l01/test_invoice.py | test_T_L01_0533_registration_replay_is_deterministic |
+| T-L01-0534 | Line permutation preserves evidence hash | fast | l01/test_invoice.py | test_T_L01_0534_line_permutation_preserves_evidence_hash |
 | T-L02-0001 | Scenario 01 | fast | l02/test_landed_reports.py | test_T_L02_0001_scenario_01 |
 | T-L02-0002 | Scenario 02 | fast | l02/test_landed_reports.py | test_T_L02_0002_scenario_02 |
 | T-L02-0003 | Scenario 03 | fast | l02/test_landed_reports.py | test_T_L02_0003_scenario_03 |
@@ -4031,6 +4085,42 @@
 | T-LED-0108 | tampered Merkle root fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0108_tampered_root_fails |
 | T-LED-0109 | tampered inclusion proof fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0109_tampered_proof_fails |
 | T-LED-0110 | empty record set fails the replay | fast | ledger/test_replay_decision.py | test_T_LED_0110_empty_record_set_fails |
+| T-LED-0111 | test_T_LED_0111_clean_timeline_no_violations | fast | ledger/test_temporal_monitors.py | test_T_LED_0111_clean_timeline_no_violations |
+| T-LED-0112 | test_T_LED_0112_allow_after_unresolved_hold_fires | fast | ledger/test_temporal_monitors.py | test_T_LED_0112_allow_after_unresolved_hold_fires |
+| T-LED-0113 | test_T_LED_0113_gate_approval_resolves_hold | fast | ledger/test_temporal_monitors.py | test_T_LED_0113_gate_approval_resolves_hold |
+| T-LED-0114 | test_T_LED_0114_sequence_gap_detected | fast | ledger/test_temporal_monitors.py | test_T_LED_0114_sequence_gap_detected |
+| T-LED-0115 | test_T_LED_0115_broken_hash_link_detected | fast | ledger/test_temporal_monitors.py | test_T_LED_0115_broken_hash_link_detected |
+| T-LED-0116 | test_T_LED_0116_stale_record_hash_detected | fast | ledger/test_temporal_monitors.py | test_T_LED_0116_stale_record_hash_detected |
+| T-LED-0117 | test_T_LED_0117_budget_exceedance_fires | fast | ledger/test_temporal_monitors.py | test_T_LED_0117_budget_exceedance_fires |
+| T-LED-0118 | test_T_LED_0118_budget_within_limit_stays_clean | fast | ledger/test_temporal_monitors.py | test_T_LED_0118_budget_within_limit_stays_clean |
+| T-LED-0119 | test_T_LED_0119_monitor_evidence_keeps_chain_sound | fast | ledger/test_temporal_monitors.py | test_T_LED_0119_monitor_evidence_keeps_chain_sound |
+| T-LED-0120 | test_T_LED_0120_no_monitor_attached_preserves_behavior | fast | ledger/test_temporal_monitors.py | test_T_LED_0120_no_monitor_attached_preserves_behavior |
+| T-LED-0121 | test_T_LED_0121_violation_never_supports_allow | fast | ledger/test_temporal_monitors.py | test_T_LED_0121_violation_never_supports_allow |
+| T-LED-0122 | test_T_LED_0122_evaluate_timeline_reports_all_kinds | fast | ledger/test_temporal_monitors.py | test_T_LED_0122_evaluate_timeline_reports_all_kinds |
+| T-LED-0123 | test_T_LED_0123_certificate_is_deterministic | fast | ledger/test_replay_certificate.py | test_T_LED_0123_certificate_is_deterministic |
+| T-LED-0124 | test_T_LED_0124_successful_replay_emits_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0124_successful_replay_emits_certificate |
+| T-LED-0125 | test_T_LED_0125_kernel_check_accepts_emitted_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0125_kernel_check_accepts_emitted_certificate |
+| T-LED-0126 | test_T_LED_0126_tampered_step_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0126_tampered_step_fails |
+| T-LED-0127 | test_T_LED_0127_tampered_final_root_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0127_tampered_final_root_fails |
+| T-LED-0128 | test_T_LED_0128_tampered_merkle_path_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0128_tampered_merkle_path_fails |
+| T-LED-0129 | test_T_LED_0129_tampered_certificate_hash_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0129_tampered_certificate_hash_fails |
+| T-LED-0130 | test_T_LED_0130_standalone_verifier_accepts_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0130_standalone_verifier_accepts_certificate |
+| T-LED-0131 | test_T_LED_0131_standalone_verifier_rejects_tampering | fast | ledger/test_replay_certificate.py | test_T_LED_0131_standalone_verifier_rejects_tampering |
+| T-LED-0132 | test_T_LED_0132_standalone_cli_exit_codes | fast | ledger/test_replay_certificate.py | test_T_LED_0132_standalone_cli_exit_codes |
+| T-LED-0133 | test_T_LED_0133_graph_materializes_hash_chained_edges | fast | ledger/test_provenance.py | test_T_LED_0133_graph_materializes_hash_chained_edges |
+| T-LED-0134 | test_T_LED_0134_supporting_facts_carry_proofs | fast | ledger/test_provenance.py | test_T_LED_0134_supporting_facts_carry_proofs |
+| T-LED-0135 | test_T_LED_0135_minimal_cut_returns_supporting_set | fast | ledger/test_provenance.py | test_T_LED_0135_minimal_cut_returns_supporting_set |
+| T-LED-0136 | test_T_LED_0136_missing_decision_fails_closed | fast | ledger/test_provenance.py | test_T_LED_0136_missing_decision_fails_closed |
+| T-LED-0137 | test_T_LED_0137_decision_without_facts_yields_empty_support | fast | ledger/test_provenance.py | test_T_LED_0137_decision_without_facts_yields_empty_support |
+| T-LED-0138 | test_T_LED_0138_tampered_record_fails_proof_check | fast | ledger/test_provenance.py | test_T_LED_0138_tampered_record_fails_proof_check |
+| T-LED-0139 | test_T_LED_0139_payload_serializes_for_the_view | fast | ledger/test_provenance.py | test_T_LED_0139_payload_serializes_for_the_view |
+| T-LED-0140 | test_T_LED_0140_second_decision_cites_preceding_facts | fast | ledger/test_provenance.py | test_T_LED_0140_second_decision_cites_preceding_facts |
+| T-LED-0141 | test_T_LED_0141_provenance_level_proof_verifies | fast | ledger/test_selective_disclosure.py | test_T_LED_0141_provenance_level_proof_verifies |
+| T-LED-0142 | test_T_LED_0142_callers_without_provenance_unchanged | fast | ledger/test_selective_disclosure.py | test_T_LED_0142_callers_without_provenance_unchanged |
+| T-LED-0143 | test_T_LED_0143_tampered_subgraph_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0143_tampered_subgraph_rejected |
+| T-LED-0144 | test_T_LED_0144_tampered_provenance_digest_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0144_tampered_provenance_digest_rejected |
+| T-LED-0145 | test_T_LED_0145_no_leakage_beyond_request | fast | ledger/test_selective_disclosure.py | test_T_LED_0145_no_leakage_beyond_request |
+| T-LED-0146 | test_T_LED_0146_one_fact_provenance_proof_round_trip | fast | ledger/test_selective_disclosure.py | test_T_LED_0146_one_fact_provenance_proof_round_trip |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |
@@ -4337,6 +4427,14 @@
 | T-ORC-0088 | Crash recovery resumes without duplicate effects | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0088_crash_recovery_no_duplicate |
 | T-ORC-0089 | Mapped threat items have tests | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0089_mapped_items_have_tests |
 | T-ORC-0090 | Orchestrator kill points are registered in the fault lab | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0090_orchestrator_kill_points_registered |
+| T-ORC-0091 | test_T_ORC_0091_shadow_disabled_path_unchanged | fast | orchestration/test_shadow.py | test_T_ORC_0091_shadow_disabled_path_unchanged |
+| T-ORC-0092 | test_T_ORC_0092_clean_run_reports_no_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0092_clean_run_reports_no_divergence |
+| T-ORC-0093 | test_T_ORC_0093_status_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0093_status_contract_reports_divergence |
+| T-ORC-0094 | test_T_ORC_0094_identity_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0094_identity_contract_reports_divergence |
+| T-ORC-0095 | test_T_ORC_0095_state_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0095_state_contract_reports_divergence |
+| T-ORC-0096 | test_T_ORC_0096_divergence_written_as_evidence_once | fast | orchestration/test_shadow.py | test_T_ORC_0096_divergence_written_as_evidence_once |
+| T-ORC-0097 | test_T_ORC_0097_shadow_evidence_keeps_chain_sound | fast | orchestration/test_shadow.py | test_T_ORC_0097_shadow_evidence_keeps_chain_sound |
+| T-ORC-0098 | test_T_ORC_0098_divergence_never_supports_allow | fast | orchestration/test_shadow.py | test_T_ORC_0098_divergence_never_supports_allow |
 | T-PBG-0001 | Token estimate grows with text length and schema fields | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0001_estimate_formula |
 | T-PBG-0002 | Forecast over the remaining budget returns ABSTAIN | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0002_forecast_over_limit_abstains |
 | T-PBG-0003 | Forecast within the remaining budget returns ALLOW | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0003_forecast_within_limit_allows |
@@ -5302,6 +5400,18 @@
 | T-SYS-0248 | Differential on 5 random seeds | fast | system/test_workflows.py | test_T_SYS_0248_differential_5_seeds |
 | T-SYS-0249 | Differential on capability removal | fast | system/test_workflows.py | test_T_SYS_0249_differential_capability_removal |
 | T-SYS-0250 | Differential on fact change replay | fast | system/test_workflows.py | test_T_SYS_0250_differential_fact_change_replay |
+| T-THR-0001 | test_T_THR_0001_witness_signature_round_trip | fast | ledger/test_threshold_witness.py | test_T_THR_0001_witness_signature_round_trip |
+| T-THR-0002 | test_T_THR_0002_threshold_counts_distinct_witnesses | fast | ledger/test_threshold_witness.py | test_T_THR_0002_threshold_counts_distinct_witnesses |
+| T-THR-0003 | test_T_THR_0003_aggregation_is_order_independent | fast | ledger/test_threshold_witness.py | test_T_THR_0003_aggregation_is_order_independent |
+| T-THR-0004 | test_T_THR_0004_threshold_met_writes_evidence | fast | ledger/test_threshold_witness.py | test_T_THR_0004_threshold_met_writes_evidence |
+| T-THR-0005 | test_T_THR_0005_below_threshold_fails_closed | fast | ledger/test_threshold_witness.py | test_T_THR_0005_below_threshold_fails_closed |
+| T-THR-0006 | test_T_THR_0006_non_decision_record_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0006_non_decision_record_rejected |
+| T-THR-0007 | test_T_THR_0007_offline_verifier_accepts_sound_attestation | fast | ledger/test_threshold_witness.py | test_T_THR_0007_offline_verifier_accepts_sound_attestation |
+| T-THR-0008 | test_T_THR_0008_tampered_signature_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0008_tampered_signature_rejected |
+| T-THR-0009 | test_T_THR_0009_tampered_public_key_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0009_tampered_public_key_rejected |
+| T-THR-0010 | test_T_THR_0010_tampered_threshold_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0010_tampered_threshold_rejected |
+| T-THR-0011 | test_T_THR_0011_tampered_aggregate_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0011_tampered_aggregate_rejected |
+| T-THR-0012 | test_T_THR_0012_attestation_keeps_chain_sound | fast | ledger/test_threshold_witness.py | test_T_THR_0012_attestation_keeps_chain_sound |
 | T-TRM-0001 | L03 and L04 agree on who must insure | fast | pairs/test_terms.py | test_trm_0001_l03_l04_insurance_agree |
 | T-TRM-0002 | L04 reads the L03 risk transfer point | fast | pairs/test_terms.py | test_trm_0002_l04_reads_l03_rtp |
 | T-TRM-0003 | L07 shows both its latest release time and F03 free-time expiry | fast | pairs/test_terms.py | test_trm_0003_l07_shows_f03_expiry |
@@ -5575,6 +5685,11 @@
 | T-VIW-0309 | test_T_VIW_0309_observatory_renders_navigation_links | fast | views/test_live_navigation.py | test_T_VIW_0309_observatory_renders_navigation_links |
 | T-VIW-0310 | test_T_VIW_0310_dashboard_route_serves_candidate_page | fast | views/test_live_navigation.py | test_T_VIW_0310_dashboard_route_serves_candidate_page |
 | T-VIW-0311 | test_T_VIW_0311_dashboard_uses_only_synthetic_payload | fast | views/test_live_navigation.py | test_T_VIW_0311_dashboard_uses_only_synthetic_payload |
+| T-VIW-0312 | test_T_VIW_0312_renders_provenance_subgraph | fast | views/test_observatory_provenance.py | test_T_VIW_0312_renders_provenance_subgraph |
+| T-VIW-0313 | test_T_VIW_0313_synthetic_label_is_shown | fast | views/test_observatory_provenance.py | test_T_VIW_0313_synthetic_label_is_shown |
+| T-VIW-0314 | test_T_VIW_0314_empty_payload_renders_empty_states | fast | views/test_observatory_provenance.py | test_T_VIW_0314_empty_payload_renders_empty_states |
+| T-VIW-0315 | test_T_VIW_0315_hostile_strings_are_escaped | fast | views/test_observatory_provenance.py | test_T_VIW_0315_hostile_strings_are_escaped |
+| T-VIW-0316 | test_T_VIW_0316_malformed_entries_render_safely | fast | views/test_observatory_provenance.py | test_T_VIW_0316_malformed_entries_render_safely |
 | T-YRD-0001 | K08 uses K07 release time as ready time | fast | pairs/test_yard.py | test_yrd_0001_k08_uses_k07_release_time |
 | T-YRD-0002 | L08 never double-books a truck K08 assigned | fast | pairs/test_yard.py | test_yrd_0002_l08_no_double_book |
 | T-YRD-0003 | Unapproved K12 class leaves K08 on normal priority | fast | pairs/test_yard.py | test_yrd_0003_unapproved_k12_normal_k08 |

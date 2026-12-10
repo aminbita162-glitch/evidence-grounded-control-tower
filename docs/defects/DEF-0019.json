@@ -1,0 +1,13 @@
+{
+  "id": "DEF-0019",
+  "found_by": "ELEV-12-I11",
+  "fix_paths": [
+    "kernel/humangate/formal.py"
+  ],
+  "regression_test_id": "T-HGT-0005",
+  "status": "closed",
+  "symptom": "The Human Gate had no explicit state machine a reviewer or auditor could inspect: a decided case could in principle be acted on again, and the gate transitions had no Evidence record of their own.",
+  "reproduction": "Before ELEV-12 Item 11, act on an already decided gate; no state machine rejects the second action and test T-HGT-0005 cannot run.",
+  "cause": "The gate recorded approvals as a list without a formal transition table; the ELEV-12 Item 11 directive ordered an explicit gate state machine with transitions recorded as Evidence and an audit-ready export tying the disclosure proof, provenance subgraph, replay certificate and formal summaries to the ledger root.",
+  "schema_change": false
+}

@@ -7,8 +7,11 @@ Decision's evidence record through its record hash and payload hash.
 ``verify_selective_disclosure`` re-derives the digests offline and
 deterministically, without network access, and is fail-closed: any
 mismatch, unknown structure or corrupted proof rejects the proof.
+An optional provenance subgraph may travel with the proof when the
+requester asks for it, revealed as plain data and bound to the record
+through a dedicated digest (ELEV-12 Item 5).
 
-Spec: Part 3 §3.5, §3.17; P37-T02.
+Spec: Part 3 §3.5, §3.17; P37-T02; ELEV-12 Item 5.
 """
 
 from __future__ import annotations
@@ -56,6 +59,11 @@ class PassportProof:
         concealed_digest: ``H(tag || salt || canonical(other fields))``
             committing the undisclosed fields.
         salt: Hex-encoded per-proof salt for the concealed digest.
+        provenance: The requested provenance subgraph payload revealed
+            by the proof (None when no subgraph was requested).
+        provenance_digest: ``H(tag || record_hash || canonical(subgraph))``
+            binding the revealed subgraph to the Decision's evidence
+            record (empty when no subgraph was requested).
     """
 
     decision_id: str
@@ -64,6 +72,8 @@ class PassportProof:
     payload_hash: str
     concealed_digest: str
     salt: str
+    provenance: dict[str, object] | None = None
+    provenance_digest: str = ""
 
 
 def selective_disclose(
@@ -72,6 +82,7 @@ def selective_disclose(
     record: LedgerRecord,
     payload: Mapping[str, object],
     salt: bytes | None = None,
+    provenance: Mapping[str, object] | None = None,
 ) -> PassportProof:
     """Create a selective-disclosure proof for the named fields.
 
@@ -82,10 +93,14 @@ def selective_disclose(
         record: The Decision's evidence record.
         payload: The record's payload mapping.
         salt: Per-proof salt bytes; fresh random bytes when omitted.
+        provenance: An optional provenance subgraph payload (plain data
+            from ``kernel.ledger.provenance``) the proof reveals and
+            binds to the record.
 
     Returns:
-        A :class:`PassportProof` carrying the named field values and
-        the digests that tie the proof to the record.
+        A :class:`PassportProof` carrying the named field values, the
+        digests that tie the proof to the record and, when requested,
+        the revealed provenance subgraph with its binding digest.
 
     Raises:
         ValueError: When the record is not a Decision record, the
@@ -111,6 +126,15 @@ def selective_disclose(
     proof_salt = salt if salt is not None else secrets.token_bytes(16)
     disclosed = {name: str(payload[name]) for name in field_list}
     concealed = {k: v for k, v in payload.items() if k not in seen}
+    revealed = dict(provenance) if provenance is not None else None
+    provenance_digest = (
+        _tagged(
+            record.record_hash.encode("utf-8"),
+            canonical_bytes(revealed if revealed is not None else {}),
+        )
+        if provenance is not None
+        else ""
+    )
     return PassportProof(
         decision_id=decision_id,
         fields=disclosed,
@@ -121,6 +145,8 @@ def selective_disclose(
             canonical_bytes(concealed),
         ),
         salt=proof_salt.hex(),
+        provenance=revealed,
+        provenance_digest=provenance_digest,
     )
 
 
@@ -162,6 +188,10 @@ def verify_selective_disclosure(
         return False
     if not isinstance(proof.concealed_digest, str):
         return False
+    if not isinstance(proof.provenance_digest, str):
+        return False
+    if proof.provenance is not None and not isinstance(proof.provenance, dict):
+        return False
     try:
         salt = bytes.fromhex(proof.salt)
     except ValueError:
@@ -181,4 +211,12 @@ def verify_selective_disclosure(
     if proof.payload_hash != compute_payload_hash(payload):
         return False
     concealed = {k: v for k, v in payload.items() if k not in proof.fields}
-    return proof.concealed_digest == _tagged(salt, canonical_bytes(concealed))
+    if proof.concealed_digest != _tagged(salt, canonical_bytes(concealed)):
+        return False
+    if proof.provenance is None:
+        return proof.provenance_digest == ""
+    expected_provenance_digest = _tagged(
+        record.record_hash.encode("utf-8"),
+        canonical_bytes(proof.provenance),
+    )
+    return proof.provenance_digest == expected_provenance_digest

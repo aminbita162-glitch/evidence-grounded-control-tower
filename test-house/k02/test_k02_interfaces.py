@@ -1390,3 +1390,26 @@ def test_t_k02_0512() -> None:
     capability: K02
     """
     interface(12)
+
+
+@pytest.mark.fast
+def test_t_k02_0513() -> None:
+    """
+    id: T-K02-0513
+    title: Golden replay determinism
+    purpose: Golden replay determinism
+    level: fast
+    requirement: ELEV-12-I10, Part 5 K02
+    input: Recorded synthetic case or validated synthetic fixture
+    expected: Re-running a golden scenario yields the same report and evidence hash
+    risk: RSK-P-17
+    capability: K02
+    """
+    _record, first, first_evidence = scenario(2)
+    _again, second, second_evidence = scenario(2)
+    if first.decision != second.decision:
+        pytest.fail("golden scenario replay changed the decision")
+    if set(first.reasons) != set(second.reasons):
+        pytest.fail("golden scenario replay changed the reasons")
+    if first_evidence["output_hash"] != second_evidence["output_hash"]:
+        pytest.fail("golden scenario replay changed the evidence output hash")

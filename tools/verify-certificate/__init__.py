@@ -157,6 +157,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("certificate", type=Path, help="Path to the certificate JSON file.")
     parser.add_argument("--pubkey", default=None, help="Hex-encoded public key.")
+    parser.add_argument(
+        "--replay",
+        action="store_true",
+        help="Treat the file as a replay certificate and check it standalone.",
+    )
     args = parser.parse_args(argv)
 
     cert_path: Path = args.certificate
@@ -170,6 +175,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: cannot read certificate: {exc}", file=sys.stderr)
         return 2
 
+    if args.replay:
+        if not isinstance(cert_data, dict):
+            print("error: replay certificate is not a JSON object", file=sys.stderr)
+            return 2
+        code, checks = verify_replay_certificate(cert_data)
+        for check in checks:
+            print(check)
+        print(f"result: {code}")
+        return 0 if code == REPLAY_CERT_OK else 1
+
     code, checks, detail = verify_certificate(cert_data, public_key_hex=args.pubkey)
     for check in checks:
         print(check)
@@ -177,6 +192,137 @@ def main(argv: list[str] | None = None) -> int:
         print(f"detail: {detail}")
     print(f"result: {code}")
     return 0 if code == CERT_OK else 1
+
+
+# ---------------------------------------------------------------------------
+# Replay certificate verification (ELEV-12 Item 3) — standalone, no Kernel.
+# ---------------------------------------------------------------------------
+
+REPLAY_CERT_OK = "REPLAY_CERT.OK"
+REPLAY_CERT_FAIL = "REPLAY_CERT.FAIL"
+
+_REPLAY_LEAF_TAG = "ctc/leaf/v1"
+_REPLAY_NODE_TAG = "ctc/node/v1"
+_REPLAY_CERT_TAG = "ctc/replay-certificate/v1"
+_REPLAY_SCHEMA_VERSION = 1
+_REPLAY_ZERO_HASH = "0" * 64
+_REPLAY_STEP_FIELDS = ("seq", "stage", "record_type", "record_hash")
+
+
+def _replay_leaf_hash(record_hash: str) -> str:
+    """Leaf hash: H(leaf_tag || record_hash)."""
+    return _sha256_hex(_REPLAY_LEAF_TAG.encode("utf-8") + record_hash.encode("utf-8"))
+
+
+def _replay_node_hash(left: str, right: str) -> str:
+    """Node hash: H(node_tag || left || right)."""
+    data = _REPLAY_NODE_TAG.encode("utf-8") + left.encode("utf-8") + right.encode("utf-8")
+    return _sha256_hex(data)
+
+
+def _replay_largest_power_of_2_below(n: int) -> int:
+    """Largest power of two strictly less than n (n > 1)."""
+    k = 1
+    while k * 2 < n:
+        k *= 2
+    return k
+
+
+def _replay_compute_root(leaf_hashes: list[str]) -> str:
+    """Merkle root with the RFC 9162 split rule."""
+    if not leaf_hashes:
+        return _REPLAY_ZERO_HASH
+    if len(leaf_hashes) == 1:
+        return leaf_hashes[0]
+    k = _replay_largest_power_of_2_below(len(leaf_hashes))
+    left_root = _replay_compute_root(leaf_hashes[:k])
+    right_root = _replay_compute_root(leaf_hashes[k:])
+    return _replay_node_hash(left_root, right_root)
+
+
+def verify_replay_certificate(cert: dict[str, object]) -> tuple[str, list[str]]:
+    """Verify a serialized replay certificate offline (no Kernel import).
+
+    Checks the schema version, the step list, the zero initial root,
+    the recomputed final Merkle root, the Merkle path of the final
+    step and the certificate hash.
+
+    Returns:
+        (result_code, checks_list)
+    """
+    checks: list[str] = []
+    failures: list[str] = []
+
+    if cert.get("schema_version") != _REPLAY_SCHEMA_VERSION:
+        failures.append("unsupported certificate schema version")
+    steps = cert.get("steps")
+    if not isinstance(steps, list) or not steps:
+        failures.append("certificate carries no steps")
+        steps = []
+    record_hashes: list[str] = []
+    for position, step in enumerate(steps, start=1):
+        if not isinstance(step, dict):
+            failures.append(f"step {position} is not a mapping")
+            continue
+        for field in _REPLAY_STEP_FIELDS:
+            if field not in step:
+                failures.append(f"step {position} misses the {field} field")
+        record_hash = step.get("record_hash")
+        if not isinstance(record_hash, str) or len(record_hash) != 64:
+            failures.append(f"step {position} carries an invalid record hash")
+        else:
+            record_hashes.append(record_hash)
+    if cert.get("initial_root") != _REPLAY_ZERO_HASH:
+        failures.append("initial root is not the zero hash")
+    final_root = cert.get("final_root")
+    if not isinstance(final_root, str):
+        failures.append("final root is missing")
+        final_root = ""
+    leaves = [_replay_leaf_hash(rh) for rh in record_hashes]
+    if final_root != _replay_compute_root(leaves):
+        failures.append("final root mismatch")
+    merkle_path = cert.get("merkle_path")
+    if not isinstance(merkle_path, list):
+        failures.append("merkle path is missing")
+        merkle_path = []
+    current = _replay_leaf_hash(record_hashes[-1]) if record_hashes else _REPLAY_ZERO_HASH
+    for entry in merkle_path:
+        if (
+            not isinstance(entry, list)
+            or len(entry) != 2
+            or not isinstance(entry[0], str)
+            or not isinstance(entry[1], bool)
+        ):
+            failures.append("merkle path entry is malformed")
+            current = _REPLAY_ZERO_HASH
+            break
+        sibling, is_left = entry[0], entry[1]
+        current = (
+            _replay_node_hash(sibling, current) if is_left else _replay_node_hash(current, sibling)
+        )
+    if record_hashes and current != final_root:
+        failures.append("merkle path does not reconstruct the final root")
+    expected_hash = cert.get("certificate_hash")
+    if not isinstance(expected_hash, str):
+        failures.append("certificate hash is missing")
+    else:
+        binding = dict(cert)
+        binding.pop("certificate_hash")
+        digest = _sha256_hex(_REPLAY_CERT_TAG.encode("utf-8") + _canonical_bytes(binding))
+        if expected_hash != digest:
+            failures.append("certificate hash mismatch")
+
+    for failure in failures:
+        checks.append(f"replay: FAIL {failure}")
+    if failures:
+        return REPLAY_CERT_FAIL, checks
+    checks.append("replay: schema OK")
+    checks.append("replay: steps OK")
+    checks.append("replay: initial_root OK")
+    checks.append("replay: final_root OK")
+    checks.append("replay: merkle_path OK")
+    checks.append("replay: certificate_hash OK")
+    return REPLAY_CERT_OK, checks
 
 
 if __name__ == "__main__":
