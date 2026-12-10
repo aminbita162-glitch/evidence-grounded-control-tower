@@ -1,6 +1,6 @@
 """Verify credentials and enforce permissions on tenant routes."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request
@@ -8,7 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from api.app import AppPorts
 from api.openapi_docs import BEARER_ROLES_DESCRIPTION
-from kernel.auth.roles import Principal, RoleError, enforce_role_boundary
+from kernel.auth.roles import ROLE_OPERATOR, Principal, RoleError, enforce_role_boundary
 from kernel.auth.sessions import COOKIE_NAME, SessionError, verify_session_cookie
 from kernel.auth.tokens import TokenError
 
@@ -16,6 +16,50 @@ from kernel.auth.tokens import TokenError
 #: expected roles (operator, reviewer, auditor, system); it changes no
 #: authentication or authorization behaviour.
 _bearer = HTTPBearer(auto_error=False, description=BEARER_ROLES_DESCRIPTION)
+
+#: SYNTHETIC identity bound to credentials issued for Swagger testing.
+SYNTHETIC_OPERATOR_PRINCIPAL = "SYN-OPERATOR-001"
+#: SYNTHETIC tenant bound to credentials issued for Swagger testing.
+SYNTHETIC_OPERATOR_TENANT = "SYN-TEN-0001"
+#: Lifetime (hours) of a SYNTHETIC operator credential.
+SYNTHETIC_OPERATOR_TOKEN_TTL_HOURS = 24
+
+
+async def issue_synthetic_operator_token(
+    ports: AppPorts, *, ttl_hours: int = SYNTHETIC_OPERATOR_TOKEN_TTL_HOURS
+) -> str:
+    """Issue an opaque SYNTHETIC credential bound to the operator role.
+
+    The credential is a high-entropy opaque string; the store keeps its
+    SHA-256 hash with the tenant and role. Tenant and role are derived
+    server-side from the stored record when the credential is presented;
+    no request field, header or path parameter supplies identity.
+
+    Args:
+        ports: the application ports with a configured token service.
+        ttl_hours: credential lifetime in hours.
+
+    Returns:
+        The cleartext credential for ``Authorization: Bearer <token>``.
+
+    Raises:
+        TokenError: if no token service is configured.
+    """
+    if ports.tokens is None:
+        raise TokenError("token service required")
+    expires = (
+        (datetime.now(UTC) + timedelta(hours=ttl_hours))
+        .isoformat(timespec="seconds")
+        .replace("+00:00", "Z")
+    )
+    token, record = ports.tokens.create_token(
+        principal_id=SYNTHETIC_OPERATOR_PRINCIPAL,
+        role=ROLE_OPERATOR,
+        tenant_id=SYNTHETIC_OPERATOR_TENANT,
+        expires_at=expires,
+    )
+    await ports.tokens.store.store(record)
+    return token
 
 
 async def tenant_principal(

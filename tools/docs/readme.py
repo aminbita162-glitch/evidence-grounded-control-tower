@@ -584,6 +584,8 @@ def render_readme(root: Path) -> str:
         "(https://evidence-grounded-control-tower.onrender.com/api-docs) "
         "| Interactive OpenAPI surface | SYNTHETIC |",
         "",
+        "A SYNTHETIC operator token can be issued for Swagger testing of the protected API routes.",
+        "",
         "### Supporting Artifacts",
         "",
         "- Demo Kit (pinned SYNTHETIC tour): [docs/demo/README.md](docs/demo/README.md)",

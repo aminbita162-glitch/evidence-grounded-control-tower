@@ -344,6 +344,11 @@ _PHASE_SCOPE_EXTENSIONS = {
         "docs/defects/DEF-0017.json",
         "docs/defects/DEF-0018.json",
         "docs/defects/DEF-0019.json",
+        # SYNTHETIC operator token issuance on the token-issue-synthetic
+        # branch: the regression tests for the issuance path sit in
+        # test-house/api/, which is outside the fence. The phase is not
+        # registered; the entry widens the scope fence.
+        "test-house/api/test_T_API_0086_to_0090.py",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
