@@ -660,6 +660,14 @@
 | T-EVL-0010 | test_T_EVL_0010_hook_evidence_written | fast | eval/test_resilience.py | test_T_EVL_0010_hook_evidence_written |
 | T-EVL-0011 | test_T_EVL_0011_hook_without_evaluation_fails_closed | fast | eval/test_resilience.py | test_T_EVL_0011_hook_without_evaluation_fails_closed |
 | T-EVL-0012 | test_T_EVL_0012_hook_evidence_keeps_chain_sound | fast | eval/test_resilience.py | test_T_EVL_0012_hook_evidence_keeps_chain_sound |
+| T-EVL-0013 | test_T_EVL_0013_exact_match_agrees | fast | eval/test_differential.py | test_T_EVL_0013_exact_match_agrees |
+| T-EVL-0014 | test_T_EVL_0014_clean_case_agrees | fast | eval/test_differential.py | test_T_EVL_0014_clean_case_agrees |
+| T-EVL-0015 | test_T_EVL_0015_case_fold_agrees | fast | eval/test_differential.py | test_T_EVL_0015_case_fold_agrees |
+| T-EVL-0016 | test_T_EVL_0016_fuzzy_match_is_detected_as_discrepancy | fast | eval/test_differential.py | test_T_EVL_0016_fuzzy_match_is_detected_as_discrepancy |
+| T-EVL-0017 | test_T_EVL_0017_discrepancy_written_as_evidence | fast | eval/test_differential.py | test_T_EVL_0017_discrepancy_written_as_evidence |
+| T-EVL-0018 | test_T_EVL_0018_agreeing_case_writes_nothing | fast | eval/test_differential.py | test_T_EVL_0018_agreeing_case_writes_nothing |
+| T-EVL-0019 | test_T_EVL_0019_reference_not_imported_outside_test_house | fast | eval/test_differential.py | test_T_EVL_0019_reference_not_imported_outside_test_house |
+| T-EVL-0020 | test_T_EVL_0020_discrepancy_evidence_keeps_chain_sound | fast | eval/test_differential.py | test_T_EVL_0020_discrepancy_evidence_keeps_chain_sound |
 | T-EXP-0001 | package is complete and self-contained | fast | export/test_compliance.py | test_T_EXP_0001_package_complete |
 | T-EXP-0002 | package serialization is deterministic | fast | export/test_compliance.py | test_T_EXP_0002_package_deterministic |
 | T-EXP-0003 | tampered record fails offline verification | fast | export/test_compliance.py | test_T_EXP_0003_tampered_record_detected |
