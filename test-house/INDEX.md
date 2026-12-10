@@ -240,6 +240,26 @@
 | T-ARC-0128 | test t arc 0128 downgraded label appears in claims report | fast | audit/architecture/test_label_provenance.py | test_t_arc_0128_downgraded_label_appears_in_claims_report |
 | T-ARC-0129 | test t arc 0129 claims register round trip | fast | audit/architecture/test_label_provenance.py | test_t_arc_0129_claims_register_round_trip |
 | T-ARC-0130 | test t arc 0130 load register missing file | fast | audit/architecture/test_label_provenance.py | test_t_arc_0130_load_register_missing_file |
+| T-ASSURANCE-0001 | The IR node is a frozen dataclass with the closed operator set | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0001_ir_is_frozen_and_closed |
+| T-ASSURANCE-0002 | emit_proof builds one step per rule plus the aggregation step | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0002_emit_proof_shape_and_ledger |
+| T-ASSURANCE-0003 | The offline verifier returns VALID on the clean fixture | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0003_verifier_accepts_clean_fixture |
+| T-ASSURANCE-0004 | A tampered fact invalidates the proof | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0004_verifier_rejects_changed_fact |
+| T-ASSURANCE-0005 | A tampered rule IR invalidates the proof | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0005_verifier_rejects_changed_rule |
+| T-ASSURANCE-0006 | A deleted proof step invalidates the proof | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0006_verifier_rejects_deleted_step |
+| T-ASSURANCE-0007 | A wrong aggregation step invalidates the proof | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0007_verifier_rejects_wrong_aggregation |
+| T-ASSURANCE-0008 | An AST check proves tools/verify-proof imports no kernel module | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0008_verify_proof_has_zero_kernel_imports |
+| T-ASSURANCE-0009 | The boundary witness re-executes to ALLOW on augmented facts | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0009_boundary_witness_replays_allow |
+| T-ASSURANCE-0010 | declared_value and claimed_origin never enter a change set | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0010_boundary_excludes_reserved_ids |
+| T-ASSURANCE-0011 | The same inputs produce the identical certificate twice | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0011_boundary_is_deterministic |
+| T-ASSURANCE-0012 | The certificate is recorded as a BOUNDARY_CERTIFICATE record | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0012_boundary_records_ledger_record |
+| T-ASSURANCE-0013 | Every RISK_CERTIFICATE carries the exact mandatory sentence | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0013_conformal_mandatory_sentence_in_record |
+| T-ASSURANCE-0014 | On synthetic exchangeable data the empirical coverage sits in | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0014_conformal_coverage_within_binomial_interval |
+| T-ASSURANCE-0015 | Injected drift raises the ABSTAIN rate | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0015_drift_increases_abstain_rate |
+| T-ASSURANCE-0016 | The commitment hash verifies offline against revealed values | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0016_canary_commitment_verifies_offline |
+| T-ASSURANCE-0017 | An accurate simulated reviewer detects a planted subtle error | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0017_planted_error_detected_by_accurate_reviewer |
+| T-ASSURANCE-0018 | GIS is higher for an accurate reviewer than an inaccurate one | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0018_gis_higher_for_accurate_reviewer |
+| T-ASSURANCE-0019 | as_of selects the bitemporally correct version and the | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0019_as_of_and_three_way_replay |
+| T-ASSURANCE-0020 | Activation fail-closes without an approval record and the | fast | assurance/test_T_ASSURANCE_0001_to_0020.py | test_T_ASSURANCE_0020_activation_and_blast_radius |
 | T-AUD-0001 | K03 finds Passport swapped between cases | fast | pairs/test_T_AUD_all.py | test_T_AUD_0001_passport_swap |
 | T-AUD-0002 | K03 finds missing Override justification | fast | pairs/test_T_AUD_all.py | test_T_AUD_0002_override_incomplete |
 | T-AUD-0003 | K03 gaps visible in K19 | fast | pairs/test_T_AUD_all.py | test_T_AUD_0003_gaps_visible |
