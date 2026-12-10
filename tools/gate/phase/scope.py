@@ -349,6 +349,11 @@ _PHASE_SCOPE_EXTENSIONS = {
         # test-house/api/, which is outside the fence. The phase is not
         # registered; the entry widens the scope fence.
         "test-house/api/test_T_API_0086_to_0090.py",
+        # SYNTHETIC operator token issuance ENDPOINT on the
+        # token-endpoint-synthetic branch: the regression tests for the
+        # issuance route sit in test-house/api/, which is outside the fence.
+        # The phase is not registered; the entry widens the scope fence.
+        "test-house/api/test_T_API_0091_to_0095.py",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
