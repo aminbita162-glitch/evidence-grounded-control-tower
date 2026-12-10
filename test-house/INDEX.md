@@ -652,6 +652,14 @@
 | T-EVL-0002 | test_T_EVL_0002_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0002_empty_corpus_scores_zero |
 | T-EVL-0003 | test_T_EVL_0003_reproducible_score_and_hash | fast | eval/test_resilience.py | test_T_EVL_0003_reproducible_score_and_hash |
 | T-EVL-0004 | test_T_EVL_0004_evidence_write | fast | eval/test_resilience.py | test_T_EVL_0004_evidence_write |
+| T-EVL-0005 | test_T_EVL_0005_runtime_monitor_tracks_delta | fast | eval/test_resilience.py | test_T_EVL_0005_runtime_monitor_tracks_delta |
+| T-EVL-0006 | test_T_EVL_0006_runtime_series_is_reproducible | fast | eval/test_resilience.py | test_T_EVL_0006_runtime_series_is_reproducible |
+| T-EVL-0007 | test_T_EVL_0007_runtime_evidence_written | fast | eval/test_resilience.py | test_T_EVL_0007_runtime_evidence_written |
+| T-EVL-0008 | test_T_EVL_0008_runtime_empty_corpus_scores_zero | fast | eval/test_resilience.py | test_T_EVL_0008_runtime_empty_corpus_scores_zero |
+| T-EVL-0009 | test_T_EVL_0009_hook_scores_versioned_corpus | fast | eval/test_resilience.py | test_T_EVL_0009_hook_scores_versioned_corpus |
+| T-EVL-0010 | test_T_EVL_0010_hook_evidence_written | fast | eval/test_resilience.py | test_T_EVL_0010_hook_evidence_written |
+| T-EVL-0011 | test_T_EVL_0011_hook_without_evaluation_fails_closed | fast | eval/test_resilience.py | test_T_EVL_0011_hook_without_evaluation_fails_closed |
+| T-EVL-0012 | test_T_EVL_0012_hook_evidence_keeps_chain_sound | fast | eval/test_resilience.py | test_T_EVL_0012_hook_evidence_keeps_chain_sound |
 | T-EXP-0001 | package is complete and self-contained | fast | export/test_compliance.py | test_T_EXP_0001_package_complete |
 | T-EXP-0002 | package serialization is deterministic | fast | export/test_compliance.py | test_T_EXP_0002_package_deterministic |
 | T-EXP-0003 | tampered record fails offline verification | fast | export/test_compliance.py | test_T_EXP_0003_tampered_record_detected |
