@@ -2,7 +2,7 @@
 
 Every item of Part 3 §3.22 and invariants I1–I14 of §3.1 is mapped to the checks or gates that verify it, with their latest results.
 
-**Production tree hash:** `bda63387c8c1e6a28f3f634535102661e9f41da504c369b1b8dc50463fdc7da1`
+**Production tree hash:** `4d71406e9bba64d2e3057687b574ba19addc500c7276e7569f5d3fb7d961f7da`
 
 Every item has at least one passing check. Every check has a seeded negative control (a deliberately violating fixture that the check must reject).
 

@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5648.
+Total tests: 5660.
 
 | Area | Count |
 |---|---|
@@ -89,6 +89,7 @@ Total tests: 5648.
 | SEC | 92 |
 | SIM | 30 |
 | SYS | 230 |
+| THR | 12 |
 | TRM | 14 |
 | VAL | 16 |
 | VIEW | 8 |

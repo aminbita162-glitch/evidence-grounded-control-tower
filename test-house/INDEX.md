@@ -5358,6 +5358,18 @@
 | T-SYS-0248 | Differential on 5 random seeds | fast | system/test_workflows.py | test_T_SYS_0248_differential_5_seeds |
 | T-SYS-0249 | Differential on capability removal | fast | system/test_workflows.py | test_T_SYS_0249_differential_capability_removal |
 | T-SYS-0250 | Differential on fact change replay | fast | system/test_workflows.py | test_T_SYS_0250_differential_fact_change_replay |
+| T-THR-0001 | test_T_THR_0001_witness_signature_round_trip | fast | ledger/test_threshold_witness.py | test_T_THR_0001_witness_signature_round_trip |
+| T-THR-0002 | test_T_THR_0002_threshold_counts_distinct_witnesses | fast | ledger/test_threshold_witness.py | test_T_THR_0002_threshold_counts_distinct_witnesses |
+| T-THR-0003 | test_T_THR_0003_aggregation_is_order_independent | fast | ledger/test_threshold_witness.py | test_T_THR_0003_aggregation_is_order_independent |
+| T-THR-0004 | test_T_THR_0004_threshold_met_writes_evidence | fast | ledger/test_threshold_witness.py | test_T_THR_0004_threshold_met_writes_evidence |
+| T-THR-0005 | test_T_THR_0005_below_threshold_fails_closed | fast | ledger/test_threshold_witness.py | test_T_THR_0005_below_threshold_fails_closed |
+| T-THR-0006 | test_T_THR_0006_non_decision_record_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0006_non_decision_record_rejected |
+| T-THR-0007 | test_T_THR_0007_offline_verifier_accepts_sound_attestation | fast | ledger/test_threshold_witness.py | test_T_THR_0007_offline_verifier_accepts_sound_attestation |
+| T-THR-0008 | test_T_THR_0008_tampered_signature_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0008_tampered_signature_rejected |
+| T-THR-0009 | test_T_THR_0009_tampered_public_key_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0009_tampered_public_key_rejected |
+| T-THR-0010 | test_T_THR_0010_tampered_threshold_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0010_tampered_threshold_rejected |
+| T-THR-0011 | test_T_THR_0011_tampered_aggregate_rejected | fast | ledger/test_threshold_witness.py | test_T_THR_0011_tampered_aggregate_rejected |
+| T-THR-0012 | test_T_THR_0012_attestation_keeps_chain_sound | fast | ledger/test_threshold_witness.py | test_T_THR_0012_attestation_keeps_chain_sound |
 | T-TRM-0001 | L03 and L04 agree on who must insure | fast | pairs/test_terms.py | test_trm_0001_l03_l04_insurance_agree |
 | T-TRM-0002 | L04 reads the L03 risk transfer point | fast | pairs/test_terms.py | test_trm_0002_l04_reads_l03_rtp |
 | T-TRM-0003 | L07 shows both its latest release time and F03 free-time expiry | fast | pairs/test_terms.py | test_trm_0003_l07_shows_f03_expiry |
