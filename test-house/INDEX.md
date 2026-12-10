@@ -1268,6 +1268,16 @@
 | T-FIN-0015 | Local financial workflow budget | fast | pairs/test_finance.py | test_T_FIN_0015_local_financial_workflow_budget |
 | T-FIN-0016 | Mutated input scopes remain bound | fast | pairs/test_finance.py | test_T_FIN_0016_mutated_input_scopes_remain_bound |
 | T-FIN-0017 | Main keeps the final phase scope | fast | gate/test_final_phase_scope.py | test_T_FIN_0017_scope_on_main |
+| T-FLB-0001 | test_T_FLB_0001_campaign_hash_is_deterministic | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0001_campaign_hash_is_deterministic |
+| T-FLB-0002 | test_T_FLB_0002_every_fault_outcome_is_bounded | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0002_every_fault_outcome_is_bounded |
+| T-FLB-0003 | test_T_FLB_0003_unbounded_raw_outcome_forces_escalate | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0003_unbounded_raw_outcome_forces_escalate |
+| T-FLB-0004 | test_T_FLB_0004_fault_outcome_written_as_evidence | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0004_fault_outcome_written_as_evidence |
+| T-FLB-0005 | test_T_FLB_0005_resilience_delta_is_reproducible | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0005_resilience_delta_is_reproducible |
+| T-FLB-0006 | test_T_FLB_0006_violation_drags_delta_down | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0006_violation_drags_delta_down |
+| T-FLB-0007 | test_T_FLB_0007_empty_campaign_scores_zero | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0007_empty_campaign_scores_zero |
+| T-FLB-0008 | test_T_FLB_0008_unknown_fault_fails_closed | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0008_unknown_fault_fails_closed |
+| T-FLB-0009 | test_T_FLB_0009_unbounded_registration_rejected | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0009_unbounded_registration_rejected |
+| T-FLB-0010 | test_T_FLB_0010_campaign_evidence_keeps_chain_sound | fast | faultlab/test_evidence_campaign.py | test_T_FLB_0010_campaign_evidence_keeps_chain_sound |
 | T-FRM-0001 | test_T_FRM_0001_successful_bind_and_evidence_write | fast | formal/test_registry.py | test_T_FRM_0001_successful_bind_and_evidence_write |
 | T-FRM-0002 | test_T_FRM_0002_hash_mismatch_rejected | fast | formal/test_registry.py | test_T_FRM_0002_hash_mismatch_rejected |
 | T-FRM-0003 | test_T_FRM_0003_missing_artifact_rejected | fast | formal/test_registry.py | test_T_FRM_0003_missing_artifact_rejected |
