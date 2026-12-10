@@ -92,11 +92,14 @@ def create_app(ports: AppPorts | None = None, *, production: bool = False) -> Fa
         A configured :class:`FastAPI` instance.
     """
     if ports is None:
-        from kernel.auth.tokens import InMemoryTokenStore, TokenService
+        if production:
+            ports = AppPorts()
+        else:
+            from kernel.auth.tokens import InMemoryTokenStore, TokenService
 
-        store = InMemoryTokenStore()
-        tokens = TokenService(store)
-        ports = AppPorts(tokens=tokens)
+            store = InMemoryTokenStore()
+            tokens = TokenService(store)
+            ports = AppPorts(tokens=tokens)
     if production and ports.tokens is None:
         raise ValueError("AUTH_PROVIDER_REQUIRED")
 
