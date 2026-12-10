@@ -9,9 +9,9 @@
   "sources_checked": 57,
   "stale_data": [],
   "stamps": {
-    "docs/audits/architecture-conformance.md": "a5706b4e70df644ea8d6b835c18d11654382ea98742e6cea7ce77e19b674430c",
-    "docs/audits/security-audit-register.json": "a5706b4e70df644ea8d6b835c18d11654382ea98742e6cea7ce77e19b674430c",
-    "docs/audits/security-audit.md": "a5706b4e70df644ea8d6b835c18d11654382ea98742e6cea7ce77e19b674430c"
+    "docs/audits/architecture-conformance.md": "cc3cb3a593b0f3563a5717fa9d76f69d4582a8bb3a041debee9c1f8a9ef6bc07",
+    "docs/audits/security-audit-register.json": "cc3cb3a593b0f3563a5717fa9d76f69d4582a8bb3a041debee9c1f8a9ef6bc07",
+    "docs/audits/security-audit.md": "cc3cb3a593b0f3563a5717fa9d76f69d4582a8bb3a041debee9c1f8a9ef6bc07"
   },
-  "tree_hash": "a5706b4e70df644ea8d6b835c18d11654382ea98742e6cea7ce77e19b674430c"
+  "tree_hash": "cc3cb3a593b0f3563a5717fa9d76f69d4582a8bb3a041debee9c1f8a9ef6bc07"
 }

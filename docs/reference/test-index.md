@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5587.
+Total tests: 5599.
 
 | Area | Count |
 |---|---|
@@ -69,7 +69,7 @@ Total tests: 5587.
 | L08 | 93 |
 | L09 | 102 |
 | L10 | 92 |
-| LED | 110 |
+| LED | 122 |
 | LIB | 112 |
 | MED | 20 |
 | OBS | 32 |

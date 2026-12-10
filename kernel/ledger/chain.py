@@ -17,6 +17,7 @@ import secrets
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from kernel.ledger import monitors as _monitors
 from kernel.ledger.records import (
     ZERO_HASH,
     Actor,
@@ -147,7 +148,8 @@ class InMemoryCaseChain(CaseChain):
                 schema_version=1,
             )
             self._records.append(record)
-            return record
+        await _monitors.notify(self, record, payload)
+        return record
 
     async def get(self, seq: int) -> LedgerRecord | None:
         """Get a record by sequence number (1-indexed)."""

@@ -1,0 +1,15 @@
+{
+  "id": "DEF-0013",
+  "found_by": "ELEV-12-I02",
+  "fix_paths": [
+    "kernel/ledger/monitors.py",
+    "kernel/ledger/temporal.py",
+    "kernel/ledger/chain.py"
+  ],
+  "regression_test_id": "T-LED-0112",
+  "status": "closed",
+  "symptom": "A case chain could carry an ALLOW decision after an unresolved HOLD without Human-Gate evidence, a gapped or spliced record sequence, or budget usage past the declared limit, with no runtime evidence of the violation.",
+  "reproduction": "Before ELEV-12 Item 2, append a HOLD decision then an ALLOW decision to an InMemoryCaseChain; no monitor-violation record appears and test T-LED-0112 cannot run.",
+  "cause": "The evidence ledger checked structure at read time but had no past-time safety monitors observing the timeline while records were appended; the ELEV-12 Item 2 directive ordered runtime temporal monitors with a single append-path hook writing monitor-violation evidence.",
+  "schema_change": false
+}
