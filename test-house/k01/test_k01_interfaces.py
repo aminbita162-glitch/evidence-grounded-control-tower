@@ -1375,3 +1375,58 @@ def test_t_k01_0512() -> None:
     capability: K01
     """
     verify_interface(12)
+
+
+@pytest.mark.fast
+def test_t_k01_0513() -> None:
+    """
+    id: T-K01-0513
+    title: Golden replay determinism
+    purpose: Golden replay determinism
+    level: fast
+    requirement: ELEV-12-I10, Part 5 K01
+    input: Recorded synthetic case or validated synthetic fixture
+    expected: Re-running a golden scenario yields the same decision and reasons
+    risk: RSK-P-13
+    capability: K01
+    """
+    _record, first = scenario(2)
+    _again, second = scenario(2)
+    if first.report.decision != second.report.decision:
+        pytest.fail("golden scenario replay changed the decision")
+    if set(first.report.reasons) != set(second.report.reasons):
+        pytest.fail("golden scenario replay changed the reasons")
+
+
+@pytest.mark.fast
+def test_t_k01_0514() -> None:
+    """
+    id: T-K01-0514
+    title: Party permutation preserves screening
+    purpose: Party permutation preserves screening
+    level: fast
+    requirement: ELEV-12-I10, Part 5 K01
+    input: A synthetic two-party case in both party orders
+    expected: Both orders yield the same decision and reasons
+    risk: RSK-P-13
+    capability: K01
+    """
+    from capabilities.k01.golden.test_screening import UNLISTED
+
+    other = UNLISTED.model_copy(update={"fact_id": "party-2"})
+    active = ScreeningCatalog.build(CATALOG.profile, dict(CATALOG.packs))
+    orders = (
+        (MATCHED, other),
+        (other, MATCHED),
+    )
+    outcomes = []
+    for parties in orders:
+        facts = CaseFacts(upstream_present=True, synthetic=True, parties=parties)
+        result, _evidence = register(facts, AT, active)
+        outcomes.append((result.report.decision, frozenset(result.report.reasons)))
+    if outcomes[0] != outcomes[1]:
+        pytest.fail("party order changed the screening outcome")
+    single = CaseFacts(upstream_present=True, synthetic=True, parties=(other,))
+    lone, _evidence = register(single, AT, active)
+    if lone.report.decision == outcomes[0][0] and not outcomes[0][1]:
+        pytest.fail("metamorphic case is vacuous: the extra party changed nothing")

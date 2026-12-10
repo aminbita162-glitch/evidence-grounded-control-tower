@@ -1271,6 +1271,13 @@
 | T-FRM-0001 | test_T_FRM_0001_successful_bind_and_evidence_write | fast | formal/test_registry.py | test_T_FRM_0001_successful_bind_and_evidence_write |
 | T-FRM-0002 | test_T_FRM_0002_hash_mismatch_rejected | fast | formal/test_registry.py | test_T_FRM_0002_hash_mismatch_rejected |
 | T-FRM-0003 | test_T_FRM_0003_missing_artifact_rejected | fast | formal/test_registry.py | test_T_FRM_0003_missing_artifact_rejected |
+| T-FRM-0004 | test_T_FRM_0004_k01_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0004_k01_contract_satisfied_and_ledgered |
+| T-FRM-0005 | test_T_FRM_0005_k02_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0005_k02_contract_satisfied_and_ledgered |
+| T-FRM-0006 | test_T_FRM_0006_l01_contract_satisfied_and_ledgered | fast | formal/test_capability_contracts.py | test_T_FRM_0006_l01_contract_satisfied_and_ledgered |
+| T-FRM-0007 | test_T_FRM_0007_unknown_capability_fails_closed | fast | formal/test_capability_contracts.py | test_T_FRM_0007_unknown_capability_fails_closed |
+| T-FRM-0008 | test_T_FRM_0008_wrong_inputs_leave_contract_unsatisfied | fast | formal/test_capability_contracts.py | test_T_FRM_0008_wrong_inputs_leave_contract_unsatisfied |
+| T-FRM-0009 | test_T_FRM_0009_wrong_result_leaves_contract_unsatisfied | fast | formal/test_capability_contracts.py | test_T_FRM_0009_wrong_result_leaves_contract_unsatisfied |
+| T-FRM-0010 | test_T_FRM_0010_contract_evidence_keeps_chain_sound | fast | formal/test_capability_contracts.py | test_T_FRM_0010_contract_evidence_keeps_chain_sound |
 | T-GATE-0001 | Exit-code semantics (pass / fail / misconfiguration) | fast | gate/test_runner.py | test_exit_code_pass |
 | T-GATE-0002 | Gate timeout records reason TIMEOUT | slow | gate/test_runner.py | test_timeout_reason |
 | T-GATE-0003 | JSON result has the required schema | fast | gate/test_runner.py | test_json_result_schema |
@@ -1531,6 +1538,8 @@
 | T-K01-0510 | Screening report for scenario 15 | fast | k01/test_k01_interfaces.py | test_t_k01_0510 |
 | T-K01-0511 | Escaped authorized match view | fast | k01/test_k01_interfaces.py | test_t_k01_0511 |
 | T-K01-0512 | Measured corpus and typed input | fast | k01/test_k01_interfaces.py | test_t_k01_0512 |
+| T-K01-0513 | Golden replay determinism | fast | k01/test_k01_interfaces.py | test_t_k01_0513 |
+| T-K01-0514 | Party permutation preserves screening | fast | k01/test_k01_interfaces.py | test_t_k01_0514 |
 | T-K02-0001 | Valid permit | fast | k02/test_k02_interfaces.py | test_t_k02_0001 |
 | T-K02-0002 | Required permit missing | fast | k02/test_k02_interfaces.py | test_t_k02_0002 |
 | T-K02-0003 | Permit expires before clearance | fast | k02/test_k02_interfaces.py | test_t_k02_0003 |
@@ -1604,6 +1613,7 @@
 | T-K02-0510 | Scheduled watch idempotency | fast | k02/test_k02_interfaces.py | test_t_k02_0510 |
 | T-K02-0511 | Escaped validity bar | fast | k02/test_k02_interfaces.py | test_t_k02_0511 |
 | T-K02-0512 | Typed input and authorization evidence | fast | k02/test_k02_interfaces.py | test_t_k02_0512 |
+| T-K02-0513 | Golden replay determinism | fast | k02/test_k02_interfaces.py | test_t_k02_0513 |
 | T-K03-0001 | K03-S01 clean case, no gaps | fast | k03/test_T_K03_all.py | test_T_K03_0001_all_items_supported |
 | T-K03-0002 | K03-S02 declared value differs from canonical | fast | k03/test_T_K03_all.py | test_T_K03_0002_contradicted_value |
 | T-K03-0003 | K03-S03 no evidence for an item | fast | k03/test_T_K03_all.py | test_T_K03_0003_unsupported_item |
@@ -3094,6 +3104,8 @@
 | T-L01-0530 | Negative duplicate band rejected | fast | l01/test_invoice.py | test_T_L01_0530_negative_duplicate_band_rejected |
 | T-L01-0531 | Unverified invoice abstains | fast | l01/test_invoice.py | test_T_L01_0531_unverified_invoice_abstains |
 | T-L01-0532 | Weak invoice fails closed | fast | l01/test_invoice.py | test_T_L01_0532_weak_invoice_fails_closed |
+| T-L01-0533 | Registration replay is deterministic | fast | l01/test_invoice.py | test_T_L01_0533_registration_replay_is_deterministic |
+| T-L01-0534 | Line permutation preserves evidence hash | fast | l01/test_invoice.py | test_T_L01_0534_line_permutation_preserves_evidence_hash |
 | T-L02-0001 | Scenario 01 | fast | l02/test_landed_reports.py | test_T_L02_0001_scenario_01 |
 | T-L02-0002 | Scenario 02 | fast | l02/test_landed_reports.py | test_T_L02_0002_scenario_02 |
 | T-L02-0003 | Scenario 03 | fast | l02/test_landed_reports.py | test_T_L02_0003_scenario_03 |

@@ -963,3 +963,78 @@ def test_T_L01_0532_weak_invoice_fails_closed() -> None:
     capability: L01
     """
     assert Reason.LABEL in audit(replace(INVOICE, label="UNVERIFIED")).reason_codes
+
+
+@pytest.mark.fast
+def test_T_L01_0533_registration_replay_is_deterministic() -> None:
+    """
+    id: T-L01-0533
+    title: Registration replay is deterministic
+    purpose: Registration replay is deterministic
+    level: fast
+    requirement: ELEV-12-I10, Part 5 section 5.L01
+    input: Versioned synthetic case and referenced packs
+    expected: Re-running the fixture through register yields stable evidence hashes
+    risk: HZ-03
+    capability: L01
+    """
+    import json
+    from datetime import datetime
+    from pathlib import Path
+
+    from capabilities.l01.registration import INPUT, register
+
+    case = json.loads(
+        (Path(__file__).resolve().parents[2] / "capabilities/l01/fixtures/case.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    first_inputs = dict(case)
+    at = datetime.fromisoformat(first_inputs.pop("evaluation_time"))
+    first_result, first_evidence = register(INPUT.validate_python(first_inputs), at)
+    second_inputs = dict(case)
+    second_inputs.pop("evaluation_time")
+    second_result, second_evidence = register(INPUT.validate_python(second_inputs), at)
+    if first_result.outcome != second_result.outcome:
+        pytest.fail("registration replay changed the outcome")
+    if sorted(first_result.reason_codes) != sorted(second_result.reason_codes):
+        pytest.fail("registration replay changed the reason codes")
+    for key in ("input_hash", "configuration_hash", "output_hash"):
+        if first_evidence[key] != second_evidence[key]:
+            pytest.fail(f"registration replay changed the {key}")
+
+
+@pytest.mark.fast
+def test_T_L01_0534_line_permutation_preserves_evidence_hash() -> None:
+    """
+    id: T-L01-0534
+    title: Line permutation preserves evidence hash
+    purpose: Line permutation preserves evidence hash
+    level: fast
+    requirement: ELEV-12-I10, Part 5 section 5.L01
+    input: Versioned synthetic case and referenced packs
+    expected: Permuting invoice lines keeps the registered output hash stable
+    risk: HZ-03
+    capability: L01
+    """
+    import json
+    from datetime import datetime
+    from pathlib import Path
+
+    from capabilities.l01.registration import INPUT, register
+
+    case = json.loads(
+        (Path(__file__).resolve().parents[2] / "capabilities/l01/fixtures/case.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    inputs = dict(case)
+    at = datetime.fromisoformat(inputs.pop("evaluation_time"))
+    _result, evidence = register(INPUT.validate_python(inputs), at)
+    permuted = json.loads(json.dumps(case))
+    permuted["invoice"]["lines"] = list(reversed(permuted["invoice"]["lines"]))
+    permuted_inputs = dict(permuted)
+    permuted_inputs.pop("evaluation_time")
+    _permuted_result, permuted_evidence = register(INPUT.validate_python(permuted_inputs), at)
+    if evidence["output_hash"] != permuted_evidence["output_hash"]:
+        pytest.fail("line permutation changed the registered output hash")

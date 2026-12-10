@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5607.
+Total tests: 5619.
 
 | Area | Count |
 |---|---|
@@ -31,13 +31,13 @@ Total tests: 5607.
 | F08 | 79 |
 | FCL | 14 |
 | FIN | 17 |
-| FRM | 3 |
+| FRM | 10 |
 | GATE | 63 |
 | GWY | 96 |
 | INT | 19 |
 | ISB | 6 |
-| K01 | 76 |
-| K02 | 73 |
+| K01 | 78 |
+| K02 | 74 |
 | K03 | 81 |
 | K04 | 70 |
 | K05 | 56 |
@@ -59,7 +59,7 @@ Total tests: 5607.
 | K21 | 94 |
 | K22 | 72 |
 | KRN | 74 |
-| L01 | 133 |
+| L01 | 135 |
 | L02 | 117 |
 | L03 | 73 |
 | L04 | 91 |
