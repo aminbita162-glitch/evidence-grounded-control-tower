@@ -674,6 +674,13 @@
 | T-EXP-0004 | tampered package hash fails offline verification | fast | export/test_compliance.py | test_T_EXP_0004_tampered_package_hash_detected |
 | T-EXP-0005 | untampered package verifies offline | fast | export/test_compliance.py | test_T_EXP_0005_offline_verify_clean |
 | T-EXP-0006 | package without the SYNTHETIC flag is refused | fast | export/test_compliance.py | test_T_EXP_0006_synthetic_flag_required |
+| T-EXP-0007 | test_T_EXP_0007_pack_binds_all_components_to_ledger_root | fast | export/test_audit_pack.py | test_T_EXP_0007_pack_binds_all_components_to_ledger_root |
+| T-EXP-0008 | test_T_EXP_0008_pack_is_deterministic | fast | export/test_audit_pack.py | test_T_EXP_0008_pack_is_deterministic |
+| T-EXP-0009 | test_T_EXP_0009_offline_verifier_accepts_sound_pack | fast | export/test_audit_pack.py | test_T_EXP_0009_offline_verifier_accepts_sound_pack |
+| T-EXP-0010 | test_T_EXP_0010_tampered_component_rejected | fast | export/test_audit_pack.py | test_T_EXP_0010_tampered_component_rejected |
+| T-EXP-0011 | test_T_EXP_0011_tampered_ledger_root_rejected | fast | export/test_audit_pack.py | test_T_EXP_0011_tampered_ledger_root_rejected |
+| T-EXP-0012 | test_T_EXP_0012_missing_component_rejected | fast | export/test_audit_pack.py | test_T_EXP_0012_missing_component_rejected |
+| T-EXP-0013 | test_T_EXP_0013_malformed_summary_rejected_at_build | fast | export/test_audit_pack.py | test_T_EXP_0013_malformed_summary_rejected_at_build |
 | T-F01-0001 | F01-S01 golden scenario | fast | f01/test_consistency.py | test_T_F01_0001_golden_scenario |
 | T-F01-0002 | F01-S02 golden scenario | fast | f01/test_consistency.py | test_T_F01_0002_golden_scenario |
 | T-F01-0003 | F01-S03 golden scenario | fast | f01/test_consistency.py | test_T_F01_0003_golden_scenario |
@@ -1463,6 +1470,15 @@
 | T-GWY-0094 | DEFAULT_PROFILE is local-only | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0094_default_profile_local |
 | T-GWY-0095 | REGION_POLICY_REASON is defined | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0095_region_policy_reason |
 | T-GWY-0096 | RegionPolicyChecker with custom profile | fast | gateway/test_T_GWY_0085_to_0096.py | test_T_GWY_0096_custom_profile |
+| T-HGT-0001 | test_T_HGT_0001_fresh_gate_awaits_review | fast | humangate/test_formal_gate.py | test_T_HGT_0001_fresh_gate_awaits_review |
+| T-HGT-0002 | test_T_HGT_0002_approve_moves_to_approved | fast | humangate/test_formal_gate.py | test_T_HGT_0002_approve_moves_to_approved |
+| T-HGT-0003 | test_T_HGT_0003_reject_moves_to_rejected | fast | humangate/test_formal_gate.py | test_T_HGT_0003_reject_moves_to_rejected |
+| T-HGT-0004 | test_T_HGT_0004_override_moves_to_overridden | fast | humangate/test_formal_gate.py | test_T_HGT_0004_override_moves_to_overridden |
+| T-HGT-0005 | test_T_HGT_0005_decided_gate_accepts_nothing | fast | humangate/test_formal_gate.py | test_T_HGT_0005_decided_gate_accepts_nothing |
+| T-HGT-0006 | test_T_HGT_0006_unknown_action_fails_closed | fast | humangate/test_formal_gate.py | test_T_HGT_0006_unknown_action_fails_closed |
+| T-HGT-0007 | test_T_HGT_0007_missing_identity_fails_closed | fast | humangate/test_formal_gate.py | test_T_HGT_0007_missing_identity_fails_closed |
+| T-HGT-0008 | test_T_HGT_0008_transition_written_as_evidence | fast | humangate/test_formal_gate.py | test_T_HGT_0008_transition_written_as_evidence |
+| T-HGT-0009 | test_T_HGT_0009_gate_evidence_keeps_chain_sound | fast | humangate/test_formal_gate.py | test_T_HGT_0009_gate_evidence_keeps_chain_sound |
 | T-INT-0001 | Document roundtrip and tenant isolation | fast | intake/test_intake.py | test_T_INT_0001_document_roundtrip_and_tenant_isolation |
 | T-INT-0010 | Parse supported formats | fast | intake/test_intake.py | test_T_INT_0010_parse_supported_formats |
 | T-INT-0011 | Erasure retains shared originals until the last document reference | fast | intake/test_intake.py | test_T_INT_0011_erasure_reference_lifecycle |
