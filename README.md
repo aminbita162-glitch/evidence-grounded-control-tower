@@ -363,3 +363,8 @@ A SYNTHETIC operator token for Swagger testing of protected routes is obtained f
 - Health endpoint: [`/api/v1/health`](https://evidence-grounded-control-tower.onrender.com/api/v1/health)
 
 > All links are Candidate. They remain under continuous verification. Any future video or external recording will be added to this section under a dedicated **Recorded Demonstrations** subsection.
+
+Obtain token: curl -X POST https://evidence-grounded-control-tower.onrender.com/api/v1/auth/issue-synthetic-token
+Use the token in Authorization: Bearer <token>
+Invoke any SYNTHETIC capability.
+Open /dashboard and record the Observatory timeline for 15-30 seconds.
