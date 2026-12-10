@@ -354,6 +354,18 @@ _PHASE_SCOPE_EXTENSIONS = {
         # issuance route sit in test-house/api/, which is outside the fence.
         # The phase is not registered; the entry widens the scope fence.
         "test-house/api/test_T_API_0091_to_0095.py",
+        # Assurance Layer Five (proof-carrying decisions, boundary
+        # certificates, conformal abstention, Human-Gate canary,
+        # bitemporal time machine + blast radius) on the
+        # assurance-layer-five branch: the new kernel package, the
+        # offline proof verifier, the assurance test suite, its defect
+        # record and its phase report sit outside the P40 fence. The
+        # phase is not registered; the entry widens the scope fence.
+        "kernel/assurance/**",
+        "tools/verify-proof/**",
+        "test-house/assurance/**",
+        "docs/defects/DEF-0020.json",
+        "docs/phase-reports/ASSURANCE-LAYER-FIVE.md",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner

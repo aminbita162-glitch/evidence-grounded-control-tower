@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0020",
+  "found_by": "P40-T03",
+  "fix_paths": [
+    "kernel/assurance/**",
+    "tools/verify-proof/**"
+  ],
+  "regression_test_id": "T-ASSURANCE-0001",
+  "status": "closed",
+  "symptom": "Recorded decisions carried no offline-verifiable proof of how their rules evaluated, no boundary certificate naming the minimal acquirable fact set that flips a DENY to ALLOW, no calibrated abstention, no Human-Gate canary quality measure, and no bitemporal replay of which rule-pack version produced them, so an auditor could only trust the recorded outcome.",
+  "reproduction": "Before the assurance layer, inspect any recorded Decision: no PROOF_OBJECT ledger record exists, tools/verify-proof is absent, and no RULE_VERSION_APPROVAL record gates rule-pack activation.",
+  "cause": "The kernel had no assurance package: the five capabilities of the assurance layer (proof-carrying decisions, boundary certificates, conformal abstention, Human-Gate canary, bitemporal time machine + blast radius) were never implemented, so the ledger could carry decisions without machine-checkable evidence.",
+  "schema_change": false
+}
