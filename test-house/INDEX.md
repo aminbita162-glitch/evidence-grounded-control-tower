@@ -4055,6 +4055,16 @@
 | T-LED-0120 | test_T_LED_0120_no_monitor_attached_preserves_behavior | fast | ledger/test_temporal_monitors.py | test_T_LED_0120_no_monitor_attached_preserves_behavior |
 | T-LED-0121 | test_T_LED_0121_violation_never_supports_allow | fast | ledger/test_temporal_monitors.py | test_T_LED_0121_violation_never_supports_allow |
 | T-LED-0122 | test_T_LED_0122_evaluate_timeline_reports_all_kinds | fast | ledger/test_temporal_monitors.py | test_T_LED_0122_evaluate_timeline_reports_all_kinds |
+| T-LED-0123 | test_T_LED_0123_certificate_is_deterministic | fast | ledger/test_replay_certificate.py | test_T_LED_0123_certificate_is_deterministic |
+| T-LED-0124 | test_T_LED_0124_successful_replay_emits_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0124_successful_replay_emits_certificate |
+| T-LED-0125 | test_T_LED_0125_kernel_check_accepts_emitted_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0125_kernel_check_accepts_emitted_certificate |
+| T-LED-0126 | test_T_LED_0126_tampered_step_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0126_tampered_step_fails |
+| T-LED-0127 | test_T_LED_0127_tampered_final_root_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0127_tampered_final_root_fails |
+| T-LED-0128 | test_T_LED_0128_tampered_merkle_path_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0128_tampered_merkle_path_fails |
+| T-LED-0129 | test_T_LED_0129_tampered_certificate_hash_fails | fast | ledger/test_replay_certificate.py | test_T_LED_0129_tampered_certificate_hash_fails |
+| T-LED-0130 | test_T_LED_0130_standalone_verifier_accepts_certificate | fast | ledger/test_replay_certificate.py | test_T_LED_0130_standalone_verifier_accepts_certificate |
+| T-LED-0131 | test_T_LED_0131_standalone_verifier_rejects_tampering | fast | ledger/test_replay_certificate.py | test_T_LED_0131_standalone_verifier_rejects_tampering |
+| T-LED-0132 | test_T_LED_0132_standalone_cli_exit_codes | fast | ledger/test_replay_certificate.py | test_T_LED_0132_standalone_cli_exit_codes |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |

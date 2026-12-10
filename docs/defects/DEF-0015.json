@@ -1,0 +1,14 @@
+{
+  "id": "DEF-0015",
+  "found_by": "ELEV-12-I03",
+  "fix_paths": [
+    "kernel/ledger/replay_certificate.py",
+    "kernel/ledger/replay.py"
+  ],
+  "regression_test_id": "T-LED-0124",
+  "status": "closed",
+  "symptom": "A successful full replay left no compact, tamper-evident certificate a third party could check offline for the replayed step sequence, its initial and final roots and the Merkle path of the final step.",
+  "reproduction": "Before ELEV-12 Item 3, replay a valid case export; the ReplayResult carries no certificate and test T-LED-0124 cannot run.",
+  "cause": "The replay engine validated the export in memory without emitting a bound summary artifact; the ELEV-12 Item 3 directive ordered a deterministic replay certificate emitted at the end of a successful replay and checked offline without a running service or database.",
+  "schema_change": false
+}
