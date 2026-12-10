@@ -2,7 +2,7 @@
 
 Generated from `test-house/INDEX.md`. Never edit this file.
 
-Total tests: 5599.
+Total tests: 5607.
 
 | Area | Count |
 |---|---|
@@ -74,7 +74,7 @@ Total tests: 5599.
 | MED | 20 |
 | OBS | 32 |
 | OPS | 52 |
-| ORC | 90 |
+| ORC | 98 |
 | PBG | 5 |
 | PHASE | 93 |
 | PLN | 16 |

@@ -17,6 +17,7 @@ import json
 from dataclasses import dataclass
 
 from kernel.casestate import IdempotencyStore, can_transition, transition
+from kernel.orchestrator.shadow import ShadowMonitor
 
 __all__ = [
     "BudgetShare",
@@ -255,6 +256,7 @@ class Manager:
         self.retry_limit = retry_limit
         self.step_timeout = step_timeout
         self.idempotency = idempotency_store or IdempotencyStore()
+        self.shadow: ShadowMonitor | None = None
         self._step_log: list[StepResult] = []
         self._role_usage: dict[str, dict[str, int]] = {
             rid: {"steps": 0, "tool_calls": 0, "model_calls": 0, "wall_time": 0} for rid in ROLE_IDS
@@ -323,6 +325,8 @@ class Manager:
         self._current_state = transition(self._current_state, step.target_state)
         self._record_step(result)
         self.idempotency.record(idempotency_key, result)
+        if self.shadow is not None:
+            self.shadow.observe(step=step, result=result, current_state=self._current_state)
         return result
 
     def run(

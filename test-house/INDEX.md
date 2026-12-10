@@ -4349,6 +4349,14 @@
 | T-ORC-0088 | Crash recovery resumes without duplicate effects | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0088_crash_recovery_no_duplicate |
 | T-ORC-0089 | Mapped threat items have tests | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0089_mapped_items_have_tests |
 | T-ORC-0090 | Orchestrator kill points are registered in the fault lab | fast | containment/test_T_ORC_0079_to_0090.py | test_T_ORC_0090_orchestrator_kill_points_registered |
+| T-ORC-0091 | test_T_ORC_0091_shadow_disabled_path_unchanged | fast | orchestration/test_shadow.py | test_T_ORC_0091_shadow_disabled_path_unchanged |
+| T-ORC-0092 | test_T_ORC_0092_clean_run_reports_no_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0092_clean_run_reports_no_divergence |
+| T-ORC-0093 | test_T_ORC_0093_status_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0093_status_contract_reports_divergence |
+| T-ORC-0094 | test_T_ORC_0094_identity_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0094_identity_contract_reports_divergence |
+| T-ORC-0095 | test_T_ORC_0095_state_contract_reports_divergence | fast | orchestration/test_shadow.py | test_T_ORC_0095_state_contract_reports_divergence |
+| T-ORC-0096 | test_T_ORC_0096_divergence_written_as_evidence_once | fast | orchestration/test_shadow.py | test_T_ORC_0096_divergence_written_as_evidence_once |
+| T-ORC-0097 | test_T_ORC_0097_shadow_evidence_keeps_chain_sound | fast | orchestration/test_shadow.py | test_T_ORC_0097_shadow_evidence_keeps_chain_sound |
+| T-ORC-0098 | test_T_ORC_0098_divergence_never_supports_allow | fast | orchestration/test_shadow.py | test_T_ORC_0098_divergence_never_supports_allow |
 | T-PBG-0001 | Token estimate grows with text length and schema fields | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0001_estimate_formula |
 | T-PBG-0002 | Forecast over the remaining budget returns ABSTAIN | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0002_forecast_over_limit_abstains |
 | T-PBG-0003 | Forecast within the remaining budget returns ALLOW | fast | budget/test_T_PBG_0001_to_0005.py | test_T_PBG_0003_forecast_within_limit_allows |
