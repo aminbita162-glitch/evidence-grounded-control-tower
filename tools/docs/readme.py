@@ -585,6 +585,8 @@ def render_readme(root: Path) -> str:
         "| Interactive OpenAPI surface | SYNTHETIC |",
         "",
         "A SYNTHETIC operator token can be issued for Swagger testing of the protected API routes.",
+        "A SYNTHETIC operator token for Swagger testing of protected routes is "
+        "obtained from POST /api/v1/auth/issue-synthetic-token.",
         "",
         "### Supporting Artifacts",
         "",
