@@ -7,6 +7,7 @@ Every route uses the prefix `/api/v1`.
 
 ## Route modules
 
+- `auth` — `api/routes/auth.py`
 - `capability` — `api/routes/capability.py`
 - `commands` — `api/routes/commands.py`
 - `dashboard` — `api/routes/dashboard.py`

@@ -169,3 +169,7 @@ def _register_routes(app: FastAPI, ports: AppPorts) -> None:
     from api.routes.readmodel import register_readmodel_routes
 
     register_readmodel_routes(app)
+
+    from api.routes.auth import router as auth_router
+
+    app.include_router(auth_router)

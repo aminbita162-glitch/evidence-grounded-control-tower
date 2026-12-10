@@ -113,6 +113,11 @@
 | T-API-0088 | identity derived server-side from the credential | fast | api/test_T_API_0086_to_0090.py | test_T_API_0088_identity_from_credential_server_side |
 | T-API-0089 | tampered SYNTHETIC token rejected | fast | api/test_T_API_0086_to_0090.py | test_T_API_0089_tampered_token_rejected |
 | T-API-0090 | missing SYNTHETIC token rejected | fast | api/test_T_API_0086_to_0090.py | test_T_API_0090_missing_token_rejected |
+| T-API-0091 | issuance route returns an opaque SYNTHETIC credential | fast | api/test_T_API_0091_to_0095.py | test_T_API_0091_issue_route_returns_opaque_token |
+| T-API-0092 | issued route credential verifies with operator role and tenant | fast | api/test_T_API_0091_to_0095.py | test_T_API_0092_issued_token_verifies_operator_tenant |
+| T-API-0093 | extra JSON fields on the issuance route are ignored | fast | api/test_T_API_0091_to_0095.py | test_T_API_0093_extra_json_fields_ignored |
+| T-API-0094 | unconfigured token service fails closed on issuance | fast | api/test_T_API_0091_to_0095.py | test_T_API_0094_no_token_service_is_a_500 |
+| T-API-0095 | route-issued SYNTHETIC token used on a protected route | fast | api/test_T_API_0091_to_0095.py | test_T_API_0095_route_token_used_on_operator_route |
 | T-ARC-0001 | I1 no-decision-without-evidence item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0001_invariant_i1_has_check |
 | T-ARC-0002 | I2 determinism item is enumerated and has a check | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0002_invariant_i2_determinism |
 | T-ARC-0003 | I3 documents-are-data item is enumerated | fast | audit/architecture/test_architecture_conformance.py | test_t_arc_0003_invariant_i3_documents_are_data |
