@@ -1,6 +1,6 @@
 """Tests for the selective-disclosure decision passport (P37-T02).
 
-Test IDs: T-LED-0099 to T-LED-0103.
+Test IDs: T-LED-0099 to T-LED-0103, T-LED-0141 to T-LED-0146.
 Covers: the proof discloses the named fields and nothing beyond them;
 an unknown field name raises; a tampered value fails the offline check;
 a wrong decision id fails the offline check; a malformed proof fails
@@ -22,6 +22,12 @@ from kernel.ledger.passport import (
     PassportProof,
     selective_disclose,
     verify_selective_disclosure,
+)
+from kernel.ledger.provenance import (
+    build_provenance_graph,
+    facts_supporting_decision,
+    minimal_decision_cut,
+    provenance_payload,
 )
 from kernel.ledger.records import Actor, LedgerRecord
 
@@ -216,3 +222,213 @@ def test_T_LED_0103_malformed_proof_fails() -> None:
     )
     assert not verify_selective_disclosure(other_type, record, _DECISION_PAYLOAD)
     assert not isinstance(other_type, PassportProof)
+
+
+def _provenance_case() -> tuple[LedgerRecord, dict[str, object], dict[str, object]]:
+    """A decision record with its payload and a provenance subgraph."""
+
+    async def _build() -> tuple[LedgerRecord, dict[str, object]]:
+        chain = InMemoryCaseChain("tenant-a", "case-disclosure-provenance")
+        await chain.append("Intake", _ACTOR, "fact_recorded", {"k": "v1"})
+        await chain.append("Decision", _ACTOR, "decision", dict(_DECISION_PAYLOAD))
+        records = list(await chain.list())
+        decision = next(r for r in records if r.record_type == "decision")
+        return decision, dict(_DECISION_PAYLOAD)
+
+    decision, payload = asyncio.run(_build())
+
+    async def _all() -> list[LedgerRecord]:
+        chain = InMemoryCaseChain("tenant-a", "case-disclosure-provenance")
+        await chain.append("Intake", _ACTOR, "fact_recorded", {"k": "v1"})
+        await chain.append("Decision", _ACTOR, "decision", dict(_DECISION_PAYLOAD))
+        return list(await chain.list())
+
+    records = asyncio.run(_all())
+    graph = build_provenance_graph(records)
+    citation = facts_supporting_decision(graph, records, 2)
+    cut = minimal_decision_cut(graph, records, 2)
+    subgraph = provenance_payload(graph, citation, cut)
+    return decision, payload, subgraph
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0141
+# ---------------------------------------------------------------------------
+# id: T-LED-0141
+# title: test_T_LED_0141_provenance_level_proof_verifies
+# purpose: a passport proof with the requested subgraph verifies offline
+# level: fast
+# requirement: ELEV-12-I05
+# input: a Decision record, a two-field request and a provenance subgraph
+# expected: the proof reveals the fields and the subgraph and checks clean
+# risk: the requested provenance subgraph is missing from the proof
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0141_provenance_level_proof_verifies() -> None:
+    """T-LED-0141: a provenance-level proof verifies offline."""
+    decision, payload, subgraph = _provenance_case()
+    proof = selective_disclose(
+        "DEC-0001",
+        ["hs_code", "tariff_basis"],
+        decision,
+        payload,
+        salt=b"\x02" * 16,
+        provenance=subgraph,
+    )
+    assert proof.provenance == subgraph
+    assert proof.provenance_digest
+    assert verify_selective_disclosure(proof, decision, payload)
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0142
+# ---------------------------------------------------------------------------
+# id: T-LED-0142
+# title: test_T_LED_0142_callers_without_provenance_unchanged
+# purpose: a request without a subgraph keeps the prior proof shape
+# level: fast
+# requirement: ELEV-12-I05
+# input: a Decision record and a two-field request without a subgraph
+# expected: the proof carries no subgraph, an empty digest and checks clean
+# risk: the extension changes the behavior for current callers
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0142_callers_without_provenance_unchanged() -> None:
+    """T-LED-0142: callers without a subgraph keep the prior shape."""
+    decision, payload, _subgraph = _provenance_case()
+    proof = selective_disclose(
+        "DEC-0001",
+        ["hs_code"],
+        decision,
+        payload,
+        salt=b"\x03" * 16,
+    )
+    assert proof.provenance is None
+    assert proof.provenance_digest == ""
+    assert verify_selective_disclosure(proof, decision, payload)
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0143
+# ---------------------------------------------------------------------------
+# id: T-LED-0143
+# title: test_T_LED_0143_tampered_subgraph_rejected
+# purpose: a tampered provenance subgraph fails the offline check
+# level: fast
+# requirement: ELEV-12-I05
+# input: a provenance-level proof whose subgraph was altered after issue
+# expected: the offline check rejects the proof
+# risk: an altered subgraph passes as the requested one
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0143_tampered_subgraph_rejected() -> None:
+    """T-LED-0143: a tampered subgraph is rejected."""
+    decision, payload, subgraph = _provenance_case()
+    proof = selective_disclose(
+        "DEC-0001",
+        ["hs_code"],
+        decision,
+        payload,
+        salt=b"\x04" * 16,
+        provenance=subgraph,
+    )
+    altered = dict(subgraph)
+    altered["ledger_root"] = "e" * 64
+    tampered = dataclasses.replace(proof, provenance=altered)
+    assert not verify_selective_disclosure(tampered, decision, payload)
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0144
+# ---------------------------------------------------------------------------
+# id: T-LED-0144
+# title: test_T_LED_0144_tampered_provenance_digest_rejected
+# purpose: a tampered subgraph digest fails the offline check
+# level: fast
+# requirement: ELEV-12-I05
+# input: a provenance-level proof whose binding digest was altered
+# expected: the offline check rejects the proof
+# risk: a mismatched subgraph passes with an old digest
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0144_tampered_provenance_digest_rejected() -> None:
+    """T-LED-0144: a tampered subgraph digest is rejected."""
+    decision, payload, subgraph = _provenance_case()
+    proof = selective_disclose(
+        "DEC-0001",
+        ["hs_code"],
+        decision,
+        payload,
+        salt=b"\x05" * 16,
+        provenance=subgraph,
+    )
+    tampered = dataclasses.replace(proof, provenance_digest="0" * 64)
+    assert not verify_selective_disclosure(tampered, decision, payload)
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0145
+# ---------------------------------------------------------------------------
+# id: T-LED-0145
+# title: test_T_LED_0145_no_leakage_beyond_request
+# purpose: the proof reveals the named fields and the subgraph and nothing more
+# level: fast
+# requirement: ELEV-12-I05
+# input: a provenance-level proof over a payload with undisclosed fields
+# expected: no undisclosed fact value appears in the proof
+# risk: undisclosed values leak into the provenance-level proof
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0145_no_leakage_beyond_request() -> None:
+    """T-LED-0145: no leakage beyond the request."""
+    decision, payload, subgraph = _provenance_case()
+    proof = selective_disclose(
+        "DEC-0001",
+        ["hs_code"],
+        decision,
+        payload,
+        salt=b"\x06" * 16,
+        provenance=subgraph,
+    )
+    assert set(proof.fields) == {"hs_code"}
+    import json
+
+    serialized = json.dumps(proof.fields) + json.dumps(proof.provenance)
+    assert "12000" not in serialized  # declared_value stays concealed
+    assert "CIF" not in serialized  # tariff_basis stays concealed
+
+
+# ---------------------------------------------------------------------------
+# T-LED-0146
+# ---------------------------------------------------------------------------
+# id: T-LED-0146
+# title: test_T_LED_0146_one_fact_provenance_proof_round_trip
+# purpose: the one-fact disclosure proof carries the subgraph fail-closed
+# level: fast
+# requirement: ELEV-12-I05
+# input: a Decision record, one fact and a provenance subgraph
+# expected: the proof verifies clean and rejects a tampered subgraph
+# risk: the one-fact proof bypasses the subgraph binding
+# capability: ledger
+@pytest.mark.fast
+def test_T_LED_0146_one_fact_provenance_proof_round_trip() -> None:
+    """T-LED-0146: the one-fact provenance proof round-trips."""
+    from kernel.ledger.disclosure import (
+        create_disclosure_proof,
+        verify_disclosure_proof,
+    )
+
+    decision, payload, subgraph = _provenance_case()
+    proof = create_disclosure_proof(
+        decision,
+        payload,
+        "hs_code",
+        salt=b"\x07" * 16,
+        provenance=subgraph,
+    )
+    assert proof.provenance == subgraph
+    assert verify_disclosure_proof(proof, decision, payload)
+    altered = dict(subgraph)
+    altered["ledger_root"] = "e" * 64
+    tampered = dataclasses.replace(proof, provenance=altered)
+    assert not verify_disclosure_proof(tampered, decision, payload)

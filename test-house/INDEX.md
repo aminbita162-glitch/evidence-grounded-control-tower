@@ -4073,6 +4073,12 @@
 | T-LED-0138 | test_T_LED_0138_tampered_record_fails_proof_check | fast | ledger/test_provenance.py | test_T_LED_0138_tampered_record_fails_proof_check |
 | T-LED-0139 | test_T_LED_0139_payload_serializes_for_the_view | fast | ledger/test_provenance.py | test_T_LED_0139_payload_serializes_for_the_view |
 | T-LED-0140 | test_T_LED_0140_second_decision_cites_preceding_facts | fast | ledger/test_provenance.py | test_T_LED_0140_second_decision_cites_preceding_facts |
+| T-LED-0141 | test_T_LED_0141_provenance_level_proof_verifies | fast | ledger/test_selective_disclosure.py | test_T_LED_0141_provenance_level_proof_verifies |
+| T-LED-0142 | test_T_LED_0142_callers_without_provenance_unchanged | fast | ledger/test_selective_disclosure.py | test_T_LED_0142_callers_without_provenance_unchanged |
+| T-LED-0143 | test_T_LED_0143_tampered_subgraph_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0143_tampered_subgraph_rejected |
+| T-LED-0144 | test_T_LED_0144_tampered_provenance_digest_rejected | fast | ledger/test_selective_disclosure.py | test_T_LED_0144_tampered_provenance_digest_rejected |
+| T-LED-0145 | test_T_LED_0145_no_leakage_beyond_request | fast | ledger/test_selective_disclosure.py | test_T_LED_0145_no_leakage_beyond_request |
+| T-LED-0146 | test_T_LED_0146_one_fact_provenance_proof_round_trip | fast | ledger/test_selective_disclosure.py | test_T_LED_0146_one_fact_provenance_proof_round_trip |
 | T-LIB-0001 | Regenerate identical bytes | fast | lib/test_capgen.py | test_T_LIB_0001 |
 | T-LIB-0002 | Require a conforming layout | fast | lib/test_capgen.py | test_T_LIB_0002 |
 | T-LIB-0003 | Reject an incomplete layout | fast | lib/test_capgen.py | test_T_LIB_0003 |

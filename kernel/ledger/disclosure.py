@@ -6,9 +6,12 @@ three digests and a salt: a record binding digest over the Decision
 record hash, the record payload hash, and a concealed digest over the
 remaining facts so no other fact value travels with the proof.  A
 verifier with the record and the payload re-derives the three digests;
-the proof itself exposes the named fact and nothing else.
+the proof itself exposes the named fact and nothing else.  An optional
+provenance subgraph may travel with the proof when the requester asks
+for it, revealed as plain data and bound to the record through a
+dedicated digest (ELEV-12 Item 5).
 
-Spec: Part 3 §3.5, §3.17; P35-T04.
+Spec: Part 3 §3.5, §3.17; P35-T04; ELEV-12 Item 5.
 """
 
 from __future__ import annotations
@@ -53,6 +56,11 @@ class DisclosureProof:
         concealed_digest: ``H(tag || salt || canonical(other facts))``
             committing the undisclosed facts.
         salt: Hex-encoded per-proof salt for the concealed digest.
+        provenance: The requested provenance subgraph payload revealed
+            by the proof (None when no subgraph was requested).
+        provenance_digest: ``H(tag || record_hash || canonical(subgraph))``
+            binding the revealed subgraph to the Decision record
+            (empty when no subgraph was requested).
     """
 
     fact_name: str
@@ -61,6 +69,8 @@ class DisclosureProof:
     payload_hash: str
     concealed_digest: str
     salt: str
+    provenance: dict[str, object] | None = None
+    provenance_digest: str = ""
 
 
 def create_disclosure_proof(
@@ -68,6 +78,7 @@ def create_disclosure_proof(
     payload: Mapping[str, object],
     fact_name: str,
     salt: bytes | None = None,
+    provenance: Mapping[str, object] | None = None,
 ) -> DisclosureProof:
     """Create a selective disclosure proof for *fact_name*.
 
@@ -76,10 +87,14 @@ def create_disclosure_proof(
         payload: The record's payload mapping.
         fact_name: The name of the fact to disclose.
         salt: Per-proof salt bytes; fresh random bytes when omitted.
+        provenance: An optional provenance subgraph payload (plain data
+            from ``kernel.ledger.provenance``) the proof reveals and
+            binds to the record.
 
     Returns:
-        A :class:`DisclosureProof` carrying the named fact and the
-        three digests.
+        A :class:`DisclosureProof` carrying the named fact, the three
+        digests and, when requested, the revealed provenance subgraph
+        with its binding digest.
 
     Raises:
         ValueError: When the record is not a Decision record, the fact
@@ -95,6 +110,15 @@ def create_disclosure_proof(
         raise ValueError(f"fact value is not a string: {fact_name}")
     proof_salt = salt if salt is not None else secrets.token_bytes(16)
     concealed = {k: v for k, v in payload.items() if k != fact_name}
+    revealed = dict(provenance) if provenance is not None else None
+    provenance_digest = (
+        _tagged(
+            record.record_hash.encode("utf-8"),
+            canonical_bytes(revealed if revealed is not None else {}),
+        )
+        if provenance is not None
+        else ""
+    )
     return DisclosureProof(
         fact_name=fact_name,
         fact_value=value,
@@ -105,6 +129,8 @@ def create_disclosure_proof(
             canonical_bytes(concealed),
         ),
         salt=proof_salt.hex(),
+        provenance=revealed,
+        provenance_digest=provenance_digest,
     )
 
 
@@ -116,8 +142,11 @@ def verify_disclosure_proof(
     """Verify a disclosure proof against its Decision record.
 
     Checks the record binding digest, the payload hash binding and the
-    concealed digest over the undisclosed facts, and that the revealed
-    value matches the payload's named fact.
+    concealed digest over the undisclosed facts, that the revealed
+    value matches the payload's named fact, and — for a proof carrying
+    a provenance subgraph — that the subgraph digest re-derives from
+    the record it is bound to.  The verifier is fail-closed offline: a
+    proof without a subgraph must carry an empty subgraph digest.
 
     Args:
         proof: The disclosure proof to verify.
@@ -125,8 +154,10 @@ def verify_disclosure_proof(
         payload: The record's payload mapping.
 
     Returns:
-        True when the proof binds to the record and reveals the named
-        fact with the undisclosed facts committed; False otherwise.
+        True when the proof binds to the record, reveals the named
+        fact with the undisclosed facts committed, and the revealed
+        subgraph (when present) matches its binding digest; False
+        otherwise.
     """
     if proof.record_digest != _tagged(record.record_hash.encode("utf-8")):
         return False
@@ -136,6 +167,18 @@ def verify_disclosure_proof(
         return False
     if payload.get(proof.fact_name) != proof.fact_value:
         return False
+    if not isinstance(proof.provenance_digest, str):
+        return False
+    if proof.provenance is not None and not isinstance(proof.provenance, dict):
+        return False
     salt = bytes.fromhex(proof.salt)
     concealed = {k: v for k, v in payload.items() if k != proof.fact_name}
-    return proof.concealed_digest == _tagged(salt, canonical_bytes(concealed))
+    if proof.concealed_digest != _tagged(salt, canonical_bytes(concealed)):
+        return False
+    if proof.provenance is None:
+        return proof.provenance_digest == ""
+    expected_provenance_digest = _tagged(
+        record.record_hash.encode("utf-8"),
+        canonical_bytes(proof.provenance),
+    )
+    return proof.provenance_digest == expected_provenance_digest
