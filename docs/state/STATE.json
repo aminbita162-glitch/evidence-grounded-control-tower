@@ -8,10 +8,10 @@
     "L01": "view-pending",
     "L02": "view-pending"
   },
-  "directive_hash": "806c161c50221ec17f645a2bc7fe401b23f09ec2bb751cf227ef11c08fe85605",
+  "directive_hash": "cb4e756c6c38357eea59b3e1abf2f77e7bb3810b4d79eb2528df2ad6f34f8281",
   "label_counts": {},
-  "last_completed_phase": "P39",
+  "last_completed_phase": "P40",
   "open_stop_items": [],
   "previous_merge_hash": "6f95c533d846b0548ebdee3a6a54d874f36db4ae",
-  "state_hash": "35bd402187a9f915bbc5c8131d162dd3cf39c407b8099085f5d91e4dd42d2c0b"
+  "state_hash": "756ac55c3a635e78af10323e15a3b2576d8b10cc1c2c63c19e514cf1bc581aec"
 }

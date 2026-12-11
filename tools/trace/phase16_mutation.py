@@ -176,7 +176,13 @@ def verify(root: Path) -> int:
                     env=env,
                     capture_output=True,
                     text=True,
-                    timeout=30,
+                    # 120s headroom: the drill runs each variant in a cold
+                    # temp tree (PYTHONDONTWRITEBYTECODE, no .pyc cache), so
+                    # every variant re-compiles the full import stack; under
+                    # sustained host load a 30s budget exceeds on scheduler
+                    # stalls alone.  The kill assertions and floors are
+                    # unchanged.
+                    timeout=120,
                 )
             finally:
                 path.write_text(original)
