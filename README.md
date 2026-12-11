@@ -45,7 +45,7 @@ The product does not provide legal advice or customs advice.
 
 Customs and transit cases involve many rules, sources and labels, and a wrong advisory output can reach a reviewer or user. Each fact is recorded with its source and label, and each Decision cites the facts it used. The evidence record is hash-chained and can be verified offline.
 
-Project overview: the system reads a case's source documents, records every fact with its provenance and label, applies versioned rule packs from listed sources at an explicit evaluation time, and returns one advisory Decision per capability with reason codes and cited facts. Every step appends to the hash-chained evidence ledger, a reviewer works the Human Gate before any irreversible action, and the signed case Passport can be verified offline. 40 capabilities cover intake, pre-arrival checks, arrival and clocks, clearance and release, cost control, disruption and change, and assurance and audit.
+Project overview: the system reads a case's source documents, records every fact with its provenance and label, applies versioned rule packs from listed sources at an explicit evaluation time, and returns one advisory Decision per capability with reason codes and cited facts. The kernel pipeline runs the eight ordered stages Intake, Extract, Facts, Rules, Decision, Evidence, Human Gate and Passport; every step appends to the hash-chained evidence ledger, a reviewer works the Human Gate before any irreversible action, and the signed case Passport can be verified offline. 40 capabilities cover intake, pre-arrival checks, arrival and clocks, clearance and release, cost control, disruption and change, and assurance and audit.
 
 Outputs are advisory pre-checks based on the listed sources and labels.
 
@@ -79,7 +79,7 @@ Details: [architecture overview](docs/architecture/overview.md).
 
 ## 7 Capabilities
 
-Build state is generated from the phase ledgers and the capability status map: DESIGN ONLY until the phase that completes the capability is merged, BUILT afterwards.
+Build state is generated from the phase ledgers and the capability status map: DESIGN ONLY until the phase that completes the capability is merged, BUILT afterwards, and IMPLEMENTED when the capability's implementation is present in merged code.
 Data stage: synthetic-data stage; the planned numbers of the usage guide are plans until measured.
 
 | ID | Name | Purpose | Build state |
@@ -89,13 +89,13 @@ Data stage: synthetic-data stage; the planned numbers of the usage guide are pla
 | F03 | Free-Time Clock & Cost Shield | Remaining free time and accruing charges per container; actions before charges start. | BUILT (P16), view-pending |
 | F04 | Regulation Shock Simulator | What-if and as-of evaluation under changed rules or dates. | BUILT (P18) |
 | F05 | Disruption Replan | Solver-verified alternative routes, modes and clearance paths. | BUILT (P22) |
-| F06 | Shipment Passport | Signed, offline-verifiable record of a case. | DESIGN ONLY |
+| F06 | Shipment Passport | Signed, offline-verifiable record of a case. | IMPLEMENTED (P19) |
 | F07 | Charge Control | Audits charges against tariffs and evidence; dispute dossiers. | BUILT (P16), view-pending |
 | F08 | Red Customs Officer | Adversarial review: tries to falsify Decisions. | BUILT (P26) |
 | K01 | Dual-Use & Sanctions Screening | Parties, goods and routes against registered sanction and dual-use lists. | BUILT (P17) |
 | K02 | Credential Sentinel | Licenses, permits, certificates and validity windows. | BUILT (P17) |
-| K03 | Pre-Audit Reconciliation | Reconciles declarations, documents and ledger. | DESIGN ONLY |
-| K04 | Voluntary Disclosure Navigator | Assembles evidence for a voluntary correction. | DESIGN ONLY |
+| K03 | Pre-Audit Reconciliation | Reconciles declarations, documents and ledger. | IMPLEMENTED (P20) |
+| K04 | Voluntary Disclosure Navigator | Assembles evidence for a voluntary correction. | IMPLEMENTED (P20) |
 | K05 | Valuation Anomaly | Values inconsistent with documents and reference ranges. | BUILT (P15), view-pending |
 | K06 | FZ-Mainland Planner | Movements between FZ and mainland regimes with per-step documents. | BUILT (P21) |
 | K07 | Release and DO Orchestrator | Sequences steps and approvals for release and delivery orders. | BUILT (P21) |
@@ -106,14 +106,14 @@ Data stage: synthetic-data stage; the planned numbers of the usage guide are pla
 | K12 | Essential-Goods Priority Advisor | Priority handling per recorded rules. | BUILT (P23) |
 | K13 | Bonded & Transit Checker | Conditions for bonded and transit movements. | BUILT (P17) |
 | K14 | Bilingual Intake | Arabic and English documents, normalised text and numerals. | BUILT (P14) |
-| K15 | Cost and Token Governor | Enforces and reports per-case budgets. | DESIGN ONLY |
+| K15 | Cost and Token Governor | Enforces and reports per-case budgets. | IMPLEMENTED (P19) |
 | K16 | Calibrated Confidence Report | Coverage-calibrated confidence with labelled basis. | BUILT (P26) |
-| K17 | Decision Replay Viewer | Replays any Decision from recorded evidence. | DESIGN ONLY |
-| K18 | Provable Compliance Certificate | Verifiable statement of checks passed. | DESIGN ONLY |
-| K19 | Governance Report Generator | Governance and control-mapping reports. | DESIGN ONLY |
+| K17 | Decision Replay Viewer | Replays any Decision from recorded evidence. | IMPLEMENTED (P19) |
+| K18 | Provable Compliance Certificate | Verifiable statement of checks passed. | IMPLEMENTED (P19) |
+| K19 | Governance Report Generator | Governance and control-mapping reports. | IMPLEMENTED (P19) |
 | K20 | Resilience Report | Exposure and options under disruption scenarios. | BUILT (P22) |
 | K21 | TBML Red-Flags | Trade-based money laundering indicators. | BUILT (P26) |
-| K22 | AEO Coach | Readiness against registered authorised-economic-operator criteria. | DESIGN ONLY |
+| K22 | AEO Coach | Readiness against registered authorised-economic-operator criteria. | IMPLEMENTED (P20) |
 | L01 | Freight Invoice Audit | Invoices against quotes, tariffs and evidence. | BUILT (P16), view-pending |
 | L02 | Landed Cost Estimator | Landed cost from recorded components, labelled assumptions. | BUILT (P16), view-pending |
 | L03 | Incoterms Impact Checker | Which party bears which cost and risk under the declared Incoterms. | BUILT (P24) |
@@ -192,8 +192,8 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P16 | Clocks, charges and landed cost | ✓ November 2026 |
 | P17 | Screening, credentials and transit | ✓ November 2026 |
 | P18 | Rule change and simulation | ✓ November 2026 |
-| P19 | Evidence and governance | ☐ |
-| P20 | Audit readiness | ☐ |
+| P19 | Evidence and governance | ✓ November 2026 |
+| P20 | Audit readiness | ✓ November 2026 |
 | P21 | Release planning | ✓ December 2026 |
 | P22 | Disruption response | ✓ December 2026 |
 | P23 | Yard and priority operations | ✓ December 2026 |
@@ -364,3 +364,45 @@ A SYNTHETIC operator token for Swagger testing of protected routes is obtained f
 - Health endpoint: [`/api/v1/health`](https://evidence-grounded-control-tower.onrender.com/api/v1/health)
 
 > All links are Candidate. They remain under continuous verification. Any future video or external recording will be added to this section under a dedicated **Recorded Demonstrations** subsection.
+
+### Future Roadmap (Post-Candidate)
+
+#### 1. Runtime Temporal-Logic Monitors
+
+Continuous formal monitors attached directly to the Evidence Ledger that evaluate temporal properties on every case transition in real time. Any violation fails closed, records a sealed evidence entry and raises an immediate operator alert. The monitors are themselves evidence-bound and can be verified offline against the ledger root.
+
+#### 2. Deterministic Cryptographic Replay Certificate
+
+A compact, signed certificate that proves an entire case history can be deterministically replayed from the ledger root with zero ambiguity. The certificate is generated only after a successful full replay, binds every step hash and can be verified offline by a standalone kernel-free tool.
+
+#### 3. Provenance Graph with Inclusion Proofs
+
+A cryptographically queryable provenance graph spanning all facts, decisions and human-gate actions. Any subgraph can be accompanied by a Merkle inclusion proof that is verified against the current ledger root, enabling selective and offline-provable disclosure.
+
+#### 4. Multi-Party Evidence Witnessing
+
+Threshold signatures from multiple independent parties that jointly witness critical ledger roots and human-gate decisions. The threshold is configurable, the witnessing is recorded as evidence and the scheme remains compatible with the existing single-operator model.
+
+#### 5. Evidence-Linked Chaos Campaigns
+
+Controlled fault-injection campaigns whose every injection, detection and recovery is recorded as sealed evidence in the ledger. Each campaign produces quantitative resilience bounds that are themselves evidence-bound and can be re-verified offline.
+
+#### 6. Quantitative Continuous Resilience Scoring
+
+A live adversarial resilience score computed from chaos results, shadow executions and formal monitors. The score is continuously updated, bound to the ledger root and fails closed when it drops below a declared threshold.
+
+#### 7. Formal Capability Contracts
+
+Machine-checked pre-conditions, post-conditions and invariants for every capability, expanded with metamorphic and property-based testing. Contract violations fail closed and are recorded as evidence, raising the assurance level of the entire capability set.
+
+#### 8. Human-Gate Formalization and Audit Export
+
+The human gate is formalized as an explicit state machine whose every transition is evidence-recorded. A self-contained offline audit pack containing selective-disclosure proofs, provenance subgraph and formal-check summaries can be generated and verified without network access.
+
+#### 9. Evidence-Bound Differential Testing
+
+Continuous differential testing against an independent reference implementation. Every discrepancy is recorded as sealed evidence, automatically classified and fails closed when the divergence exceeds a declared bound.
+
+#### 10. Shadow Execution and Formal Runtime Monitoring
+
+Parallel shadow execution of critical paths with formal runtime monitors that compare live and shadow results in real time. Any divergence fails closed, records evidence and can be replayed offline for root-cause analysis.
