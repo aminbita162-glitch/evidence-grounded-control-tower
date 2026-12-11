@@ -52,9 +52,15 @@ class DrillError(RuntimeError):
 
 
 def run_command(
-    args: list[str], settings: Mapping[str, str] | None = None, *, timeout: int = 180
+    args: list[str], settings: Mapping[str, str] | None = None, *, timeout: int = 360
 ) -> str:
-    """Run an explicit Docker or Git command and return its stdout."""
+    """Run an explicit Docker or Git command and return its stdout.
+
+    The 360s default is scheduling headroom for Docker CLI operations on a
+    loaded host: container start exceeded the former 180s budget on
+    scheduler stalls alone while passing instantly on a quiet host.  The
+    drill's assertions and recovery objectives are unchanged.
+    """
     if not args or args[0] not in {"docker", "git"}:
         raise DrillError("unsupported drill executable")
     try:
