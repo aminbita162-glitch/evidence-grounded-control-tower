@@ -366,12 +366,25 @@ _PHASE_SCOPE_EXTENSIONS = {
         "test-house/assurance/**",
         "docs/defects/DEF-0020.json",
         "docs/phase-reports/ASSURANCE-LAYER-FIVE.md",
+        # Phase 40 itself (the final-completion directive is registered):
+        # the phase ledger and report, the regenerated build badge of END2,
+        # the archived directive.txt of T07, and the release-record test
+        # the archive-mode repair extends all sit outside the fence the
+        # owner's allowlist declares.
+        "docs/ledger/P40.md",
+        "docs/phase-reports/P40.md",
+        "docs/media/badges/build.svg",
+        "directive.txt",
+        "test-house/release/test_release_record.py",
     ),
 }
 # Protected paths a phase may change although no task names them: the owner
 # appends the P32 run-parameter lines in the preparatory commit of the phase.
+# P40 archives directive.txt (T07) although the owner's freeform task text
+# does not quote the path in backticks.
 _PHASE_NAMED_EXTENSIONS = {
     "P32": ("docs/decisions/run-parameters.md",),
+    "P40": ("directive.txt",),
 }
 
 
