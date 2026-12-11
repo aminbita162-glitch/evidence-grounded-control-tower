@@ -213,6 +213,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P37 | Live Interfaces and Core Exceptional Features | ✓ December 2026 |
 | P38 | Applied Capabilities and Integration | ✓ December 2026 |
 | P39 | Dashboard, Demo Kit and Documentation Elevation | ✓ December 2026 |
+| P40 | Final Comprehensive Audit, Defect Closure and Release Lock | ☐ |
 
 ## 10 Quality gates
 

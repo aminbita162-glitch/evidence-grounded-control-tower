@@ -181,6 +181,7 @@ Known limits and planned work (from `docs/planned-work.toml`):
 | P37 | Live Interfaces and Core Exceptional Features | ☐ |
 | P38 | Applied Capabilities and Integration | ☐ |
 | P39 | Dashboard, Demo Kit and Documentation Elevation | ☐ |
+| P40 | Final Comprehensive Audit, Defect Closure and Release Lock | ☐ |
 
 ## 10 Quality gates
 
