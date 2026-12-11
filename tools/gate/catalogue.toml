@@ -324,7 +324,10 @@ clean_fixture = "fixtures/leakage_clean"
 [gate.restore]
 cadence = "P"
 command = "python -m tools.gate.gates.restore"
-timeout = 300
+# 600s headroom: the Docker restore drill takes ~250s on a quiet host and
+# CI runner, but 300-340s under sustained host load; the 300s cap killed
+# healthy runs on scheduler stalls alone.  The drill itself is unchanged.
+timeout = 600
 activates_in = "P12"
 violation_fixture = "../../test-house/ops/fixtures/restore_violation"
 clean_fixture = "../../test-house/ops/fixtures/restore_clean"
