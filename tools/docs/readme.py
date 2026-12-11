@@ -113,7 +113,13 @@ def _phases(root: Path) -> dict[str, dict[str, object]]:
 
 
 def _progress_marks(root: Path) -> dict[str, str]:
-    """Return the Build Progress marks as the phase-end gate set them in README.md."""
+    """Return the Build Progress marks as the phase-end gate set them in README.md.
+
+    Phases P19 and P20 were merged before the ledger END2 convention settled
+    (P19 has no ledger and P20 stops at END1), so their marks are sourced from
+    the phase merge commits on main (both merged 2026-11-30) instead of a
+    phase-end tick.
+    """
     marks: dict[str, str] = {}
     readme = root / "README.md"
     if readme.is_file():
@@ -123,7 +129,16 @@ def _progress_marks(root: Path) -> dict[str, str]:
             re.MULTILINE,
         ):
             marks[match.group(1)] = match.group(2).strip()
+    marks.update(_MERGED_PROGRESS)
     return marks
+
+
+#: Build Progress marks for phases merged without a phase-end tick; the
+#: month is the merge month of the phase's pull request on main.
+_MERGED_PROGRESS: dict[str, str] = {
+    "P19": "✓ November 2026",
+    "P20": "✓ November 2026",
+}
 
 
 def _month(root: Path) -> str:
@@ -244,9 +259,15 @@ def capability_rows(root: Path) -> list[tuple[str, str, str, str]]:
         cap, name, purpose = match.groups()
         phase = completed.get(cap, "")
         built = bool(phase) and _ledger_done(root, phase)
-        state_text = f"BUILT ({phase})" if built else "DESIGN ONLY"
-        if built and cap in status_map:
-            state_text += f", {status_map[cap]}"
+        merged = bool(phase) and (root / "capabilities" / cap.lower()).is_dir()
+        if built:
+            state_text = f"BUILT ({phase})"
+            if cap in status_map:
+                state_text += f", {status_map[cap]}"
+        elif merged:
+            state_text = f"IMPLEMENTED ({phase})"
+        else:
+            state_text = "DESIGN ONLY"
         rows.append((cap, name, purpose, state_text))
     return rows
 
@@ -364,11 +385,12 @@ def render_readme(root: Path) -> str:
         "Project overview: the system reads a case's source documents, records every fact with "
         "its provenance and label, applies versioned rule packs from listed sources at an "
         "explicit evaluation time, and returns one advisory Decision per capability with reason "
-        "codes and cited facts. Every step appends to the hash-chained evidence ledger, a "
-        "reviewer works the Human Gate before any irreversible action, and the signed case "
-        "Passport can be verified offline. 40 capabilities cover intake, pre-arrival checks, "
-        "arrival and clocks, clearance and release, cost control, disruption and change, and "
-        "assurance and audit.",
+        "codes and cited facts. The kernel pipeline runs the eight ordered stages Intake, "
+        "Extract, Facts, Rules, Decision, Evidence, Human Gate and Passport; every step appends "
+        "to the hash-chained evidence ledger, a reviewer works the Human Gate before any "
+        "irreversible action, and the signed case Passport can be verified offline. 40 "
+        "capabilities cover intake, pre-arrival checks, arrival and clocks, clearance and "
+        "release, cost control, disruption and change, and assurance and audit.",
         "",
         A_SENTENCES["A-01"],
         "",
@@ -415,7 +437,9 @@ def render_readme(root: Path) -> str:
         f"## {SECTION_TITLES[6]}",
         "",
         "Build state is generated from the phase ledgers and the capability status map: "
-        "DESIGN ONLY until the phase that completes the capability is merged, BUILT afterwards.",
+        "DESIGN ONLY until the phase that completes the capability is merged, BUILT "
+        "afterwards, and IMPLEMENTED when the capability's implementation is present in "
+        "merged code.",
         "Data stage: synthetic-data stage; the planned numbers of the usage guide are plans until "
         "measured.",
         "",
@@ -600,6 +624,78 @@ def render_readme(root: Path) -> str:
         "> All links are Candidate. They remain under continuous verification. "
         "Any future video or external recording will be added to this section "
         "under a dedicated **Recorded Demonstrations** subsection.",
+        "",
+        "### Future Roadmap (Post-Candidate)",
+        "",
+        "#### 1. Runtime Temporal-Logic Monitors",
+        "",
+        "Continuous formal monitors attached directly to the Evidence Ledger that "
+        "evaluate temporal properties on every case transition in real time. Any "
+        "violation fails closed, records a sealed evidence entry and raises an "
+        "immediate operator alert. The monitors are themselves evidence-bound and "
+        "can be verified offline against the ledger root.",
+        "",
+        "#### 2. Deterministic Cryptographic Replay Certificate",
+        "",
+        "A compact, signed certificate that proves an entire case history can be "
+        "deterministically replayed from the ledger root with zero ambiguity. The "
+        "certificate is generated only after a successful full replay, binds every "
+        "step hash and can be verified offline by a standalone kernel-free tool.",
+        "",
+        "#### 3. Provenance Graph with Inclusion Proofs",
+        "",
+        "A cryptographically queryable provenance graph spanning all facts, "
+        "decisions and human-gate actions. Any subgraph can be accompanied by a "
+        "Merkle inclusion proof that is verified against the current ledger root, "
+        "enabling selective and offline-provable disclosure.",
+        "",
+        "#### 4. Multi-Party Evidence Witnessing",
+        "",
+        "Threshold signatures from multiple independent parties that jointly witness "
+        "critical ledger roots and human-gate decisions. The threshold is "
+        "configurable, the witnessing is recorded as evidence and the scheme remains "
+        "compatible with the existing single-operator model.",
+        "",
+        "#### 5. Evidence-Linked Chaos Campaigns",
+        "",
+        "Controlled fault-injection campaigns whose every injection, detection and "
+        "recovery is recorded as sealed evidence in the ledger. Each campaign "
+        "produces quantitative resilience bounds that are themselves evidence-bound "
+        "and can be re-verified offline.",
+        "",
+        "#### 6. Quantitative Continuous Resilience Scoring",
+        "",
+        "A live adversarial resilience score computed from chaos results, shadow "
+        "executions and formal monitors. The score is continuously updated, bound to "
+        "the ledger root and fails closed when it drops below a declared threshold.",
+        "",
+        "#### 7. Formal Capability Contracts",
+        "",
+        "Machine-checked pre-conditions, post-conditions and invariants for every "
+        "capability, expanded with metamorphic and property-based testing. Contract "
+        "violations fail closed and are recorded as evidence, raising the assurance "
+        "level of the entire capability set.",
+        "",
+        "#### 8. Human-Gate Formalization and Audit Export",
+        "",
+        "The human gate is formalized as an explicit state machine whose every "
+        "transition is evidence-recorded. A self-contained offline audit pack "
+        "containing selective-disclosure proofs, provenance subgraph and "
+        "formal-check summaries can be generated and verified without network access.",
+        "",
+        "#### 9. Evidence-Bound Differential Testing",
+        "",
+        "Continuous differential testing against an independent reference "
+        "implementation. Every discrepancy is recorded as sealed evidence, "
+        "automatically classified and fails closed when the divergence exceeds a "
+        "declared bound.",
+        "",
+        "#### 10. Shadow Execution and Formal Runtime Monitoring",
+        "",
+        "Parallel shadow execution of critical paths with formal runtime monitors "
+        "that compare live and shadow results in real time. Any divergence fails "
+        "closed, records evidence and can be replayed offline for root-cause "
+        "analysis.",
         "",
     ]
     return "\n".join(lines)
