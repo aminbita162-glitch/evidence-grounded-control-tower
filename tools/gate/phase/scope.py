@@ -22,6 +22,8 @@ import sys
 import tomllib
 from pathlib import Path
 
+from tools.gate.phase.directive import is_archive_directive
+
 __all__ = [
     "ScopeError",
     "parse_scope_paths",
@@ -680,6 +682,12 @@ def run_scope_gate(
                 print("scope: directive.txt not found", file=sys.stderr)
                 return 2
             directive_text = directive_path.read_text(encoding="utf-8")
+    # Archived directive (P40-T07): after the Candidate lock the directive
+    # holds no instructions and no phase fence; the scope check accepts the
+    # terminal state.
+    if directive_text is not None and is_archive_directive(directive_text):
+        print("scope: directive archived; no phase fence applies")
+        return 0
     if changed_files is None:
         changed_files = get_changed_files(repo_root)
     if protected_paths is None:

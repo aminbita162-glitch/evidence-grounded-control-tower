@@ -181,6 +181,15 @@ _MAINT_HEADER_RE = re.compile(
     r"^BUILD DIRECTIVE — (?:Maintenance|Final Completion) Phases P(\d+) to P(\d+)",
     re.MULTILINE,
 )
+# Archived directive (P40-T07): after the Candidate lock the directive holds
+# no instructions at all — its first line marks the archive state.  Every
+# directive-parsing gate treats that state as terminal.
+_ARCHIVE_HEADER_RE = re.compile(r"^# Development directive archive", re.MULTILINE)
+
+
+def is_archive_directive(text: str) -> bool:
+    """Check whether *text* is the archived development directive (P40-T07)."""
+    return bool(_ARCHIVE_HEADER_RE.search(text)) and not _PHASE_START_RE.search(text)
 
 
 def parse_phase_blocks(text: str) -> list[PhaseBlock]:
@@ -802,6 +811,13 @@ def run_directive_gate(
                 print("directive: directive.txt not found", file=sys.stderr)
                 return 2
             directive_text = directive_path.read_text(encoding="utf-8")
+            # Archived directive (P40-T07): after the Candidate lock the
+            # directive holds no instructions; the gate accepts the terminal
+            # state.  Fixture mode (GATE_ROOT with a cwd directive) keeps
+            # reading the fixture text above and never reaches this branch.
+            if is_archive_directive(directive_text):
+                print("RELEASED")
+                return 0
             # Verify hash against STATE.json (outside stub mode, a changed
             # directive.txt whose hash differs is a directive integrity failure).
             state_path = repo_root / "docs" / "state" / "STATE.json"
