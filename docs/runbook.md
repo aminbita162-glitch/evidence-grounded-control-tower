@@ -74,3 +74,6 @@ limits and budgets.
    (`directive.txt`, `docs/decisions/run-parameters.md`,
    `docs/state/STATE.json`), scope fences or frozen code needs an owner
    decision recorded in the phase report.
+
+### Local test execution note
+On developer hosts the unit gate must be run with -n0 (serial) because cold-cache repository scans and ephemeral Postgres containers can exceed 30 s under parallel load. The CI environment remains parallel.
