@@ -3,6 +3,6 @@
   "capability_id": "F01",
   "depends": [],
   "statistical": false,
-  "title": "Consistency Graph",
+  "title": "Intake consistency",
   "version": "1.0.0"
 }

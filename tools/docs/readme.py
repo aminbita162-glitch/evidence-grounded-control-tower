@@ -46,7 +46,6 @@ LEVEL_LABEL = "Enterprise Production-Grade Tier 5"
 SECTION_TITLES = (
     "1 Hero capture",
     "2 Level label",
-    "3 Author",
     "4 What it is and is not",
     "5 Problem and outcome",
     "6 Architecture at a glance",
@@ -58,6 +57,7 @@ SECTION_TITLES = (
     "12 Data, security and licence",
     "13 Usage guide and version",
     "14 Operational Surface (Candidate)",
+    "Author",
 )
 HERO_ALT = (
     "Animated capture of a synthetic case moving from creation to its Passport in the "
@@ -353,13 +353,6 @@ def render_readme(root: Path) -> str:
         "",
         f"## {SECTION_TITLES[2]}",
         "",
-        "AI Architect Amin Azimi - End to End System Development & Business Challenge",
-        "Azimi Innovation Lab",
-        f"Project: {NAME}",
-        f"Version 1, {month}",
-        "",
-        f"## {SECTION_TITLES[3]}",
-        "",
         "| Aspect | Description |",
         "|---|---|",
         "| Is | an advisory pre-check system for customs and transit cases with a verifiable "
@@ -375,7 +368,7 @@ def render_readme(root: Path) -> str:
         "",
         A_SENTENCES["A-09"],
         "",
-        f"## {SECTION_TITLES[4]}",
+        f"## {SECTION_TITLES[3]}",
         "",
         "Customs and transit cases involve many rules, sources and labels, and a wrong advisory "
         "output can reach a reviewer or user. Each fact is recorded with its source and label, "
@@ -394,7 +387,7 @@ def render_readme(root: Path) -> str:
         "",
         A_SENTENCES["A-01"],
         "",
-        f"## {SECTION_TITLES[5]}",
+        f"## {SECTION_TITLES[4]}",
         "",
         "The kernel pipeline has eight ordered stages: Intake, Extract, Facts, Rules, Decision, "
         "Evidence, Human Gate and Passport. The pipeline is deterministic from verified facts "
@@ -434,7 +427,7 @@ def render_readme(root: Path) -> str:
         "",
         "Details: [architecture overview](docs/architecture/overview.md).",
         "",
-        f"## {SECTION_TITLES[6]}",
+        f"## {SECTION_TITLES[5]}",
         "",
         "Build state is generated from the phase ledgers and the capability status map: "
         "DESIGN ONLY until the phase that completes the capability is merged, BUILT "
@@ -449,7 +442,7 @@ def render_readme(root: Path) -> str:
         "",
         "Reference: [capability reference](docs/reference/capabilities.md).",
         "",
-        f"## {SECTION_TITLES[7]}",
+        f"## {SECTION_TITLES[6]}",
         "",
         "Evidence or abstain: a Decision is produced only from verified facts with labels; "
         "otherwise the capability returns ABSTAIN, HOLD or ESCALATE.",
@@ -481,7 +474,7 @@ def render_readme(root: Path) -> str:
             for r in planned_work(root)
         ),
         "",
-        f"## {SECTION_TITLES[8]}",
+        f"## {SECTION_TITLES[7]}",
         "",
         "| Phase | Name | Status |",
         "|---|---|---|",
@@ -491,7 +484,7 @@ def render_readme(root: Path) -> str:
             if phase != "P00"
         ),
         "",
-        f"## {SECTION_TITLES[9]}",
+        f"## {SECTION_TITLES[8]}",
         "",
         f"{len(_gates(root))} gates are catalogued in `tools/gate/catalogue.toml`; each has a "
         "violation fixture and a clean fixture exercised by the selftest gate. Cadence Q runs "
@@ -501,7 +494,7 @@ def render_readme(root: Path) -> str:
         "|---|---|---|",
         *(f"| {name} | {cadence} | {phase} |" for name, cadence, phase in _gates(root)),
         "",
-        f"## {SECTION_TITLES[10]}",
+        f"## {SECTION_TITLES[9]}",
         "",
         "Each stated requirement (PR-01 to PR-17) and each engineering standard of Part 4 named "
         "in a test header, with the number of tests that name it and the earliest test ids.",
@@ -513,7 +506,7 @@ def render_readme(root: Path) -> str:
             for k, n, t in _requirement_tests(root)
         ),
         "",
-        f"## {SECTION_TITLES[11]}",
+        f"## {SECTION_TITLES[10]}",
         "",
         A_SENTENCES["A-05"],
         "",
@@ -540,7 +533,7 @@ def render_readme(root: Path) -> str:
         "",
         "Licence: proprietary, all rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).",
         "",
-        f"## {SECTION_TITLES[12]}",
+        f"## {SECTION_TITLES[11]}",
         "",
         "Usage guide: [docs/guide/usage-guide.md](docs/guide/usage-guide.md) "
         "(printed form: [usage-guide.pdf](docs/guide/usage-guide.pdf)).",
@@ -558,7 +551,7 @@ def render_readme(root: Path) -> str:
         "product does not provide legal advice or customs advice.",
         "",
         f"Version 1, {month}.",
-        f"## {SECTION_TITLES[13]}",
+        f"## {SECTION_TITLES[12]}",
         "",
         "All interfaces listed below are live and run exclusively on SYNTHETIC "
         "demonstration data. No production claim is made. Freshness flags are "
@@ -697,6 +690,12 @@ def render_readme(root: Path) -> str:
         "closed, records evidence and can be replayed offline for root-cause "
         "analysis.",
         "",
+        f"## {SECTION_TITLES[13]}",
+        "",
+        "AI Architect Amin Azimi - End to End System Development & Business Challenge",
+        "Azimi Innovation Lab",
+        f"Project: {NAME}",
+        f"Version 1, {month}",
     ]
     return "\n".join(lines)
 

@@ -54,7 +54,11 @@ CAPABILITY_MATRIX: list[dict[str, str]] = [
         "class": "P+D",
         "lead": "Compliance",
         "out": "DEC",
-        "purpose": "Judges declared tariff classification; calibrated candidate set or abstain.",
+        "purpose": (
+            "Judges declared tariff classification; calibrated candidate set or abstain."
+            " View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
+        ),
     },
     {
         "id": "F03",
@@ -62,7 +66,9 @@ CAPABILITY_MATRIX: list[dict[str, str]] = [
         "lead": "Logistics and Cost",
         "out": "DEC",
         "purpose": (
-            "Remaining free time and accruing charges per container; actions before charges start."
+            "Remaining free time and accruing charges per container; actions before charges"
+            " start. View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
         ),
     },
     {
@@ -91,7 +97,11 @@ CAPABILITY_MATRIX: list[dict[str, str]] = [
         "class": "D",
         "lead": "Logistics and Cost",
         "out": "DEC",
-        "purpose": "Audits charges against tariffs and evidence; dispute dossiers.",
+        "purpose": (
+            "Audits charges against tariffs and evidence; dispute dossiers."
+            " View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
+        ),
     },
     {
         "id": "F08",
@@ -133,7 +143,11 @@ CAPABILITY_MATRIX: list[dict[str, str]] = [
         "class": "P",
         "lead": "Compliance",
         "out": "DEC",
-        "purpose": "Values inconsistent with documents and reference ranges.",
+        "purpose": (
+            "Values inconsistent with documents and reference ranges."
+            " View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
+        ),
     },
     {
         "id": "K06",
@@ -259,14 +273,22 @@ CAPABILITY_MATRIX: list[dict[str, str]] = [
         "class": "D",
         "lead": "Logistics and Cost",
         "out": "DEC",
-        "purpose": "Invoices against quotes, tariffs and evidence.",
+        "purpose": (
+            "Invoices against quotes, tariffs and evidence."
+            " View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
+        ),
     },
     {
         "id": "L02",
         "class": "D",
         "lead": "Logistics and Cost",
         "out": "ADV",
-        "purpose": "Landed cost from recorded components, labelled assumptions.",
+        "purpose": (
+            "Landed cost from recorded components, labelled assumptions."
+            " View: read-only Decision card present; full interactive view remains"
+            " post-candidate."
+        ),
     },
     {
         "id": "L03",

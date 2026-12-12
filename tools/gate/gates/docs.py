@@ -259,7 +259,6 @@ def check_docs(
 SECTION_TITLES: tuple[str, ...] = (
     "1 Hero capture",
     "2 Level label",
-    "3 Author",
     "4 What it is and is not",
     "5 Problem and outcome",
     "6 Architecture at a glance",
@@ -271,6 +270,7 @@ SECTION_TITLES: tuple[str, ...] = (
     "12 Data, security and licence",
     "13 Usage guide and version",
     "14 Operational Surface (Candidate)",
+    "Author",
 )
 
 REQUIRED_README_LINES: tuple[str, ...] = (

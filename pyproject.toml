@@ -124,4 +124,5 @@ markers = [
 testpaths = ["test-house"]
 pythonpath = ["."]
 addopts = "--cov --cov-branch --cov-report=term-missing -n auto"
-timeout = 30
+# Raised from 30 to 60 to absorb cold-cache WordingScan and ephemeral Postgres teardown on local hosts.
+timeout = 60

@@ -1,0 +1,70 @@
+# PRE-PRIVATE-CLEANUP phase command log
+
+- `git fetch origin && git branch --show-current && git status --porcelain && git log --oneline -5 && gh pr list --state all --limit 5 && git rev-parse HEAD origin/main` — exit 0
+- `git ls-remote --heads origin | grep -E 'post-phase-40|main' ; git merge-base --is-ancestor 66b68b1 origin/main ; git rev-parse main ; git log --oneline origin/main -3` — exit 0
+- `git switch -c cleanup/pre-private-cleanup main` — exit 0
+- `uv run python -m tools.docs.readme` — exit 0 (TASK-01)
+- `uv run python -m tools.gate protect --update` — exit 0
+- `.venv/bin/ruff format --check tools/docs/readme.py tools/gate/gates/docs.py test-house/docs/test_T_DOCS_0191_to_0200.py` — exit 0
+- `.venv/bin/ruff check tools/docs/readme.py tools/gate/gates/docs.py test-house/docs/test_T_DOCS_0191_to_0200.py` — exit 0
+- `.venv/bin/pytest test-house/docs/test_T_DOCS_0177_to_0190.py test-house/docs/test_T_DOCS_0191_to_0200.py -q -n0 -o addopts= -m fast --no-cov` — exit 0 (23 passed)
+- `.venv/bin/python -m tools.gate.gates.selftest` — exit 0
+- `.venv/bin/python -m tools.gate.gates.protect` — exit 0
+- `.venv/bin/python -m tools.gate.gates.claims` — exit 0
+- `.venv/bin/python -m tools.gate.commit_check <t01-msg>` — exit 0
+- `git add README.md docs/state/protected-hashes.json test-house/docs/test_T_DOCS_0191_to_0200.py tools/docs/readme.py tools/gate/fixtures/docs_clean/README.md tools/gate/gates/docs.py && git commit -F <t01-msg>` — exit 0 (bfa188c)
+- `uv run python -m tools.docs.notices` — exit 0 (TASK-02)
+- `uv run python -m tools.gate protect --update` — exit 0
+- `.venv/bin/python -m tools.gate.gates.claims` — exit 0
+- `.venv/bin/python -m tools.gate.commit_check <t02-msg>` — exit 0
+- `git add LICENSE NOTICE docs/data-and-license.md docs/state/protected-hashes.json && git commit -F <t02-msg>` — exit 0 (758af6b)
+- `.venv/bin/python -m tools.gate.gates.claims` — exit 0 (TASK-03 pre-check)
+- `.venv/bin/python -m tools.gate.commit_check <t03-msg>` — exit 0
+- `git add docs/runbook.md pyproject.toml && git commit -F <t03-msg>` — exit 0 (1cf829d)
+- `.venv/bin/python <scratch>/t04_state.py` (STATE.json capability_status_map via tools.gate.phase.state save_state) — exit 0 (TASK-04)
+- `.venv/bin/ruff format --check tools/docs/generate_references.py` — exit 0
+- `.venv/bin/ruff check tools/docs/generate_references.py` — exit 0
+- `uv run python -m tools.docs.generate_references` — exit 0
+- `uv run python -m tools.docs.readme` — exit 0
+- `uv run python -m tools.gate protect --update` — exit 0
+- `grep -rn "view-pending" README.md docs/reference/capabilities.md docs/state/STATE.json tools/gate/fixtures/docs_clean/README.md` — exit 1 (no matches, required absence confirmed)
+- `.venv/bin/python -m tools.gate.gates.claims` — exit 0 (regenerated docs/audits/claims-audit.md, wording count 1002 to 1014)
+- `.venv/bin/pytest test-house/docs -q -n0 -o addopts= -m fast --no-cov` — exit 0 (150 passed)
+- `.venv/bin/python -m tools.gate.commit_check <t04-msg>` — exit 0
+- `git add <task-04 files> && git commit -F <t04-msg>` — exit 0 (9476367)
+- `uv run python -m tools.gate protect --check` — exit 0 (TASK-05)
+- `.venv/bin/python -m tools.gate.gates.state` — exit 0
+- `uv run python -m tools.docs.readme --check` — exit 0
+- `uv run python -m tools.docs.notices --check` — exit 0
+- `uv run python -m tools.gate run phase` — exit 1 (first pass: mutation gate, host load average 11; all 25 preceding gates exit 0)
+- `.venv/bin/python -m tools.gate.gates.mutation` — exit 0 (standalone re-verification: coverage and mutant kills pass)
+- `uptime && ps aux | sort -rk3 | head -5` — exit 0 (host contention confirmed)
+- `uv run python -m tools.gate run phase` — exit 0 (second full pass: 47 of 47 gates exit 0)
+- `grep -cE "exit 0" <gate log> && grep -E "exit [^0]|FAIL" <gate log>` — exit 0 (47 gates exit 0, none failing)
+- `grep -E '"last_completed_phase"|"awaiting_merge_phase"' docs/state/STATE.json` — exit 0 (P40 and null, unchanged)
+- `.venv/bin/python <scratch>/t06_check.py` (DEF-0021 JSON validity) — exit 0 (TASK-06)
+- `uv run python -m tools.docs.generate_references` — exit 0
+- `uv run python -m tools.docs.readme` — exit 0
+- `.venv/bin/python <scratch>/t06_restamp.py` (production tree-hash restamp: security-audit-register.json, claims/register.json, security-audit.md, architecture-conformance.md) — exit 0
+- `.venv/bin/python -m tools.gate.gates.claims` — exit 0
+- `.venv/bin/python -m tools.release.audit_pass` — exit 0
+- `.venv/bin/python -m tools.docs.notices` — exit 0
+- `.venv/bin/python -m tools.release.record` — exit 0
+- `.venv/bin/python -m tools.gate.gates.audit` — exit 0
+- `.venv/bin/python -m tools.gate.gates.fixscope` — exit 0
+- `uv run python -m tools.gate protect --update` — exit 0
+- `.venv/bin/pytest test-house/docs test-house/release -q -n0 -o addopts= --no-cov` — exit 0 (213 passed)
+- `.venv/bin/python -m tools.gate.commit_check <t06-msg>` — exit 0
+- `git add <task-06 files> && git commit -F <t06-msg>` — exit 0 (b8bebe4)
+- `uv run python -m tools.gate protect --update` — exit 1 (END-02: refusal, no task changes a protected path; every restamp was already committed per task)
+- `uv run python -m tools.gate protect` — exit 0 (protected hashes match the current tree)
+- `uv run python -m tools.docs.readme --check` — exit 0
+- `uv run python -m tools.docs.notices --check` — exit 0
+- `.venv/bin/python -m tools.gate.gates.state` — exit 0
+- `uv run python -m tools.docs.generate_references` — exit 0 (byte-identical, tree stayed clean)
+- `grep -rn "view-pending" README.md docs/reference/capabilities.md docs/state/STATE.json tools/gate/fixtures/docs_clean/README.md` — exit 1 (no matches, required absence confirmed)
+- `grep -c "^## Author" README.md` — exit 0 (exactly one, at the end of the file)
+- `grep -n "^## 3 Author" README.md` — exit 1 (no matches, required absence confirmed)
+- `grep -n "F01 | Intake consistency" README.md docs/reference/capabilities.md` — exit 0 (present in both places)
+- `grep -n "timeout = 60" pyproject.toml && grep -n "Raised from 30 to 60" pyproject.toml` — exit 0 (value and exact comment confirmed)
+- `uv run python -m tools.gate run phase` — exit 0 (END-03 final suite: first execution, all 47 gates exit 0)

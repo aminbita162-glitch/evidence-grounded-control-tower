@@ -23,13 +23,6 @@ Enterprise Production-Grade Tier 5
 
 Level labels describe an engineering target, not a present claim.
 
-## 3 Author
-
-AI Architect Amin Azimi - End to End System Development & Business Challenge
-Azimi Innovation Lab
-Project: Evidence-Grounded Control Tower
-Version 1, December 2026
-
 ## 4 What it is and is not
 
 | Aspect | Description |
@@ -84,19 +77,19 @@ Data stage: synthetic-data stage; the planned numbers of the usage guide are pla
 
 | ID | Name | Purpose | Build state |
 |---|---|---|---|
-| F01 | Consistency Graph | Graph of facts across documents; contradictions with citations. | BUILT (P14) |
-| F02 | Classification Judge | Judges declared tariff classification; calibrated candidate set or abstain. | BUILT (P15), view-pending |
-| F03 | Free-Time Clock & Cost Shield | Remaining free time and accruing charges per container; actions before charges start. | BUILT (P16), view-pending |
+| F01 | Intake consistency | Graph of facts across documents; contradictions with citations. | BUILT (P14) |
+| F02 | Classification Judge | Judges declared tariff classification; calibrated candidate set or abstain. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P15), view-documented |
+| F03 | Free-Time Clock & Cost Shield | Remaining free time and accruing charges per container; actions before charges start. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P16), view-documented |
 | F04 | Regulation Shock Simulator | What-if and as-of evaluation under changed rules or dates. | BUILT (P18) |
 | F05 | Disruption Replan | Solver-verified alternative routes, modes and clearance paths. | BUILT (P22) |
 | F06 | Shipment Passport | Signed, offline-verifiable record of a case. | IMPLEMENTED (P19) |
-| F07 | Charge Control | Audits charges against tariffs and evidence; dispute dossiers. | BUILT (P16), view-pending |
+| F07 | Charge Control | Audits charges against tariffs and evidence; dispute dossiers. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P16), view-documented |
 | F08 | Red Customs Officer | Adversarial review: tries to falsify Decisions. | BUILT (P26) |
 | K01 | Dual-Use & Sanctions Screening | Parties, goods and routes against registered sanction and dual-use lists. | BUILT (P17) |
 | K02 | Credential Sentinel | Licenses, permits, certificates and validity windows. | BUILT (P17) |
 | K03 | Pre-Audit Reconciliation | Reconciles declarations, documents and ledger. | IMPLEMENTED (P20) |
 | K04 | Voluntary Disclosure Navigator | Assembles evidence for a voluntary correction. | IMPLEMENTED (P20) |
-| K05 | Valuation Anomaly | Values inconsistent with documents and reference ranges. | BUILT (P15), view-pending |
+| K05 | Valuation Anomaly | Values inconsistent with documents and reference ranges. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P15), view-documented |
 | K06 | FZ-Mainland Planner | Movements between FZ and mainland regimes with per-step documents. | BUILT (P21) |
 | K07 | Release and DO Orchestrator | Sequences steps and approvals for release and delivery orders. | BUILT (P21) |
 | K08 | Truck and Slot Coordinator | Trucks and slot windows against clocks and priorities. | BUILT (P23) |
@@ -114,8 +107,8 @@ Data stage: synthetic-data stage; the planned numbers of the usage guide are pla
 | K20 | Resilience Report | Exposure and options under disruption scenarios. | BUILT (P22) |
 | K21 | TBML Red-Flags | Trade-based money laundering indicators. | BUILT (P26) |
 | K22 | AEO Coach | Readiness against registered authorised-economic-operator criteria. | IMPLEMENTED (P20) |
-| L01 | Freight Invoice Audit | Invoices against quotes, tariffs and evidence. | BUILT (P16), view-pending |
-| L02 | Landed Cost Estimator | Landed cost from recorded components, labelled assumptions. | BUILT (P16), view-pending |
+| L01 | Freight Invoice Audit | Invoices against quotes, tariffs and evidence. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P16), view-documented |
+| L02 | Landed Cost Estimator | Landed cost from recorded components, labelled assumptions. View: read-only Decision card present; full interactive view remains post-candidate. | BUILT (P16), view-documented |
 | L03 | Incoterms Impact Checker | Which party bears which cost and risk under the declared Incoterms. | BUILT (P24) |
 | L04 | Insurance Coverage Gap | Exposure against recorded cover. | BUILT (P24) |
 | L05 | Cold-Chain Excursion Risk | Temperature-excursion risk vs route, timing and readings. | BUILT (P25) |
@@ -406,3 +399,10 @@ Continuous differential testing against an independent reference implementation.
 #### 10. Shadow Execution and Formal Runtime Monitoring
 
 Parallel shadow execution of critical paths with formal runtime monitors that compare live and shadow results in real time. Any divergence fails closed, records evidence and can be replayed offline for root-cause analysis.
+
+## Author
+
+AI Architect Amin Azimi - End to End System Development & Business Challenge
+Azimi Innovation Lab
+Project: Evidence-Grounded Control Tower
+Version 1, December 2026
