@@ -1,17 +1,17 @@
 {
   "awaiting_merge_phase": null,
   "capability_status_map": {
-    "F02": "view-pending",
-    "F03": "view-pending",
-    "F07": "view-pending",
-    "K05": "view-pending",
-    "L01": "view-pending",
-    "L02": "view-pending"
+    "F02": "view-documented",
+    "F03": "view-documented",
+    "F07": "view-documented",
+    "K05": "view-documented",
+    "L01": "view-documented",
+    "L02": "view-documented"
   },
   "directive_hash": "cb4e756c6c38357eea59b3e1abf2f77e7bb3810b4d79eb2528df2ad6f34f8281",
   "label_counts": {},
   "last_completed_phase": "P40",
   "open_stop_items": [],
   "previous_merge_hash": "07fbf931d9cbb16af39094b2dd03067dafd12b13",
-  "state_hash": "19c0c5bd3c8dbc04c466e41b88a610877918a252c75148b4c71aa36dc66770a9"
+  "state_hash": "a19e6608d2e76d224b6d0282158c2091af91c8972d40936c6b042360903eac8d"
 }
