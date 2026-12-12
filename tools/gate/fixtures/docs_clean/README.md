@@ -45,7 +45,7 @@ Data stage: synthetic-data stage; the planned numbers of the usage guide are pla
 
 | ID | Name | Purpose | Build state |
 |---|---|---|---|
-| F01 | Consistency Graph | Graph of facts across documents; contradictions with citations. | BUILT (P14) |
+| F01 | Intake consistency | Graph of facts across documents; contradictions with citations. | BUILT (P14) |
 | F02 | Classification Judge | Judges declared tariff classification; calibrated candidate set or abstain. | BUILT (P15), view-documented |
 | F03 | Free-Time Clock & Cost Shield | Remaining free time and accruing charges per container; actions before charges start. | BUILT (P16), view-documented |
 | F04 | Regulation Shock Simulator | What-if and as-of evaluation under changed rules or dates. | BUILT (P18) |

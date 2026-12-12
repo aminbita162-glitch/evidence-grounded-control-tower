@@ -7,7 +7,7 @@ Output kinds: DEC contributes to a Decision; ADV advisory; REP report; SIMR simu
 
 | ID | Title | Class | Lead role | Output | Purpose |
 |---|---|---|---|---|---|
-| F01 | Consistency Graph v1.0.0 | X+D | Intake and Extraction | DEC | Graph of facts across documents; contradictions with citations. |
+| F01 | Intake consistency v1.0.0 | X+D | Intake and Extraction | DEC | Graph of facts across documents; contradictions with citations. |
 | F02 | Classification Judge v1.0.0 | P+D | Compliance | DEC | Judges declared tariff classification; calibrated candidate set or abstain. View: read-only Decision card present; full interactive view remains post-candidate. |
 | F03 | Free-Time Clock & Cost Shield v1.0.0 | D | Logistics and Cost | DEC | Remaining free time and accruing charges per container; actions before charges start. View: read-only Decision card present; full interactive view remains post-candidate. |
 | F04 | Regulation Shock Simulator v1.0.0 | SIM+D | Compliance | SIMR | What-if and as-of evaluation under changed rules or dates. |

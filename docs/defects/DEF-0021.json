@@ -1,0 +1,12 @@
+{
+  "id": "DEF-0021",
+  "found_by": "P41-T06",
+  "fix_paths": [
+    "capabilities/f01/manifest.json"
+  ],
+  "regression_test_id": "T-DOCS-0182",
+  "status": "closed",
+  "symptom": "The F01 manifest title carried the working name Consistency Graph, so the README and the capability reference did not present the owner's required product name Intake consistency.",
+  "cause": "The manifest title was set from the original working name when the capability was created and was not aligned with the owner's naming decision.",
+  "schema_change": false
+}
