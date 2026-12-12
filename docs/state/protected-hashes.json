@@ -3,7 +3,7 @@
   ".github/workflows/nightly.yml": "80b82406fca62c056a0c7caeddf4841c403ddc3f9c12706ec0d532a8dd57963a",
   ".github/workflows/pr.yml": "353e19289f353f66e57c7abf165788af82adb22707b7a6d3ce263196d4de86e6",
   ".github/workflows/release.yml": "a7dc091dc326bb74c0d137f301b42dcc9ef907535a2375037eb44e8fd5f2b938",
-  "LICENSE": "69f14eae5489835ae2c3d7e682cde12bc1bf178c5dc2e64377533a8e3636447c",
+  "LICENSE": "2cdd27b92ca420883fa2a28633ce6422a3a2a3b53f1c44104e2d74166c15bb98",
   "directive.txt": "cb4e756c6c38357eea59b3e1abf2f77e7bb3810b4d79eb2528df2ad6f34f8281",
   "docs/decisions/run-parameters.md": "c164aa67441045f9d1b025d14b2970650c69db88e178fcabc6e0671d60ab6ef9",
   "docs/state/CHAIN.jsonl": "131560b1c9b6223d2f277f0847e0ef26e4af358097d79c837684774e24d9039f",
