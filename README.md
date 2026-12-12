@@ -23,13 +23,6 @@ Enterprise Production-Grade Tier 5
 
 Level labels describe an engineering target, not a present claim.
 
-## 3 Author
-
-AI Architect Amin Azimi - End to End System Development & Business Challenge
-Azimi Innovation Lab
-Project: Evidence-Grounded Control Tower
-Version 1, December 2026
-
 ## 4 What it is and is not
 
 | Aspect | Description |
@@ -406,3 +399,10 @@ Continuous differential testing against an independent reference implementation.
 #### 10. Shadow Execution and Formal Runtime Monitoring
 
 Parallel shadow execution of critical paths with formal runtime monitors that compare live and shadow results in real time. Any divergence fails closed, records evidence and can be replayed offline for root-cause analysis.
+
+## Author
+
+AI Architect Amin Azimi - End to End System Development & Business Challenge
+Azimi Innovation Lab
+Project: Evidence-Grounded Control Tower
+Version 1, December 2026

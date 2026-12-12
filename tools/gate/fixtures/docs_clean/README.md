@@ -17,13 +17,6 @@ Enterprise Production-Grade Tier 5
 
 Level labels describe an engineering target, not a present claim.
 
-## 3 Author
-
-AI Architect Amin Azimi - End to End System Development & Business Challenge
-Azimi Innovation Lab
-Project: Evidence-Grounded Control Tower
-Version 1, December 2026
-
 ## 4 What it is and is not
 
 | Aspect | Description |
@@ -284,3 +277,10 @@ Usage guide: docs/guide/usage-guide.md (printed form: usage-guide.pdf).
 Version 1, December 2026.
 
 ## 14 Operational Surface (Candidate)
+
+## Author
+
+AI Architect Amin Azimi - End to End System Development & Business Challenge
+Azimi Innovation Lab
+Project: Evidence-Grounded Control Tower
+Version 1, December 2026

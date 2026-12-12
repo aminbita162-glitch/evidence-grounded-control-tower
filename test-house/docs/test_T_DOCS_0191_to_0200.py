@@ -77,8 +77,8 @@ def test_T_DOCS_0191_section_order_rule() -> None:
     assert check_section_order(README) == []
     swapped = (
         README.replace("## 2 Level label", "## X")
-        .replace("## 3 Author", "## 2 Level label")
-        .replace("## X", "## 3 Author")
+        .replace("## Author", "## 2 Level label")
+        .replace("## X", "## Author")
     )
     assert check_section_order(swapped)
     assert check_section_order("\n".join(README.splitlines()[2:]))
